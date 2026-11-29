@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll and Speak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* VOICE: cheerful classroom game, big friendly controls, calm feedback
+   IDEA: a board-game table: a fat white dice and a question card dealt beside it
+   PICTURE: a 3D dice that tumbles on click, then a card with a 60s ring timer
+   COLOUR and TYPE: sunny yellow table, white dice, ink pips, coral accent, cobalt support; Fredoka + Nunito
+   LAYOUT: dice left, card right; stacks under 760px; feedback band below; teacher drawer at the end */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffc93c,#1b1a30);--bg2:light-dark(#ffb81f,#14132a);
+ --card:light-dark(#fffdf6,#2a2848);--ink:light-dark(#1d1b2e,#f6f3ff);--soft:light-dark(#5a5670,#bdb8d8);
+ --coral:#ff5a5f;--blue:light-dark(#2b59c3,#8fb0ff);--line:light-dark(#eadfc4,#3d3a63);
+ --die:light-dark(#ffffff,#f4f1ff);--pip:#1d1b2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.q,.num{font-family:Fredoka,Nunito,system-ui,sans-serif}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{padding-bottom:0}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--ink);opacity:.8;max-width:60ch}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.table{position:relative;display:grid;place-items:center;min-height:380px;border-radius:32px;
+ background:radial-gradient(circle at 50% 40%,light-dark(#ffe08a,#2c2a4c),var(--bg2) 75%)}
+.scene{width:170px;height:170px;perspective:900px;cursor:pointer;border:0;background:none;padding:0;border-radius:24px}
+.scene:focus-visible{outline:4px solid var(--blue);outline-offset:18px}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(32deg);transition:transform 1.4s cubic-bezier(.2,.75,.25,1)}
+.face{position:absolute;inset:0;background:var(--die);border-radius:26px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:22px;
+ box-shadow:inset 0 -10px 18px rgba(0,0,0,.08),inset 0 6px 10px rgba(255,255,255,.9)}
+.face i{width:30px;height:30px;border-radius:50%;background:var(--pip);place-self:center;box-shadow:inset 0 4px 4px rgba(0,0,0,.45)}
+.f1{transform:translateZ(85px)}.f2{transform:rotateY(90deg) translateZ(85px)}.f3{transform:rotateX(90deg) translateZ(85px)}
+.f4{transform:rotateX(-90deg) translateZ(85px)}.f5{transform:rotateY(-90deg) translateZ(85px)}.f6{transform:rotateY(180deg) translateZ(85px)}
+.f1 i{background:var(--coral)}
+.shadow{position:absolute;bottom:58px;width:150px;height:26px;border-radius:50%;background:rgba(60,30,0,.22);filter:blur(8px)}
+.hint{position:absolute;bottom:16px;font:600 15px Fredoka,sans-serif;opacity:.75}
+.card{background:var(--card);border-radius:28px;padding:clamp(20px,3vw,34px);box-shadow:0 14px 0 rgba(0,0,0,.12);min-height:380px;display:flex;flex-direction:column;gap:16px}
+.card.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.9) rotate(-2deg);opacity:.2}to{transform:none;opacity:1}}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:15px;font-weight:600}
+.q{font-size:clamp(24px,3vw,34px);line-height:1.15;font-weight:600;margin:0;text-wrap:balance}
+.empty .q{color:var(--soft)}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bgc{stroke:var(--line)}.ring .fg{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.ring.low .fg{stroke:var(--coral)}
+.num{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:700}
+.btn{appearance:none;border:0;border-radius:16px;min-height:48px;padding:10px 20px;font-size:18px;font-weight:600;cursor:pointer;
+ background:var(--blue);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.btn:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn.coral{background:var(--coral)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[hidden],[hidden]{display:none!important}
+label.lbl{font-weight:700;font-size:15px;color:var(--soft)}
+textarea,select{width:100%;font:16px/1.5 Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{resize:vertical;min-height:110px}
+.status{font-size:15px;color:var(--soft);margin:0}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--coral)}
+.live::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--coral);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.result{background:var(--card);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,40px)}
+.result h2{font-size:28px;line-height:1.1;margin:0 0 10px}
+.result h3{font-size:19px;margin:18px 0 8px}
+.compare{display:grid;gap:12px}
+.yours,.better{border-radius:18px;padding:14px 18px;margin:0}
+.yours{background:light-dark(#f3efe4,#24223f);color:var(--soft)}
+.better{background:light-dark(#e6edff,#26305a);font-size:19px;line-height:1.5}
+.tag{display:block;font:600 14px Fredoka,sans-serif;margin-bottom:4px;color:var(--soft)}
+ul.changes{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.changes li{border-left:4px solid var(--coral);padding:4px 0 4px 12px}
+.from{text-decoration:line-through;color:var(--soft)}.to{font-weight:700;color:var(--blue)}
+.why{display:block;font-size:15px;color:var(--soft)}
+.words{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.words li{background:light-dark(#fff3cf,#3a3560);border-radius:12px;padding:6px 12px;font-size:15px}
+.words b{font-family:Fredoka,sans-serif;font-weight:600}
+.praise{font-size:18px;margin:0}
+.thinking{display:flex;align-items:center;gap:12px;font-family:Fredoka,sans-serif;font-size:20px}
+.dots i{display:inline-block;width:10px;height:10px;margin:0 3px;border-radius:50%;background:var(--blue);animation:bob 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+details.teacher{background:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.05));border-radius:22px;padding:6px 20px}
+details.teacher summary{cursor:pointer;font:600 19px Fredoka,sans-serif;padding:12px 0;min-height:44px}
+.tgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;padding-bottom:18px}
+.tgrid textarea{min-height:240px}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.stage,.result,.tgrid{grid-template-columns:minmax(0,1fr)}.table{min-height:300px}.card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.cube{transition:none}.card.pop{animation:none}.live::before,.dots i{animation:none}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <h1>Roll &amp; Speak</h1>
+ <p class="sub">Tap the dice to get a question. You have 60 seconds to answer out loud. Then see an upgraded version of your answer.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+ <section class="stage">
+  <div class="table">
+   <div class="shadow"></div>
+   <button class="scene" id="dice" aria-label="Roll the dice">
+    <div class="cube" id="cube">
+     <div class="face f1"><i style="grid-area:2/2"></i></div>
+     <div class="face f2"><i style="grid-area:1/1"></i><i style="grid-area:3/3"></i></div>
+     <div class="face f3"><i style="grid-area:1/1"></i><i style="grid-area:2/2"></i><i style="grid-area:3/3"></i></div>
+     <div class="face f4"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div>
+     <div class="face f5"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/2"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div>
+     <div class="face f6"><i style="grid-area:1/1"></i><i style="grid-area:2/1"></i><i style="grid-area:3/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/3"></i><i style="grid-area:3/3"></i></div>
+    </div>
+   </button>
+   <span class="hint" id="hint">Tap the dice!</span>
+  </div>
+
+  <div class="card empty" id="card" aria-live="polite">
+   <div class="meta"><span id="count">Question –</span><span id="left"></span></div>
+   <p class="q" id="q">Your question will appear here.</p>
+   <div class="row" id="timerRow" hidden>
+    <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" id="fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><span class="num" id="num">60</span></div>
+    <div style="display:grid;gap:8px;flex:1 1 200px">
+     <div class="row">
+      <button class="btn coral" id="start">Start speaking</button>
+      <button class="btn ghost" id="stop" hidden>I'm finished</button>
+      <button class="btn ghost" id="listenQ" hidden>Hear question</button>
+     </div>
+     <p class="status" id="status">Think for a moment, then press Start.</p>
+    </div>
+   </div>
+   <div id="answerBox" hidden>
+    <label class="lbl" for="ans">What you said <span style="font-weight:400">(you can fix or type it here)</span></label>
+    <textarea id="ans" placeholder="Your words will appear here while you speak…"></textarea>
+   </div>
+   <div class="row" id="afterRow" hidden>
+    <button class="btn" id="upgrade">Upgrade my answer</button>
+    <button class="btn ghost" id="again">Try again</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="resultWrap" style="margin-top:clamp(24px,4vw,44px)" hidden>
+  <div class="result" id="result"></div>
+ </section>
+
+ <section style="margin-top:clamp(24px,4vw,44px)">
+  <details class="teacher" id="teacher">
+   <summary>Teacher settings: questions and level</summary>
+   <div class="tgrid">
+    <div>
+     <label class="lbl" for="qlist">Questions (one per line)</label>
+     <textarea id="qlist"></textarea>
+     <p class="note">Saved in this browser. Sample questions are filled in until you paste your own.</p>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+     <div><label class="lbl" for="level">Student level</label>
+      <select id="level">
+       <option value="young beginner (A1, age 7-10)">Young beginner (A1)</option>
+       <option value="young learner, elementary (A2, age 9-12)">Elementary (A2)</option>
+       <option value="pre-intermediate (B1)">Pre-intermediate (B1)</option>
+       <option value="intermediate (B2)">Intermediate (B2)</option>
+       <option value="IELTS Speaking Part 3, target band 6-6.5 (B2)" selected>IELTS Part 3, band 6–6.5</option>
+       <option value="IELTS Speaking Part 3, target band 7+ (C1)">IELTS Part 3, band 7+</option>
+      </select></div>
+     <div><label class="lbl" for="secs">Speaking time</label>
+      <select id="secs"><option>30</option><option>45</option><option selected>60</option><option>90</option><option>120</option></select></div>
+     <button class="btn" id="saveQ">Save questions</button>
+     <button class="btn ghost" id="resetQ">Use sample questions</button>
+     <p class="status" id="saved"></p>
+    </div>
+   </div>
+  </details>
+ </section>
+</div></main>
+
+<script>
+{
+const SAMPLE = `A. Art and individuals
+1. Why do some people enjoy looking at paintings and sculptures?
+2. Do you think people need to understand the meaning behind a piece of art to appreciate it?
+3. Do you think artistic talent is something people are born with, or can it be developed through practice?
+4. Why are some artworks considered more valuable than others?
+B. Art education
+5. Why is it important for children to learn about art at school?
+6. Should art be a compulsory subject in schools?
+7. Do you think children are more creative than adults? Why?
+8. How can teachers encourage students to express themselves through art?`;
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let questions = [], pool = [], asked = 0, current = '';
+let secs = 60, left = 60, tick = null, rolling = false, rot = {x:-24,y:32};
+let dict = null, tts = null, webRec = null, listening = false;
+const AI_URL = (window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl || '').trim();
+const CIRC = 276.5;
+const faceRot = {1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
+
+function loadQs(){
+  const saved = store.get('rs_q_art');
+  $('qlist').value = saved || SAMPLE;
+  const lv = store.get('rs_lv2'); if(lv) $('level').value = lv;
+  const sc = store.get('rs_secs'); if(sc) $('secs').value = sc;
+  parseQs();
+}
+function parseQs(){
+  questions = []; let topic = '';
+  for(const raw of $('qlist').value.split('\n')){
+    const s = raw.trim(); if(!s) continue;
+    if(/^[A-Z][.)]\s+/.test(s) && !/\?\s*$/.test(s)){ topic = s.replace(/^[A-Z][.)]\s+/,''); continue; }
+    questions.push({q:s.replace(/^\d+[.)]\s*/,''), topic});
+  }
+  pool = questions.slice(); asked = 0;
+  secs = +$('secs').value || 60;
+  $('left').textContent = questions.length + ' questions in the bag';
+}
+function setRing(){
+  $('num').textContent = left;
+  $('fg').setAttribute('stroke-dashoffset', (CIRC*(1-left/secs)).toFixed(1));
+  $('ring').classList.toggle('low', left<=10);
+}
+function stopTimer(){ clearInterval(tick); tick=null; }
+
+function roll(){
+  if(rolling || tick) return;
+  if(!questions.length){ $('teacher').open = true; $('qlist').focus(); return; }
+  rolling = true; stopListening();
+  if(!pool.length){ pool = questions.slice(); }
+  const qi = Math.floor(Math.random()*pool.length);
+  current = pool.splice(qi,1)[0]; asked++;
+  const face = 1+Math.floor(Math.random()*6), [fx,fy] = faceRot[face];
+  const spinX = 360*(2+Math.floor(Math.random()*2)), spinY = 360*(2+Math.floor(Math.random()*2));
+  rot.x = Math.ceil(rot.x/360)*360 + spinX + fx - 24;
+  rot.y = Math.ceil(rot.y/360)*360 + spinY + fy + 32;
+  $('cube').style.transform = `rotateX(${rot.x}deg) rotateY(${rot.y}deg)`;
+  $('hint').textContent = 'Rolling…';
+  const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 1300;
+  setTimeout(()=>{ rolling=false; showQuestion(); }, delay);
+}
+function showQuestion(){
+  const c = $('card'); c.classList.remove('empty','pop'); void c.offsetWidth; c.classList.add('pop');
+  $('q').textContent = current.q;
+  $('count').textContent = current.topic ? current.topic : 'Question ' + asked;
+  $('left').textContent = pool.length ? pool.length + ' left in the bag' : 'Last one! The bag refills next roll.';
+  $('hint').textContent = 'Roll again for a new question';
+  secs = +$('secs').value || 60; left = secs; setRing();
+  $('timerRow').hidden = false; $('start').hidden = false; $('start').disabled = false; $('stop').hidden = true;
+  $('listenQ').hidden = !(tts || window.speechSynthesis);
+  $('answerBox').hidden = true; $('afterRow').hidden = true; $('ans').value = '';
+  $('status').textContent = 'Think for a moment, then press Start.';
+  $('resultWrap').hidden = true;
+}
+
+function startSpeaking(){
+  // dictation must start directly in the click
+  $('ans').value = ''; $('ans').dataset.base = '';
+  startListening();
+  $('start').hidden = true; $('stop').hidden = false; $('answerBox').hidden = false;
+  left = secs; setRing();
+  tick = setInterval(()=>{ left--; setRing(); if(left<=0) finish(); },1000);
+}
+function startListening(){
+  if(dict){
+    dict.start().then(()=>{}).catch(e=>{
+      if(e && e.code==='not_granted') dict = null;
+      micOff('Microphone not available. Type your answer in the box.');
+    });
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(SR){
+    try{
+      webRec = new SR(); webRec.lang='en-US'; webRec.continuous=true; webRec.interimResults=true;
+      let base = $('ans').value;
+      webRec.onresult = ev => {
+        let fin='', part='';
+        for(let i=ev.resultIndex;i<ev.results.length;i++){ const r=ev.results[i]; (r.isFinal? fin+=r[0].transcript+' ' : part+=r[0].transcript); }
+        if(fin){ base = (base+' '+fin).replace(/\s+/g,' ').trim(); }
+        $('ans').value = (base+' '+part).trim();
+      };
+      webRec.onerror = () => micOff('Microphone not available. Type your answer in the box.');
+      webRec.onend = () => { if(tick && webRec){ try{webRec.start()}catch(e){} } };
+      webRec.start(); listening = true;
+      $('status').innerHTML = '<span class="live">Listening… speak now</span>';
+      return;
+    }catch(e){}
+  }
+  micOff('Speak out loud, then type the main words you said in the box.');
+}
+function micOff(msg){ listening=false; $('status').textContent = msg; }
+function stopListening(){
+  if(dict && listening){ dict.stop().catch(()=>{}); }
+  if(webRec){ const w=webRec; webRec=null; try{w.stop()}catch(e){} }
+  listening=false;
+}
+function finish(){
+  stopTimer(); stopListening();
+  left = Math.max(left,0); setRing();
+  $('stop').hidden = true;
+  $('status').textContent = left<=0 ? "Time's up! Check your words, then upgrade." : 'Well done! Check your words, then upgrade.';
+  $('afterRow').hidden = false;
+  $('upgrade').disabled = !AI_URL;
+  if(!AI_URL) $('status').textContent += ' (Teacher: the AI upgrade is not connected yet. See README.)';
+}
+function tryAgain(){ $('resultWrap').hidden=true; showQuestion(); }
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function upgrade(){
+  const said = $('ans').value.trim();
+  if(!said){ $('status').textContent = 'Type or say something first.'; $('ans').focus(); return; }
+  const level = $('level').value;
+  const box = $('result'); $('resultWrap').hidden = false;
+  box.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> Upgrading your answer…</div>';
+  $('upgrade').disabled = true;
+  try{
+    const r = await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:current.q,answer:said,level,secs})});
+    if(r.status===429) throw {code:'rate_limited'};
+    if(!r.ok) throw {code:'http'};
+    const data = await r.json();
+    renderResult(said, data);
+  }catch(e){
+    const msg = e && e.code==='rate_limited' ? 'Too many tries right now. Wait a minute and press Upgrade again.'
+      : 'Something went wrong. Check the internet and press Upgrade again.';
+    box.innerHTML = '<p class="praise">'+esc(msg)+'</p>';
+  }
+  $('upgrade').disabled = false;
+}
+function renderResult(said, d){
+  const changes = (d.changes||[]).map(c=>`<li><span class="from">${esc(c.from)}</span> → <span class="to">${esc(c.to)}</span><span class="why">${esc(c.why)}</span></li>`).join('');
+  const words = (d.words||[]).map(w=>`<li><b>${esc(w.word)}</b> – ${esc(w.vi)}</li>`).join('');
+  $('result').innerHTML = `
+   <div>
+    <h2>Your upgraded answer</h2>
+    <p class="praise">⭐ ${esc(d.praise)}</p>
+    <div class="compare" style="margin-top:14px">
+     <p class="yours"><span class="tag">You said</span>${esc(said)}</p>
+     <p class="better"><span class="tag">Upgraded</span><span id="upText">${esc(d.upgraded)}</span></p>
+    </div>
+    <div class="row" style="margin-top:16px">
+     <button class="btn" id="hear"${(tts||window.speechSynthesis)?'':' hidden'}>Listen to it</button>
+     <button class="btn coral" id="retry">Say it again (new 60s)</button>
+     <button class="btn ghost" id="next">Roll a new question</button>
+    </div>
+   </div>
+   <div>
+    ${changes?`<h3>What changed</h3><ul class="changes">${changes}</ul>`:''}
+    ${words?`<h3>New words</h3><ul class="words">${words}</ul>`:''}
+    ${d.tip?`<h3>Tip for next time</h3><p style="margin:0">${esc(d.tip)}</p>`:''}
+   </div>`;
+  $('hear').onclick = () => speak(d.upgraded||'', $('hear'));
+  $('retry').onclick = () => { tryAgain(); $('card').scrollIntoView({behavior:'smooth',block:'center'}); };
+  $('next').onclick = () => { $('card').scrollIntoView({behavior:'smooth',block:'center'}); roll(); };
+  $('resultWrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function speak(text, btn){
+  if(!text) return;
+  if(tts){
+    const old = btn.textContent; btn.textContent='Speaking…';
+    tts.speak(text,{language:'en',rate:0.9}).catch(()=>{}).finally(()=>{btn.textContent=old});
+  } else if(window.speechSynthesis){
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.9; speechSynthesis.speak(u);
+  }
+}
+
+$('dice').onclick = roll;
+$('start').onclick = startSpeaking;
+$('stop').onclick = finish;
+$('upgrade').onclick = upgrade;
+$('again').onclick = tryAgain;
+$('listenQ').onclick = () => speak(current.q, $('listenQ'));
+$('saveQ').onclick = () => { store.set('rs_q_art',$('qlist').value); store.set('rs_lv2',$('level').value); store.set('rs_secs',$('secs').value); parseQs(); $('saved').textContent = 'Saved: '+questions.length+' questions.'; };
+$('resetQ').onclick = () => { $('qlist').value = SAMPLE; parseQs(); $('saved').textContent = 'Sample questions loaded. Press Save to keep them.'; };
+$('secs').onchange = () => { secs = +$('secs').value; if(!tick){ left=secs; setRing(); } };
+document.addEventListener('keydown', e => { if(e.code==='Space' && e.target===document.body){ e.preventDefault(); roll(); } });
+loadQs();
+
+}
+</script>
+</body>
+</html>

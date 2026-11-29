@@ -1,0 +1,57 @@
+# Roll & Speak
+
+Speaking practice for students: roll the dice to get a question, answer out loud for 60 seconds, then get an AI-upgraded version of your answer, with the changes, new words in Vietnamese and a speaking tip.
+
+- `index.html`: the app
+- `config.js`: where you paste your AI link (one line)
+- `worker.js`: the small AI service that runs on Cloudflare and keeps your Gemini key secret
+
+Students should use **Google Chrome** (on a computer or Android). Voice-to-text uses Chrome's built-in speech recognition. In other browsers, students type their answer instead.
+
+---
+
+## Teacher setup (about 10 minutes, free)
+
+### 1. Get a free Gemini API key
+1. Go to https://aistudio.google.com/apikey and sign in with a Google account.
+2. Click **Create API key** and copy it. Keep it private and never put it in this GitHub repo.
+
+### 2. Create the Cloudflare Worker
+1. Sign up free at https://dash.cloudflare.com.
+2. Go to **Workers & Pages → Create → Create Worker**, name it `roll-and-speak`, then click **Deploy**.
+3. Click **Edit code**, delete everything, paste in all of `worker.js` from this repo, then click **Deploy**.
+4. Go back to the Worker, then **Settings → Variables and Secrets → Add**:
+   - Type **Secret**, name `GEMINI_API_KEY`, value: your key from step 1.
+   - (Recommended) Type **Text**, name `ALLOWED_ORIGIN`, value `https://ipasslanguagehub.github.io`. Only your website can use the Worker after that.
+5. Copy the Worker link shown at the top, for example `https://roll-and-speak.yourname.workers.dev`.
+
+### 3. Connect the app
+1. In this GitHub repo, open `config.js`, click the ✏️ pencil icon, and paste the Worker link between the quotes:
+   ```js
+   aiUrl: "https://roll-and-speak.yourname.workers.dev"
+   ```
+2. Click **Commit changes**.
+
+### 4. Turn on GitHub Pages
+**Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save.**
+After about 1 minute the app is live at `https://ipasslanguagehub.github.io/Ieltsspeakingmsdung/`.
+
+---
+
+## Changing the questions
+On the website, open **Teacher settings** at the bottom of the page. Paste the questions and click **Save**. This saves them **on that computer only**.
+
+To change the questions for **all students**, edit the `SAMPLE` list near the top of the script in `index.html`. Use this format:
+
+```
+A. Topic name
+1. First question?
+2. Second question?
+B. Another topic
+3. ...
+```
+
+## If the upgrade doesn't work
+- "AI upgrade is not connected yet": `config.js` is still empty (step 3).
+- "Something went wrong": open the Worker link in a browser. If it says `Use POST`, the Worker is running, so check that `GEMINI_API_KEY` is set correctly.
+- "Too many tries": the free Gemini plan has a per-minute limit. Wait a minute.
