@@ -990,7 +990,7 @@ async function upgrade(){
       : e && e.code==='http' && [500,502,503,504].includes(e.status) ? 'The AI is very busy right now. Wait 1 minute and press Upgrade again. Your answer is still here.'
       : 'Something went wrong. Press Upgrade again.';
     const detail = e && e.detail ? e.detail : (e && e.name==='TypeError' ? 'Could not reach the AI service (blocked or offline): '+e.message : String(e && (e.message||e.code)||e));
-    box.innerHTML = '<div><p class="praise">'+esc(msg)+'</p><p class="note" style="margin-top:8px">Details for teacher: '+esc(detail)+'</p></div>';
+    box.innerHTML = '<div><p class="praise">'+esc(msg)+'</p>'+(e && e.code==='rate_limited' ? '' : '<p class="note" style="margin-top:8px">Details for teacher: '+esc(detail)+'</p>')+'</div>';
   }
   $('upgrade').disabled = false;
 }
@@ -1323,7 +1323,7 @@ function renderJournal(){
     const hb = li.querySelector('[data-a=hear]'); if(hb) hb.onclick = () => speak(x.up, hb);
     const ub = li.querySelector('[data-a=up]'); if(ub) ub.onclick = async () => {
       ub.disabled = true; ub.textContent = 'Upgrading…';
-      try{ await upgradeEntry(x.id); renderJournal(); }catch(e){ ub.disabled = false; ub.textContent = e.limit ? 'AI limit reached – try later' : '✨ Try the upgrade again'; }
+      try{ await upgradeEntry(x.id); renderJournal(); }catch(e){ ub.disabled = false; ub.textContent = e.limit ? 'AI limit used up – try tomorrow' : '✨ Try the upgrade again'; }
     };
     li.querySelectorAll('.save').forEach(b => b.onclick = () => {
       const w = b.dataset.w;
@@ -1379,7 +1379,8 @@ function renderScoreBar(){
   if($('scoreBtn')) $('scoreBtn').onclick = getScore;
 }
 $('scoreClose').onclick = () => $('scoreDlg').close();
-const LIMIT_MSG = 'The free AI limit is used up for the moment. Wait 2 minutes and try again. If it still does not work, today\'s limit is used up: it resets at 3 pm (Vietnam time). Your answer is saved in My answers.';
+const LIMIT_MSG = 'The free AI limit is used up. Please use this function (Upgrade my answer) tomorrow. You can still look at the 💡 Sample answer.';
+const LIMIT_MSG_SCORE = 'The free AI limit is used up. Please use this function (See my band score) tomorrow.';
 const roundBand = x => (Math.round(x*2)/2).toFixed(1);
 async function getScore(){
   const H = loadHist(), k = topicHistKey(), list = (H[k]||[]).slice(-8), body = $('scoreBody');
@@ -1399,7 +1400,7 @@ async function getScore(){
   }
   const ok = d && d.fc && d.lr && d.gra;
   if(!ok){
-    body.innerHTML = status===429 ? '<p>'+esc(LIMIT_MSG)+'</p>' : status===400
+    body.innerHTML = status===429 ? '<p>'+esc(LIMIT_MSG_SCORE)+'</p>' : status===400
       ? '<p>Teacher: please paste the newest <b>worker.js</b> into Cloudflare to turn on band scores.</p>'
       : '<p>Something went wrong. Please try again in a minute.</p>';
     return;
