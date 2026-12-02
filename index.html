@@ -953,8 +953,8 @@ async function upgrade(){
   box.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> Upgrading your answer…</div>';
   $('upgrade').disabled = true;
   try{
-    // The AI can be busy for a few seconds. Try up to 3 times before showing an error.
-    const waits = [0, 3000, 6000];
+    // Every try counts against the free AI limit, so try at most twice, and never retry when the limit is reached (429).
+    const waits = [0, 5000];
     let data = null, err = null;
     for(let i=0;i<waits.length;i++){
       if(waits[i]){
@@ -965,8 +965,8 @@ async function upgrade(){
         body:JSON.stringify({question:current.q,answer:said,level,secs,part})});
       if(r.ok){ data = await r.json(); break; }
       let t=''; try{t=await r.text()}catch(_){};
-      err = r.status===429 ? {code:'rate_limited'} : {code:'http',status:r.status,detail:'HTTP '+r.status+' '+t.slice(0,300)};
-      const busy = r.status===429 || r.status===500 || r.status===502 || r.status===503 || r.status===504;
+      err = r.status===429 ? {code:'rate_limited',detail:'HTTP 429 '+t.slice(0,300)} : {code:'http',status:r.status,detail:'HTTP '+r.status+' '+t.slice(0,300)};
+      const busy = r.status===503 || r.status===504;
       if(!busy) break;
     }
     if(!data) throw err;
@@ -975,7 +975,7 @@ async function upgrade(){
     if(a && a.logged) a.logged.then(() => journalSetUp(a.id, said, data));
     if(a && a.logged) a.logged.then(() => sendLog({type:'upgrade', id:a.id, topic:'P'+part+' '+topic.name, answer:said, upgraded:data.upgraded||''}));
   }catch(e){
-    const msg = e && e.code==='rate_limited' ? 'Too many tries right now. Wait a minute and press Upgrade again.'
+    const msg = e && e.code==='rate_limited' ? LIMIT_MSG
       : e && e.code==='http' && [500,502,503,504].includes(e.status) ? 'The AI is very busy right now. Wait 1 minute and press Upgrade again. Your answer is still here.'
       : 'Something went wrong. Press Upgrade again.';
     const detail = e && e.detail ? e.detail : (e && e.name==='TypeError' ? 'Could not reach the AI service (blocked or offline): '+e.message : String(e && (e.message||e.code)||e));
@@ -1217,12 +1217,13 @@ function showPending(){
 }
 // One upgrade request with retries (used by My answers).
 async function aiUpgrade(x){
-  for(const wait of [0, 3000, 6000]){
+  for(const wait of [0, 5000]){
     if(wait) await new Promise(r=>setTimeout(r,wait));
     const r = await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({question:x.q, answer:x.a, level:$('level').value, secs:x.limit||PARTS[x.part||3].secs, part:x.part})});
     if(r.ok) return await r.json();
-    if(![429,500,502,503,504].includes(r.status)) throw new Error('HTTP '+r.status);
+    if(r.status===429){ const e = new Error('limit'); e.limit = true; throw e; }
+    if(![503,504].includes(r.status)) throw new Error('HTTP '+r.status);
   }
   throw new Error('busy');
 }
@@ -1261,7 +1262,7 @@ function renderJournal(){
     const hb = li.querySelector('[data-a=hear]'); if(hb) hb.onclick = () => speak(x.up, hb);
     const ub = li.querySelector('[data-a=up]'); if(ub) ub.onclick = async () => {
       ub.disabled = true; ub.textContent = 'Upgrading…';
-      try{ await upgradeEntry(x.id); renderJournal(); }catch(e){ ub.disabled = false; ub.textContent = '✨ Try the upgrade again'; }
+      try{ await upgradeEntry(x.id); renderJournal(); }catch(e){ ub.disabled = false; ub.textContent = e.limit ? 'AI limit reached – try later' : '✨ Try the upgrade again'; }
     };
     li.querySelectorAll('.save').forEach(b => b.onclick = () => {
       const w = b.dataset.w;
@@ -1277,14 +1278,15 @@ $('journalBtn').onclick = () => openJournal();
 $('journal').addEventListener('click', async e => {
   if(e.target.id !== 'upAll') return;
   const btn = e.target, ids = [...$('journalBody').querySelectorAll('[data-a=up]')].map(b=>b.closest('.jitem').dataset.id);
-  btn.disabled = true; let done = 0, failed = 0;
+  btn.disabled = true; let done = 0, failed = 0, limitHit = false;
   for(const id of ids){
     $('upAllMsg').textContent = 'Upgrading '+(done+failed+1)+' of '+ids.length+'…';
-    try{ await upgradeEntry(id); done++; }catch(err){ failed++; }
-    await new Promise(r=>setTimeout(r,1200));   // be gentle with the free AI limit
+    try{ await upgradeEntry(id); done++; }
+    catch(err){ failed++; if(err.limit){ limitHit = true; break; } }
+    await new Promise(r=>setTimeout(r,5000));   // one upgrade every few seconds, so the class shares the free AI limit
   }
   renderJournal(); showPending();
-  if(failed && $('upAllMsg')) $('upAllMsg').textContent = failed+' could not be upgraded (the AI is busy). Try again in a minute.';
+  if($('upAllMsg')) $('upAllMsg').textContent = limitHit ? LIMIT_MSG : failed ? failed+' could not be upgraded (the AI is busy). Try again in a minute.' : '';
 });
 $('journalClose').onclick = () => { speechSynthesis && speechSynthesis.cancel(); $('journal').close(); showPending(); };
 $('jPart').onchange = renderJournal; $('jSearch').oninput = renderJournal;
@@ -1316,6 +1318,7 @@ function renderScoreBar(){
   if($('scoreBtn')) $('scoreBtn').onclick = getScore;
 }
 $('scoreClose').onclick = () => $('scoreDlg').close();
+const LIMIT_MSG = 'The free AI limit is used up for the moment. Wait 2 minutes and try again. If it still does not work, today\'s limit is used up: it resets at 3 pm (Vietnam time). Your answer is saved in My answers.';
 const roundBand = x => (Math.round(x*2)/2).toFixed(1);
 async function getScore(){
   const H = loadHist(), k = topicHistKey(), list = (H[k]||[]).slice(-8), body = $('scoreBody');
@@ -1323,19 +1326,19 @@ async function getScore(){
   if(!AI_URL){ body.innerHTML = '<p>The AI is not connected yet.</p>'; return; }
   body.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> The examiner is reading your '+list.length+' answers…</div>';
   let d = null, status = 0;
-  for(const wait of [0, 3000, 6000]){
+  for(const wait of [0, 5000]){
     if(wait){ body.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> The AI is busy. Trying again…</div>'; await new Promise(r=>setTimeout(r,wait)); }
     try{
       const r = await fetch(AI_URL.replace(/\/+$/,'')+'/score', {method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({part, topic:topic.name, answers:list.map(x=>({question:x.q, answer:x.a, secs:x.secs}))})});
       status = r.status;
       if(r.ok){ d = await r.json(); break; }
-      if(![429,500,502,503,504].includes(r.status)) break;
+      if(![503,504].includes(r.status)) break;
     }catch(e){ status = 0; }
   }
   const ok = d && d.fc && d.lr && d.gra;
   if(!ok){
-    body.innerHTML = status===400
+    body.innerHTML = status===429 ? '<p>'+esc(LIMIT_MSG)+'</p>' : status===400
       ? '<p>Teacher: please paste the newest <b>worker.js</b> into Cloudflare to turn on band scores.</p>'
       : '<p>Something went wrong. Please try again in a minute.</p>';
     return;

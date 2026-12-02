@@ -119,51 +119,53 @@ Give 2-4 changes and 3-5 words. If the answer is off-topic or nearly empty, stil
 };
 
 async function askGemini(env, prompt, cors) {
-  // Try the main model first. If Google says it is busy (503/500) or out of quota (429),
-  // wait a moment and retry, then switch to backup models.
+  // Each call to Google counts as one request (even failed ones), so keep it small:
+  // at most 3 requests per click. Main model first; if it is busy (500/503) try it once more;
+  // if it is out of quota (429) or busy again, try the "lite" model once.
   const main = (env.MODEL || "gemini-flash-latest").trim();
-  const models = [...new Set([main, "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])];
+  const backup = "gemini-flash-lite-latest";
   const reqBody = JSON.stringify({
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: { responseMimeType: "application/json", temperature: 0.7 },
   });
+  const plan = main === backup ? [main, main] : [main, main, backup];
 
   let last = { status: 0, detail: "" };
-  let all429 = true;
-  for (const model of models) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      if (attempt > 0) await sleep(1200);
-      let r;
+  let saw429 = false;
+  for (let i = 0; i < plan.length; i++) {
+    const model = plan[i];
+    if (i > 0 && plan[i - 1] === model) {
+      if (last.status !== 500 && last.status !== 503) continue;   // only retry the same model when it was busy
+      await sleep(1500);
+    }
+    let r;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        body: reqBody,
+      });
+    } catch (e) {
+      last = { status: 0, detail: `${model}: ${e.message}` };
+      continue;
+    }
+    if (r.ok) {
+      const data = await r.json();
+      const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
       try {
-        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-          body: reqBody,
-        });
-      } catch (e) {
-        last = { status: 0, detail: `${model}: ${e.message}` }; all429 = false;
+        const clean = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+        return json(JSON.parse(clean), 200, cors);
+      } catch {
+        last = { status: 200, detail: `${model}: could not read AI answer` };
         continue;
       }
-      if (r.ok) {
-        const data = await r.json();
-        const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
-        try {
-          const clean = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
-          return json(JSON.parse(clean), 200, cors);
-        } catch {
-          last = { status: 200, detail: `${model}: could not read AI answer` }; all429 = false;
-          continue; // try again / next model
-        }
-      }
-      last = { status: r.status, detail: `${model}: ${(await r.text()).slice(0, 200)}` };
-      if (r.status !== 429) all429 = false;
-      if (r.status === 404 || r.status === 400) break;           // model name not available → next model
-      if (r.status === 401 || r.status === 403) return json({ error: "AI key problem", status: r.status, detail: last.detail }, 502, cors);
-      if (r.status === 429) break;                               // quota for this model → next model
-      // 500 / 503 (busy): retry once, then next model
     }
+    last = { status: r.status, detail: `${model}: ${(await r.text()).slice(0, 300)}` };
+    if (r.status === 401 || r.status === 403) return json({ error: "AI key problem", status: r.status, detail: last.detail }, 502, cors);
+    if (r.status === 429) saw429 = true;
   }
-  if (all429) return json({ error: "Too many requests" }, 429, cors);
+  if (saw429 && (last.status === 429 || last.status === 0)) return json({ error: "Too many requests", detail: last.detail }, 429, cors);
+  if (last.status === 400 || last.status === 404) return json({ error: "AI setup problem", status: last.status, detail: last.detail }, 502, cors);
   return json({ error: "AI busy", status: last.status, detail: last.detail }, 503, cors);
 }
 
