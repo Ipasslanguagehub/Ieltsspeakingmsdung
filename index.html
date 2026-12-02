@@ -180,6 +180,9 @@ details.teacher summary{cursor:pointer;font:600 19px Fredoka,sans-serif;padding:
       </select></div>
      <div><label class="lbl" for="secs">Speaking time</label>
       <select id="secs"><option>30</option><option>45</option><option selected>60</option><option>90</option><option>120</option></select></div>
+     <div><label class="lbl" for="voice">Voice</label>
+      <select id="voice"><option value="">Best available (automatic)</option></select>
+      <button class="btn ghost" id="testVoice" type="button" style="margin-top:8px">Test voice</button></div>
      <button class="btn" id="saveQ">Save questions</button>
      <button class="btn ghost" id="resetQ">Use sample questions</button>
      <p class="status" id="saved"></p>
@@ -539,14 +542,44 @@ function renderResult(said, d){
   $('next').onclick = () => { $('card').scrollIntoView({behavior:'smooth',block:'center'}); roll(); };
   $('resultWrap').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function speak(text, btn){
-  if(!text) return;
-  if(tts){
-    const old = btn.textContent; btn.textContent='Speaking…';
-    tts.speak(text,{language:'en',rate:0.9}).catch(()=>{}).finally(()=>{btn.textContent=old});
-  } else if(window.speechSynthesis){
-    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.9; speechSynthesis.speak(u);
+// ---- Voice: pick the most natural English voice on this device ----
+const VOICE_PREFS = [/natural/i, /neural/i, /online/i, /premium/i, /enhanced/i, /^Google (US|UK) English/i,
+  /Samantha|Ava|Allison|Susan|Karen|Daniel|Serena|Moira|Tessa/i, /Aria|Jenny|Guy|Libby|Sonia|Ryan/i];
+let voices = [];
+function loadVoices(){
+  if(!window.speechSynthesis) return;
+  voices = speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+  const sel = $('voice'); if(!sel) return;
+  const keep = store.get('rs_voice') || '';
+  sel.innerHTML = '<option value="">Best available (automatic)</option>' +
+    voices.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>').join('');
+  sel.value = voices.some(v=>v.name===keep) ? keep : '';
+}
+function bestVoice(){
+  const chosen = store.get('rs_voice');
+  if(chosen){ const v = voices.find(v=>v.name===chosen); if(v) return v; }
+  for(const re of VOICE_PREFS){
+    const v = voices.find(v=>re.test(v.name) && /^en[-_](US|GB|AU|CA|IE|NZ)/i.test(v.lang)) || voices.find(v=>re.test(v.name));
+    if(v) return v;
   }
+  return voices.find(v=>/^en[-_]US/i.test(v.lang)) || voices[0] || null;
+}
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(text, btn){
+  if(!text || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const v = bestVoice();
+  // Some online voices stop after ~15 seconds, so read long text sentence by sentence.
+  const parts = String(text).match(/[^.!?]+[.!?]*\s*/g) || [text];
+  const old = btn ? btn.textContent : '';
+  if(btn) btn.textContent = 'Speaking…';
+  parts.forEach((s,i)=>{
+    const u = new SpeechSynthesisUtterance(s.trim());
+    if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+    u.rate = .9;
+    if(i===parts.length-1 && btn) u.onend = u.onerror = () => { btn.textContent = old; };
+    speechSynthesis.speak(u);
+  });
 }
 
 $('dice').onclick = roll;
@@ -555,6 +588,8 @@ $('stop').onclick = finish;
 $('upgrade').onclick = upgrade;
 $('again').onclick = tryAgain;
 $('listenQ').onclick = listenQ;
+$('voice').onchange = () => { store.set('rs_voice',$('voice').value); };
+$('testVoice').onclick = () => speak('Why do some people enjoy looking at paintings and sculptures?', $('testVoice'));
 $('hintQ').onclick = () => { revealed = true; showQText(); };
 $('saveQ').onclick = () => { store.set(qKey(topic),$('qlist').value); store.set('rs_lv2',$('level').value); store.set('rs_secs',$('secs').value); parseQs(); $('saved').textContent = 'Saved: '+questions.length+' questions.'; };
 $('resetQ').onclick = () => { $('qlist').value = topic.text; parseQs(); $('saved').textContent = 'Sample questions loaded. Press Save to keep them.'; };
