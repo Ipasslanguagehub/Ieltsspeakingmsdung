@@ -1125,6 +1125,7 @@ function bestVoice(){
   return voices.find(v=>/^en[-_]US/i.test(v.lang)) || voices[0] || null;
 }
 if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+const hasNaturalVoice = () => voices.some(v => /natural|neural/i.test(v.name));
 function speak(text, btn){
   if(!text || !window.speechSynthesis) return;
   speechSynthesis.cancel();
@@ -1262,6 +1263,7 @@ function showSample(){
         <button class="btn" type="button" id="sampleHear">🔊 Listen</button>
         <button class="btn ghost" type="button" id="sampleAgain">Try again using these words</button>
       </div>
+      ${hasNaturalVoice() ? '' : '<p class="note" style="margin:8px 0 0">🔈 Voice sounds robotic? Open this app in <b>Microsoft Edge</b> for a natural voice.</p>'}
     </div>
     <div>
       <h3 style="margin:0 0 4px">Nice vocabulary</h3>
