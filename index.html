@@ -215,6 +215,15 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .eq .arrow{font:700 12px Nunito,sans-serif;border-radius:999px;padding:2px 8px;color:#fff}
 .eq .up{background:var(--coral)}.eq .down{background:#5b6b8c}
 .save.mini{padding:2px 9px;min-height:26px;font-size:13px}
+.vwl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.vwl{grid-template-columns:minmax(0,1fr)}}
+.vw{border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:4px;align-content:start}
+.vw-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.vw-top b{font:700 18px Fredoka,sans-serif}
+.vw-vi{font-size:15px}
+.vw-syn{font-size:15px}.vw-syn .lbl2{font-weight:700;color:var(--soft)}
+.vw-ex{font-size:15px;font-style:italic;color:var(--soft)}
+.lowf{color:var(--coral);font-weight:800;font-size:15px;margin-left:1px}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .part{appearance:none;border:0;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);display:grid;gap:2px}
 .part b{font:700 22px Fredoka,sans-serif}.part span{font-size:14px;color:var(--soft);font-weight:600}
@@ -1610,10 +1619,15 @@ function openReview(){
   const sides = part===3 ? ['One view', 'Another view'] : part===2 ? ['How to do it', 'Tip'] : ['Talk about', 'Add'];
   const saved = w => !!findWord(w);
   const btn = w => `<button class="save" type="button" data-w="${esc(w)}" aria-pressed="${saved(w)}">${saved(w)?'★ Saved':'+ Save'}</button>`;
-  const words = (list, cls, badge, title) => `<div class="band ${cls}"><h4><span class="${badge}">${cls==='b6'?'Band 6':'Band 7+'}</span>${title}</h4>${
-    list.map(([w,vi,ex])=>{ const e = (r.eq||{})[w];
-      return `<div class="wd"><span><b>${pw(w)}</b> ${ipaSpan(w)}<br>${esc(vi)}</span>${btn(w)}<i>“${esc(ex)}”</i>${e ? `<span class="eq"><span class="arrow ${cls==='b6'?'up':'down'}">${cls==='b6'?'⬆ Band 7+':'⬇ Band 6'}</span><b>${pw(e)}</b> ${ipaSpan(e)} <button class="save mini" type="button" data-w="${esc(e)}" data-of="${esc(w)}" aria-pressed="${saved(e)}">${saved(e)?'★':'+'}</button></span>` : ''}</div>`; }).join('')}</div>`;
-  const structs = (list, cls, badge) => `<div class="band ${cls}"><h4><span class="${badge}">${cls==='b6'?'Band 6':'Band 7+'}</span>structures</h4>${
+  // Topic vocabulary: one list, synonyms, an example for every item, * = less common word.
+  const star = t => esc(t).replace(/\*/g,'<sup class="lowf" title="less common">*</sup>');
+  const synHTML = s => s.split(/\s*,\s*/).filter(Boolean).map(x => { const clean = x.replace(/\*/g,''); return pw(clean) + (x.includes('*') ? '<sup class="lowf" title="less common">*</sup>' : ''); }).join(', ');
+  const vocabList = (r.vocab||[]).map(([w,vi,syn,ex,low]) => `<li class="vw">
+      <div class="vw-top"><span><b>${pw(w)}</b>${low ? '<sup class="lowf" title="less common">*</sup>' : ''} ${ipaSpan(w)}</span>${btn(w)}</div>
+      <div class="vw-vi">${esc(vi)}</div>
+      ${syn ? `<div class="vw-syn"><span class="lbl2">Synonyms:</span> ${synHTML(syn)}</div>` : ''}
+      <div class="vw-ex">“${esc(ex)}”</div></li>`).join('');
+  const structs = (list, cls, badge) => `<div class="band ${cls}"><h4>${cls==='b6'?'Simple':'More advanced'}</h4>${
     list.map(([pat,ex])=>`<p class="st"><code>${esc(pat)}</code><br>“${esc(ex)}”</p>`).join('')}</div>`;
   $('reviewBody').innerHTML = `
     <p class="lead">${esc(r.intro)}</p>
@@ -1622,18 +1636,19 @@ function openReview(){
         <p class="side a"><span class="tag">${sides[0]}</span>${esc(a)}</p><p class="side b"><span class="tag">${sides[1]}</span>${esc(b)}</p></div></div>`).join('')}</div>
     </section>
     ${(r.facts||[]).length ? `<section><h3>📊 Up-to-date facts you can use</h3>${r.facts.map(([t,src,url])=>`<p class="fact">${esc(t)}<br><small>Source: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(src)}</a></small></p>`).join('')}</section>` : ''}
-    <section><h3>📚 Vocabulary <span class="note" style="font-weight:500">· click a word to hear it · ⬆⬇ = the same idea in the other band · + Save adds it to My words</span></h3>
-      <div class="two">${words(r.v6,'b6','badge6','useful words')}${words(r.v7,'b7','badge7','to sound more natural')}</div>
+    <section><h3>📚 Topic vocabulary</h3>
+      <p class="note" style="margin:0 0 10px">Click a word to hear it · <sup class="lowf">*</sup> = less common word (great for a higher band) · + Save adds it to My words</p>
+      <ul class="vwl">${vocabList}</ul>
     </section>
     <section><h3>🧱 Sentence structures</h3><div class="two">${structs(r.s6,'b6','badge6')}${structs(r.s7,'b7','badge7')}</div></section>
     <section><h3>🔗 Read, watch or listen to learn more</h3><ul class="links">${r.links.map(([t,u,k])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> <span class="note">· ${esc(k)}</span></li>`).join('')}</ul></section>
     <div class="row"><button class="btn coral" type="button" id="reviewGo">🎲 I'm ready – roll the dice</button></div>`;
-  const all = [...r.v6, ...r.v7];
+  const all = (r.vocab||[]).map(([w,vi,syn,ex]) => [w, vi, ex, syn]);
   const refreshRv = () => $('reviewBody').querySelectorAll('.save').forEach(s => { const on = saved(s.dataset.w); s.setAttribute('aria-pressed', on); s.textContent = s.classList.contains('mini') ? (on?'★':'+') : (on ? '★ Saved' : '+ Save'); });
   $('reviewBody').querySelectorAll('.save').forEach(b => b.onclick = () => {
     const w = b.dataset.w, base = b.dataset.of, item = all.find(x=>x[0]===(base||w)) || [];
     if(saved(w)) removeWord(findWord(w).id);
-    else addWord({word:w, vi:item[1]||'', example:base ? '' : (item[2]||''), note: base ? 'same meaning as “'+base+'”' : '', topic:label+' (review)'});
+    else addWord({word:w, vi:item[1]||'', example:item[2]||'', note: item[3] ? 'Synonyms: '+item[3].replace(/\*/g,'') : '', topic:label+' (review)'});
     refreshRv();
   });
   fillPron($('reviewBody'));

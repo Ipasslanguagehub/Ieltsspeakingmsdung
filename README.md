@@ -75,11 +75,9 @@ and explain why you remember this teacher.
 Every topic in every Part (30 in total) has a **📖 Review** button above the dice. It opens a review page with:
 - **Key ideas** – Part 3 shows two sides of each issue ("One view / Another view"); Part 1 shows angles to talk about; Part 2 shows how to plan the 2-minute talk.
 - **Up-to-date facts** with their source (UN 2025, ITU 2025, UN Tourism 2026, Reuters Institute 2025, WEF 2025, WHO, Our World in Data).
-- **Vocabulary** in two columns – **Band 6** and **Band 7+** – with Vietnamese meanings, example sentences and **+ Save** buttons (to My words).
-- **Sentence structures** – Band 6 and Band 7+ with examples.
+- **Topic vocabulary** – one list per topic (8–12 words/phrases) with Vietnamese meaning, **synonyms** where natural ones exist, an **example sentence** for every item, and **\*** for less common words. Click any word or synonym to hear it; + Save adds it (with its example and synonyms) to My words. Edit in `reviews/vocab.js`.
+- **Sentence structures** – simple and more advanced, with examples.
 - **Links** to read, watch or listen (BBC Learning English, British Council, IELTS.org, UN, WHO…), opening in a new tab.
-
-Each Band 6 word shows a **⬆ Band 7+ equivalent** and each Band 7+ word a **⬇ Band 6 equivalent** (in `reviews/eq.js`), and both can be saved.
 
 **Pronunciation:** click any word (review, sample vocabulary, My words, flashcards) to hear it – a real recording from the free Dictionary API (dictionaryapi.dev) when available, otherwise the browser voice. IPA is shown only for B2-level / long / less common words (3+ syllables or 9+ letters, plus a short list of rare short words), not for everyday words. Results are cached on each device.
 
