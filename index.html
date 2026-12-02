@@ -139,6 +139,15 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .opt.ok{background:#2f9e5b;color:#fff;box-shadow:none}.opt.no{background:var(--coral);color:#fff;box-shadow:none}
 .opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .prog{font-weight:700;color:var(--soft)}
+.tok{cursor:pointer;border-radius:6px;padding:1px 0}
+.tok:hover{background:light-dark(rgba(52,95,214,.12),rgba(140,170,255,.18))}
+.tok.saved{text-decoration:underline 3px light-dark(#2f9e5b,#8fe0aa);text-underline-offset:4px}
+.tok.sel,.sp.sel{background:var(--blue);color:#fff;border-radius:0}.tok.sel.first{border-radius:6px 0 0 6px}.tok.sel.last{border-radius:0 6px 6px 0}.tok.sel.first.last{border-radius:6px}
+.tok{padding:1px 2px;margin:0 -2px}
+.tok:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+.pickbar{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.pickbar .ph{font:700 18px Fredoka,sans-serif}
+.pickbar input{font:15px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0;flex:1 1 160px}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .part{appearance:none;border:0;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);display:grid;gap:2px}
 .part b{font:700 22px Fredoka,sans-serif}.part span{font-size:14px;color:var(--soft);font-weight:600}
@@ -901,7 +910,8 @@ function renderResult(said, d){
     <p class="praise">⭐ ${esc(d.praise)}</p>
     <div class="compare" style="margin-top:14px">
      <p class="yours"><span class="tag">You said</span>${esc(said)}</p>
-     <p class="better"><span class="tag">Upgraded</span><span id="upText">${esc(d.upgraded)}</span></p>
+     <p class="better"><span class="tag">Upgraded · tap words to save a phrase</span><span id="upText">${esc(d.upgraded)}</span></p>
+     <div class="pickbar" id="pickbar" role="status"></div>
     </div>
     <div class="row" style="margin-top:16px">
      <button class="btn" id="hear"${(tts||window.speechSynthesis)?'':' hidden'}>Listen to it</button>
@@ -922,8 +932,9 @@ function renderResult(said, d){
     const w = b.dataset.w, k = w.toLowerCase(), ex = findExample(d.upgraded||'', w);
     if(findWord(w)){ removeWord(findWord(w).id); }
     else addWord({word:w, vi:(info[k]||{}).vi||'', note:(info[k]||{}).note||'', example:ex, topic:PARTS[part].name+' · '+topic.name});
-    $('result').querySelectorAll('.save').forEach(x=>{ const on=!!findWord(x.dataset.w); x.setAttribute('aria-pressed',on); x.textContent = on?'★ Saved':'+ Save'; });
+    refreshSaved();
   });
+  setupPicker(d);
   $('retry').onclick = () => { tryAgain(); $('card').scrollIntoView({behavior:'smooth',block:'center'}); };
   $('next').onclick = () => { $('card').scrollIntoView({behavior:'smooth',block:'center'}); roll(); };
   $('resultWrap').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1046,6 +1057,60 @@ function sendLog(data){
   if(!AI_URL) return Promise.resolve();
   return fetch(AI_URL.replace(/\/+$/,'')+'/log', {method:'POST', headers:{'Content-Type':'text/plain'},
     body:JSON.stringify(data), keepalive:true}).catch(()=>{});
+}
+
+// ---- Choose your own phrase from the upgraded answer ----
+let pick = null;   // {toks:[...], a, b, anchor, d}
+function refreshSaved(){
+  $('result').querySelectorAll('.save').forEach(x=>{ const on=!!findWord(x.dataset.w); x.setAttribute('aria-pressed',on); x.textContent = on?'★ Saved':'+ Save'; });
+  if(!pick) return;
+  const words = pick.toks.map(t=>norm(t.textContent));
+  pick.toks.forEach(t=>t.classList.remove('saved'));
+  bank.forEach(x=>{
+    const ws = norm(x.word).split(' ').filter(Boolean); if(!ws.length) return;
+    for(let i=0;i+ws.length<=words.length;i++){
+      if(ws.every((w,j)=>words[i+j]===w)) for(let j=0;j<ws.length;j++) pick.toks[i+j].classList.add('saved');
+    }
+  });
+}
+function setupPicker(d){
+  const box = $('upText'), text = d.upgraded || '';
+  const parts = text.split(/(\s+)/);
+  box.innerHTML = parts.map(s => /\S/.test(s) ? '<span class="tok" tabindex="0" role="button">'+esc(s)+'</span>' : '<span class="sp">'+esc(s)+'</span>').join('');
+  pick = {toks:[...box.querySelectorAll('.tok')], a:-1, b:-1, anchor:-1, d};
+  pick.toks.forEach((t,i)=>{
+    t.onclick = () => tapTok(i);
+    t.onkeydown = e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tapTok(i); } };
+  });
+  refreshSaved(); drawPick();
+}
+function tapTok(i){
+  const P = pick;
+  if(P.a<0 || (i>=P.a && i<=P.b && P.b>P.a)){ P.anchor=i; P.a=P.b=i; }
+  else if(P.a===P.b && i===P.anchor){ P.a=P.b=P.anchor=-1; }
+  else { P.a=Math.min(P.anchor,i); P.b=Math.max(P.anchor,i); if(P.b-P.a>7){ P.anchor=i; P.a=P.b=i; } }
+  drawPick();
+}
+const pickedText = () => pick.toks.slice(pick.a, pick.b+1).map(t=>t.textContent).join(' ')
+  .replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'');
+function drawPick(){
+  const P = pick, bar = $('pickbar');
+  P.toks.forEach((t,i)=>{ const on = P.a>=0 && i>=P.a && i<=P.b; t.classList.toggle('sel', on); t.classList.toggle('first', i===P.a); t.classList.toggle('last', i===P.b);
+    const sp = t.nextElementSibling; if(sp && sp.classList.contains('sp')) sp.classList.toggle('sel', on && i<P.b); });
+  if(P.a<0){ bar.innerHTML = '<span class="note">👆 Tap the first word, then the last word of a phrase you like.</span>'; return; }
+  const ph = pickedText(), have = findWord(ph);
+  bar.innerHTML = '<span class="ph">“'+esc(ph)+'”</span>' + (have
+    ? '<button class="save" type="button" aria-pressed="true" id="pickDel">★ Saved (tap to remove)</button>'
+    : '<input id="pickVi" placeholder="Meaning (optional)" aria-label="Meaning of the phrase" maxlength="120"><button class="save" type="button" id="pickSave">+ Save phrase</button>')
+    + '<button class="icon" type="button" id="pickClear" aria-label="Clear selection">✕</button>';
+  $('pickClear').onclick = () => { P.a=P.b=P.anchor=-1; drawPick(); };
+  if(have) $('pickDel').onclick = () => { removeWord(have.id); refreshSaved(); drawPick(); };
+  else {
+    const save = () => { addWord({word:ph, vi:$('pickVi').value.trim(), example:findExample(P.d.upgraded||'', ph), topic:PARTS[part].name+' · '+topic.name});
+      P.a=P.b=P.anchor=-1; refreshSaved(); drawPick(); $('pickbar').insertAdjacentHTML('afterbegin','<span class="note">✅ Saved to My words. </span>'); };
+    $('pickSave').onclick = save;
+    $('pickVi').onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); save(); } };
+  }
 }
 
 // ---- Personal word bank (saved on this device, for this student) ----
