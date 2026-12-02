@@ -318,14 +318,27 @@ async function upgrade(){
   box.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> Upgrading your answer…</div>';
   $('upgrade').disabled = true;
   try{
-    const r = await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({question:current.q,answer:said,level,secs})});
-    if(r.status===429) throw {code:'rate_limited'};
-    if(!r.ok){ let t=''; try{t=await r.text()}catch(_){}; throw {code:'http',detail:'HTTP '+r.status+' '+t.slice(0,300)}; }
-    const data = await r.json();
+    // The AI can be busy for a few seconds. Try up to 3 times before showing an error.
+    const waits = [0, 3000, 6000];
+    let data = null, err = null;
+    for(let i=0;i<waits.length;i++){
+      if(waits[i]){
+        box.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> The AI is busy. Trying again ('+(i+1)+'/'+waits.length+')…</div>';
+        await new Promise(res=>setTimeout(res,waits[i]));
+      }
+      const r = await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question:current.q,answer:said,level,secs})});
+      if(r.ok){ data = await r.json(); break; }
+      let t=''; try{t=await r.text()}catch(_){};
+      err = r.status===429 ? {code:'rate_limited'} : {code:'http',status:r.status,detail:'HTTP '+r.status+' '+t.slice(0,300)};
+      const busy = r.status===429 || r.status===500 || r.status===502 || r.status===503 || r.status===504;
+      if(!busy) break;
+    }
+    if(!data) throw err;
     renderResult(said, data);
   }catch(e){
     const msg = e && e.code==='rate_limited' ? 'Too many tries right now. Wait a minute and press Upgrade again.'
+      : e && e.code==='http' && [500,502,503,504].includes(e.status) ? 'The AI is very busy right now. Wait 1 minute and press Upgrade again. Your answer is still here.'
       : 'Something went wrong. Press Upgrade again.';
     const detail = e && e.detail ? e.detail : (e && e.name==='TypeError' ? 'Could not reach the AI service (blocked or offline): '+e.message : String(e && (e.message||e.code)||e));
     box.innerHTML = '<div><p class="praise">'+esc(msg)+'</p><p class="note" style="margin-top:8px">Details for teacher: '+esc(detail)+'</p></div>';

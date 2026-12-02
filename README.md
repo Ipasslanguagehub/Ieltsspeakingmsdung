@@ -55,3 +55,5 @@ B. Another topic
 - "AI upgrade is not connected yet": `config.js` is still empty (step 3).
 - "Something went wrong": open the Worker link in a browser. If it says `Use POST`, the Worker is running, so check that `GEMINI_API_KEY` is set correctly.
 - "Too many tries": the free Gemini plan has a per-minute limit. Wait a minute.
+- "The AI is very busy": Google's Gemini servers were overloaded (error 503). The app already retries 3 times, and the Worker switches to backup models (`gemini-2.5-flash`, `gemini-flash-lite-latest`, `gemini-2.5-flash-lite`). If it still fails, wait a minute and try again.
+- **After changing `worker.js` in this repo, you must paste it into Cloudflare again** (Worker → Edit code → paste → Deploy). GitHub does not update the Worker by itself.

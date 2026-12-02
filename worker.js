@@ -44,29 +44,56 @@ Return ONLY JSON with this shape:
 "tip":"one short speaking tip for next time"}
 Give 2-4 changes and 3-5 words. If the answer is off-topic or nearly empty, still be kind and write a simple model answer using any words they said.`;
 
-    const model = (env.MODEL || "gemini-flash-latest").trim();
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const r = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.7 },
-      }),
+    // Try the main model first. If Google says it is busy (503/500) or out of quota (429),
+    // wait a moment and retry, then switch to backup models.
+    const main = (env.MODEL || "gemini-flash-latest").trim();
+    const models = [...new Set([main, "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"])];
+    const reqBody = JSON.stringify({
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: "application/json", temperature: 0.7 },
     });
-    if (r.status === 429) return json({ error: "Too many requests" }, 429, cors);
-    if (!r.ok) return json({ error: "AI error", status: r.status, detail: (await r.text()).slice(0, 300) }, 502, cors);
 
-    const data = await r.json();
-    const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
-    try {
-      const clean = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
-      return json(JSON.parse(clean), 200, cors);
-    } catch {
-      return json({ error: "Could not read AI answer" }, 502, cors);
+    let last = { status: 0, detail: "" };
+    let all429 = true;
+    for (const model of models) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if (attempt > 0) await sleep(1200);
+        let r;
+        try {
+          r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+            body: reqBody,
+          });
+        } catch (e) {
+          last = { status: 0, detail: `${model}: ${e.message}` }; all429 = false;
+          continue;
+        }
+        if (r.ok) {
+          const data = await r.json();
+          const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+          try {
+            const clean = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+            return json(JSON.parse(clean), 200, cors);
+          } catch {
+            last = { status: 200, detail: `${model}: could not read AI answer` }; all429 = false;
+            continue; // try again / next model
+          }
+        }
+        last = { status: r.status, detail: `${model}: ${(await r.text()).slice(0, 200)}` };
+        if (r.status !== 429) all429 = false;
+        if (r.status === 404 || r.status === 400) break;           // model name not available → next model
+        if (r.status === 401 || r.status === 403) return json({ error: "AI key problem", status: r.status, detail: last.detail }, 502, cors);
+        if (r.status === 429) break;                               // quota for this model → next model
+        // 500 / 503 (busy): retry once, then next model
+      }
     }
+    if (all429) return json({ error: "Too many requests" }, 429, cors);
+    return json({ error: "AI busy", status: last.status, detail: last.detail }, 503, cors);
   },
 };
+
+function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
 
 function json(obj, status, cors) {
   return new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json" } });
