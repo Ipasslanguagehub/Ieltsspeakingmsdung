@@ -962,7 +962,7 @@ function finish(){
   left = Math.max(left,0); setRing();
   $('stop').hidden = true;
   const micProblem = /code:|blocked|No microphone|Siri/.test($('status').textContent);
-  if(!micProblem) $('status').textContent = left<=0 ? "Time's up! Check your words, then upgrade." : 'Well done! Check your words, then upgrade.';
+  if(!micProblem) $('status').textContent = (left<=0 ? "Time's up! " : 'Well done! ') + 'Now upgrade your answer or look at the sample answer.';
   // The last words can arrive a moment after Stop, so wait before saying nothing was recorded.
   const usedSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !dict;
   if(!micProblem && usedSR) setTimeout(() => {
