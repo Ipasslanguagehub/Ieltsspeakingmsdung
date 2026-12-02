@@ -41,7 +41,11 @@ export default {
       };
       try {
         const r = await fetch(env.SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(row) });
-        return json({ ok: r.ok }, 200, cors);
+        const txt = await r.text();
+        let reply; try { reply = JSON.parse(txt); } catch { reply = null; }
+        if (reply && typeof reply.ok === "boolean") return json(reply, 200, cors);
+        // Not JSON: usually a wrong SHEET_URL, or the Apps Script was not deployed for "Anyone".
+        return json({ ok: false, error: "sheet link problem", status: r.status, detail: txt.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 200) }, 200, cors);
       } catch (e) {
         return json({ ok: false, error: e.message }, 200, cors);
       }

@@ -207,6 +207,8 @@ dialog.signin input:focus-visible{outline:3px solid var(--coral);outline-offset:
      <div><label class="lbl" for="voice">Voice</label>
       <select id="voice"><option value="">Best available (automatic)</option></select>
       <button class="btn ghost" id="testVoice" type="button" style="margin-top:8px">Test voice</button></div>
+     <div><button class="btn ghost" id="testSheet" type="button">Test Google Sheet</button>
+      <p class="note" id="sheetMsg" role="status" style="margin:8px 0 0"></p></div>
      <button class="btn" id="saveQ">Save questions</button>
      <button class="btn ghost" id="resetQ">Use sample questions</button>
      <p class="status" id="saved"></p>
@@ -664,6 +666,28 @@ $('stCancel').onclick = () => { rollAfterSignin = false; $('signin').close(); };
 $('who').onclick = () => openSignin(false);
 try{ const s = JSON.parse(store.get('rs_student')||'null'); if(s && s.name && s.cls) student = s; }catch(e){}
 showWho();
+
+// ---- Teacher: test the Google Sheet connection ----
+$('testSheet').onclick = async () => {
+  const m = $('sheetMsg'); m.textContent = 'Testing…';
+  if(!AI_URL){ m.textContent = 'No Worker link in config.js.'; return; }
+  let r, t='', d=null;
+  try{
+    r = await fetch(AI_URL.replace(/\/+$/,'')+'/log', {method:'POST', headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify({type:'attempt', id:'test-'+Date.now(), name:'TEST (teacher)', cls:'TEST', topic:'Test',
+        question:'Connection test', answer:'This is a test row. You can delete it.'})});
+    t = await r.text(); try{ d = JSON.parse(t); }catch(e){}
+  }catch(e){ m.textContent = 'Could not reach the Worker: '+e.message; return; }
+  const err = d && d.error || '';
+  m.textContent =
+    d && d.ok ? '✅ Working! Open your Google Sheet: a "Test" tab has a test row (you can delete it).' :
+    r.status===400 && /question/i.test(t) ? '❌ Cloudflare still has the OLD worker.js. Paste the new worker.js in Cloudflare (Edit code → paste → Deploy).' :
+    r.status===403 ? '❌ The Worker blocked this website (ALLOWED_ORIGIN in Cloudflare).' :
+    err==='Sheet not connected' ? '❌ Cloudflare is missing SHEET_URL or SHEET_SECRET (Settings → Variables and Secrets). Add both as Secrets, then Deploy.' :
+    err==='wrong secret' ? '❌ The passwords do not match. SECRET in Apps Script and SHEET_SECRET in Cloudflare must be exactly the same. After changing Apps Script: Deploy → Manage deployments → Edit → New version → Deploy.' :
+    err==='sheet link problem' ? '❌ SHEET_URL is wrong, or the Apps Script web app is not set to "Anyone". Copy the Web app URL (ends with /exec) again. ('+(d.status||'')+')' :
+    '❌ Problem: HTTP '+r.status+' '+t.slice(0,200);
+};
 
 // ---- Send student work to the teacher's Google Sheet (through the Worker) ----
 function sendLog(data){
