@@ -71,6 +71,16 @@ Describe a teacher you remember well.
 and explain why you remember this teacher.
 ```
 
+## Review sessions
+Every topic in every Part (30 in total) has a **📖 Review** button above the dice. It opens a review page with:
+- **Key ideas** – Part 3 shows two sides of each issue ("One view / Another view"); Part 1 shows angles to talk about; Part 2 shows how to plan the 2-minute talk.
+- **Up-to-date facts** with their source (UN 2025, ITU 2025, UN Tourism 2026, Reuters Institute 2025, WEF 2025, WHO, Our World in Data).
+- **Vocabulary** in two columns – **Band 6** and **Band 7+** – with Vietnamese meanings, example sentences and **+ Save** buttons (to My words).
+- **Sentence structures** – Band 6 and Band 7+ with examples.
+- **Links** to read, watch or listen (BBC Learning English, British Council, IELTS.org, UN, WHO…), opening in a new tab.
+
+Edit the content in `reviews/` and rebuild `reviews.js` by joining the files (see the top of `reviews.js`).
+
 ## Sample answers (no AI needed)
 Every built-in question (Part 1, 2 and 3 – 186 in total) has a ready-made sample answer in `samples.js`, with highlighted vocabulary and Vietnamese meanings. After answering, students press **💡 Sample answer** to see it, listen to it, save words (with the example sentence) to **My words**, or **Try again using these words**. This works even when the AI limit is used up.
 

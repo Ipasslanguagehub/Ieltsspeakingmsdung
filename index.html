@@ -186,6 +186,27 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .sample .vlist2{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sample .vlist2 li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0 8px}
 .sample .vlist2 b{font:700 17px Fredoka,sans-serif}
+.rv{display:grid;gap:22px}
+.rv h3{margin:0 0 8px;font-size:21px}
+.rv .lead{margin:0;font-size:17px;line-height:1.5}
+.rv .idea{border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:8px}
+.rv .idea b{font:600 18px/1.3 Fredoka,sans-serif}
+.rv .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.rv .two{grid-template-columns:minmax(0,1fr)}}
+.rv .side{border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.45;margin:0}
+.rv .side .tag{display:block;font:700 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin-bottom:3px}
+.rv .a{background:light-dark(#e6edff,#26305a)}.rv .b{background:light-dark(#fff1e6,#3a2a20)}
+.rv .fact{border-left:5px solid var(--blue);padding:6px 12px;margin:0 0 10px;font-size:16px;line-height:1.45}
+.rv .fact a,.rv .links a{color:var(--blue);font-weight:700}
+.rv .band{border-radius:18px;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.rv .b6{background:light-dark(#f3eee3,#2b2947)}.rv .b7{background:light-dark(#fff4cf,#3a3420)}
+.rv .band h4{margin:0;font:700 17px Fredoka,sans-serif}
+.rv .badge6,.rv .badge7{display:inline-block;border-radius:999px;padding:2px 10px;font:700 13px Nunito,sans-serif;color:#fff;margin-right:6px}
+.rv .badge6{background:#5b6b8c}.rv .badge7{background:var(--coral)}
+.rv .wd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.rv .wd b{font:700 17px Fredoka,sans-serif}.rv .wd i{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.rv .st{margin:0;font-size:16px;line-height:1.45}.rv .st code{font:700 15px Nunito,sans-serif;background:none;padding:0;color:var(--ink)}
+.rv .links{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .part{appearance:none;border:0;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);display:grid;gap:2px}
 .part b{font:700 22px Fredoka,sans-serif}.part span{font-size:14px;color:var(--soft);font-weight:600}
@@ -243,6 +264,12 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
    <input id="jSearch" type="search" placeholder="Search topic, question or words…" aria-label="Search my answers">
   </div>
   <div id="journalBody"></div>
+ </div>
+</dialog>
+<dialog class="bank" id="reviewDlg" aria-labelledby="reviewTitle">
+ <div class="bank-in">
+  <div class="bank-head"><h2 id="reviewTitle">Review</h2><button class="btn ghost" id="reviewClose" type="button">Close</button></div>
+  <div id="reviewBody" class="rv"></div>
  </div>
 </dialog>
 <dialog class="bank" id="scoreDlg" aria-labelledby="scoreTitle">
@@ -357,6 +384,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 </div></main>
 
 <script src="samples.js"></script>
+<script src="reviews.js"></script>
 <script>
 {
 const TOPICS = [
@@ -1441,6 +1469,45 @@ $('journalClose').onclick = () => { speechSynthesis && speechSynthesis.cancel();
 $('jPart').onchange = renderJournal; $('jSearch').oninput = renderJournal;
 journalCountShow();
 
+// ---- Review sessions (reviews.js): key ideas, facts, Band 6 / Band 7+ vocabulary and structures, links ----
+function reviewFor(){ return window.REVIEWS && topic ? window.REVIEWS[part + ':' + topic.id] : null; }
+function openReview(){
+  const r = reviewFor(); if(!r) return;
+  const label = PARTS[part].name + ' · ' + topic.name + (part===2 ? ' (cue cards)' : '');
+  $('reviewTitle').textContent = '📖 Review: ' + label;
+  const sides = part===3 ? ['One view', 'Another view'] : part===2 ? ['How to do it', 'Tip'] : ['Talk about', 'Add'];
+  const saved = w => !!findWord(w);
+  const btn = w => `<button class="save" type="button" data-w="${esc(w)}" aria-pressed="${saved(w)}">${saved(w)?'★ Saved':'+ Save'}</button>`;
+  const words = (list, cls, badge, title) => `<div class="band ${cls}"><h4><span class="${badge}">${cls==='b6'?'Band 6':'Band 7+'}</span>${title}</h4>${
+    list.map(([w,vi,ex])=>`<div class="wd"><span><b>${esc(w)}</b> – ${esc(vi)}</span>${btn(w)}<i>“${esc(ex)}”</i></div>`).join('')}</div>`;
+  const structs = (list, cls, badge) => `<div class="band ${cls}"><h4><span class="${badge}">${cls==='b6'?'Band 6':'Band 7+'}</span>structures</h4>${
+    list.map(([pat,ex])=>`<p class="st"><code>${esc(pat)}</code><br>“${esc(ex)}”</p>`).join('')}</div>`;
+  $('reviewBody').innerHTML = `
+    <p class="lead">${esc(r.intro)}</p>
+    <section><h3>💡 ${part===3 ? 'Key ideas – see both sides' : part===2 ? 'How to plan your 2 minutes' : 'What to talk about'}</h3>
+      <div style="display:grid;gap:10px">${r.ideas.map(([q,a,b])=>`<div class="idea"><b>${esc(q)}</b><div class="two">
+        <p class="side a"><span class="tag">${sides[0]}</span>${esc(a)}</p><p class="side b"><span class="tag">${sides[1]}</span>${esc(b)}</p></div></div>`).join('')}</div>
+    </section>
+    ${(r.facts||[]).length ? `<section><h3>📊 Up-to-date facts you can use</h3>${r.facts.map(([t,src,url])=>`<p class="fact">${esc(t)}<br><small>Source: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(src)}</a></small></p>`).join('')}</section>` : ''}
+    <section><h3>📚 Vocabulary <span class="note" style="font-weight:500">· press + Save to add a word to My words</span></h3>
+      <div class="two">${words(r.v6,'b6','badge6','useful words')}${words(r.v7,'b7','badge7','to sound more natural')}</div>
+    </section>
+    <section><h3>🧱 Sentence structures</h3><div class="two">${structs(r.s6,'b6','badge6')}${structs(r.s7,'b7','badge7')}</div></section>
+    <section><h3>🔗 Read, watch or listen to learn more</h3><ul class="links">${r.links.map(([t,u,k])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> <span class="note">· ${esc(k)}</span></li>`).join('')}</ul></section>
+    <div class="row"><button class="btn coral" type="button" id="reviewGo">🎲 I'm ready – roll the dice</button></div>`;
+  const all = [...r.v6, ...r.v7];
+  $('reviewBody').querySelectorAll('.save').forEach(b => b.onclick = () => {
+    const w = b.dataset.w, item = all.find(x=>x[0]===w) || [];
+    if(saved(w)) removeWord(findWord(w).id);
+    else addWord({word:w, vi:item[1]||'', example:item[2]||'', topic:label+' (review)'});
+    $('reviewBody').querySelectorAll('.save').forEach(s => { const on = saved(s.dataset.w); s.setAttribute('aria-pressed', on); s.textContent = on ? '★ Saved' : '+ Save'; });
+  });
+  $('reviewGo').onclick = () => { $('reviewDlg').close(); if(!tick && !rolling) roll(); };
+  $('reviewDlg').showModal();
+  $('reviewBody').scrollTop = 0; $('reviewDlg').scrollTop = 0;
+}
+$('reviewClose').onclick = () => $('reviewDlg').close();
+
 // ---- Estimated band score (after 5 questions in a topic) ----
 const needFor = () => Math.min(5, Math.max(3, questions.length));
 const histKey = () => 'rs_hist_' + (student ? (student.name+'|'+student.cls).toLowerCase() : 'guest');
@@ -1459,11 +1526,13 @@ function renderScoreBar(){
   if(!$('scorebar') || !topic) return;
   const NEED = needFor(), H = loadHist(), n = (H[topicHistKey()]||[]).length, last = H['score:'+topicHistKey()];
   const dots = '<span class="dots" aria-hidden="true">'+Array.from({length:NEED},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>';
-  $('scorebar').innerHTML = n < NEED
+  const rv = reviewFor() ? '<button class="btn" type="button" id="reviewBtn">📖 Review: ideas &amp; vocabulary</button>' : '';
+  $('scorebar').innerHTML = rv + (n < NEED
     ? dots+'<span class="txt">Answer '+NEED+' different questions in '+esc(topic.name)+' to see your estimated band score ('+Math.min(n,NEED)+'/'+NEED+').</span>'
       +'<button class="btn ghost" type="button" disabled>📊 See my band score</button>'
     : '<span class="txt">You answered '+n+' questions in '+esc(topic.name)+'.'+(last?' Last estimate: <b>band '+last.overall+'</b>.':'')+'</span>'
-      +'<button class="btn coral" type="button" id="scoreBtn">📊 See my band score</button>';
+      +'<button class="btn coral" type="button" id="scoreBtn">📊 See my band score</button>');
+  if($('reviewBtn')) $('reviewBtn').onclick = openReview;
   if($('scoreBtn')) $('scoreBtn').onclick = getScore;
 }
 $('scoreClose').onclick = () => $('scoreDlg').close();
