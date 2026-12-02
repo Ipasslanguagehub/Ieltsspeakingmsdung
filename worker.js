@@ -51,19 +51,29 @@ export default {
       }
     }
 
-    const question = String(body.question || "").slice(0, 400);
+    const question = String(body.question || "").slice(0, 900);
+    const part = [1, 2, 3].includes(+body.part) ? +body.part : 0;
     const answer = String(body.answer || "").slice(0, 3000);
-    const level = String(body.level || "IELTS Speaking Part 3, target band 6-6.5 (B2)").slice(0, 120);
+    const level = String(body.level || "IELTS Speaking, target band 6-6.5 (B2)").slice(0, 120);
     const secs = Math.min(Math.max(parseInt(body.secs) || 60, 15), 300);
     if (!question || !answer) return json({ error: "Missing question or answer" }, 400, cors);
 
+    const partNote = part === 1 ? "\nThis is IELTS Speaking Part 1 (short interview about the student's own life)."
+      : part === 2 ? "\nThis is IELTS Speaking Part 2 (long turn). The question is a cue card: the student had 1 minute to prepare and should speak for up to 2 minutes, covering every point on the card."
+      : part === 3 ? "\nThis is IELTS Speaking Part 3 (two-way discussion about wider, more abstract ideas)." : "";
+    const lengthRule = part === 1 ? "about 35-60 words for B1 and above, 25-40 words for A1-A2"
+      : part === 2 ? "about 200-260 words for B1 and above, 120-160 words for A1-A2"
+      : secs >= 60 ? "about 70-120 words for B1 and above, 30-50 words for A1-A2" : "about 40-70 words for B1 and above, 30-50 words for A1-A2";
+    const structure = part === 1 ? "Use a natural, friendly structure: direct answer, then a reason or a short personal detail. Do not make it sound like an essay."
+      : part === 2 ? "Tell it as a story that covers each point on the card in order and ends with the 'explain' point; use past tenses where it fits and a few linking phrases (To begin with, What I remember most is, The reason why...)."
+      : "For IELTS-style levels, use a clear structure: direct answer, reason, example, short conclusion.";
     const prompt = `You are a warm, encouraging English speaking teacher for Vietnamese students, level: ${level}.
-A student was asked this speaking question and answered out loud in ${secs} seconds. The text is a speech-to-text transcript, so ignore missing punctuation and capital letters.
+A student was asked this speaking question and answered out loud in ${secs} seconds.${partNote} The text is a speech-to-text transcript, so ignore missing punctuation and capital letters.
 
 QUESTION: ${question}
 STUDENT'S ANSWER: ${answer}
 
-Write an upgraded version of THEIR answer: keep their own ideas and facts, fix grammar, add better words, linking words and one extra detail or reason. Keep it at a level just above theirs, natural for speaking aloud. Length: ${secs >= 60 ? "about 70-120 words" : "about 40-70 words"} for B1 and above, 30-50 words for A1-A2. For IELTS-style levels, use a clear structure: direct answer, reason, example, short conclusion. Do not invent big new stories.
+Write an upgraded version of THEIR answer: keep their own ideas and facts, fix grammar, add better words, linking words and one extra detail or reason. Keep it at a level just above theirs, natural for speaking aloud. Length: ${lengthRule}. ${structure} Do not invent big new stories.
 Return ONLY JSON with this shape:
 {"praise":"one short sentence praising something specific they did well",
 "upgraded":"the upgraded answer",
