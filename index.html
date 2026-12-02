@@ -158,6 +158,17 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .crit li{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
 .crit .b{font:700 28px/1 Fredoka,sans-serif;color:var(--blue);grid-row:span 2}
 .crit h4{margin:0;font-size:17px}.crit p{margin:0;font-size:15px}
+.jfilters{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.jfilters select,.jfilters input{font:16px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.jlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.jitem{border:2px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:10px}
+.jitem .jq{font:600 19px/1.3 Fredoka,sans-serif;margin:0;white-space:pre-line}
+.jitem .jmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:600 13px Nunito,sans-serif;color:var(--soft)}
+.jpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.jpair{grid-template-columns:minmax(0,1fr)}}
+.jpair p{margin:0;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.45}
+.jpair .tag{display:block;font:700 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin-bottom:3px}
+.jpair .mine{background:light-dark(#f3eee3,#2b2947)}.jpair .up{background:light-dark(#e6edff,#26305a)}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .part{appearance:none;border:0;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);display:grid;gap:2px}
 .part b{font:700 22px Fredoka,sans-serif}.part span{font-size:14px;color:var(--soft);font-weight:600}
@@ -186,6 +197,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
  <div class="top">
   <h1>Roll &amp; Speak</h1>
   <div class="topbtns">
+   <button class="who" id="journalBtn" type="button"><span class="av" style="background:#2f9e5b">✎</span>My answers <span class="badge" id="journalCount" style="background:#2f9e5b">0</span></button>
    <button class="who" id="bankBtn" type="button"><span class="av" style="background:var(--blue)">★</span>My words <span class="badge" id="bankCount">0</span></button>
    <button class="who" id="who" type="button"><span class="av" id="whoAv">?</span><span id="whoTxt">Add your name and class</span></button>
   </div>
@@ -204,6 +216,16 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
    <button class="chip" type="button" data-mode="quiz" aria-pressed="false">Quiz</button>
   </div>
   <div id="bankBody"></div>
+ </div>
+</dialog>
+<dialog class="bank" id="journal" aria-labelledby="journalTitle">
+ <div class="bank-in">
+  <div class="bank-head"><h2 id="journalTitle">My answers</h2><button class="btn ghost" id="journalClose" type="button">Close</button></div>
+  <div class="jfilters">
+   <select id="jPart" aria-label="Show part"><option value="">All parts</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option></select>
+   <input id="jSearch" type="search" placeholder="Search topic, question or words…" aria-label="Search my answers">
+  </div>
+  <div id="journalBody"></div>
  </div>
 </dialog>
 <dialog class="bank" id="scoreDlg" aria-labelledby="scoreTitle">
@@ -883,6 +905,7 @@ function finish(){
     a.logged = new Promise(res => setTimeout(() => {
       const said = $('ans').value.trim();
       recordAnswer(current.q, said, a.speakSecs, secs);
+      journalAdd({id:a.id, part, topic:topic.name, group:current.topic||'', q:current.q, a:said, secs:a.speakSecs, t:Date.now()});
       sendLog({type:'attempt', id:a.id, name:student&&student.name, cls:student&&student.cls,
         topic:'P'+part+' '+topic.name, group:current.topic||'', question:current.q, listens, hint:hintUsed,
         thinkSecs:a.thinkSecs, speakSecs:a.speakSecs, limitSecs:secs,
@@ -944,6 +967,7 @@ async function upgrade(){
     if(!data) throw err;
     renderResult(said, data);
     const a = attempt;
+    if(a && a.logged) a.logged.then(() => journalSetUp(a.id, said, data.upgraded||''));
     if(a && a.logged) a.logged.then(() => sendLog({type:'upgrade', id:a.id, topic:'P'+part+' '+topic.name, answer:said, upgraded:data.upgraded||''}));
   }catch(e){
     const msg = e && e.code==='rate_limited' ? 'Too many tries right now. Wait a minute and press Upgrade again.'
@@ -1074,7 +1098,7 @@ $('signinForm').onsubmit = e => {
   e.preventDefault();
   const name = $('stName').value.trim().replace(/\s+/g,' '), cls = $('stClass').value.trim().replace(/\s+/g,' ');
   if(!name || !cls) return;
-  student = {name, cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); renderScoreBar();
+  student = {name, cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); renderScoreBar(); journalCountShow();
   $('signin').close();
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
 };
@@ -1166,6 +1190,44 @@ function drawPick(){
     $('pickVi').onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); save(); } };
   }
 }
+
+// ---- My answers: every answer with its upgraded version (saved on this device) ----
+const jKey = () => 'rs_journal_' + (student ? (student.name+'|'+student.cls).toLowerCase() : 'guest');
+function loadJournal(){ try{ return JSON.parse(store.get(jKey())||'[]'); }catch(e){ return []; } }
+function saveJournal(J){ store.set(jKey(), JSON.stringify(J.slice(0,300))); journalCountShow(); }
+function journalCountShow(){ $('journalCount').textContent = loadJournal().length; }
+function journalAdd(e){ if(!e.a) return; const J = loadJournal().filter(x=>x.id!==e.id); J.unshift(e); saveJournal(J); }
+function journalSetUp(id, said, up){ const J = loadJournal(), x = J.find(x=>x.id===id); if(!x) return; if(said) x.a = said; x.up = up; saveJournal(J); }
+function renderJournal(){
+  const J = loadJournal(), pf = $('jPart').value, s = $('jSearch').value.trim().toLowerCase();
+  const list = J.filter(x => (!pf || String(x.part)===pf) && (!s || [x.topic,x.group,x.q,x.a,x.up].join(' ').toLowerCase().includes(s)));
+  const fmt = t => new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  $('journalBody').innerHTML = !J.length
+    ? '<p>No answers yet. Roll the dice, answer a question, and it will appear here with your upgraded answer.</p>'
+    : '<p class="note" style="margin:0 0 10px">'+list.length+' of '+J.length+' answers · saved on this device for <b>'+esc(student?student.name:'Guest')+'</b>.</p>'
+      + (list.length ? '<ul class="jlist">'+list.map(x=>`
+      <li class="jitem" data-id="${esc(x.id)}">
+       <div class="jmeta"><span>Part ${x.part} · ${esc(x.topic)}${x.group?' · '+esc(x.group):''}</span><span>${fmt(x.t)} · ${x.secs||0}s</span></div>
+       <p class="jq">${esc(x.q)}</p>
+       <div class="jpair">
+        <p class="mine"><span class="tag">You said</span>${esc(x.a)}</p>
+        <p class="up"><span class="tag">Upgraded</span>${x.up?esc(x.up):'<i>Not upgraded yet.</i>'}</p>
+       </div>
+       <div class="row">
+        ${x.up?'<button class="btn" type="button" data-a="hear">🔊 Listen to the upgrade</button>':''}
+        <button class="btn ghost" type="button" data-a="del">Delete</button>
+       </div>
+      </li>`).join('')+'</ul>' : '<p>No answers match.</p>');
+  $('journalBody').querySelectorAll('.jitem').forEach(li=>{
+    const x = J.find(y=>y.id===li.dataset.id);
+    const hb = li.querySelector('[data-a=hear]'); if(hb) hb.onclick = () => speak(x.up, hb);
+    li.querySelector('[data-a=del]').onclick = () => { saveJournal(loadJournal().filter(y=>y.id!==x.id)); renderJournal(); };
+  });
+}
+$('journalBtn').onclick = () => { $('jPart').value=''; $('jSearch').value=''; renderJournal(); $('journal').showModal(); };
+$('journalClose').onclick = () => { speechSynthesis && speechSynthesis.cancel(); $('journal').close(); };
+$('jPart').onchange = renderJournal; $('jSearch').oninput = renderJournal;
+journalCountShow();
 
 // ---- Estimated band score (after 5 questions in a topic) ----
 const needFor = () => Math.min(5, Math.max(3, questions.length));
