@@ -107,7 +107,7 @@ dialog.signin input{width:100%;font:18px Nunito,sans-serif;color:var(--ink);back
 dialog.signin input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .topbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .who .badge{min-width:26px;height:26px;border-radius:13px;background:var(--blue);color:#fff;display:inline-grid;place-items:center;font:700 14px Nunito,sans-serif;padding:0 7px}
-.save{appearance:none;border:0;border-radius:999px;padding:4px 12px;min-height:32px;margin-left:8px;font:700 14px Nunito,sans-serif;cursor:pointer;background:var(--blue);color:#fff;vertical-align:middle}
+.save{white-space:nowrap;flex-shrink:0;appearance:none;border:0;border-radius:999px;padding:4px 12px;min-height:32px;margin-left:8px;font:700 14px Nunito,sans-serif;cursor:pointer;background:var(--blue);color:#fff;vertical-align:middle}
 .save[aria-pressed=true]{background:light-dark(#e7f6ec,#1e3b2a);color:light-dark(#1d7a3e,#8fe0aa)}
 .save:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 dialog.bank{border:0;border-radius:28px;padding:0;width:min(860px,96vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -141,6 +141,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .prog{font-weight:700;color:var(--soft)}
 .tok{cursor:pointer;border-radius:6px;padding:1px 0}
 .tok:hover{background:light-dark(rgba(52,95,214,.12),rgba(140,170,255,.18))}
+.tok.hl,.sp.hl{background:light-dark(#ffe08a,#6b5418);font-weight:700;border-radius:0}.tok.hl.hs{border-radius:5px 0 0 5px}.tok.hl.he{border-radius:0 5px 5px 0}.tok.hl.hs.he{border-radius:5px}
 .tok.saved{text-decoration:underline 3px light-dark(#2f9e5b,#8fe0aa);text-underline-offset:4px}
 .tok.sel,.sp.sel{background:var(--blue);color:#fff;border-radius:0}.tok.sel.first{border-radius:6px 0 0 6px}.tok.sel.last{border-radius:0 6px 6px 0}.tok.sel.first.last{border-radius:6px}
 .tok{padding:1px 2px;margin:0 -2px}
@@ -894,8 +895,16 @@ function startListening(){
         if(fin){ base = (base+' '+fin).replace(/\s+/g,' ').trim(); }
         $('ans').value = (base+' '+part).trim();
       };
-      webRec.onerror = () => micOff('Microphone not available. Type your answer in the box.');
-      webRec.onend = () => { if(tick && webRec){ try{webRec.start()}catch(e){} } };
+      // Pauses ("no-speech"), network blips and restarts are normal: keep listening while the timer runs.
+      // Only stop when the microphone is really blocked or missing.
+      webRec.onerror = ev => {
+        const code = ev && ev.error || '';
+        if(code==='not-allowed' || code==='service-not-allowed') micOff('The microphone is blocked. Click the 🔒 or 🎤 icon in the address bar, allow the microphone, then press Try again. You can also type your answer in the box.');
+        else if(code==='audio-capture') micOff('No microphone found. Check it is plugged in, or type your answer in the box.');
+      };
+      webRec.onend = () => {
+        if(tick && webRec && listening){ setTimeout(()=>{ if(tick && webRec && listening){ try{ webRec.start(); }catch(e){} } }, 250); }
+      };
       webRec.start(); listening = true;
       $('status').innerHTML = '<span class="live">Listening… speak now</span>';
       return;
@@ -1180,8 +1189,9 @@ function showSample(){
   const btn = w => `<button class="save" type="button" data-w="${esc(w)}" aria-pressed="${saved(w)}">${saved(w)?'★ Saved':'+ Save'}</button>`;
   box.innerHTML = `
     <div>
-      <h3 style="margin:0 0 10px">💡 Sample answer</h3>
-      <p class="stext">${markPhrases(sm.a, sm.v.map(x=>x[0]))}</p>
+      <h3 style="margin:0 0 10px">💡 Sample answer <span class="note" style="font-weight:500">· tap words to save a phrase</span></h3>
+      <p class="stext" id="sampleText"></p>
+      <div class="pickbar" id="samplePick" role="status"></div>
       <div class="row" style="margin-top:12px">
         <button class="btn" type="button" id="sampleHear">🔊 Listen</button>
         <button class="btn ghost" type="button" id="sampleAgain">Try again using these words</button>
@@ -1189,13 +1199,14 @@ function showSample(){
     </div>
     <div>
       <h3 style="margin:0 0 4px">Nice vocabulary</h3>
-      <p class="note" style="margin:0 0 10px">Save words to My words. The example sentence is saved too.</p>
+      <p class="note" style="margin:0 0 10px">Save words to My words. The example sentence is saved too. You can also tap any words in the answer to save them.</p>
       <ul class="vlist2">${sm.v.map(([w,vi])=>`<li><span><b>${esc(w)}</b> – ${esc(vi)}</span>${btn(w)}</li>`).join('')}</ul>
       <button class="btn ghost" type="button" id="saveAllSample" style="margin-top:12px">★ Save all</button>
     </div>`;
-  const refresh = () => box.querySelectorAll('.save').forEach(b=>{ const on = saved(b.dataset.w); b.setAttribute('aria-pressed',on); b.textContent = on?'★ Saved':'+ Save'; });
+  spick = makePicker($('sampleText'), $('samplePick'), sm.a, PARTS[part].name+' · '+topic.name+' (sample)', sm.v.map(x=>x[0]));
+  const refresh = refreshSaved;
   const add = (w, vi) => addWord({word:w, vi, example:findExample(sm.a.replace(/\n+/g,' '), w), topic:PARTS[part].name+' · '+topic.name+' (sample)'});
-  box.querySelectorAll('.save').forEach(b => b.onclick = () => {
+  box.querySelectorAll('.vlist2 .save').forEach(b => b.onclick = () => {
     const w = b.dataset.w, vi = (sm.v.find(x=>x[0]===w)||[])[1]||'';
     if(saved(w)) removeWord(findWord(w).id); else add(w, vi);
     refresh();
@@ -1207,57 +1218,64 @@ function showSample(){
   $('sampleWrap').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-// ---- Choose your own phrase from the upgraded answer ----
-let pick = null;   // {toks:[...], a, b, anchor, d}
-function refreshSaved(){
-  $('result').querySelectorAll('.save').forEach(x=>{ const on=!!findWord(x.dataset.w); x.setAttribute('aria-pressed',on); x.textContent = on?'★ Saved':'+ Save'; });
-  if(!pick) return;
-  const words = pick.toks.map(t=>norm(t.textContent));
-  pick.toks.forEach(t=>t.classList.remove('saved'));
+// ---- Choose your own phrase: tap words in the upgraded answer or the sample answer ----
+let pick = null, spick = null;   // one picker for the upgraded answer, one for the sample answer
+function markSaved(P){
+  if(!P) return;
+  const words = P.toks.map(t=>norm(t.textContent));
+  P.toks.forEach(t=>t.classList.remove('saved'));
   bank.forEach(x=>{
     const ws = norm(x.word).split(' ').filter(Boolean); if(!ws.length) return;
     for(let i=0;i+ws.length<=words.length;i++){
-      if(ws.every((w,j)=>words[i+j]===w)) for(let j=0;j<ws.length;j++) pick.toks[i+j].classList.add('saved');
+      if(ws.every((w,j)=>words[i+j]===w)) for(let j=0;j<ws.length;j++) P.toks[i+j].classList.add('saved');
     }
   });
 }
-function setupPicker(d){
-  const box = $('upText'), text = d.upgraded || '';
-  const parts = text.split(/(\s+)/);
-  box.innerHTML = parts.map(s => /\S/.test(s) ? '<span class="tok" tabindex="0" role="button">'+esc(s)+'</span>' : '<span class="sp">'+esc(s)+'</span>').join('');
-  pick = {toks:[...box.querySelectorAll('.tok')], a:-1, b:-1, anchor:-1, d};
-  pick.toks.forEach((t,i)=>{
-    t.onclick = () => tapTok(i);
-    t.onkeydown = e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tapTok(i); } };
-  });
-  refreshSaved(); drawPick();
+function refreshSaved(){
+  document.querySelectorAll('#result .save[data-w], #sample .save[data-w]').forEach(x=>{ const on=!!findWord(x.dataset.w); x.setAttribute('aria-pressed',on); x.textContent = on?'★ Saved':'+ Save'; });
+  markSaved(pick); markSaved(spick);
 }
-function tapTok(i){
-  const P = pick;
+function makePicker(box, bar, text, label, highlight){
+  box.innerHTML = text.split(/(\s+)/).map(s => /\S/.test(s) ? '<span class="tok" tabindex="0" role="button">'+esc(s)+'</span>' : '<span class="sp">'+esc(s)+'</span>').join('');
+  const P = {toks:[...box.querySelectorAll('.tok')], a:-1, b:-1, anchor:-1, text, bar, label};
+  if(highlight){   // mark the suggested phrases
+    const words = P.toks.map(t=>norm(t.textContent));
+    highlight.forEach(ph=>{ const ws = norm(ph).split(' ').filter(Boolean);
+      for(let i=0;i+ws.length<=words.length;i++) if(ws.every((w,j)=>words[i+j]===w)){ for(let j=0;j<ws.length;j++){ const t = P.toks[i+j]; t.classList.add('hl'); if(j===0) t.classList.add('hs'); if(j===ws.length-1) t.classList.add('he'); else if(t.nextElementSibling) t.nextElementSibling.classList.add('hl'); } break; } });
+  }
+  P.toks.forEach((t,i)=>{
+    t.onclick = () => tapTok(P, i);
+    t.onkeydown = ev => { if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); tapTok(P, i); } };
+  });
+  markSaved(P); drawPick(P);
+  return P;
+}
+function setupPicker(d){ pick = makePicker($('upText'), $('pickbar'), d.upgraded || '', PARTS[part].name+' · '+topic.name); }
+function tapTok(P, i){
   if(P.a<0 || (i>=P.a && i<=P.b && P.b>P.a)){ P.anchor=i; P.a=P.b=i; }
   else if(P.a===P.b && i===P.anchor){ P.a=P.b=P.anchor=-1; }
   else { P.a=Math.min(P.anchor,i); P.b=Math.max(P.anchor,i); if(P.b-P.a>7){ P.anchor=i; P.a=P.b=i; } }
-  drawPick();
+  drawPick(P);
 }
-const pickedText = () => pick.toks.slice(pick.a, pick.b+1).map(t=>t.textContent).join(' ')
-  .replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'');
-function drawPick(){
-  const P = pick, bar = $('pickbar');
+const pickedText = P => P.toks.slice(P.a, P.b+1).map(t=>t.textContent).join(' ').replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'');
+function drawPick(P){
+  const bar = P.bar;
   P.toks.forEach((t,i)=>{ const on = P.a>=0 && i>=P.a && i<=P.b; t.classList.toggle('sel', on); t.classList.toggle('first', i===P.a); t.classList.toggle('last', i===P.b);
     const sp = t.nextElementSibling; if(sp && sp.classList.contains('sp')) sp.classList.toggle('sel', on && i<P.b); });
-  if(P.a<0){ bar.innerHTML = '<span class="note">👆 Tap the first word, then the last word of a phrase you like.</span>'; return; }
-  const ph = pickedText(), have = findWord(ph);
+  if(P.a<0){ bar.innerHTML = '<span class="note">👆 Want another word or phrase? Tap its first word, then its last word.</span>'; return; }
+  const ph = pickedText(P), have = findWord(ph);
   bar.innerHTML = '<span class="ph">“'+esc(ph)+'”</span>' + (have
-    ? '<button class="save" type="button" aria-pressed="true" id="pickDel">★ Saved (tap to remove)</button>'
-    : '<input id="pickVi" placeholder="Meaning (optional)" aria-label="Meaning of the phrase" maxlength="120"><button class="save" type="button" id="pickSave">+ Save phrase</button>')
-    + '<button class="icon" type="button" id="pickClear" aria-label="Clear selection">✕</button>';
-  $('pickClear').onclick = () => { P.a=P.b=P.anchor=-1; drawPick(); };
-  if(have) $('pickDel').onclick = () => { removeWord(have.id); refreshSaved(); drawPick(); };
+    ? '<button class="save" type="button" aria-pressed="true" data-act="del">★ Saved (tap to remove)</button>'
+    : '<input placeholder="Meaning (optional)" aria-label="Meaning of the phrase" maxlength="120" data-act="vi"><button class="save" type="button" data-act="save">+ Save phrase</button>')
+    + '<button class="icon" type="button" data-act="clear" aria-label="Clear selection">✕</button>';
+  const q = s => bar.querySelector('[data-act='+s+']');
+  q('clear').onclick = () => { P.a=P.b=P.anchor=-1; drawPick(P); };
+  if(have) q('del').onclick = () => { removeWord(have.id); refreshSaved(); drawPick(P); };
   else {
-    const save = () => { addWord({word:ph, vi:$('pickVi').value.trim(), example:findExample(P.d.upgraded||'', ph), topic:PARTS[part].name+' · '+topic.name});
-      P.a=P.b=P.anchor=-1; refreshSaved(); drawPick(); $('pickbar').insertAdjacentHTML('afterbegin','<span class="note">✅ Saved to My words. </span>'); };
-    $('pickSave').onclick = save;
-    $('pickVi').onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); save(); } };
+    const save = () => { addWord({word:ph, vi:q('vi').value.trim(), example:findExample(P.text.replace(/\n+/g,' '), ph), topic:P.label});
+      P.a=P.b=P.anchor=-1; refreshSaved(); drawPick(P); bar.insertAdjacentHTML('afterbegin','<span class="note">✅ Saved to My words. </span>'); };
+    q('save').onclick = save;
+    q('vi').onkeydown = ev => { if(ev.key==='Enter'){ ev.preventDefault(); save(); } };
   }
 }
 
