@@ -38,10 +38,17 @@ After about 1 minute the app is live at `https://ipasslanguagehub.github.io/Ielt
 
 ---
 
-## Changing the questions
-On the website, open **Teacher settings** at the bottom of the page. Paste the questions and click **Save**. This saves them **on that computer only**.
+## Topics
+Students choose a topic first (1 Art, 2 Education, 3 Technology, 4 Environment, 5 Work and careers, 6 Health, 7 Family, 8 Travel and tourism, 9 Media and news, 10 Shopping, 11 Cities and housing, 12 Sport), then roll the dice for a question from that topic.
 
-To change the questions for **all students**, edit the `SAMPLE` list near the top of the script in `index.html`. Use this format:
+To send students straight to one topic, add `?topic=` to the link, for example:
+`https://ipasslanguagehub.github.io/Ieltsspeakingmsdung/?topic=environment`
+(topic codes: art, education, technology, environment, work, health, family, travel, media, shopping, cities, sport)
+
+## Changing the questions
+On the website, choose a topic, open **Teacher settings** at the bottom of the page, paste the questions and click **Save**. Each topic keeps its own list. This saves them **on that computer only**.
+
+To change the questions for **all students**, edit the `TOPICS` list near the top of the script in `index.html`. To add a topic, copy one `{id:..., name:..., text:...}` block. Use this format for the questions:
 
 ```
 A. Topic name

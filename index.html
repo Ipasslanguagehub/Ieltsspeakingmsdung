@@ -92,6 +92,13 @@ details.teacher summary{cursor:pointer;font:600 19px Fredoka,sans-serif;padding:
 .tgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;padding-bottom:18px}
 .tgrid textarea{min-height:240px}
 .note{font-size:14px;color:var(--soft)}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(18px,3vw,28px);padding:0;list-style:none}
+.topics h2{flex-basis:100%;font-size:19px;margin:0;font-weight:600}
+.chip{appearance:none;border:0;border-radius:999px;min-height:44px;padding:8px 18px;font:600 16px Fredoka,sans-serif;cursor:pointer;
+ background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.chip .n{opacity:.6;margin-right:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.chip:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 @media(max-width:760px){.stage,.result,.tgrid{grid-template-columns:minmax(0,1fr)}.table{min-height:300px}.card{min-height:0}}
 @media(prefers-reduced-motion:reduce){.cube{transition:none}.card.pop{animation:none}.live::before,.dots i{animation:none}}
 </style>
@@ -104,6 +111,7 @@ details.teacher summary{cursor:pointer;font:600 19px Fredoka,sans-serif;padding:
 </div></header>
 
 <main class="band"><div class="wrap">
+ <nav class="topics" id="topics" aria-label="Choose a topic"><h2>Choose a topic</h2></nav>
  <section class="stage">
   <div class="table">
    <div class="shadow"></div>
@@ -154,9 +162,9 @@ details.teacher summary{cursor:pointer;font:600 19px Fredoka,sans-serif;padding:
    <summary>Teacher settings: questions and level</summary>
    <div class="tgrid">
     <div>
-     <label class="lbl" for="qlist">Questions (one per line)</label>
+     <label class="lbl" for="qlist">Questions for <span id="tname">this topic</span> (one per line)</label>
      <textarea id="qlist"></textarea>
-     <p class="note">Saved in this browser. Sample questions are filled in until you paste your own.</p>
+     <p class="note">Saved in this browser. Each topic has its own list. Sample questions are filled in until you paste your own.</p>
     </div>
     <div style="display:grid;gap:12px;align-content:start">
      <div><label class="lbl" for="level">Student level</label>
@@ -181,7 +189,8 @@ details.teacher summary{cursor:pointer;font:600 19px Fredoka,sans-serif;padding:
 
 <script>
 {
-const SAMPLE = `A. Art and individuals
+const TOPICS = [
+{id:'art', name:'Art', text:`A. Art and individuals
 1. Why do some people enjoy looking at paintings and sculptures?
 2. Do you think people need to understand the meaning behind a piece of art to appreciate it?
 3. Do you think artistic talent is something people are born with, or can it be developed through practice?
@@ -190,22 +199,161 @@ B. Art education
 5. Why is it important for children to learn about art at school?
 6. Should art be a compulsory subject in schools?
 7. Do you think children are more creative than adults? Why?
-8. How can teachers encourage students to express themselves through art?`;
+8. How can teachers encourage students to express themselves through art?`},
+{id:'education', name:'Education', text:`A. Schools and learning
+1. What makes a good teacher?
+2. Do you think students learn better in groups or on their own?
+3. Should schools focus more on practical skills or academic subjects?
+4. How has the way students learn changed in recent years?
+B. Higher education
+5. Is it necessary to go to university to have a successful career?
+6. Should university education be free for everyone?
+7. Why do some students choose to study abroad?
+8. Do you think online courses can replace traditional classrooms?`},
+{id:'technology', name:'Technology', text:`A. Technology in daily life
+1. How has technology changed the way people communicate?
+2. Do you think people rely too much on their smartphones?
+3. What are the advantages and disadvantages of shopping online?
+4. Is technology making people less social?
+B. Technology and the future
+5. How might artificial intelligence change the jobs people do?
+6. Should children be allowed to use the internet without limits?
+7. Do older people find it harder to use new technology? Why?
+8. What new technology do you think will be most important in the future?`},
+{id:'environment', name:'Environment', text:`A. Environmental problems
+1. What are the biggest environmental problems in your country?
+2. Who should be responsible for protecting the environment, individuals or governments?
+3. Why do some people not care about environmental issues?
+4. How does pollution affect people's health?
+B. Solutions
+5. What can ordinary people do to reduce waste?
+6. Should plastic bags be banned completely?
+7. Do you think public transport can help solve pollution in cities?
+8. How can schools teach children to protect nature?`},
+{id:'work', name:'Work and careers', text:`A. Jobs and choices
+1. What do young people consider when choosing a job?
+2. Is a high salary the most important thing in a job?
+3. Do you think it is better to work for a big company or a small one?
+4. Why do some people change jobs often?
+B. Work in the future
+5. Will more people work from home in the future?
+6. What skills will be most important for workers in the future?
+7. Is it a good idea for young people to work part-time while studying?
+8. How can people keep a good balance between work and life?`},
+{id:'health', name:'Health', text:`A. Healthy lifestyle
+1. Why do some people find it hard to live a healthy life?
+2. Are people today healthier than people in the past?
+3. Do you think fast food should be more expensive?
+4. How important is sleep for good health?
+B. Health and society
+5. Should the government spend more money on public health?
+6. How can schools help children develop healthy habits?
+7. Is stress a bigger health problem now than before?
+8. Do you think people should be responsible for their own health?`},
+{id:'family', name:'Family', text:`A. Family life
+1. How have families in your country changed in recent years?
+2. Is it better to grow up in a big family or a small one?
+3. What can parents do to build a good relationship with their children?
+4. Should grandparents help to raise children?
+B. Generations
+5. Why do young people and old people sometimes disagree?
+6. Should adult children live with their parents?
+7. What can young people learn from older people?
+8. Do you think family is more important than friends?`},
+{id:'travel', name:'Travel and tourism', text:`A. Travel
+1. Why do people like to travel to other countries?
+2. Is it better to travel alone or with a group?
+3. What can people learn from travelling?
+4. Do you prefer planned trips or spontaneous trips? Why?
+B. Tourism
+5. How does tourism help a country's economy?
+6. What problems can too many tourists cause?
+7. Should famous places limit the number of visitors?
+8. How can tourists show respect for local culture?`},
+{id:'media', name:'Media and news', text:`A. News
+1. How do young people get the news today?
+2. Can we trust the news we read on social media?
+3. Why do some people not watch or read the news?
+4. Should news focus more on good stories than bad ones?
+B. Advertising and social media
+5. How does advertising influence what people buy?
+6. Should advertising for children be controlled?
+7. Why are social media influencers so popular?
+8. What are the dangers of spending too much time on social media?`},
+{id:'shopping', name:'Shopping', text:`A. Shopping habits
+1. Why do some people enjoy shopping so much?
+2. Do people buy more things than they need today?
+3. What is the difference between shopping in markets and in malls?
+4. Do you think brand names are important?
+B. Consumers
+5. Why do people sometimes regret what they buy?
+6. Should children learn how to manage money at school?
+7. How have online shops changed small local businesses?
+8. Is it better to save money or spend it on experiences?`},
+{id:'cities', name:'Cities and housing', text:`A. City life
+1. Why do so many people move from the countryside to cities?
+2. What are the disadvantages of living in a big city?
+3. How can cities reduce traffic jams?
+4. Do you think cities should have more parks and green spaces?
+B. Housing
+5. Is it better to rent a home or buy one?
+6. Why are houses in big cities so expensive?
+7. What makes a neighbourhood a good place to live?
+8. How will homes be different in the future?`},
+{id:'sport', name:'Sport', text:`A. Sport and people
+1. Why do people enjoy watching sport?
+2. Is it better to play team sports or individual sports?
+3. What can children learn from playing sport?
+4. Why do some people not like doing exercise?
+B. Professional sport
+5. Do you think professional athletes are paid too much?
+6. Should the government spend money on big sports events?
+7. Are famous athletes good role models for young people?
+8. How can people be encouraged to do more exercise?`},
+];
 const $ = id => document.getElementById(id);
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let questions = [], pool = [], asked = 0, current = '';
+let questions = [], pool = [], asked = 0, current = '', topic = TOPICS[0];
 let secs = 60, left = 60, tick = null, rolling = false, rot = {x:-24,y:32};
 let dict = null, tts = null, webRec = null, listening = false;
 const AI_URL = (window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl || '').trim();
 const CIRC = 276.5;
 const faceRot = {1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
 
+const qKey = t => 'rs_q_'+t.id;
+function buildTopics(){
+  const nav = $('topics');
+  TOPICS.forEach((t,i)=>{
+    const b = document.createElement('button');
+    b.className='chip'; b.type='button'; b.dataset.id=t.id;
+    b.innerHTML='<span class="n">'+(i+1)+'</span>'+esc(t.name);
+    b.onclick = () => chooseTopic(t.id);
+    nav.appendChild(b);
+  });
+}
+function chooseTopic(id){
+  if(tick || rolling) return;
+  topic = TOPICS.find(t=>t.id===id) || TOPICS[0];
+  store.set('rs_topic', topic.id);
+  document.querySelectorAll('#topics .chip').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===topic.id));
+  $('tname').textContent = topic.name;
+  $('qlist').value = store.get(qKey(topic)) || topic.text;
+  $('saved').textContent = '';
+  parseQs(); resetCard();
+}
+function resetCard(){
+  stopListening();
+  const c=$('card'); c.classList.add('empty');
+  $('count').textContent = topic.name; $('q').textContent = 'Tap the dice to get a '+topic.name.toLowerCase()+' question.';
+  $('timerRow').hidden = true; $('answerBox').hidden = true; $('afterRow').hidden = true; $('resultWrap').hidden = true;
+  $('hint').textContent = 'Tap the dice!';
+}
 function loadQs(){
-  const saved = store.get('rs_q_art');
-  $('qlist').value = saved || SAMPLE;
   const lv = store.get('rs_lv2'); if(lv) $('level').value = lv;
   const sc = store.get('rs_secs'); if(sc) $('secs').value = sc;
-  parseQs();
+  buildTopics();
+  const fromUrl = new URLSearchParams(location.search).get('topic');
+  chooseTopic(fromUrl || store.get('rs_topic') || TOPICS[0].id);
 }
 function parseQs(){
   questions = []; let topic = '';
@@ -244,7 +392,7 @@ function roll(){
 function showQuestion(){
   const c = $('card'); c.classList.remove('empty','pop'); void c.offsetWidth; c.classList.add('pop');
   $('q').textContent = current.q;
-  $('count').textContent = current.topic ? current.topic : 'Question ' + asked;
+  $('count').textContent = topic.name + (current.topic ? ' · ' + current.topic : '');
   $('left').textContent = pool.length ? pool.length + ' left in the bag' : 'Last one! The bag refills next roll.';
   $('hint').textContent = 'Roll again for a new question';
   secs = +$('secs').value || 60; left = secs; setRing();
@@ -388,8 +536,8 @@ $('stop').onclick = finish;
 $('upgrade').onclick = upgrade;
 $('again').onclick = tryAgain;
 $('listenQ').onclick = () => speak(current.q, $('listenQ'));
-$('saveQ').onclick = () => { store.set('rs_q_art',$('qlist').value); store.set('rs_lv2',$('level').value); store.set('rs_secs',$('secs').value); parseQs(); $('saved').textContent = 'Saved: '+questions.length+' questions.'; };
-$('resetQ').onclick = () => { $('qlist').value = SAMPLE; parseQs(); $('saved').textContent = 'Sample questions loaded. Press Save to keep them.'; };
+$('saveQ').onclick = () => { store.set(qKey(topic),$('qlist').value); store.set('rs_lv2',$('level').value); store.set('rs_secs',$('secs').value); parseQs(); $('saved').textContent = 'Saved: '+questions.length+' questions.'; };
+$('resetQ').onclick = () => { $('qlist').value = topic.text; parseQs(); $('saved').textContent = 'Sample questions loaded. Press Save to keep them.'; };
 $('secs').onchange = () => { secs = +$('secs').value; if(!tick){ left=secs; setRing(); } };
 document.addEventListener('keydown', e => { if(e.code==='Space' && e.target===document.body){ e.preventDefault(); roll(); } });
 loadQs();
