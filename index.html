@@ -46,6 +46,7 @@ h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;font-weight:700;text
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:15px;font-weight:600}
 .q{font-size:clamp(24px,3vw,34px);line-height:1.15;font-weight:600;margin:0;text-wrap:balance}
 .empty .q{color:var(--soft)}
+.q.listen{color:var(--soft);font-weight:500}
 .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .ring{position:relative;width:96px;height:96px;flex:none}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -107,7 +108,7 @@ details.teacher summary{cursor:pointer;font:600 19px Fredoka,sans-serif;padding:
 <body>
 <header class="band"><div class="wrap">
  <h1>Roll &amp; Speak</h1>
- <p class="sub">Tap the dice to get a question. You have 60 seconds to answer out loud. Then see an upgraded version of your answer.</p>
+ <p class="sub">Tap the dice and listen to the question. You have 60 seconds to answer out loud. Then see an upgraded version of your answer.</p>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -138,6 +139,7 @@ details.teacher summary{cursor:pointer;font:600 19px Fredoka,sans-serif;padding:
       <button class="btn coral" id="start">Start speaking</button>
       <button class="btn ghost" id="stop" hidden>I'm finished</button>
       <button class="btn ghost" id="listenQ" hidden>Hear question</button>
+      <button class="btn ghost" id="hintQ" hidden>Hint: show the question</button>
      </div>
      <p class="status" id="status">Think for a moment, then press Start.</p>
     </div>
@@ -316,6 +318,8 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 let questions = [], pool = [], asked = 0, current = '', topic = TOPICS[0];
 let secs = 60, left = 60, tick = null, rolling = false, rot = {x:-24,y:32};
 let dict = null, tts = null, webRec = null, listening = false;
+let listens = 0, revealed = false;
+const canSpeak = () => !!(tts || window.speechSynthesis);
 const AI_URL = (window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl || '').trim();
 const CIRC = 276.5;
 const faceRot = {1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
@@ -389,15 +393,18 @@ function roll(){
   const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 1300;
   setTimeout(()=>{ rolling=false; showQuestion(); }, delay);
 }
-function showQuestion(){
+function showQuestion(keepQ){
   const c = $('card'); c.classList.remove('empty','pop'); void c.offsetWidth; c.classList.add('pop');
-  $('q').textContent = current.q;
+  
   $('count').textContent = topic.name + (current.topic ? ' · ' + current.topic : '');
   $('left').textContent = pool.length ? pool.length + ' left in the bag' : 'Last one! The bag refills next roll.';
   $('hint').textContent = 'Roll again for a new question';
   secs = +$('secs').value || 60; left = secs; setRing();
   $('timerRow').hidden = false; $('start').hidden = false; $('start').disabled = false; $('stop').hidden = true;
-  $('listenQ').hidden = !(tts || window.speechSynthesis);
+  $('listenQ').hidden = !canSpeak();
+  if(!keepQ){ listens = 0; revealed = !canSpeak(); }
+  showQText();
+  if(!keepQ && canSpeak()) setTimeout(listenQ, 250);
   $('answerBox').hidden = true; $('afterRow').hidden = true; $('ans').value = '';
   $('status').textContent = 'Think for a moment, then press Start.';
   $('resultWrap').hidden = true;
@@ -454,7 +461,19 @@ function finish(){
   $('upgrade').disabled = !AI_URL;
   if(!AI_URL) $('status').textContent += ' (Teacher: the AI upgrade is not connected yet. See README.)';
 }
-function tryAgain(){ $('resultWrap').hidden=true; showQuestion(); }
+function tryAgain(){ $('resultWrap').hidden=true; showQuestion(true); }
+function showQText(){
+  const q=$('q');
+  q.classList.toggle('listen', !revealed);
+  q.textContent = revealed ? current.q : (listens<2 ? 'Listen carefully to the question.' : 'Listen again, or use the hint.');
+  $('listenQ').textContent = listens ? 'Hear it again' : 'Hear question';
+  $('hintQ').hidden = revealed || listens < 2;
+}
+function listenQ(){
+  if(!current) return;
+  listens++; showQText();
+  speak(current.q, $('listenQ'));
+}
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
@@ -535,7 +554,8 @@ $('start').onclick = startSpeaking;
 $('stop').onclick = finish;
 $('upgrade').onclick = upgrade;
 $('again').onclick = tryAgain;
-$('listenQ').onclick = () => speak(current.q, $('listenQ'));
+$('listenQ').onclick = listenQ;
+$('hintQ').onclick = () => { revealed = true; showQText(); };
 $('saveQ').onclick = () => { store.set(qKey(topic),$('qlist').value); store.set('rs_lv2',$('level').value); store.set('rs_secs',$('secs').value); parseQs(); $('saved').textContent = 'Saved: '+questions.length+' questions.'; };
 $('resetQ').onclick = () => { $('qlist').value = topic.text; parseQs(); $('saved').textContent = 'Sample questions loaded. Press Save to keep them.'; };
 $('secs').onchange = () => { secs = +$('secs').value; if(!tick){ left=secs; setRing(); } };
