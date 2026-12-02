@@ -301,8 +301,8 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
     <textarea id="notes" placeholder="Write a few key words for each point…"></textarea>
    </div>
    <div id="answerBox" hidden>
-    <label class="lbl" for="ans">What you said <span style="font-weight:400">(you can fix or type it here)</span></label>
-    <textarea id="ans" placeholder="Your words will appear here while you speak…"></textarea>
+    <label class="lbl" for="ans">What you said <span style="font-weight:400">(written from your voice)</span></label>
+    <textarea id="ans" readonly placeholder="Your words will appear here while you speak…"></textarea>
    </div>
    <div class="row" id="afterRow" hidden>
     <button class="btn" id="upgrade">Upgrade my answer</button>
@@ -890,7 +890,7 @@ function startListening(){
   if(dict){
     dict.start().then(()=>{}).catch(e=>{
       if(e && e.code==='not_granted') dict = null;
-      micOff('Microphone not available. Type your answer in the box.');
+      micOff('Microphone not available. Please use Google Chrome or Microsoft Edge and allow the microphone.');
     });
     return;
   }
@@ -912,9 +912,9 @@ function startListening(){
       webRec.onerror = ev => {
         const code = ev && ev.error || '';
         if(code && code!=='no-speech' && code!=='aborted') micErr = code;
-        if(code==='not-allowed') micOff('The microphone is blocked. Click the 🔒 or 🎤 icon in the address bar, allow the microphone, then press Try again. You can also type your answer in the box.');
-        else if(code==='service-not-allowed') micOff(isSafari() ? 'Speech-to-text is off on this device. On Mac/iPhone, turn on Siri / Dictation in Settings, or use Google Chrome. You can also type your answer.' : badBrowserMsg(code));
-        else if(code==='audio-capture') micOff('No microphone found. Check it is plugged in, or type your answer in the box.');
+        if(code==='not-allowed') micOff('The microphone is blocked. Click the 🔒 or 🎤 icon in the address bar, allow the microphone, then press Try again.');
+        else if(code==='service-not-allowed') micOff(isSafari() ? 'Speech-to-text is off on this device. On Mac/iPhone, turn on Siri / Dictation in Settings, or use Google Chrome.' : badBrowserMsg(code));
+        else if(code==='audio-capture') micOff('No microphone found. Check it is plugged in, then press Try again.');
         else if(code==='network' || code==='language-not-supported' || code==='bad-grammar'){
           // These keep happening in browsers that do not really support speech-to-text (e.g. Cốc Cốc, Brave, Opera).
           if(++micFails >= 2 && !micHeard) micOff(badBrowserMsg(code));
@@ -928,14 +928,14 @@ function startListening(){
       return;
     }catch(e){}
   }
-  micOff('Speak out loud, then type the main words you said in the box.');
+  micOff('Speech-to-text does not work in this browser. Please open the app in Google Chrome or Microsoft Edge.');
 }
 function micOff(msg){ listening=false; $('status').textContent = msg; }
 const isSafari = () => /safari/i.test(navigator.userAgent) && !/chrome|crios|chromium|edg/i.test(navigator.userAgent);
 function badBrowserMsg(code){
   const ua = navigator.userAgent;
   const name = /coc_coc/i.test(ua) ? 'Cốc Cốc' : navigator.brave ? 'Brave' : /OPR\//.test(ua) ? 'Opera' : /firefox/i.test(ua) ? 'Firefox' : 'this browser';
-  return 'Speech-to-text does not work in '+name+'. Please open the app in Google Chrome or Microsoft Edge. You can still type your answer in the box. (code: '+code+')';
+  return 'Speech-to-text does not work in '+name+'. Please open the app in Google Chrome or Microsoft Edge. (code: '+code+')';
 }
 function stopListening(){
   if(dict && listening){ dict.stop().catch(()=>{}); }
@@ -968,7 +968,7 @@ function finish(){
   if(!micProblem && usedSR) setTimeout(() => {
     if(phase!=='done' || $('ans').value.trim()) return;
     $('status').textContent = micErr ? badBrowserMsg(micErr)
-      : 'No words were recorded. Check that the right microphone is on and speak clearly, or type your answer in the box. Recording works best in Google Chrome or Microsoft Edge.';
+      : 'No words were recorded. Check that the right microphone is on and speak clearly, then press Try again. Recording works best in Google Chrome or Microsoft Edge.';
   }, 1600);
   $('afterRow').hidden = false;
   $('upgrade').disabled = !AI_URL;
@@ -999,7 +999,7 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;'
 
 async function upgrade(){
   const said = $('ans').value.trim();
-  if(!said){ $('status').textContent = 'Type or say something first.'; $('ans').focus(); return; }
+  if(!said){ $('status').textContent = 'Say your answer first: press Try again and speak.'; return; }
   const level = $('level').value;
   const box = $('result'); $('resultWrap').hidden = false;
   box.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> Upgrading your answer…</div>';
