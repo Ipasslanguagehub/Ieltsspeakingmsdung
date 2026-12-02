@@ -71,6 +71,9 @@ Describe a teacher you remember well.
 and explain why you remember this teacher.
 ```
 
+## Estimated band score
+After a student answers 5 different questions in one topic (Part 1, 2 or 3), the **📊 See my band score** button unlocks above the dice. The AI acts as an IELTS examiner and uses the IELTS Speaking band descriptors to estimate Fluency and Coherence, Lexical Resource and Grammatical Range and Accuracy (whole bands), plus an overall band, with reasons, strengths and next steps. Pronunciation is not scored because the AI only sees the text. The estimate is also saved in the topic's tab in Google Sheets (Question group: BAND SCORE ESTIMATE). Needs the latest `worker.js` in Cloudflare.
+
 ## My words (vocabulary bank)
 After an upgrade, students press **+ Save** next to any new word or better phrase. The **My words** button (top right) opens their bank:
 - **My words** – list with meaning, example sentence from their answer, listen button; they can add their own words and edit meanings.

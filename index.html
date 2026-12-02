@@ -148,6 +148,16 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .pickbar{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
 .pickbar .ph{font:700 18px Fredoka,sans-serif}
 .pickbar input{font:15px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0;flex:1 1 160px}
+.scorebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-8px 0 clamp(18px,3vw,26px);padding:12px 16px;border-radius:18px;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08))}
+.scorebar .dots{display:inline-flex;gap:5px;vertical-align:middle}
+.scorebar .dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.scorebar .dots i.on{background:var(--blue)}
+.scorebar .txt{font-weight:600;flex:1 1 220px}
+.band-big{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.band-big .n{font:700 64px/1 Fredoka,sans-serif;background:var(--blue);color:#fff;border-radius:24px;padding:14px 22px}
+.crit{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.crit li{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.crit .b{font:700 28px/1 Fredoka,sans-serif;color:var(--blue);grid-row:span 2}
+.crit h4{margin:0;font-size:17px}.crit p{margin:0;font-size:15px}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .part{appearance:none;border:0;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);display:grid;gap:2px}
 .part b{font:700 22px Fredoka,sans-serif}.part span{font-size:14px;color:var(--soft);font-weight:600}
@@ -196,6 +206,12 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
   <div id="bankBody"></div>
  </div>
 </dialog>
+<dialog class="bank" id="scoreDlg" aria-labelledby="scoreTitle">
+ <div class="bank-in">
+  <div class="bank-head"><h2 id="scoreTitle">My estimated band score</h2><button class="btn ghost" id="scoreClose" type="button">Close</button></div>
+  <div id="scoreBody"></div>
+ </div>
+</dialog>
 <dialog class="signin" id="signin" aria-labelledby="signinTitle">
  <h2 id="signinTitle">Who is practising?</h2>
  <p class="note" style="margin:0">Your teacher will see your topic, questions, time and answers.</p>
@@ -209,6 +225,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 <main class="band"><div class="wrap">
  <nav class="parts" id="parts" aria-label="Choose a speaking part"></nav>
  <nav class="topics" id="topics" aria-label="Choose a topic"><h2>Choose a topic</h2></nav>
+ <div class="scorebar" id="scorebar" aria-live="polite"></div>
  <section class="stage">
   <div class="table">
    <div class="shadow"></div>
@@ -504,7 +521,13 @@ Describe a famous person you would like to meet.
 - who this person is
 - why this person is famous
 - what you would do if you met this person
-and explain why you would like to meet him or her.`},
+and explain why you would like to meet him or her.
+
+Describe an older person you admire.
+- who this person is
+- how you know this person
+- what he or she is like
+and explain why you admire this person.`},
 {id:'places', name:'Places', text:`Describe a place you like to go to relax.
 - where it is
 - how often you go there
@@ -527,7 +550,13 @@ Describe a place you would like to visit in the future.
 - where it is
 - how you learned about it
 - what you would do there
-and explain why you would like to go there.`},
+and explain why you would like to go there.
+
+Describe a building you find interesting.
+- where it is
+- what it looks like
+- what it is used for
+and explain why you find it interesting.`},
 {id:'objects', name:'Objects', text:`Describe something you own that is important to you.
 - what it is
 - how you got it
@@ -550,7 +579,13 @@ Describe a book you have enjoyed reading.
 - what the book is about
 - when you read it
 - why you chose it
-and explain why you enjoyed it.`},
+and explain why you enjoyed it.
+
+Describe something you bought that you were happy with.
+- what it was
+- where you bought it
+- how much it cost
+and explain why you were happy with it.`},
 {id:'experiences', name:'Experiences', text:`Describe a time when you helped someone.
 - who you helped
 - when and where it happened
@@ -573,7 +608,13 @@ Describe a journey you remember well.
 - where you went
 - how you travelled
 - who you went with
-and explain why you remember this journey.`},
+and explain why you remember this journey.
+
+Describe a time when you were very busy.
+- when it was
+- what you had to do
+- how you managed your time
+and explain how you felt at that time.`},
 {id:'activities', name:'Activities and hobbies', text:`Describe a hobby you enjoy.
 - what the hobby is
 - when you started it
@@ -596,7 +637,13 @@ Describe something you do to stay healthy.
 - what you do
 - when you started doing it
 - how often you do it
-and explain how it helps your health.`},
+and explain how it helps your health.
+
+Describe an outdoor activity you did with other people.
+- what the activity was
+- where and when you did it
+- who you did it with
+and explain why you enjoyed it.`},
 {id:'media', name:'Media and entertainment', text:`Describe a film you enjoyed watching.
 - what the film was
 - when and where you watched it
@@ -619,7 +666,13 @@ Describe a piece of good news you heard recently.
 - what the news was
 - when and how you heard it
 - who you told about it
-and explain why it was good news for you.`},
+and explain why it was good news for you.
+
+Describe a TV programme or video you learned something from.
+- what it was about
+- when and where you watched it
+- what you learned from it
+and explain why it was useful for you.`},
 ];
 
 const PARTS = {
@@ -684,7 +737,7 @@ function chooseTopic(id){
   $('tname').textContent = topic.name;
   $('qlist').value = store.get(qKey(topic)) || topic.text;
   $('saved').textContent = '';
-  parseQs(); resetCard();
+  parseQs(); resetCard(); renderScoreBar();
 }
 function resetCard(){
   stopListening();
@@ -829,6 +882,7 @@ function finish(){
     // wait a moment so the last spoken words reach the box
     a.logged = new Promise(res => setTimeout(() => {
       const said = $('ans').value.trim();
+      recordAnswer(current.q, said, a.speakSecs, secs);
       sendLog({type:'attempt', id:a.id, name:student&&student.name, cls:student&&student.cls,
         topic:'P'+part+' '+topic.name, group:current.topic||'', question:current.q, listens, hint:hintUsed,
         thinkSecs:a.thinkSecs, speakSecs:a.speakSecs, limitSecs:secs,
@@ -1020,7 +1074,7 @@ $('signinForm').onsubmit = e => {
   e.preventDefault();
   const name = $('stName').value.trim().replace(/\s+/g,' '), cls = $('stClass').value.trim().replace(/\s+/g,' ');
   if(!name || !cls) return;
-  student = {name, cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank();
+  student = {name, cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); renderScoreBar();
   $('signin').close();
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
 };
@@ -1111,6 +1165,80 @@ function drawPick(){
     $('pickSave').onclick = save;
     $('pickVi').onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); save(); } };
   }
+}
+
+// ---- Estimated band score (after 5 questions in a topic) ----
+const needFor = () => Math.min(5, Math.max(3, questions.length));
+const histKey = () => 'rs_hist_' + (student ? (student.name+'|'+student.cls).toLowerCase() : 'guest');
+const topicHistKey = () => 'p'+part+':'+topic.id;
+function loadHist(){ try{ return JSON.parse(store.get(histKey())||'{}'); }catch(e){ return {}; } }
+function recordAnswer(q, said, speakSecs, limit){
+  const words = said ? said.split(/\s+/).length : 0;
+  if(words < 5) return;   // too short to count
+  const H = loadHist(), k = topicHistKey();
+  const list = (H[k] || []).filter(x => x.q !== q);
+  list.push({q, a:said, secs:speakSecs, limit, t:Date.now()});
+  H[k] = list.slice(-12); store.set(histKey(), JSON.stringify(H));
+  renderScoreBar();
+}
+function renderScoreBar(){
+  if(!$('scorebar') || !topic) return;
+  const NEED = needFor(), H = loadHist(), n = (H[topicHistKey()]||[]).length, last = H['score:'+topicHistKey()];
+  const dots = '<span class="dots" aria-hidden="true">'+Array.from({length:NEED},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>';
+  $('scorebar').innerHTML = n < NEED
+    ? dots+'<span class="txt">Answer '+NEED+' different questions in '+esc(topic.name)+' to see your estimated band score ('+Math.min(n,NEED)+'/'+NEED+').</span>'
+      +'<button class="btn ghost" type="button" disabled>📊 See my band score</button>'
+    : '<span class="txt">You answered '+n+' questions in '+esc(topic.name)+'.'+(last?' Last estimate: <b>band '+last.overall+'</b>.':'')+'</span>'
+      +'<button class="btn coral" type="button" id="scoreBtn">📊 See my band score</button>';
+  if($('scoreBtn')) $('scoreBtn').onclick = getScore;
+}
+$('scoreClose').onclick = () => $('scoreDlg').close();
+const roundBand = x => (Math.round(x*2)/2).toFixed(1);
+async function getScore(){
+  const H = loadHist(), k = topicHistKey(), list = (H[k]||[]).slice(-8), body = $('scoreBody');
+  $('scoreDlg').showModal();
+  if(!AI_URL){ body.innerHTML = '<p>The AI is not connected yet.</p>'; return; }
+  body.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> The examiner is reading your '+list.length+' answers…</div>';
+  let d = null, status = 0;
+  for(const wait of [0, 3000, 6000]){
+    if(wait){ body.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> The AI is busy. Trying again…</div>'; await new Promise(r=>setTimeout(r,wait)); }
+    try{
+      const r = await fetch(AI_URL.replace(/\/+$/,'')+'/score', {method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({part, topic:topic.name, answers:list.map(x=>({question:x.q, answer:x.a, secs:x.secs}))})});
+      status = r.status;
+      if(r.ok){ d = await r.json(); break; }
+      if(![429,500,502,503,504].includes(r.status)) break;
+    }catch(e){ status = 0; }
+  }
+  const ok = d && d.fc && d.lr && d.gra;
+  if(!ok){
+    body.innerHTML = status===400
+      ? '<p>Teacher: please paste the newest <b>worker.js</b> into Cloudflare to turn on band scores.</p>'
+      : '<p>Something went wrong. Please try again in a minute.</p>';
+    return;
+  }
+  const b = c => Math.min(9, Math.max(1, Math.round(+c.band || 0)));
+  const fc = b(d.fc), lr = b(d.lr), gra = b(d.gra), overall = roundBand((fc+lr+gra)/3);
+  H['score:'+k] = {overall, fc, lr, gra, n:list.length, t:Date.now()}; store.set(histKey(), JSON.stringify(H));
+  renderScoreBar();
+  const li = (name, band, why) => `<li><span class="b">${band}</span><h4>${name}</h4><p>${esc(why||'')}</p></li>`;
+  body.innerHTML = `
+   <div class="band-big"><span class="n">${overall}</span>
+    <div><p style="margin:0;font-weight:700;font-size:20px">${esc(PARTS[part].name)} · ${esc(topic.name)}</p>
+     <p class="note" style="margin:4px 0 0">Estimated from your last ${list.length} answers.</p>
+     ${d.comment?`<p style="margin:8px 0 0">${esc(d.comment)}</p>`:''}</div></div>
+   <ul class="crit">
+    ${li('Fluency and Coherence', fc, d.fc.why)}
+    ${li('Lexical Resource (vocabulary)', lr, d.lr.why)}
+    ${li('Grammatical Range and Accuracy', gra, d.gra.why)}
+   </ul>
+   ${(d.strengths||[]).length?`<div><h3 style="margin:0 0 6px">👍 What you do well</h3><ul style="margin:0">${d.strengths.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></div>`:''}
+   ${(d.next||[]).length?`<div><h3 style="margin:0 0 6px">🎯 How to reach the next band</h3><ul style="margin:0">${d.next.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></div>`:''}
+   <p class="note" style="margin:0">This is an AI estimate from the written text of your answers, using the IELTS Speaking band descriptors. Pronunciation is not included because it cannot be judged from text. Your real IELTS score may be different. Ask your teacher for feedback on pronunciation.</p>`;
+  sendLog({type:'attempt', id:'score-'+Date.now().toString(36), name:student&&student.name, cls:student&&student.cls,
+    topic:'P'+part+' '+topic.name, group:'BAND SCORE ESTIMATE', question:'Estimated band from '+list.length+' answers',
+    listens:0, hint:false, thinkSecs:0, speakSecs:0, limitSecs:0, words:0,
+    answer:'Overall '+overall+' · Fluency '+fc+' · Vocabulary '+lr+' · Grammar '+gra});
 }
 
 // ---- Personal word bank (saved on this device, for this student) ----

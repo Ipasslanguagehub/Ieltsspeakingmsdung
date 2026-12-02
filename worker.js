@@ -51,6 +51,38 @@ export default {
       }
     }
 
+    // Estimated band score from several answers in one topic.
+    if (new URL(request.url).pathname === "/score") {
+      const items = (Array.isArray(body.answers) ? body.answers : []).slice(0, 8).map((x, i) => {
+        const words = String(x.answer || "").trim().split(/\s+/).filter(Boolean).length;
+        const secs = Math.max(1, parseInt(x.secs) || 0);
+        return `${i + 1}. QUESTION: ${String(x.question || "").slice(0, 600)}\n   ANSWER (${secs}s, ${words} words, about ${Math.round(words / secs * 60)} words per minute): ${String(x.answer || "").slice(0, 1600)}`;
+      });
+      if (items.length < 3) return json({ error: "Need more answers" }, 400, cors);
+      const sp = [1, 2, 3].includes(+body.part) ? `IELTS Speaking Part ${+body.part}` : "IELTS Speaking";
+      const scorePrompt = `You are an experienced, fair IELTS Speaking examiner. Estimate band scores for a Vietnamese student from ${items.length} ${sp} answers on the topic "${String(body.topic || "").slice(0, 60)}".
+The answers are speech-to-text transcripts: ignore punctuation and capital letters, and remember that filler sounds and short pauses are usually not shown. Use the length, speed (words per minute), development of ideas, linking, repetition and self-correction you can see as evidence for fluency.
+
+Use the official public IELTS Speaking band descriptors (Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy). Key differences:
+FLUENCY AND COHERENCE – 9: fluent, fully developed, coherent; 8: fluent, rare repetition, coherent and relevant development; 7: speaks at length without noticeable effort, some hesitation or self-correction, flexible use of linking words; 6: willing to speak at length, but repetition, hesitation or self-correction sometimes affects coherence, a range of linking words not always used well; 5: keeps going mainly through repetition, self-correction or slow speech, overuses some linking words, more complex ideas cause problems; 4: noticeable pauses, slow speech, simple sentences linked with repetitive connectives, coherence sometimes breaks down; 3: long pauses, rarely more than simple answers.
+LEXICAL RESOURCE – 9: fully flexible, precise, idiomatic; 8: wide, flexible, precise, skilful less common and idiomatic items with only occasional collocation slips; 7: flexible across topics, some less common/idiomatic words, awareness of style and collocation with some inappropriate choices, effective paraphrase; 6: enough vocabulary to discuss at length, some inappropriate words but meaning is clear, paraphrase generally works; 5: enough for familiar and unfamiliar topics but limited flexibility, paraphrase not always successful; 4: enough for familiar topics only, frequent wrong word choice; 3: simple vocabulary, mainly personal information.
+GRAMMATICAL RANGE AND ACCURACY – 9: precise and accurate; 8: wide range, most sentences error-free; 7: range of complex structures used flexibly, frequent error-free sentences, a few basic errors; 6: mix of simple and complex sentences, limited flexibility, frequent errors in complex structures that rarely stop communication; 5: basic sentences fairly well controlled, complex structures limited and nearly always contain errors; 4: basic sentences, rare subordinate clauses, frequent errors; 3: numerous errors except memorised phrases.
+A band is only given if its positive features are fully shown. Judge the student's typical level across all answers. Do not be generous: very short answers cannot show higher bands. Pronunciation cannot be judged from text, so do not score it.
+
+ANSWERS:
+${items.join("\n")}
+
+Return ONLY JSON:
+{"fc":{"band":whole number 1-9,"why":"1-2 simple sentences with evidence from their answers"},
+"lr":{"band":whole number 1-9,"why":"..."},
+"gra":{"band":whole number 1-9,"why":"..."},
+"strengths":["2 short, specific strengths"],
+"next":["3 short, specific things to do to reach the next band, with an example from their answers where possible"],
+"comment":"one warm, encouraging sentence"}
+Write in simple English (B1 level).`;
+      return askGemini(env, scorePrompt, cors);
+    }
+
     const question = String(body.question || "").slice(0, 900);
     const part = [1, 2, 3].includes(+body.part) ? +body.part : 0;
     const answer = String(body.answer || "").slice(0, 3000);
@@ -82,54 +114,58 @@ Return ONLY JSON with this shape:
 "tip":"one short speaking tip for next time"}
 Give 2-4 changes and 3-5 words. If the answer is off-topic or nearly empty, still be kind and write a simple model answer using any words they said.`;
 
-    // Try the main model first. If Google says it is busy (503/500) or out of quota (429),
-    // wait a moment and retry, then switch to backup models.
-    const main = (env.MODEL || "gemini-flash-latest").trim();
-    const models = [...new Set([main, "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])];
-    const reqBody = JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: "application/json", temperature: 0.7 },
-    });
-
-    let last = { status: 0, detail: "" };
-    let all429 = true;
-    for (const model of models) {
-      for (let attempt = 0; attempt < 2; attempt++) {
-        if (attempt > 0) await sleep(1200);
-        let r;
-        try {
-          r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-            body: reqBody,
-          });
-        } catch (e) {
-          last = { status: 0, detail: `${model}: ${e.message}` }; all429 = false;
-          continue;
-        }
-        if (r.ok) {
-          const data = await r.json();
-          const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
-          try {
-            const clean = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
-            return json(JSON.parse(clean), 200, cors);
-          } catch {
-            last = { status: 200, detail: `${model}: could not read AI answer` }; all429 = false;
-            continue; // try again / next model
-          }
-        }
-        last = { status: r.status, detail: `${model}: ${(await r.text()).slice(0, 200)}` };
-        if (r.status !== 429) all429 = false;
-        if (r.status === 404 || r.status === 400) break;           // model name not available → next model
-        if (r.status === 401 || r.status === 403) return json({ error: "AI key problem", status: r.status, detail: last.detail }, 502, cors);
-        if (r.status === 429) break;                               // quota for this model → next model
-        // 500 / 503 (busy): retry once, then next model
-      }
-    }
-    if (all429) return json({ error: "Too many requests" }, 429, cors);
-    return json({ error: "AI busy", status: last.status, detail: last.detail }, 503, cors);
+    return askGemini(env, prompt, cors);
   },
 };
+
+async function askGemini(env, prompt, cors) {
+  // Try the main model first. If Google says it is busy (503/500) or out of quota (429),
+  // wait a moment and retry, then switch to backup models.
+  const main = (env.MODEL || "gemini-flash-latest").trim();
+  const models = [...new Set([main, "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])];
+  const reqBody = JSON.stringify({
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: { responseMimeType: "application/json", temperature: 0.7 },
+  });
+
+  let last = { status: 0, detail: "" };
+  let all429 = true;
+  for (const model of models) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (attempt > 0) await sleep(1200);
+      let r;
+      try {
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: reqBody,
+        });
+      } catch (e) {
+        last = { status: 0, detail: `${model}: ${e.message}` }; all429 = false;
+        continue;
+      }
+      if (r.ok) {
+        const data = await r.json();
+        const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+        try {
+          const clean = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+          return json(JSON.parse(clean), 200, cors);
+        } catch {
+          last = { status: 200, detail: `${model}: could not read AI answer` }; all429 = false;
+          continue; // try again / next model
+        }
+      }
+      last = { status: r.status, detail: `${model}: ${(await r.text()).slice(0, 200)}` };
+      if (r.status !== 429) all429 = false;
+      if (r.status === 404 || r.status === 400) break;           // model name not available → next model
+      if (r.status === 401 || r.status === 403) return json({ error: "AI key problem", status: r.status, detail: last.detail }, 502, cors);
+      if (r.status === 429) break;                               // quota for this model → next model
+      // 500 / 503 (busy): retry once, then next model
+    }
+  }
+  if (all429) return json({ error: "Too many requests" }, 429, cors);
+  return json({ error: "AI busy", status: last.status, detail: last.detail }, 503, cors);
+}
 
 function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
 
