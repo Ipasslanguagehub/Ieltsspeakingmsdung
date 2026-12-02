@@ -207,6 +207,14 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .rv .wd b{font:700 17px Fredoka,sans-serif}.rv .wd i{grid-column:1/-1;font-size:14px;color:var(--soft)}
 .rv .st{margin:0;font-size:16px;line-height:1.45}.rv .st code{font:700 15px Nunito,sans-serif;background:none;padding:0;color:var(--ink)}
 .rv .links{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+.pw{cursor:pointer;border-bottom:2px dotted var(--blue);border-radius:2px}
+.pw:hover,.pw:focus-visible{color:var(--blue);outline:none}
+.ipa{font-family:"Segoe UI","Lucida Sans Unicode","Arial Unicode MS","Noto Sans",system-ui,sans-serif;font-size:15px;color:var(--soft);font-weight:400;white-space:nowrap}
+.flash .ipa{font-size:20px;display:block;margin-top:4px}
+.eq{grid-column:1/-1;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.eq .arrow{font:700 12px Nunito,sans-serif;border-radius:999px;padding:2px 8px;color:#fff}
+.eq .up{background:var(--coral)}.eq .down{background:#5b6b8c}
+.save.mini{padding:2px 9px;min-height:26px;font-size:13px}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .part{appearance:none;border:0;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);display:grid;gap:2px}
 .part b{font:700 22px Fredoka,sans-serif}.part span{font-size:14px;color:var(--soft);font-weight:600}
@@ -1297,7 +1305,7 @@ function showSample(){
     <div>
       <h3 style="margin:0 0 4px">Nice vocabulary</h3>
       <p class="note" style="margin:0 0 10px">Save words to My words. The example sentence is saved too. You can also tap any words in the answer to save them.</p>
-      <ul class="vlist2">${sm.v.map(([w,vi])=>`<li><span><b>${esc(w)}</b> – ${esc(vi)}</span>${btn(w)}</li>`).join('')}</ul>
+      <ul class="vlist2">${sm.v.map(([w,vi])=>`<li><span><b>${pw(w)}</b> ${ipaSpan(w)}<br>${esc(vi)}</span>${btn(w)}</li>`).join('')}</ul>
       <button class="btn ghost" type="button" id="saveAllSample" style="margin-top:12px">★ Save all</button>
     </div>`;
   spick = makePicker($('sampleText'), $('samplePick'), sm.a, PARTS[part].name+' · '+topic.name+' (sample)', sm.v.map(x=>x[0]));
@@ -1310,6 +1318,7 @@ function showSample(){
   });
   $('saveAllSample').onclick = () => { sm.v.forEach(([w,vi]) => { if(!saved(w)) add(w, vi); }); refresh(); };
   $('sampleHear').onclick = () => speak(sm.a, $('sampleHear'));
+  fillPron(box);
   $('sampleAgain').onclick = () => { tryAgain(); $('sampleWrap').hidden = false; $('card').scrollIntoView({behavior:'smooth', block:'start'}); };
   $('sampleWrap').hidden = false;
   $('sampleWrap').scrollIntoView({behavior:'smooth', block:'start'});
@@ -1459,7 +1468,7 @@ function renderJournal(){
         <p class="mine"><span class="tag">You said</span>${esc(x.a)}</p>
         <p class="up"><span class="tag">Upgraded</span>${x.up?esc(x.up):'<i>Not upgraded yet.</i>'}</p>
        </div>
-       ${(x.words||[]).length?'<div class="jwords">'+x.words.map(w=>'<span class="jw"><b>'+esc(w.word)+'</b> – '+esc(w.vi||'')+' <button class="save" type="button" data-w="'+esc(w.word)+'" data-vi="'+esc(w.vi||'')+'" aria-pressed="'+(!!findWord(w.word))+'">'+(findWord(w.word)?'★ Saved':'+ Save')+'</button></span>').join('')+'</div>':''}
+       ${(x.words||[]).length?'<div class="jwords">'+x.words.map(w=>'<span class="jw"><b>'+pw(w.word)+'</b> '+ipaSpan(w.word)+' – '+esc(w.vi||'')+' <button class="save" type="button" data-w="'+esc(w.word)+'" data-vi="'+esc(w.vi||'')+'" aria-pressed="'+(!!findWord(w.word))+'">'+(findWord(w.word)?'★ Saved':'+ Save')+'</button></span>').join('')+'</div>':''}
        <div class="row">
         ${x.up?'<button class="btn" type="button" data-a="hear">🔊 Listen to the upgrade</button>':'<button class="btn" type="button" data-a="up">✨ Upgrade this answer</button>'}
         <button class="btn ghost" type="button" data-a="del">Delete</button>
@@ -1468,6 +1477,7 @@ function renderJournal(){
   $('journalBody').querySelectorAll('.jitem').forEach(li=>{
     const x = J.find(y=>y.id===li.dataset.id);
     const hb = li.querySelector('[data-a=hear]'); if(hb) hb.onclick = () => speak(x.up, hb);
+    fillPron(li);
     const ub = li.querySelector('[data-a=up]'); if(ub) ub.onclick = async () => {
       ub.disabled = true; ub.textContent = 'Upgrading…';
       try{ await upgradeEntry(x.id); renderJournal(); }catch(e){ ub.disabled = false; ub.textContent = e.limit ? 'AI limit used up – try tomorrow' : '✨ Try the upgrade again'; }
@@ -1500,6 +1510,97 @@ $('journalClose').onclick = () => { speechSynthesis && speechSynthesis.cancel();
 $('jPart').onchange = renderJournal; $('jSearch').oninput = renderJournal;
 journalCountShow();
 
+// ---- Pronunciation: IPA + real audio from the free Dictionary API (dictionaryapi.dev), cached on this device ----
+const IPA_KEY = 'rs_ipa_v1';
+let ipaCache = {}; try{ ipaCache = JSON.parse(store.get(IPA_KEY)||'{}'); }catch(e){}
+let ipaQueue = Promise.resolve();
+const cleanWord = w => String(w).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z'-]/g,'').replace(/^'+|'+$/g,'');
+function lookupWord(w){
+  w = cleanWord(w); if(!w) return Promise.resolve(null);
+  if(w in ipaCache) return Promise.resolve(ipaCache[w]);
+  // one request at a time, with a short pause, to be kind to the free service
+  ipaQueue = ipaQueue.then(async () => {
+    if(w in ipaCache) return;
+    try{
+      const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w));
+      if(r.status === 404){ ipaCache[w] = null; }
+      else if(r.ok){
+        const data = await r.json(), ph = data.flatMap(d => d.phonetics || []);
+        const pick = re => ph.find(p => p.audio && re.test(p.audio));
+        const uk = pick(/-uk\.mp3/), us = pick(/-us\.mp3/), any = ph.find(p => p.audio);
+        const textP = (uk && uk.text) ? uk : ph.find(p => p.text) || {};
+        const ipa = String(textP.text || data[0].phonetic || '').replace(/^\/|\/$/g,'').replace(/^\[|\]$/g,'');
+        let audio = (uk || us || any || {}).audio || '';
+        if(audio.startsWith('//')) audio = 'https:' + audio;
+        ipaCache[w] = ipa || audio ? {ipa, audio} : null;
+      } else return;   // other errors: try again another time
+      store.set(IPA_KEY, JSON.stringify(ipaCache));
+    }catch(e){}
+    await new Promise(res => setTimeout(res, 120));
+  });
+  return ipaQueue.then(() => ipaCache[w] || null);
+}
+// IPA only for B2-level / long / less common words (the teacher's rule):
+// a word counts as "hard" if it has 3+ syllables or 8+ letters, unless it is a very common everyday word.
+const COMMON_LONG = new Set(('because different important interesting beautiful together everything something sometimes '+
+  'everyone anything nothing children yesterday tomorrow family hospital business language computer telephone however '+
+  'remember holiday favourite favorite another already exercise question problem example usually actually really '+
+  'probably especially understand understanding information everybody somebody anyone someone afternoon education '+
+  'restaurant chocolate delicious relaxing friendly expensive interested excited excellent wonderful vegetable vegetables '+
+  'banana tomato potato animal camera video radio library history company country countries area idea museum '+
+  'eleven seventeen thousand hundred million birthday weekend weekends breakfast shopping internet homework classmate '+
+  'classmates teenager teenagers grandmother grandfather grandparents brother sister mother father parents student students '+
+  'university newspaper basketball football badminton volleyball difficult popular musical natural national personal possible '+
+  'unhappy happiness traffic travelling traveling tourist tourists location building buildings everyday anywhere everywhere '+
+  'nowadays several medicine energy beautifully completely quickly finally certainly suddenly every useful message messages '+
+  'battery batteries learning limited practise practice quality couldn\'t shouldn\'t wouldn\'t peaceful colourful').split(' '));
+const syllables = w => { const s = w.replace(/e$/,'').match(/[aeiouy]+/g); return s ? s.length : 1; };
+// Short but less common (B2+) words that should still get IPA.
+const RARE_SHORT = new Set('tranquil renowned gripping bustling hectic unwind catchy rusty serene keepsake burnout clickbait deadline workload heatwave bookworm hone gifted fiery sprawl commute cosy laid-back thrive pricey memento squander'.split(' '));
+// Judge the base form: "mornings" → morning, "checking" → check, "carefully" → careful.
+const baseForm = w => w.replace(/(ically)$/,'ic').replace(/(ingly|edly)$/,'').replace(/(ing|ed)$/,'').replace(/(fully)$/,'ful').replace(/ily$/,'y').replace(/ly$/,'').replace(/(ies)$/,'y').replace(/(es|s)$/,'');
+const isHardWord = w => {
+  w = cleanWord(w); if(!w) return false;
+  if(RARE_SHORT.has(w)) return true;
+  if(COMMON_LONG.has(w)) return false;
+  const b = baseForm(w);
+  if(COMMON_LONG.has(b) || b.length < 4) return false;
+  return b.length >= 9 || syllables(b) >= 3;
+};
+// Returns "/ipa/" for one hard word, or "word /ipa/ · word /ipa/" for the hard words in a phrase, or "".
+async function phraseIPA(phrase){
+  const words = String(phrase).replace(/\.{3}|…/g,'').split(/[\s/-]+/).map(cleanWord).filter(Boolean);   // hyphenated words: judge each part
+  const hard = [...new Set(words.filter(isHardWord))];
+  if(!hard.length) return '';
+  const out = [];
+  for(const w of hard){ const d = await lookupWord(w); if(d && d.ipa) out.push({w, ipa: '/' + d.ipa + '/'}); }
+  if(!out.length) return '';
+  return words.length === 1 ? out[0].ipa : out.map(x => x.w + ' ' + x.ipa).join(' · ');
+}
+// Click a word to hear it: real recording for single words when available, otherwise the browser voice.
+async function sayWord(w, el){
+  const words = String(w).replace(/\.{3}|…/g,'').split(/[\s/]+/).map(cleanWord).filter(Boolean);
+  if(words.length === 1){
+    const d = await lookupWord(words[0]);
+    if(d && d.audio){ try{ speechSynthesis && speechSynthesis.cancel(); await new Audio(d.audio).play(); return; }catch(e){} }
+  }
+  speak(String(w).replace(/\.{3}|…/g,'').replace(/\s*\/\s*/g,', '), null);
+}
+// HTML for a clickable word with its IPA (filled in later by fillPron).
+const pw = w => `<span class="pw" role="button" tabindex="0" data-say="${esc(w)}" title="Click to hear">${esc(w)}</span>`;
+const ipaSpan = w => `<span class="ipa" data-ipa="${esc(w)}"></span>`;
+function fillPron(root){
+  root.querySelectorAll('.pw:not([data-bound])').forEach(el => {
+    el.dataset.bound = '1';
+    el.onclick = () => sayWord(el.dataset.say, el);
+    el.onkeydown = e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); sayWord(el.dataset.say, el); } };
+  });
+  root.querySelectorAll('.ipa[data-ipa]:not([data-done])').forEach(el => {
+    el.dataset.done = '1';
+    phraseIPA(el.dataset.ipa).then(t => { el.textContent = t; });
+  });
+}
+
 // ---- Review sessions (reviews.js): key ideas, facts, Band 6 / Band 7+ vocabulary and structures, links ----
 function reviewFor(){ return window.REVIEWS && topic ? window.REVIEWS[part + ':' + topic.id] : null; }
 function openReview(){
@@ -1510,7 +1611,8 @@ function openReview(){
   const saved = w => !!findWord(w);
   const btn = w => `<button class="save" type="button" data-w="${esc(w)}" aria-pressed="${saved(w)}">${saved(w)?'★ Saved':'+ Save'}</button>`;
   const words = (list, cls, badge, title) => `<div class="band ${cls}"><h4><span class="${badge}">${cls==='b6'?'Band 6':'Band 7+'}</span>${title}</h4>${
-    list.map(([w,vi,ex])=>`<div class="wd"><span><b>${esc(w)}</b> – ${esc(vi)}</span>${btn(w)}<i>“${esc(ex)}”</i></div>`).join('')}</div>`;
+    list.map(([w,vi,ex])=>{ const e = (r.eq||{})[w];
+      return `<div class="wd"><span><b>${pw(w)}</b> ${ipaSpan(w)}<br>${esc(vi)}</span>${btn(w)}<i>“${esc(ex)}”</i>${e ? `<span class="eq"><span class="arrow ${cls==='b6'?'up':'down'}">${cls==='b6'?'⬆ Band 7+':'⬇ Band 6'}</span><b>${pw(e)}</b> ${ipaSpan(e)} <button class="save mini" type="button" data-w="${esc(e)}" data-of="${esc(w)}" aria-pressed="${saved(e)}">${saved(e)?'★':'+'}</button></span>` : ''}</div>`; }).join('')}</div>`;
   const structs = (list, cls, badge) => `<div class="band ${cls}"><h4><span class="${badge}">${cls==='b6'?'Band 6':'Band 7+'}</span>structures</h4>${
     list.map(([pat,ex])=>`<p class="st"><code>${esc(pat)}</code><br>“${esc(ex)}”</p>`).join('')}</div>`;
   $('reviewBody').innerHTML = `
@@ -1520,19 +1622,21 @@ function openReview(){
         <p class="side a"><span class="tag">${sides[0]}</span>${esc(a)}</p><p class="side b"><span class="tag">${sides[1]}</span>${esc(b)}</p></div></div>`).join('')}</div>
     </section>
     ${(r.facts||[]).length ? `<section><h3>📊 Up-to-date facts you can use</h3>${r.facts.map(([t,src,url])=>`<p class="fact">${esc(t)}<br><small>Source: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(src)}</a></small></p>`).join('')}</section>` : ''}
-    <section><h3>📚 Vocabulary <span class="note" style="font-weight:500">· press + Save to add a word to My words</span></h3>
+    <section><h3>📚 Vocabulary <span class="note" style="font-weight:500">· click a word to hear it · ⬆⬇ = the same idea in the other band · + Save adds it to My words</span></h3>
       <div class="two">${words(r.v6,'b6','badge6','useful words')}${words(r.v7,'b7','badge7','to sound more natural')}</div>
     </section>
     <section><h3>🧱 Sentence structures</h3><div class="two">${structs(r.s6,'b6','badge6')}${structs(r.s7,'b7','badge7')}</div></section>
     <section><h3>🔗 Read, watch or listen to learn more</h3><ul class="links">${r.links.map(([t,u,k])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> <span class="note">· ${esc(k)}</span></li>`).join('')}</ul></section>
     <div class="row"><button class="btn coral" type="button" id="reviewGo">🎲 I'm ready – roll the dice</button></div>`;
   const all = [...r.v6, ...r.v7];
+  const refreshRv = () => $('reviewBody').querySelectorAll('.save').forEach(s => { const on = saved(s.dataset.w); s.setAttribute('aria-pressed', on); s.textContent = s.classList.contains('mini') ? (on?'★':'+') : (on ? '★ Saved' : '+ Save'); });
   $('reviewBody').querySelectorAll('.save').forEach(b => b.onclick = () => {
-    const w = b.dataset.w, item = all.find(x=>x[0]===w) || [];
+    const w = b.dataset.w, base = b.dataset.of, item = all.find(x=>x[0]===(base||w)) || [];
     if(saved(w)) removeWord(findWord(w).id);
-    else addWord({word:w, vi:item[1]||'', example:item[2]||'', topic:label+' (review)'});
-    $('reviewBody').querySelectorAll('.save').forEach(s => { const on = saved(s.dataset.w); s.setAttribute('aria-pressed', on); s.textContent = on ? '★ Saved' : '+ Save'; });
+    else addWord({word:w, vi:item[1]||'', example:base ? '' : (item[2]||''), note: base ? 'same meaning as “'+base+'”' : '', topic:label+' (review)'});
+    refreshRv();
   });
+  fillPron($('reviewBody'));
   $('reviewGo').onclick = () => { $('reviewDlg').close(); if(!tick && !rolling) roll(); };
   $('reviewDlg').showModal();
   $('reviewBody').scrollTop = 0; $('reviewDlg').scrollTop = 0;
@@ -1667,7 +1771,7 @@ function renderList(){
    </form>
    ${bank.length ? '<ul class="vlist">'+bank.map(x=>`
     <li class="vitem" data-id="${x.id}">
-     <div><b>${esc(x.word)}</b> <span class="lvl">${x.box>=5?'✓ learned':'level '+x.box+'/5'}</span><br>
+     <div><b>${pw(x.word)}</b> ${ipaSpan(x.word)} <span class="lvl">${x.box>=5?'✓ learned':'level '+x.box+'/5'}</span><br>
       <input value="${esc(x.vi)}" placeholder="Add the meaning…" aria-label="Meaning of ${esc(x.word)}" data-f="vi"></div>
      <div class="vtools"><button class="icon" type="button" data-a="hear" aria-label="Listen to ${esc(x.word)}">🔊</button><button class="icon" type="button" data-a="del" aria-label="Delete ${esc(x.word)}">✕</button></div>
      ${x.example?`<p class="ex">“${esc(x.example)}”</p>`:''}
@@ -1682,6 +1786,7 @@ function renderList(){
     li.querySelector('[data-a=hear]').onclick = e => speak(x.word + (x.example ? '. ' + x.example : ''), null);
     li.querySelector('[data-a=del]').onclick = () => { removeWord(x.id); renderList(); };
   });
+  fillPron(body);
 }
 
 // Flashcards: due words first (spaced repetition), then the rest if the student wants more.
@@ -1706,7 +1811,7 @@ function showCard(){
   $('bankBody').innerHTML = `
    <p class="prog" style="margin:0">Card ${di+1} of ${deck.length}</p>
    <div class="flash" id="flash">
-    <div><div class="w">${esc(x.word)}</div>
+    <div><div class="w">${pw(x.word)}</div>${ipaSpan(x.word)}
      <div id="back" hidden><p class="m">${esc(x.vi||'(no meaning yet)')}</p>${x.example?`<p class="e">“${esc(x.example)}”</p>`:''}</div></div>
    </div>
    <div class="row" id="cardBtns">
@@ -1715,7 +1820,8 @@ function showCard(){
     <button class="btn ghost" id="sayIt" type="button">🎤 Say a sentence with it</button>
    </div>
    <p class="status" id="sayMsg" role="status"></p>`;
-  $('cardHear').onclick = () => speak(x.word, $('cardHear'));
+  $('cardHear').onclick = () => sayWord(x.word);
+  fillPron($('bankBody'));
   $('sayIt').onclick = () => sayIt(x);
   $('flip').onclick = () => {
     $('back').hidden = false;

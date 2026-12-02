@@ -79,6 +79,10 @@ Every topic in every Part (30 in total) has a **📖 Review** button above the d
 - **Sentence structures** – Band 6 and Band 7+ with examples.
 - **Links** to read, watch or listen (BBC Learning English, British Council, IELTS.org, UN, WHO…), opening in a new tab.
 
+Each Band 6 word shows a **⬆ Band 7+ equivalent** and each Band 7+ word a **⬇ Band 6 equivalent** (in `reviews/eq.js`), and both can be saved.
+
+**Pronunciation:** click any word (review, sample vocabulary, My words, flashcards) to hear it – a real recording from the free Dictionary API (dictionaryapi.dev) when available, otherwise the browser voice. IPA is shown only for B2-level / long / less common words (3+ syllables or 9+ letters, plus a short list of rare short words), not for everyday words. Results are cached on each device.
+
 Edit the content in `reviews/` and rebuild `reviews.js` by joining the files (see the top of `reviews.js`).
 
 ## Sample answers (no AI needed)
