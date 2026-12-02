@@ -169,6 +169,8 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .jpair p{margin:0;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.45}
 .jpair .tag{display:block;font:700 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin-bottom:3px}
 .jpair .mine{background:light-dark(#f3eee3,#2b2947)}.jpair .up{background:light-dark(#e6edff,#26305a)}
+.jwords{display:flex;flex-wrap:wrap;gap:8px}
+.jw{background:light-dark(#fff4cf,#3a3420);border-radius:12px;padding:4px 4px 4px 10px;font-size:15px}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .part{appearance:none;border:0;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);display:grid;gap:2px}
 .part b{font:700 22px Fredoka,sans-serif}.part span{font-size:14px;color:var(--soft);font-weight:600}
@@ -289,8 +291,10 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
    </div>
    <div class="row" id="afterRow" hidden>
     <button class="btn" id="upgrade">Upgrade my answer</button>
+    <button class="btn ghost" id="later">Next question (upgrade later)</button>
     <button class="btn ghost" id="again">Try again</button>
    </div>
+   <p class="note" id="pendingNote" hidden style="margin:0"></p>
   </div>
  </section>
 
@@ -845,7 +849,7 @@ function showQuestion(keepQ){
   if(!keepQ && canSpeak() && part!==2) setTimeout(listenQ, 250);
   $('notesBox').hidden = part!==2 || !$('notes').value;
   $('start').textContent = part===2 ? 'Start preparing (1 min)' : 'Start speaking';
-  $('answerBox').hidden = true; $('afterRow').hidden = true; $('ans').value = '';
+  $('answerBox').hidden = true; $('afterRow').hidden = true; $('ans').value = ''; $('pendingNote').hidden = true;
   $('status').textContent = part===2 ? 'Read the card. Press Start preparing, then make notes for 1 minute.' : 'Think for a moment, then press Start.';
   $('resultWrap').hidden = true;
 }
@@ -905,7 +909,7 @@ function finish(){
     a.logged = new Promise(res => setTimeout(() => {
       const said = $('ans').value.trim();
       recordAnswer(current.q, said, a.speakSecs, secs);
-      journalAdd({id:a.id, part, topic:topic.name, group:current.topic||'', q:current.q, a:said, secs:a.speakSecs, t:Date.now()});
+      journalAdd({id:a.id, part, topic:topic.name, group:current.topic||'', q:current.q, a:said, secs:a.speakSecs, limit:secs, t:Date.now()});
       sendLog({type:'attempt', id:a.id, name:student&&student.name, cls:student&&student.cls,
         topic:'P'+part+' '+topic.name, group:current.topic||'', question:current.q, listens, hint:hintUsed,
         thinkSecs:a.thinkSecs, speakSecs:a.speakSecs, limitSecs:secs,
@@ -917,6 +921,7 @@ function finish(){
   $('status').textContent = left<=0 ? "Time's up! Check your words, then upgrade." : 'Well done! Check your words, then upgrade.';
   $('afterRow').hidden = false;
   $('upgrade').disabled = !AI_URL;
+  if(attempt && attempt.logged) attempt.logged.then(showPending);
   if(!AI_URL) $('status').textContent += ' (Teacher: the AI upgrade is not connected yet. See README.)';
 }
 function tryAgain(){ $('resultWrap').hidden=true; showQuestion(true); }
@@ -967,7 +972,7 @@ async function upgrade(){
     if(!data) throw err;
     renderResult(said, data);
     const a = attempt;
-    if(a && a.logged) a.logged.then(() => journalSetUp(a.id, said, data.upgraded||''));
+    if(a && a.logged) a.logged.then(() => journalSetUp(a.id, said, data));
     if(a && a.logged) a.logged.then(() => sendLog({type:'upgrade', id:a.id, topic:'P'+part+' '+topic.name, answer:said, upgraded:data.upgraded||''}));
   }catch(e){
     const msg = e && e.code==='rate_limited' ? 'Too many tries right now. Wait a minute and press Upgrade again.'
@@ -1071,6 +1076,10 @@ function startPrep(){
 }
 $('stop').onclick = finish;
 $('upgrade').onclick = upgrade;
+$('later').onclick = () => { const a = attempt, v = $('ans').value.trim(); if(a && a.logged) a.logged.then(()=>journalSetAnswer(a.id, v)); roll(); };
+let ansTimer = null;
+$('ans').addEventListener('input', () => { clearTimeout(ansTimer); const a = attempt;
+  ansTimer = setTimeout(() => { if(a && a.logged) a.logged.then(()=>journalSetAnswer(a.id, $('ans').value.trim())); }, 600); });
 $('again').onclick = tryAgain;
 $('listenQ').onclick = listenQ;
 $('voice').onchange = () => { store.set('rs_voice',$('voice').value); };
@@ -1197,14 +1206,42 @@ function loadJournal(){ try{ return JSON.parse(store.get(jKey())||'[]'); }catch(
 function saveJournal(J){ store.set(jKey(), JSON.stringify(J.slice(0,300))); journalCountShow(); }
 function journalCountShow(){ $('journalCount').textContent = loadJournal().length; }
 function journalAdd(e){ if(!e.a) return; const J = loadJournal().filter(x=>x.id!==e.id); J.unshift(e); saveJournal(J); }
-function journalSetUp(id, said, up){ const J = loadJournal(), x = J.find(x=>x.id===id); if(!x) return; if(said) x.a = said; x.up = up; saveJournal(J); }
+function journalSetUp(id, said, d){ const J = loadJournal(), x = J.find(x=>x.id===id); if(!x) return; if(said) x.a = said;
+  x.up = d.upgraded||''; x.words = (d.words||[]).slice(0,6); x.changes = (d.changes||[]).slice(0,5); x.praise = d.praise||''; saveJournal(J); }
+function journalSetAnswer(id, said){ const J = loadJournal(), x = J.find(x=>x.id===id); if(!x || x.up || !said) return; x.a = said; saveJournal(J); }
+const pendingCount = () => loadJournal().filter(x=>!x.up && x.a).length;
+function showPending(){
+  const n = pendingCount(), el = $('pendingNote'); if(!el) return;
+  el.hidden = !n; el.innerHTML = n ? '⏳ '+n+' answer'+(n>1?'s':'')+' waiting to be upgraded. <a href="#" id="openPending">Upgrade them in My answers</a>.' : '';
+  if(n) $('openPending').onclick = e => { e.preventDefault(); openJournal(true); };
+}
+// One upgrade request with retries (used by My answers).
+async function aiUpgrade(x){
+  for(const wait of [0, 3000, 6000]){
+    if(wait) await new Promise(r=>setTimeout(r,wait));
+    const r = await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:x.q, answer:x.a, level:$('level').value, secs:x.limit||PARTS[x.part||3].secs, part:x.part})});
+    if(r.ok) return await r.json();
+    if(![429,500,502,503,504].includes(r.status)) throw new Error('HTTP '+r.status);
+  }
+  throw new Error('busy');
+}
+async function upgradeEntry(id){
+  const x = loadJournal().find(y=>y.id===id); if(!x || x.up) return false;
+  const d = await aiUpgrade(x);
+  journalSetUp(id, x.a, d);
+  sendLog({type:'upgrade', id, topic:'P'+(x.part||3)+' '+x.topic, answer:x.a, upgraded:d.upgraded||''});
+  return true;
+}
 function renderJournal(){
   const J = loadJournal(), pf = $('jPart').value, s = $('jSearch').value.trim().toLowerCase();
   const list = J.filter(x => (!pf || String(x.part)===pf) && (!s || [x.topic,x.group,x.q,x.a,x.up].join(' ').toLowerCase().includes(s)));
+  const pend = list.filter(x=>!x.up && x.a);
   const fmt = t => new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   $('journalBody').innerHTML = !J.length
     ? '<p>No answers yet. Roll the dice, answer a question, and it will appear here with your upgraded answer.</p>'
     : '<p class="note" style="margin:0 0 10px">'+list.length+' of '+J.length+' answers · saved on this device for <b>'+esc(student?student.name:'Guest')+'</b>.</p>'
+      + (pend.length ? '<div class="row" style="margin:0 0 12px"><button class="btn coral" type="button" id="upAll">✨ Upgrade all waiting answers ('+pend.length+')</button><span class="status" id="upAllMsg" role="status"></span></div>' : '')
       + (list.length ? '<ul class="jlist">'+list.map(x=>`
       <li class="jitem" data-id="${esc(x.id)}">
        <div class="jmeta"><span>Part ${x.part} · ${esc(x.topic)}${x.group?' · '+esc(x.group):''}</span><span>${fmt(x.t)} · ${x.secs||0}s</span></div>
@@ -1213,19 +1250,43 @@ function renderJournal(){
         <p class="mine"><span class="tag">You said</span>${esc(x.a)}</p>
         <p class="up"><span class="tag">Upgraded</span>${x.up?esc(x.up):'<i>Not upgraded yet.</i>'}</p>
        </div>
+       ${(x.words||[]).length?'<div class="jwords">'+x.words.map(w=>'<span class="jw"><b>'+esc(w.word)+'</b> – '+esc(w.vi||'')+' <button class="save" type="button" data-w="'+esc(w.word)+'" data-vi="'+esc(w.vi||'')+'" aria-pressed="'+(!!findWord(w.word))+'">'+(findWord(w.word)?'★ Saved':'+ Save')+'</button></span>').join('')+'</div>':''}
        <div class="row">
-        ${x.up?'<button class="btn" type="button" data-a="hear">🔊 Listen to the upgrade</button>':''}
+        ${x.up?'<button class="btn" type="button" data-a="hear">🔊 Listen to the upgrade</button>':'<button class="btn" type="button" data-a="up">✨ Upgrade this answer</button>'}
         <button class="btn ghost" type="button" data-a="del">Delete</button>
        </div>
       </li>`).join('')+'</ul>' : '<p>No answers match.</p>');
   $('journalBody').querySelectorAll('.jitem').forEach(li=>{
     const x = J.find(y=>y.id===li.dataset.id);
     const hb = li.querySelector('[data-a=hear]'); if(hb) hb.onclick = () => speak(x.up, hb);
+    const ub = li.querySelector('[data-a=up]'); if(ub) ub.onclick = async () => {
+      ub.disabled = true; ub.textContent = 'Upgrading…';
+      try{ await upgradeEntry(x.id); renderJournal(); }catch(e){ ub.disabled = false; ub.textContent = '✨ Try the upgrade again'; }
+    };
+    li.querySelectorAll('.save').forEach(b => b.onclick = () => {
+      const w = b.dataset.w;
+      if(findWord(w)) removeWord(findWord(w).id);
+      else addWord({word:w, vi:b.dataset.vi, example:findExample(x.up||'', w), topic:'Part '+(x.part||3)+' · '+x.topic});
+      $('journalBody').querySelectorAll('.save').forEach(s => { const on = !!findWord(s.dataset.w); s.setAttribute('aria-pressed', on); s.textContent = on ? '★ Saved' : '+ Save'; });
+    });
     li.querySelector('[data-a=del]').onclick = () => { saveJournal(loadJournal().filter(y=>y.id!==x.id)); renderJournal(); };
   });
 }
-$('journalBtn').onclick = () => { $('jPart').value=''; $('jSearch').value=''; renderJournal(); $('journal').showModal(); };
-$('journalClose').onclick = () => { speechSynthesis && speechSynthesis.cancel(); $('journal').close(); };
+function openJournal(){ $('jPart').value=''; $('jSearch').value=''; renderJournal(); if(!$('journal').open) $('journal').showModal(); }
+$('journalBtn').onclick = () => openJournal();
+$('journal').addEventListener('click', async e => {
+  if(e.target.id !== 'upAll') return;
+  const btn = e.target, ids = [...$('journalBody').querySelectorAll('[data-a=up]')].map(b=>b.closest('.jitem').dataset.id);
+  btn.disabled = true; let done = 0, failed = 0;
+  for(const id of ids){
+    $('upAllMsg').textContent = 'Upgrading '+(done+failed+1)+' of '+ids.length+'…';
+    try{ await upgradeEntry(id); done++; }catch(err){ failed++; }
+    await new Promise(r=>setTimeout(r,1200));   // be gentle with the free AI limit
+  }
+  renderJournal(); showPending();
+  if(failed && $('upAllMsg')) $('upAllMsg').textContent = failed+' could not be upgraded (the AI is busy). Try again in a minute.';
+});
+$('journalClose').onclick = () => { speechSynthesis && speechSynthesis.cancel(); $('journal').close(); showPending(); };
 $('jPart').onchange = renderJournal; $('jSearch').oninput = renderJournal;
 journalCountShow();
 
