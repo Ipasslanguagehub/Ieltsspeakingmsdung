@@ -733,6 +733,7 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 let questions = [], pool = [], asked = 0, current = '', topic = TOPICS[0];
 let secs = 60, left = 60, tick = null, rolling = false, rot = {x:-24,y:32};
 let dict = null, tts = null, webRec = null, listening = false;
+let micHeard = false, micErr = '', micFails = 0;
 let listens = 0, revealed = false, hintUsed = false;
 let student = null, attempt = null;
 const canSpeak = () => !!(tts || window.speechSynthesis);
@@ -898,7 +899,9 @@ function startListening(){
     try{
       webRec = new SR(); webRec.lang='en-US'; webRec.continuous=true; webRec.interimResults=true;
       let base = $('ans').value;
+      micHeard = false; micErr = ''; micFails = 0;
       webRec.onresult = ev => {
+        micHeard = true; micFails = 0;
         let fin='', part='';
         for(let i=ev.resultIndex;i<ev.results.length;i++){ const r=ev.results[i]; (r.isFinal? fin+=r[0].transcript+' ' : part+=r[0].transcript); }
         if(fin){ base = (base+' '+fin).replace(/\s+/g,' ').trim(); }
@@ -908,8 +911,14 @@ function startListening(){
       // Only stop when the microphone is really blocked or missing.
       webRec.onerror = ev => {
         const code = ev && ev.error || '';
-        if(code==='not-allowed' || code==='service-not-allowed') micOff('The microphone is blocked. Click the 🔒 or 🎤 icon in the address bar, allow the microphone, then press Try again. You can also type your answer in the box.');
+        if(code && code!=='no-speech' && code!=='aborted') micErr = code;
+        if(code==='not-allowed') micOff('The microphone is blocked. Click the 🔒 or 🎤 icon in the address bar, allow the microphone, then press Try again. You can also type your answer in the box.');
+        else if(code==='service-not-allowed') micOff(isSafari() ? 'Speech-to-text is off on this device. On Mac/iPhone, turn on Siri / Dictation in Settings, or use Google Chrome. You can also type your answer.' : badBrowserMsg(code));
         else if(code==='audio-capture') micOff('No microphone found. Check it is plugged in, or type your answer in the box.');
+        else if(code==='network' || code==='language-not-supported' || code==='bad-grammar'){
+          // These keep happening in browsers that do not really support speech-to-text (e.g. Cốc Cốc, Brave, Opera).
+          if(++micFails >= 2 && !micHeard) micOff(badBrowserMsg(code));
+        }
       };
       webRec.onend = () => {
         if(tick && webRec && listening){ setTimeout(()=>{ if(tick && webRec && listening){ try{ webRec.start(); }catch(e){} } }, 250); }
@@ -922,6 +931,12 @@ function startListening(){
   micOff('Speak out loud, then type the main words you said in the box.');
 }
 function micOff(msg){ listening=false; $('status').textContent = msg; }
+const isSafari = () => /safari/i.test(navigator.userAgent) && !/chrome|crios|chromium|edg/i.test(navigator.userAgent);
+function badBrowserMsg(code){
+  const ua = navigator.userAgent;
+  const name = /coc_coc/i.test(ua) ? 'Cốc Cốc' : navigator.brave ? 'Brave' : /OPR\//.test(ua) ? 'Opera' : /firefox/i.test(ua) ? 'Firefox' : 'this browser';
+  return 'Speech-to-text does not work in '+name+'. Please open the app in Google Chrome or Microsoft Edge. You can still type your answer in the box. (code: '+code+')';
+}
 function stopListening(){
   if(dict && listening){ dict.stop().catch(()=>{}); }
   if(webRec){ const w=webRec; webRec=null; try{w.stop()}catch(e){} }
@@ -946,7 +961,15 @@ function finish(){
   }
   left = Math.max(left,0); setRing();
   $('stop').hidden = true;
-  $('status').textContent = left<=0 ? "Time's up! Check your words, then upgrade." : 'Well done! Check your words, then upgrade.';
+  const micProblem = /code:|blocked|No microphone|Siri/.test($('status').textContent);
+  if(!micProblem) $('status').textContent = left<=0 ? "Time's up! Check your words, then upgrade." : 'Well done! Check your words, then upgrade.';
+  // The last words can arrive a moment after Stop, so wait before saying nothing was recorded.
+  const usedSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !dict;
+  if(!micProblem && usedSR) setTimeout(() => {
+    if(phase!=='done' || $('ans').value.trim()) return;
+    $('status').textContent = micErr ? badBrowserMsg(micErr)
+      : 'No words were recorded. Check that the right microphone is on and speak clearly, or type your answer in the box. Recording works best in Google Chrome or Microsoft Edge.';
+  }, 1600);
   $('afterRow').hidden = false;
   $('upgrade').disabled = !AI_URL;
   $('sampleBtn').hidden = !sampleFor(current);
