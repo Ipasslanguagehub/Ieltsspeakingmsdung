@@ -105,6 +105,40 @@ dialog.signin h2{margin:0 0 6px;font-size:26px}
 dialog.signin form{display:grid;gap:14px;margin-top:14px}
 dialog.signin input{width:100%;font:18px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
 dialog.signin input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.topbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.who .badge{min-width:26px;height:26px;border-radius:13px;background:var(--blue);color:#fff;display:inline-grid;place-items:center;font:700 14px Nunito,sans-serif;padding:0 7px}
+.save{appearance:none;border:0;border-radius:999px;padding:4px 12px;min-height:32px;margin-left:8px;font:700 14px Nunito,sans-serif;cursor:pointer;background:var(--blue);color:#fff;vertical-align:middle}
+.save[aria-pressed=true]{background:light-dark(#e7f6ec,#1e3b2a);color:light-dark(#1d7a3e,#8fe0aa)}
+.save:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+dialog.bank{border:0;border-radius:28px;padding:0;width:min(860px,96vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog.bank::backdrop{background:rgba(29,27,46,.55)}
+.bank-in{padding:clamp(18px,3.5vw,32px);display:grid;gap:16px}
+.bank-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bank-head h2{margin:0;font-size:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.vlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vitem{border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
+.vitem b{font:700 20px Fredoka,sans-serif}
+.vitem .ex{grid-column:1/-1;font-size:15px;color:var(--soft);margin:0}
+.vitem input{font:16px Nunito,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed var(--line);padding:2px 0;width:100%;max-width:340px}
+.vitem input:focus-visible{outline:none;border-bottom-color:var(--coral)}
+.vtools{display:flex;gap:6px;align-items:center}
+.icon{appearance:none;border:0;border-radius:12px;min-width:40px;min-height:40px;cursor:pointer;background:light-dark(#f1ece0,#2b2947);color:var(--ink);font:600 15px Nunito,sans-serif;padding:0 10px}
+.icon:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lvl{font:700 13px Nunito,sans-serif;color:var(--soft)}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.addrow input,.addrow select{font:16px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+@media(max-width:600px){.addrow{grid-template-columns:minmax(0,1fr)}}
+.flash{border-radius:24px;min-height:240px;padding:24px;display:grid;place-items:center;text-align:center;background:light-dark(#fff7e0,#2a2744);box-shadow:inset 0 0 0 2px var(--line);gap:10px}
+.flash .w{font:700 clamp(30px,5vw,44px)/1.1 Fredoka,sans-serif}
+.flash .m{font-size:22px;font-weight:700}
+.flash .e{font-size:17px;color:var(--soft);max-width:560px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{appearance:none;border:0;border-radius:16px;min-height:56px;padding:10px 14px;font:700 18px Fredoka,sans-serif;cursor:pointer;background:light-dark(#fff,#1f1d38);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.opt.ok{background:#2f9e5b;color:#fff;box-shadow:none}.opt.no{background:var(--coral);color:#fff;box-shadow:none}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.prog{font-weight:700;color:var(--soft)}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .part{appearance:none;border:0;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);display:grid;gap:2px}
 .part b{font:700 22px Fredoka,sans-serif}.part span{font-size:14px;color:var(--soft);font-weight:600}
@@ -132,10 +166,27 @@ dialog.signin input:focus-visible{outline:3px solid var(--coral);outline-offset:
 <header class="band"><div class="wrap">
  <div class="top">
   <h1>Roll &amp; Speak</h1>
-  <button class="who" id="who" type="button"><span class="av" id="whoAv">?</span><span id="whoTxt">Add your name and class</span></button>
+  <div class="topbtns">
+   <button class="who" id="bankBtn" type="button"><span class="av" style="background:var(--blue)">★</span>My words <span class="badge" id="bankCount">0</span></button>
+   <button class="who" id="who" type="button"><span class="av" id="whoAv">?</span><span id="whoTxt">Add your name and class</span></button>
+  </div>
  </div>
  <p class="sub">Choose a part and a topic, then tap the dice. Answer out loud, then see an upgraded version of your answer.</p>
 </div></header>
+<dialog class="bank" id="bank" aria-labelledby="bankTitle">
+ <div class="bank-in">
+  <div class="bank-head">
+   <h2 id="bankTitle">My word bank</h2>
+   <button class="btn ghost" id="bankClose" type="button">Close</button>
+  </div>
+  <div class="tabs" role="group" aria-label="Word bank mode">
+   <button class="chip" type="button" data-mode="list" aria-pressed="true">My words</button>
+   <button class="chip" type="button" data-mode="cards" aria-pressed="false">Flashcards</button>
+   <button class="chip" type="button" data-mode="quiz" aria-pressed="false">Quiz</button>
+  </div>
+  <div id="bankBody"></div>
+ </div>
+</dialog>
 <dialog class="signin" id="signin" aria-labelledby="signinTitle">
  <h2 id="signinTitle">Who is practising?</h2>
  <p class="note" style="margin:0">Your teacher will see your topic, questions, time and answers.</p>
@@ -841,8 +892,9 @@ async function upgrade(){
   $('upgrade').disabled = false;
 }
 function renderResult(said, d){
-  const changes = (d.changes||[]).map(c=>`<li><span class="from">${esc(c.from)}</span> → <span class="to">${esc(c.to)}</span><span class="why">${esc(c.why)}</span></li>`).join('');
-  const words = (d.words||[]).map(w=>`<li><b>${esc(w.word)}</b> – ${esc(w.vi)}</li>`).join('');
+  const saveBtn = (word) => { const on = !!findWord(word); return `<button class="save" type="button" data-w="${esc(word)}" aria-pressed="${on}">${on?'★ Saved':'+ Save'}</button>`; };
+  const changes = (d.changes||[]).map(c=>`<li><span class="from">${esc(c.from)}</span> → <span class="to">${esc(c.to)}</span>${saveBtn(c.to)}<span class="why">${esc(c.why)}</span></li>`).join('');
+  const words = (d.words||[]).map(w=>`<li><b>${esc(w.word)}</b> – ${esc(w.vi)}${saveBtn(w.word)}</li>`).join('');
   $('result').innerHTML = `
    <div>
     <h2>Your upgraded answer</h2>
@@ -859,10 +911,19 @@ function renderResult(said, d){
    </div>
    <div>
     ${changes?`<h3>What changed</h3><ul class="changes">${changes}</ul>`:''}
-    ${words?`<h3>New words</h3><ul class="words">${words}</ul>`:''}
+    ${words?`<h3>New words <span class="note" style="font-weight:500">(save the ones you want to learn)</span></h3><ul class="words">${words}</ul>`:''}
     ${d.tip?`<h3>Tip for next time</h3><p style="margin:0">${esc(d.tip)}</p>`:''}
    </div>`;
   $('hear').onclick = () => speak(d.upgraded||'', $('hear'));
+  const info = {};
+  (d.words||[]).forEach(w=>{ info[String(w.word).toLowerCase()] = {vi:w.vi||''}; });
+  (d.changes||[]).forEach(c=>{ const k=String(c.to).toLowerCase(); if(!info[k]) info[k] = {vi:'', note:c.why||''}; });
+  $('result').querySelectorAll('.save').forEach(b => b.onclick = () => {
+    const w = b.dataset.w, k = w.toLowerCase(), ex = findExample(d.upgraded||'', w);
+    if(findWord(w)){ removeWord(findWord(w).id); }
+    else addWord({word:w, vi:(info[k]||{}).vi||'', note:(info[k]||{}).note||'', example:ex, topic:PARTS[part].name+' · '+topic.name});
+    $('result').querySelectorAll('.save').forEach(x=>{ const on=!!findWord(x.dataset.w); x.setAttribute('aria-pressed',on); x.textContent = on?'★ Saved':'+ Save'; });
+  });
   $('retry').onclick = () => { tryAgain(); $('card').scrollIntoView({behavior:'smooth',block:'center'}); };
   $('next').onclick = () => { $('card').scrollIntoView({behavior:'smooth',block:'center'}); roll(); };
   $('resultWrap').scrollIntoView({behavior:'smooth',block:'start'});
@@ -948,7 +1009,7 @@ $('signinForm').onsubmit = e => {
   e.preventDefault();
   const name = $('stName').value.trim().replace(/\s+/g,' '), cls = $('stClass').value.trim().replace(/\s+/g,' ');
   if(!name || !cls) return;
-  student = {name, cls}; store.set('rs_student', JSON.stringify(student)); showWho();
+  student = {name, cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank();
   $('signin').close();
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
 };
@@ -986,6 +1047,169 @@ function sendLog(data){
   return fetch(AI_URL.replace(/\/+$/,'')+'/log', {method:'POST', headers:{'Content-Type':'text/plain'},
     body:JSON.stringify(data), keepalive:true}).catch(()=>{});
 }
+
+// ---- Personal word bank (saved on this device, for this student) ----
+const BOX_DAYS = [0, 1, 2, 4, 7, 14];   // box 1..5 → review after these days; box 5 = learned
+const bankKey = () => 'rs_vocab_' + (student ? (student.name+'|'+student.cls).toLowerCase() : 'guest');
+let bank = [], bankMode = 'list';
+function loadBank(){ try{ bank = JSON.parse(store.get(bankKey())||'[]'); }catch(e){ bank = []; } $('bankCount').textContent = bank.length; }
+function saveBank(){ store.set(bankKey(), JSON.stringify(bank)); $('bankCount').textContent = bank.length; }
+const norm = s => String(s||'').toLowerCase().replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim();
+const findWord = w => bank.find(x => norm(x.word) === norm(w));
+function addWord(o){
+  if(!o.word || findWord(o.word)) return;
+  bank.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), word:String(o.word).trim(), vi:o.vi||'', note:o.note||'',
+    example:o.example||'', topic:o.topic||'', added:Date.now(), box:1, due:Date.now(), right:0, wrong:0});
+  saveBank();
+}
+function removeWord(id){ bank = bank.filter(x=>x.id!==id); saveBank(); }
+function findExample(text, w){
+  const sents = String(text).match(/[^.!?]+[.!?]*/g) || [];
+  const first = norm(w).split(' ')[0];
+  return (sents.find(s => norm(s).includes(norm(w))) || sents.find(s => first.length>3 && norm(s).includes(first)) || '').trim();
+}
+function review(item, knew){
+  item.box = knew ? Math.min(item.box+1, 5) : 1;
+  item[knew?'right':'wrong']++;
+  item.due = Date.now() + BOX_DAYS[item.box]*86400000;
+  saveBank();
+}
+const dueWords = () => bank.filter(x => x.box<5 && x.due <= Date.now());
+
+function openBank(){ loadBank(); setBankMode(bankMode); $('bank').showModal(); }
+$('bankBtn').onclick = openBank;
+$('bankClose').onclick = () => { stopSayIt(); $('bank').close(); };
+$('bank').addEventListener('close', stopSayIt);
+document.querySelectorAll('#bank .tabs .chip').forEach(b => b.onclick = () => setBankMode(b.dataset.mode));
+function setBankMode(m){
+  stopSayIt(); bankMode = m;
+  document.querySelectorAll('#bank .tabs .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode===m));
+  ({list:renderList, cards:startCards, quiz:startQuiz})[m]();
+}
+
+function renderList(){
+  const body = $('bankBody'), learned = bank.filter(x=>x.box>=5).length;
+  body.innerHTML = `
+   <p class="note" style="margin:0">${bank.length} words · ${learned} learned · ${dueWords().length} to review today. Words are saved on this device for <b>${esc(student?student.name:'Guest')}</b>.</p>
+   <form class="addrow" id="addForm">
+    <input id="newW" placeholder="Add a word or phrase" aria-label="New word or phrase" maxlength="80">
+    <input id="newVi" placeholder="Meaning (Vietnamese)" aria-label="Meaning in Vietnamese" maxlength="120">
+    <button class="btn" type="submit">Add</button>
+   </form>
+   ${bank.length ? '<ul class="vlist">'+bank.map(x=>`
+    <li class="vitem" data-id="${x.id}">
+     <div><b>${esc(x.word)}</b> <span class="lvl">${x.box>=5?'✓ learned':'level '+x.box+'/5'}</span><br>
+      <input value="${esc(x.vi)}" placeholder="Add the meaning…" aria-label="Meaning of ${esc(x.word)}" data-f="vi"></div>
+     <div class="vtools"><button class="icon" type="button" data-a="hear" aria-label="Listen to ${esc(x.word)}">🔊</button><button class="icon" type="button" data-a="del" aria-label="Delete ${esc(x.word)}">✕</button></div>
+     ${x.example?`<p class="ex">“${esc(x.example)}”</p>`:''}
+     ${x.note||x.topic?`<p class="ex">${esc([x.note,x.topic].filter(Boolean).join(' · '))}</p>`:''}
+    </li>`).join('')+'</ul>'
+   : '<p>No words yet. After you upgrade an answer, press <b>+ Save</b> next to the words you want to learn.</p>'}`;
+  $('addForm').onsubmit = e => { e.preventDefault(); const w=$('newW').value.trim(); if(!w) return;
+    if(findWord(w)){ $('newW').select(); return; } addWord({word:w, vi:$('newVi').value.trim(), topic:'My own word'}); renderList(); $('newW').focus(); };
+  body.querySelectorAll('.vitem').forEach(li => {
+    const x = bank.find(b=>b.id===li.dataset.id);
+    li.querySelector('[data-f=vi]').onchange = e => { x.vi = e.target.value.trim(); saveBank(); };
+    li.querySelector('[data-a=hear]').onclick = e => speak(x.word + (x.example ? '. ' + x.example : ''), null);
+    li.querySelector('[data-a=del]').onclick = () => { removeWord(x.id); renderList(); };
+  });
+}
+
+// Flashcards: due words first (spaced repetition), then the rest if the student wants more.
+let deck = [], di = 0, flipped = false;
+function startCards(extra){
+  deck = (extra ? bank.filter(x=>x.box<5) : dueWords()).sort(()=>Math.random()-.5).slice(0,15); di = 0;
+  if(!bank.length){ $('bankBody').innerHTML = '<p>Save some words first. Then come back to practise them.</p>'; return; }
+  if(!deck.length){
+    $('bankBody').innerHTML = `<p>🎉 No words to review right now. Come back tomorrow!</p>
+     <div class="row"><button class="btn" id="moreCards" type="button">Practise anyway</button></div>`;
+    $('moreCards').onclick = () => { deck = bank.slice().sort(()=>Math.random()-.5).slice(0,15); di=0; showCard(); };
+    return;
+  }
+  showCard();
+}
+function showCard(){
+  stopSayIt();
+  if(di >= deck.length){ $('bankBody').innerHTML = `<p>✅ Done! You reviewed ${deck.length} word${deck.length>1?'s':''}.</p>
+    <div class="row"><button class="btn" id="cardsAgain" type="button">Practise more</button><button class="btn ghost" id="toList" type="button">See my words</button></div>`;
+    $('cardsAgain').onclick = () => startCards(true); $('toList').onclick = () => setBankMode('list'); return; }
+  const x = deck[di]; flipped = false;
+  $('bankBody').innerHTML = `
+   <p class="prog" style="margin:0">Card ${di+1} of ${deck.length}</p>
+   <div class="flash" id="flash">
+    <div><div class="w">${esc(x.word)}</div>
+     <div id="back" hidden><p class="m">${esc(x.vi||'(no meaning yet)')}</p>${x.example?`<p class="e">“${esc(x.example)}”</p>`:''}</div></div>
+   </div>
+   <div class="row" id="cardBtns">
+    <button class="btn" id="flip" type="button">Show meaning</button>
+    <button class="btn ghost" id="cardHear" type="button">🔊 Listen</button>
+    <button class="btn ghost" id="sayIt" type="button">🎤 Say a sentence with it</button>
+   </div>
+   <p class="status" id="sayMsg" role="status"></p>`;
+  $('cardHear').onclick = () => speak(x.word, $('cardHear'));
+  $('sayIt').onclick = () => sayIt(x);
+  $('flip').onclick = () => {
+    $('back').hidden = false;
+    $('cardBtns').innerHTML = `<button class="btn coral" id="knew" type="button">I knew it</button>
+      <button class="btn ghost" id="notYet" type="button">Still learning</button>
+      <button class="btn ghost" id="cardHear2" type="button">🔊 Listen</button>
+      <button class="btn ghost" id="sayIt2" type="button">🎤 Say a sentence with it</button>`;
+    $('knew').onclick = () => { review(x,true); di++; showCard(); };
+    $('notYet').onclick = () => { review(x,false); di++; showCard(); };
+    $('cardHear2').onclick = () => speak(x.word + (x.example?'. '+x.example:''), $('cardHear2'));
+    $('sayIt2').onclick = () => sayIt(x);
+    $('knew').focus();
+  };
+}
+// Speaking check: the student says a sentence; we check the word (or most of the phrase) is in it.
+let sayRec = null;
+function stopSayIt(){ if(sayRec){ try{ sayRec.abort(); }catch(e){} sayRec = null; } }
+function sayIt(x){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, msg = $('sayMsg');
+  if(!SR){ msg.textContent = 'Speaking check works in Chrome or Edge. You can still say it out loud!'; return; }
+  stopSayIt();
+  sayRec = new SR(); sayRec.lang = 'en-US'; sayRec.interimResults = false;
+  msg.textContent = '🎤 Listening… say a sentence using “' + x.word + '”.';
+  sayRec.onresult = ev => {
+    const said = ev.results[0][0].transcript, s = ' '+norm(said)+' ';
+    const parts = norm(x.word).split(' ').filter(p=>p.length>2);
+    const stem = p => p.length>5 ? p.slice(0, p.length-2) : p;
+    const hit = parts.length && parts.filter(p => s.includes(' '+stem(p))).length >= Math.ceil(parts.length*0.7);
+    msg.innerHTML = (hit ? '✅ Great! You used it: ' : '🙂 I heard: ') + '“' + esc(said) + '”' + (hit ? '' : '. Try again and use “' + esc(x.word) + '”.');
+  };
+  sayRec.onerror = e => { msg.textContent = e.error==='no-speech' ? 'I did not hear anything. Try again.' : 'Microphone not available.'; };
+  sayRec.onend = () => { sayRec = null; };
+  try{ sayRec.start(); }catch(e){ msg.textContent = 'Microphone not available.'; }
+}
+
+// Quiz: see the meaning, choose the English word.
+let quiz = [], qi2 = 0, score = 0;
+function startQuiz(){
+  const withVi = bank.filter(x=>x.vi);
+  if(withVi.length < 4){ $('bankBody').innerHTML = '<p>The quiz needs at least 4 saved words with a meaning. You have '+withVi.length+'. Add meanings in <b>My words</b>.</p>'; return; }
+  quiz = withVi.slice().sort((a,b)=> (a.box-b.box) || (Math.random()-.5)).slice(0,10).sort(()=>Math.random()-.5); qi2 = 0; score = 0;
+  showQuiz();
+}
+function showQuiz(){
+  if(qi2 >= quiz.length){ $('bankBody').innerHTML = `<p class="m" style="font-size:22px;font-weight:700">Score: ${score} / ${quiz.length} ${score===quiz.length?'🏆':''}</p>
+    <div class="row"><button class="btn" id="quizAgain" type="button">New quiz</button></div>`; $('quizAgain').onclick = startQuiz; return; }
+  const x = quiz[qi2], others = bank.filter(y=>y.id!==x.id).sort(()=>Math.random()-.5).slice(0,3);
+  const opts = [x, ...others].sort(()=>Math.random()-.5);
+  $('bankBody').innerHTML = `
+   <p class="prog" style="margin:0">Question ${qi2+1} of ${quiz.length} · Score ${score}</p>
+   <div class="flash" style="min-height:140px"><div><p class="note" style="margin:0">Which word means…</p><div class="w" style="font-size:clamp(24px,4vw,34px)">${esc(x.vi)}</div></div></div>
+   <div class="opts">${opts.map(o=>`<button class="opt" type="button" data-id="${o.id}">${esc(o.word)}</button>`).join('')}</div>
+   <p class="status" id="quizMsg" role="status"></p>`;
+  $('bankBody').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const ok = b.dataset.id === x.id;
+    $('bankBody').querySelectorAll('.opt').forEach(o => { o.disabled = true; if(o.dataset.id===x.id) o.classList.add('ok'); });
+    if(!ok) b.classList.add('no'); else score++;
+    review(x, ok); speak(x.word, null);
+    $('quizMsg').innerHTML = (ok?'✅ Correct!':'❌ It is “'+esc(x.word)+'”.') + (x.example?' <span class="note">“'+esc(x.example)+'”</span>':'') + ' <button class="btn" id="quizNext" type="button" style="margin-left:8px">Next</button>';
+    $('quizNext').onclick = () => { qi2++; showQuiz(); }; $('quizNext').focus();
+  });
+}
+loadBank();
 
 loadQs();
 

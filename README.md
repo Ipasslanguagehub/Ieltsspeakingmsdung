@@ -55,6 +55,30 @@ Setup (about 5 minutes, free):
 
 If you change `sheet-script.gs` later: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy** (the URL stays the same).
 
+## Speaking Parts
+- **Part 1** – interview: short personal questions (12 topics, 30 seconds). The question is read aloud; the hint shows it after 2 listens.
+- **Part 2** – long turn: a cue card (6 topics × 4 cards). 1 minute to prepare with a notes box, then up to 2 minutes to speak.
+- **Part 3** – discussion: longer answers (12 topics, 60 seconds).
+
+Link straight to a part and topic: `?part=2&topic=people`, `?part=1&topic=hometown`, `?part=3&topic=art`.
+In Google Sheets, tabs are named by part: `P1 Hometown`, `P2 People`, `P3 Art`.
+
+Part 2 question format (Teacher settings):
+```
+Describe a teacher you remember well.
+- who this teacher was
+- what subject he or she taught
+and explain why you remember this teacher.
+```
+
+## My words (vocabulary bank)
+After an upgrade, students press **+ Save** next to any new word or better phrase. The **My words** button (top right) opens their bank:
+- **My words** – list with meaning, example sentence from their answer, listen button; they can add their own words and edit meanings.
+- **Flashcards** – spaced repetition: "I knew it" moves a word up a level (review after 1, 2, 4, 7 days); level 5 = learned. "Say a sentence with it" checks they use the word (Chrome/Edge).
+- **Quiz** – see the Vietnamese meaning, choose the English word (needs 4+ words with meanings).
+
+Words are saved on the student's device, separately for each name + class.
+
 ## Topics
 Students choose a topic first (1 Art, 2 Education, 3 Technology, 4 Environment, 5 Work and careers, 6 Health, 7 Family, 8 Travel and tourism, 9 Media and news, 10 Shopping, 11 Cities and housing, 12 Sport), then roll the dice for a question from that topic.
 
