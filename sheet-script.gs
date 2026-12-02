@@ -1,7 +1,7 @@
 // Roll & Speak – saves student work into this Google Sheet (one tab per topic).
 // Paste this into the sheet: Extensions → Apps Script. See README.md, "Saving student work".
 
-const SECRET = 'CHANGE-ME-to-a-long-password'; // type the same password into Cloudflare as SHEET_SECRET
+const SECRET = 'Hochocnuahocmai8790'; // type the same password into Cloudflare as SHEET_SECRET
 
 const HEADERS = ['Date & time', 'Name', 'Class', 'Question group', 'Question', 'Times listened', 'Used hint',
   'Thinking time (s)', 'Speaking time (s)', 'Time limit (s)', 'Words', 'Student answer', 'Upgraded answer', 'ID'];
