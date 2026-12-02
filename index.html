@@ -171,6 +171,11 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .jpair .mine{background:light-dark(#f3eee3,#2b2947)}.jpair .up{background:light-dark(#e6edff,#26305a)}
 .jwords{display:flex;flex-wrap:wrap;gap:8px}
 .jw{background:light-dark(#fff4cf,#3a3420);border-radius:12px;padding:4px 4px 4px 10px;font-size:15px}
+.sample .stext{white-space:pre-line;font-size:18px;line-height:1.6;margin:0;background:light-dark(#fff8e1,#332c1c);border-radius:18px;padding:14px 18px}
+.sample mark{background:light-dark(#ffe08a,#6b5418);color:inherit;border-radius:5px;padding:0 3px;font-weight:700}
+.sample .vlist2{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sample .vlist2 li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0 8px}
+.sample .vlist2 b{font:700 17px Fredoka,sans-serif}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .part{appearance:none;border:0;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);display:grid;gap:2px}
 .part b{font:700 22px Fredoka,sans-serif}.part span{font-size:14px;color:var(--soft);font-weight:600}
@@ -291,6 +296,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
    </div>
    <div class="row" id="afterRow" hidden>
     <button class="btn" id="upgrade">Upgrade my answer</button>
+    <button class="btn coral" id="sampleBtn" hidden>💡 Sample answer</button>
     <button class="btn ghost" id="later">Next question (upgrade later)</button>
     <button class="btn ghost" id="again">Try again</button>
    </div>
@@ -298,6 +304,9 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
   </div>
  </section>
 
+ <section id="sampleWrap" style="margin-top:clamp(24px,4vw,44px)" hidden>
+  <div class="result sample" id="sample"></div>
+ </section>
  <section id="resultWrap" style="margin-top:clamp(24px,4vw,44px)" hidden>
   <div class="result" id="result"></div>
  </section>
@@ -337,6 +346,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
  </section>
 </div></main>
 
+<script src="samples.js"></script>
 <script>
 {
 const TOPICS = [
@@ -770,7 +780,7 @@ function resetCard(){
   const c=$('card'); c.classList.add('empty');
   $('count').textContent = PARTS[part].name+' · '+topic.name; $('q').className='q'; $('q').textContent = 'Tap the dice to get a '+(part===2?'cue card':'question')+' about '+topic.name.toLowerCase()+'.';
   $('notesBox').hidden = true; phase = 'ready';
-  $('timerRow').hidden = true; $('answerBox').hidden = true; $('afterRow').hidden = true; $('resultWrap').hidden = true;
+  $('timerRow').hidden = true; $('answerBox').hidden = true; $('afterRow').hidden = true; $('resultWrap').hidden = true; $('sampleWrap').hidden = true;
   $('hint').textContent = 'Tap the dice!';
 }
 function loadQs(){
@@ -851,7 +861,7 @@ function showQuestion(keepQ){
   $('start').textContent = part===2 ? 'Start preparing (1 min)' : 'Start speaking';
   $('answerBox').hidden = true; $('afterRow').hidden = true; $('ans').value = ''; $('pendingNote').hidden = true;
   $('status').textContent = part===2 ? 'Read the card. Press Start preparing, then make notes for 1 minute.' : 'Think for a moment, then press Start.';
-  $('resultWrap').hidden = true;
+  $('resultWrap').hidden = true; $('sampleWrap').hidden = true;
 }
 
 function startSpeaking(){
@@ -921,6 +931,7 @@ function finish(){
   $('status').textContent = left<=0 ? "Time's up! Check your words, then upgrade." : 'Well done! Check your words, then upgrade.';
   $('afterRow').hidden = false;
   $('upgrade').disabled = !AI_URL;
+  $('sampleBtn').hidden = !sampleFor(current);
   if(attempt && attempt.logged) attempt.logged.then(showPending);
   if(!AI_URL) $('status').textContent += ' (Teacher: the AI upgrade is not connected yet. See README.)';
 }
@@ -1076,6 +1087,7 @@ function startPrep(){
 }
 $('stop').onclick = finish;
 $('upgrade').onclick = upgrade;
+$('sampleBtn').onclick = showSample;
 $('later').onclick = () => { const a = attempt, v = $('ans').value.trim(); if(a && a.logged) a.logged.then(()=>journalSetAnswer(a.id, v)); roll(); };
 let ansTimer = null;
 $('ans').addEventListener('input', () => { clearTimeout(ansTimer); const a = attempt;
@@ -1144,6 +1156,55 @@ function sendLog(data){
   if(!AI_URL) return Promise.resolve();
   return fetch(AI_URL.replace(/\/+$/,'')+'/log', {method:'POST', headers:{'Content-Type':'text/plain'},
     body:JSON.stringify(data), keepalive:true}).catch(()=>{});
+}
+
+// ---- Ready-made sample answers (samples.js) – no AI needed ----
+function sampleFor(c){
+  if(!c || !window.SAMPLES) return null;
+  return window.SAMPLES[String(c.title || c.q || '').trim().toLowerCase()] || null;
+}
+function markPhrases(text, phrases){
+  const low = text.toLowerCase(), ranges = [];
+  phrases.slice().sort((a,b)=>b.length-a.length).forEach(p=>{
+    const i = low.indexOf(p.toLowerCase());
+    if(i>=0 && !ranges.some(r => i < r[1] && i+p.length > r[0])) ranges.push([i, i+p.length]);
+  });
+  ranges.sort((a,b)=>a[0]-b[0]);
+  let out = '', at = 0;
+  ranges.forEach(([s,e])=>{ out += esc(text.slice(at,s)) + '<mark>' + esc(text.slice(s,e)) + '</mark>'; at = e; });
+  return out + esc(text.slice(at));
+}
+function showSample(){
+  const sm = sampleFor(current); if(!sm) return;
+  const box = $('sample'), saved = w => !!findWord(w);
+  const btn = w => `<button class="save" type="button" data-w="${esc(w)}" aria-pressed="${saved(w)}">${saved(w)?'★ Saved':'+ Save'}</button>`;
+  box.innerHTML = `
+    <div>
+      <h3 style="margin:0 0 10px">💡 Sample answer</h3>
+      <p class="stext">${markPhrases(sm.a, sm.v.map(x=>x[0]))}</p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" type="button" id="sampleHear">🔊 Listen</button>
+        <button class="btn ghost" type="button" id="sampleAgain">Try again using these words</button>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin:0 0 4px">Nice vocabulary</h3>
+      <p class="note" style="margin:0 0 10px">Save words to My words. The example sentence is saved too.</p>
+      <ul class="vlist2">${sm.v.map(([w,vi])=>`<li><span><b>${esc(w)}</b> – ${esc(vi)}</span>${btn(w)}</li>`).join('')}</ul>
+      <button class="btn ghost" type="button" id="saveAllSample" style="margin-top:12px">★ Save all</button>
+    </div>`;
+  const refresh = () => box.querySelectorAll('.save').forEach(b=>{ const on = saved(b.dataset.w); b.setAttribute('aria-pressed',on); b.textContent = on?'★ Saved':'+ Save'; });
+  const add = (w, vi) => addWord({word:w, vi, example:findExample(sm.a.replace(/\n+/g,' '), w), topic:PARTS[part].name+' · '+topic.name+' (sample)'});
+  box.querySelectorAll('.save').forEach(b => b.onclick = () => {
+    const w = b.dataset.w, vi = (sm.v.find(x=>x[0]===w)||[])[1]||'';
+    if(saved(w)) removeWord(findWord(w).id); else add(w, vi);
+    refresh();
+  });
+  $('saveAllSample').onclick = () => { sm.v.forEach(([w,vi]) => { if(!saved(w)) add(w, vi); }); refresh(); };
+  $('sampleHear').onclick = () => speak(sm.a, $('sampleHear'));
+  $('sampleAgain').onclick = () => { tryAgain(); $('sampleWrap').hidden = false; $('card').scrollIntoView({behavior:'smooth', block:'start'}); };
+  $('sampleWrap').hidden = false;
+  $('sampleWrap').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 // ---- Choose your own phrase from the upgraded answer ----

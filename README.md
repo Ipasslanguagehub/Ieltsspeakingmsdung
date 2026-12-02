@@ -71,6 +71,11 @@ Describe a teacher you remember well.
 and explain why you remember this teacher.
 ```
 
+## Sample answers (no AI needed)
+Every built-in question (Part 1, 2 and 3 – 186 in total) has a ready-made sample answer in `samples.js`, with highlighted vocabulary and Vietnamese meanings. After answering, students press **💡 Sample answer** to see it, listen to it, save words (with the example sentence) to **My words**, or **Try again using these words**. This works even when the AI limit is used up.
+
+To edit samples, change the files in `samples/` (one line per question: `S("question", "answer", "phrase=meaning; phrase=meaning")`), then rebuild `samples.js` by joining them (see the top of `samples.js`). Teacher-made questions don't have samples, so the button doesn't appear for them.
+
 ## My answers
 The **My answers** button (top right) shows every answer the student has given: the question, what they said and the upgraded answer side by side, with date, part, topic and speaking time. Students can filter by Part, search, listen to the upgraded answer, and delete entries. Students don't have to upgrade straight away: after answering they can press **Next question (upgrade later)**, then upgrade answers one by one or press **✨ Upgrade all waiting answers** in My answers (upgrades also go to the Google Sheet). Saved on the student's device (the last 300 answers).
 
