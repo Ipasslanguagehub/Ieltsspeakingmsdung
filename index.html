@@ -1126,19 +1126,48 @@ function bestVoice(){
 }
 if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 const hasNaturalVoice = () => voices.some(v => /natural|neural/i.test(v.name));
+// Clean text so voices read it smoothly (no "dash", no odd pauses).
+function speakable(t){
+  return String(t)
+    .replace(/[“”"]/g,'').replace(/[‘’]/g,"'")
+    .replace(/\s+[–—-]\s+/g, ', ')            // " – " → short pause
+    .replace(/\be\.g\./gi,'for example').replace(/\bi\.e\./gi,'that is')
+    .replace(/\s*\n+\s*/g,'\n').trim();
+}
+// Split into chunks of whole sentences. Online voices (e.g. Google) can stop after ~15 seconds,
+// so they get chunks of about 2-3 sentences; voices installed on the device get whole paragraphs.
+function speechChunks(t, max){
+  const out = [];
+  t.split('\n').forEach(par => {
+    // a sentence ends at . ! ? followed by a space and a capital letter (so "1.52" and "Mr. Minh" stay together)
+    const sents = par.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/).filter(Boolean);
+    let cur = '';
+    sents.forEach(s => {
+      if(cur && (cur.length + s.length + 1) > max){ out.push(cur); cur = s; }
+      else cur = cur ? cur + ' ' + s : s;
+    });
+    if(cur) out.push(cur);
+  });
+  return out;
+}
+let speakingBtn = null;
 function speak(text, btn){
   if(!text || !window.speechSynthesis) return;
+  // Pressing the same button again stops the reading.
+  if(btn && speakingBtn === btn && speechSynthesis.speaking){ speechSynthesis.cancel(); return; }
   speechSynthesis.cancel();
+  if(speakingBtn && speakingBtn.dataset.label){ speakingBtn.textContent = speakingBtn.dataset.label; }
   const v = bestVoice();
-  // Some online voices stop after ~15 seconds, so read long text sentence by sentence.
-  const parts = String(text).match(/[^.!?]+[.!?]*\s*/g) || [text];
-  const old = btn ? btn.textContent : '';
-  if(btn) btn.textContent = 'Speaking…';
+  const max = v && v.localService ? 1200 : 220;
+  const parts = speechChunks(speakable(text), max);
+  if(btn){ btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = '⏹ Stop'; speakingBtn = btn; }
+  const done = () => { if(btn){ btn.textContent = btn.dataset.label; delete btn.dataset.label; } if(speakingBtn===btn) speakingBtn = null; };
   parts.forEach((s,i)=>{
-    const u = new SpeechSynthesisUtterance(s.trim());
+    const u = new SpeechSynthesisUtterance(s);
     if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
     u.rate = .9;
-    if(i===parts.length-1 && btn) u.onend = u.onerror = () => { btn.textContent = old; };
+    if(i===parts.length-1) u.onend = done;
+    u.onerror = e => { if(e.error!=='interrupted' && e.error!=='canceled') done(); else if(i===parts.length-1) done(); };
     speechSynthesis.speak(u);
   });
 }
