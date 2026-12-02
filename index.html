@@ -93,6 +93,18 @@ details.teacher summary{cursor:pointer;font:600 19px Fredoka,sans-serif;padding:
 .tgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;padding-bottom:18px}
 .tgrid textarea{min-height:240px}
 .note{font-size:14px;color:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.who{appearance:none;border:0;border-radius:999px;min-height:48px;padding:8px 18px 8px 8px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+ background:var(--card);color:var(--ink);font:600 17px Fredoka,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.who .av{width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:16px}
+.who small{font:600 14px Nunito,sans-serif;color:var(--soft)}
+.who:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+dialog.signin{border:0;border-radius:26px;padding:clamp(20px,4vw,32px);width:min(440px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog.signin::backdrop{background:rgba(29,27,46,.55)}
+dialog.signin h2{margin:0 0 6px;font-size:26px}
+dialog.signin form{display:grid;gap:14px;margin-top:14px}
+dialog.signin input{width:100%;font:18px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+dialog.signin input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .topics{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(18px,3vw,28px);padding:0;list-style:none}
 .topics h2{flex-basis:100%;font-size:19px;margin:0;font-weight:600}
 .chip{appearance:none;border:0;border-radius:999px;min-height:44px;padding:8px 18px;font:600 16px Fredoka,sans-serif;cursor:pointer;
@@ -107,9 +119,21 @@ details.teacher summary{cursor:pointer;font:600 19px Fredoka,sans-serif;padding:
 </head>
 <body>
 <header class="band"><div class="wrap">
- <h1>Roll &amp; Speak</h1>
+ <div class="top">
+  <h1>Roll &amp; Speak</h1>
+  <button class="who" id="who" type="button"><span class="av" id="whoAv">?</span><span id="whoTxt">Add your name and class</span></button>
+ </div>
  <p class="sub">Tap the dice and listen to the question. You have 60 seconds to answer out loud. Then see an upgraded version of your answer.</p>
 </div></header>
+<dialog class="signin" id="signin" aria-labelledby="signinTitle">
+ <h2 id="signinTitle">Who is practising?</h2>
+ <p class="note" style="margin:0">Your teacher will see your topic, questions, time and answers.</p>
+ <form id="signinForm" method="dialog">
+  <div><label class="lbl" for="stName">Your name</label><input id="stName" autocomplete="name" maxlength="60" required></div>
+  <div><label class="lbl" for="stClass">Your class</label><input id="stClass" maxlength="40" required placeholder="e.g. IELTS 6.5 Tue-Thu"></div>
+  <div class="row"><button class="btn coral" id="stSave" type="submit">Save and start</button><button class="btn ghost" id="stCancel" type="button">Cancel</button></div>
+ </form>
+</dialog>
 
 <main class="band"><div class="wrap">
  <nav class="topics" id="topics" aria-label="Choose a topic"><h2>Choose a topic</h2></nav>
@@ -321,7 +345,8 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 let questions = [], pool = [], asked = 0, current = '', topic = TOPICS[0];
 let secs = 60, left = 60, tick = null, rolling = false, rot = {x:-24,y:32};
 let dict = null, tts = null, webRec = null, listening = false;
-let listens = 0, revealed = false;
+let listens = 0, revealed = false, hintUsed = false;
+let student = null, attempt = null;
 const canSpeak = () => !!(tts || window.speechSynthesis);
 const AI_URL = (window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl || '').trim();
 const CIRC = 276.5;
@@ -351,7 +376,7 @@ function chooseTopic(id){
 function resetCard(){
   stopListening();
   const c=$('card'); c.classList.add('empty');
-  $('count').textContent = topic.name; $('q').textContent = 'Tap the dice to get a '+topic.name.toLowerCase()+' question.';
+  $('count').textContent = topic.name; $('q').textContent = 'Tap the dice to get a question about '+topic.name.toLowerCase()+'.';
   $('timerRow').hidden = true; $('answerBox').hidden = true; $('afterRow').hidden = true; $('resultWrap').hidden = true;
   $('hint').textContent = 'Tap the dice!';
 }
@@ -382,6 +407,7 @@ function stopTimer(){ clearInterval(tick); tick=null; }
 
 function roll(){
   if(rolling || tick) return;
+  if(!student){ openSignin(true); return; }
   if(!questions.length){ $('teacher').open = true; $('qlist').focus(); return; }
   rolling = true; stopListening();
   if(!pool.length){ pool = questions.slice(); }
@@ -405,7 +431,8 @@ function showQuestion(keepQ){
   secs = +$('secs').value || 60; left = secs; setRing();
   $('timerRow').hidden = false; $('start').hidden = false; $('start').disabled = false; $('stop').hidden = true;
   $('listenQ').hidden = !canSpeak();
-  if(!keepQ){ listens = 0; revealed = !canSpeak(); }
+  if(!keepQ){ listens = 0; revealed = !canSpeak(); hintUsed = false; }
+  attempt = {id: Date.now().toString(36)+Math.random().toString(36).slice(2,8), tShown: Date.now(), tStart: 0, logged: null};
   showQText();
   if(!keepQ && canSpeak()) setTimeout(listenQ, 250);
   $('answerBox').hidden = true; $('afterRow').hidden = true; $('ans').value = '';
@@ -418,6 +445,7 @@ function startSpeaking(){
   $('ans').value = ''; $('ans').dataset.base = '';
   startListening();
   $('start').hidden = true; $('stop').hidden = false; $('answerBox').hidden = false;
+  if(attempt) attempt.tStart = Date.now();
   left = secs; setRing();
   tick = setInterval(()=>{ left--; setRing(); if(left<=0) finish(); },1000);
 }
@@ -457,6 +485,19 @@ function stopListening(){
 }
 function finish(){
   stopTimer(); stopListening();
+  if(attempt && attempt.tStart && !attempt.logged){
+    const a = attempt, end = Date.now();
+    a.speakSecs = Math.round((end - a.tStart)/1000);
+    a.thinkSecs = Math.round((a.tStart - a.tShown)/1000);
+    // wait a moment so the last spoken words reach the box
+    a.logged = new Promise(res => setTimeout(() => {
+      const said = $('ans').value.trim();
+      sendLog({type:'attempt', id:a.id, name:student&&student.name, cls:student&&student.cls,
+        topic:topic.name, group:current.topic||'', question:current.q, listens, hint:hintUsed,
+        thinkSecs:a.thinkSecs, speakSecs:a.speakSecs, limitSecs:secs,
+        words: said ? said.split(/\s+/).length : 0, answer:said}).then(res);
+    }, 1500));
+  }
   left = Math.max(left,0); setRing();
   $('stop').hidden = true;
   $('status').textContent = left<=0 ? "Time's up! Check your words, then upgrade." : 'Well done! Check your words, then upgrade.';
@@ -506,6 +547,8 @@ async function upgrade(){
     }
     if(!data) throw err;
     renderResult(said, data);
+    const a = attempt;
+    if(a && a.logged) a.logged.then(() => sendLog({type:'upgrade', id:a.id, topic:topic.name, answer:said, upgraded:data.upgraded||''}));
   }catch(e){
     const msg = e && e.code==='rate_limited' ? 'Too many tries right now. Wait a minute and press Upgrade again.'
       : e && e.code==='http' && [500,502,503,504].includes(e.status) ? 'The AI is very busy right now. Wait 1 minute and press Upgrade again. Your answer is still here.'
@@ -590,11 +633,45 @@ $('again').onclick = tryAgain;
 $('listenQ').onclick = listenQ;
 $('voice').onchange = () => { store.set('rs_voice',$('voice').value); };
 $('testVoice').onclick = () => speak('Why do some people enjoy looking at paintings and sculptures?', $('testVoice'));
-$('hintQ').onclick = () => { revealed = true; showQText(); };
+$('hintQ').onclick = () => { revealed = true; hintUsed = true; showQText(); };
 $('saveQ').onclick = () => { store.set(qKey(topic),$('qlist').value); store.set('rs_lv2',$('level').value); store.set('rs_secs',$('secs').value); parseQs(); $('saved').textContent = 'Saved: '+questions.length+' questions.'; };
 $('resetQ').onclick = () => { $('qlist').value = topic.text; parseQs(); $('saved').textContent = 'Sample questions loaded. Press Save to keep them.'; };
 $('secs').onchange = () => { secs = +$('secs').value; if(!tick){ left=secs; setRing(); } };
 document.addEventListener('keydown', e => { if(e.code==='Space' && e.target===document.body){ e.preventDefault(); roll(); } });
+// ---- Student name and class (remembered on this device) ----
+function showWho(){
+  if(student){
+    $('whoAv').textContent = student.name.trim().charAt(0).toUpperCase() || '?';
+    $('whoTxt').innerHTML = esc(student.name)+' <small>· '+esc(student.cls)+' · change</small>';
+  } else { $('whoAv').textContent = '?'; $('whoTxt').textContent = 'Add your name and class'; }
+}
+let rollAfterSignin = false;
+function openSignin(thenRoll){
+  if(tick) return;
+  rollAfterSignin = !!thenRoll;
+  $('stName').value = student ? student.name : ''; $('stClass').value = student ? student.cls : '';
+  $('signin').showModal(); $('stName').focus();
+}
+$('signinForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('stName').value.trim().replace(/\s+/g,' '), cls = $('stClass').value.trim().replace(/\s+/g,' ');
+  if(!name || !cls) return;
+  student = {name, cls}; store.set('rs_student', JSON.stringify(student)); showWho();
+  $('signin').close();
+  if(rollAfterSignin){ rollAfterSignin = false; roll(); }
+};
+$('stCancel').onclick = () => { rollAfterSignin = false; $('signin').close(); };
+$('who').onclick = () => openSignin(false);
+try{ const s = JSON.parse(store.get('rs_student')||'null'); if(s && s.name && s.cls) student = s; }catch(e){}
+showWho();
+
+// ---- Send student work to the teacher's Google Sheet (through the Worker) ----
+function sendLog(data){
+  if(!AI_URL) return Promise.resolve();
+  return fetch(AI_URL.replace(/\/+$/,'')+'/log', {method:'POST', headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify(data), keepalive:true}).catch(()=>{});
+}
+
 loadQs();
 
 }

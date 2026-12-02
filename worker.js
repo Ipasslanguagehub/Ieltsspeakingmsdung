@@ -6,6 +6,8 @@
 //   GEMINI_API_KEY  (Secret, required)  – your key from https://aistudio.google.com/apikey
 //   ALLOWED_ORIGIN  (Text, optional)    – e.g. https://ipasslanguagehub.github.io  (blocks other websites)
 //   MODEL           (Text, optional)    – defaults to gemini-flash-latest
+//   SHEET_URL       (Secret, optional)  – your Google Apps Script web app link (saves student work to Google Sheets)
+//   SHEET_SECRET    (Secret, optional)  – the same password you typed in the Apps Script (SECRET = "...")
 
 export default {
   async fetch(request, env) {
@@ -22,7 +24,29 @@ export default {
     if (!env.GEMINI_API_KEY) return json({ error: "Missing GEMINI_API_KEY" }, 500, cors);
 
     let body;
-    try { body = await request.json(); } catch { return json({ error: "Bad JSON" }, 400, cors); }
+    try { body = JSON.parse(await request.text()); } catch { return json({ error: "Bad JSON" }, 400, cors); }
+
+    // Student work log → Google Sheets (through Apps Script). The sheet link and password stay secret here.
+    if (new URL(request.url).pathname === "/log") {
+      if (!env.SHEET_URL || !env.SHEET_SECRET) return json({ ok: false, error: "Sheet not connected" }, 200, cors);
+      const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
+      const row = {
+        secret: env.SHEET_SECRET,
+        type: body.type === "upgrade" ? "upgrade" : "attempt",
+        id: clip(body.id, 40), name: clip(body.name, 60), cls: clip(body.cls, 40),
+        topic: clip(body.topic, 60), group: clip(body.group, 80), question: clip(body.question, 400),
+        listens: +body.listens || 0, hint: body.hint ? "Yes" : "No",
+        thinkSecs: +body.thinkSecs || 0, speakSecs: +body.speakSecs || 0, limitSecs: +body.limitSecs || 0,
+        words: +body.words || 0, answer: clip(body.answer, 3000), upgraded: clip(body.upgraded, 3000),
+      };
+      try {
+        const r = await fetch(env.SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(row) });
+        return json({ ok: r.ok }, 200, cors);
+      } catch (e) {
+        return json({ ok: false, error: e.message }, 200, cors);
+      }
+    }
+
     const question = String(body.question || "").slice(0, 400);
     const answer = String(body.answer || "").slice(0, 3000);
     const level = String(body.level || "IELTS Speaking Part 3, target band 6-6.5 (B2)").slice(0, 120);
@@ -47,7 +71,7 @@ Give 2-4 changes and 3-5 words. If the answer is off-topic or nearly empty, stil
     // Try the main model first. If Google says it is busy (503/500) or out of quota (429),
     // wait a moment and retry, then switch to backup models.
     const main = (env.MODEL || "gemini-flash-latest").trim();
-    const models = [...new Set([main, "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"])];
+    const models = [...new Set([main, "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])];
     const reqBody = JSON.stringify({
       contents: [{ role: "user", parts: [{ text: prompt }] }],
       generationConfig: { responseMimeType: "application/json", temperature: 0.7 },

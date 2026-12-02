@@ -38,6 +38,23 @@ After about 1 minute the app is live at `https://ipasslanguagehub.github.io/Ielt
 
 ---
 
+## Saving student work to Google Sheets
+Students enter their name and class once (the button at the top right). Their device remembers it, so they don't sign in again. On a shared computer, the next student clicks the name button to change it.
+
+Each answer is saved as one row in your Google Sheet, with one tab per topic (tabs are created automatically):
+Date & time · Name · Class · Question group · Question · Times listened · Used hint · Thinking time · Speaking time · Time limit · Words · Student answer · Upgraded answer.
+
+Setup (about 5 minutes, free):
+1. Open your Google Sheet → **Extensions → Apps Script**. Delete everything, paste in all of `sheet-script.gs` from this repo.
+2. On the line `const SECRET = 'CHANGE-ME-to-a-long-password';` replace the text between the quotes with your own long password. Click 💾 **Save**.
+3. Click **Deploy → New deployment** → ⚙️ **Select type: Web app**. Set **Execute as: Me** and **Who has access: Anyone**. Click **Deploy**, allow access with your Google account, then copy the **Web app URL**.
+4. In Cloudflare → your Worker → **Settings → Variables and Secrets**, add two **Secrets**:
+   - `SHEET_URL` = the Web app URL from step 3
+   - `SHEET_SECRET` = the password from step 2
+5. Paste the latest `worker.js` into Cloudflare (Edit code → paste → Deploy).
+
+If you change `sheet-script.gs` later: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy** (the URL stays the same).
+
 ## Topics
 Students choose a topic first (1 Art, 2 Education, 3 Technology, 4 Environment, 5 Work and careers, 6 Health, 7 Family, 8 Travel and tourism, 9 Media and news, 10 Shopping, 11 Cities and housing, 12 Sport), then roll the dice for a question from that topic.
 
@@ -62,5 +79,5 @@ B. Another topic
 - "AI upgrade is not connected yet": `config.js` is still empty (step 3).
 - "Something went wrong": open the Worker link in a browser. If it says `Use POST`, the Worker is running, so check that `GEMINI_API_KEY` is set correctly.
 - "Too many tries": the free Gemini plan has a per-minute limit. Wait a minute.
-- "The AI is very busy": Google's Gemini servers were overloaded (error 503). The app already retries 3 times, and the Worker switches to backup models (`gemini-2.5-flash`, `gemini-flash-lite-latest`, `gemini-2.5-flash-lite`). If it still fails, wait a minute and try again.
+- "The AI is very busy": Google's Gemini servers were overloaded (error 503). The app already retries 3 times, and the Worker switches to backup models (`gemini-flash-lite-latest`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`). If it still fails, wait a minute and try again.
 - **After changing `worker.js` in this repo, you must paste it into Cloudflare again** (Worker → Edit code → paste → Deploy). GitHub does not update the Worker by itself.
