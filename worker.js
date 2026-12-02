@@ -31,7 +31,7 @@ export default {
       if (!env.SHEET_URL || !env.SHEET_SECRET) return json({ ok: false, error: "Sheet not connected" }, 200, cors);
       const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
       const row = {
-        secret: env.SHEET_SECRET,
+        secret: String(env.SHEET_SECRET).trim(),
         type: body.type === "upgrade" ? "upgrade" : "attempt",
         id: clip(body.id, 40), name: clip(body.name, 60), cls: clip(body.cls, 40),
         topic: clip(body.topic, 60), group: clip(body.group, 80), question: clip(body.question, 400),

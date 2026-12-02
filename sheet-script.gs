@@ -10,7 +10,8 @@ const COL_ANSWER = 12, COL_UPGRADED = 13, COL_ID = 14;
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'bad data' }); }
-  if (!d || d.secret !== SECRET) return out({ ok: false, error: 'wrong secret' });
+  if (/^CHANGE-ME/.test(SECRET)) return out({ ok: false, error: 'wrong secret', why: 'SECRET in Apps Script was not changed' });
+  if (!d || String(d.secret || '').trim() !== SECRET.trim()) return out({ ok: false, error: 'wrong secret' });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -51,6 +52,12 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Open the Web app link in a browser to check which version is running.
+function doGet() {
+  const ready = !/^CHANGE-ME/.test(SECRET);
+  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 2). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line'));
 }
 
 // Stops text that starts with = + - @ from being treated as a formula.

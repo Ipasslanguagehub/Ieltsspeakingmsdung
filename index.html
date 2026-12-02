@@ -684,6 +684,7 @@ $('testSheet').onclick = async () => {
     r.status===400 && /question/i.test(t) ? '❌ Cloudflare still has the OLD worker.js. Paste the new worker.js in Cloudflare (Edit code → paste → Deploy).' :
     r.status===403 ? '❌ The Worker blocked this website (ALLOWED_ORIGIN in Cloudflare).' :
     err==='Sheet not connected' ? '❌ Cloudflare is missing SHEET_URL or SHEET_SECRET (Settings → Variables and Secrets). Add both as Secrets, then Deploy.' :
+    err==='wrong secret' && d.why ? '❌ '+d.why+'. Change the SECRET line, Save, then Deploy → Manage deployments → Edit → New version → Deploy.' :
     err==='wrong secret' ? '❌ The passwords do not match. SECRET in Apps Script and SHEET_SECRET in Cloudflare must be exactly the same. After changing Apps Script: Deploy → Manage deployments → Edit → New version → Deploy.' :
     err==='sheet link problem' ? '❌ SHEET_URL is wrong, or the Apps Script web app is not set to "Anyone". Copy the Web app URL (ends with /exec) again. ('+(d.status||'')+')' :
     '❌ Problem: HTTP '+r.status+' '+t.slice(0,200);
