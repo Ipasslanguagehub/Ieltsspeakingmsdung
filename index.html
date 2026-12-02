@@ -146,6 +146,15 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .tok.sel,.sp.sel{background:var(--blue);color:#fff;border-radius:0}.tok.sel.first{border-radius:6px 0 0 6px}.tok.sel.last{border-radius:0 6px 6px 0}.tok.sel.first.last{border-radius:6px}
 .tok{padding:1px 2px;margin:0 -2px}
 .tok:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+.pickpop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:var(--card);color:var(--ink);border-radius:18px;padding:12px;box-shadow:0 12px 36px rgba(0,0,0,.28),0 0 0 2px var(--blue);display:grid;gap:8px}
+.pickpop .ph{font:700 19px Fredoka,sans-serif;line-height:1.25}
+.pickpop .ptip{font-size:13px;line-height:1.3;color:var(--soft);margin:-4px 0 0}
+.pickpop input{font:16px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:12px;padding:9px 10px;width:100%}
+.pickpop .acts{display:flex;gap:8px;align-items:center}
+.pickpop .big{appearance:none;border:0;border-radius:14px;min-height:46px;padding:0 18px;font:700 17px Fredoka,sans-serif;cursor:pointer;background:var(--blue);color:#fff;flex:1}
+.pickpop .big.done{background:light-dark(#e7f6ec,#1e3b2a);color:light-dark(#1d7a3e,#8fe0aa)}
+.pickpop .big:focus-visible,.pickpop .icon:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.tok{-webkit-tap-highlight-color:transparent}
 .pickbar{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
 .pickbar .ph{font:700 18px Fredoka,sans-serif}
 .pickbar input{font:15px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0;flex:1 1 160px}
@@ -244,7 +253,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 </dialog>
 <dialog class="signin" id="signin" aria-labelledby="signinTitle">
  <h2 id="signinTitle">Who is practising?</h2>
- <p class="note" style="margin:0">Your teacher will see your topic, questions, time and answers.</p>
+ <p class="note" style="margin:0">Please enter your name and class to start. Your teacher will see your topic, questions, time and answers.</p>
  <form id="signinForm" method="dialog">
   <div><label class="lbl" for="stName">Your name</label><input id="stName" autocomplete="name" maxlength="60" required></div>
   <div><label class="lbl" for="stClass">Your class</label><input id="stClass" maxlength="40" required placeholder="e.g. IELTS 6.5 Tue-Thu"></div>
@@ -862,7 +871,7 @@ function showQuestion(keepQ){
   $('start').textContent = part===2 ? 'Start preparing (1 min)' : 'Start speaking';
   $('answerBox').hidden = true; $('afterRow').hidden = true; $('ans').value = ''; $('pendingNote').hidden = true;
   $('status').textContent = part===2 ? 'Read the card. Press Start preparing, then make notes for 1 minute.' : 'Think for a moment, then press Start.';
-  $('resultWrap').hidden = true; $('sampleWrap').hidden = true;
+  $('resultWrap').hidden = true; $('sampleWrap').hidden = true; hidePop();
 }
 
 function startSpeaking(){
@@ -1122,7 +1131,10 @@ function openSignin(thenRoll){
   if(tick) return;
   rollAfterSignin = !!thenRoll;
   $('stName').value = student ? student.name : ''; $('stClass').value = student ? student.cls : '';
-  $('signin').showModal(); $('stName').focus();
+  $('stCancel').hidden = !student;               // no "Cancel" until the student has signed in once
+  $('signinTitle').textContent = student ? 'Change name or class' : 'Welcome! Who is practising?';
+  if(!$('signin').open) $('signin').showModal();
+  $('stName').focus();
 }
 $('signinForm').onsubmit = e => {
   e.preventDefault();
@@ -1133,9 +1145,12 @@ $('signinForm').onsubmit = e => {
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
 };
 $('stCancel').onclick = () => { rollAfterSignin = false; $('signin').close(); };
+// The name and class are required: the box cannot be closed with Esc before the student signs in.
+$('signin').addEventListener('cancel', e => { if(!student) e.preventDefault(); });
 $('who').onclick = () => openSignin(false);
 try{ const s = JSON.parse(store.get('rs_student')||'null'); if(s && s.name && s.cls) student = s; }catch(e){}
 showWho();
+if(!student) setTimeout(() => openSignin(false), 0);
 
 // ---- Teacher: test the Google Sheet connection ----
 $('testSheet').onclick = async () => {
@@ -1236,16 +1251,27 @@ function refreshSaved(){
   markSaved(pick); markSaved(spick);
 }
 function makePicker(box, bar, text, label, highlight){
-  box.innerHTML = text.split(/(\s+)/).map(s => /\S/.test(s) ? '<span class="tok" tabindex="0" role="button">'+esc(s)+'</span>' : '<span class="sp">'+esc(s)+'</span>').join('');
+  box.innerHTML = text.split(/(\s+)/).map(s => /\S/.test(s) ? '<span class="tok">'+esc(s)+'</span>' : '<span class="sp">'+esc(s)+'</span>').join('');
   const P = {toks:[...box.querySelectorAll('.tok')], a:-1, b:-1, anchor:-1, text, bar, label};
   if(highlight){   // mark the suggested phrases
     const words = P.toks.map(t=>norm(t.textContent));
     highlight.forEach(ph=>{ const ws = norm(ph).split(' ').filter(Boolean);
       for(let i=0;i+ws.length<=words.length;i++) if(ws.every((w,j)=>words[i+j]===w)){ for(let j=0;j<ws.length;j++){ const t = P.toks[i+j]; t.classList.add('hl'); if(j===0) t.classList.add('hs'); if(j===ws.length-1) t.classList.add('he'); else if(t.nextElementSibling) t.nextElementSibling.classList.add('hl'); } break; } });
   }
+  // Drag across words (or double-click a word) also works: turn the browser selection into our selection.
+  const fromSelection = () => {
+    const sel = window.getSelection(); if(!sel || sel.isCollapsed || !sel.rangeCount) return false;
+    const rg = sel.getRangeAt(0); if(!box.contains(rg.commonAncestorContainer)) return false;
+    const idx = P.toks.map((t,i)=>rg.intersectsNode(t)?i:-1).filter(i=>i>=0);
+    if(!idx.length) return false;
+    sel.removeAllRanges();
+    P.a = idx[0]; P.b = Math.min(idx[idx.length-1], idx[0]+7); P.anchor = P.a; drawPick(P);
+    return true;
+  };
+  box.addEventListener('mouseup', () => setTimeout(fromSelection, 0));
+  box.addEventListener('dblclick', () => setTimeout(fromSelection, 0));
   P.toks.forEach((t,i)=>{
-    t.onclick = () => tapTok(P, i);
-    t.onkeydown = ev => { if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); tapTok(P, i); } };
+    t.onclick = () => { const sel = window.getSelection(); if(sel && !sel.isCollapsed && box.contains(sel.anchorNode)) return; tapTok(P, i); };
   });
   markSaved(P); drawPick(P);
   return P;
@@ -1258,26 +1284,47 @@ function tapTok(P, i){
   drawPick(P);
 }
 const pickedText = P => P.toks.slice(P.a, P.b+1).map(t=>t.textContent).join(' ').replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'');
-function drawPick(P){
-  const bar = P.bar;
+let popFor = null;
+function hidePop(){ const pp = $('pickPop'); if(pp) pp.remove(); popFor = null; }
+function drawPick(P, justSaved){
   P.toks.forEach((t,i)=>{ const on = P.a>=0 && i>=P.a && i<=P.b; t.classList.toggle('sel', on); t.classList.toggle('first', i===P.a); t.classList.toggle('last', i===P.b);
     const sp = t.nextElementSibling; if(sp && sp.classList.contains('sp')) sp.classList.toggle('sel', on && i<P.b); });
-  if(P.a<0){ bar.innerHTML = '<span class="note">👆 Want another word or phrase? Tap its first word, then its last word.</span>'; return; }
+  P.bar.innerHTML = (justSaved ? '<span class="note">✅ <b>“'+esc(justSaved)+'”</b> saved to My words. </span>' : '')
+    + '<span class="note">👆 To save other words: tap a word (or drag across words) in the answer.</span>';
+  if(P.a<0){ if(popFor===P) hidePop(); return; }
+  if(popFor && popFor!==P){ const o = popFor; popFor = null; o.a=o.b=o.anchor=-1; drawPick(o); }
   const ph = pickedText(P), have = findWord(ph);
-  bar.innerHTML = '<span class="ph">“'+esc(ph)+'”</span>' + (have
-    ? '<button class="save" type="button" aria-pressed="true" data-act="del">★ Saved (tap to remove)</button>'
-    : '<input placeholder="Meaning (optional)" aria-label="Meaning of the phrase" maxlength="120" data-act="vi"><button class="save" type="button" data-act="save">+ Save phrase</button>')
-    + '<button class="icon" type="button" data-act="clear" aria-label="Clear selection">✕</button>';
-  const q = s => bar.querySelector('[data-act='+s+']');
+  hidePop(); popFor = P;
+  const pop = document.createElement('div'); pop.className = 'pickpop'; pop.id = 'pickPop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Save this phrase');
+  pop.innerHTML = '<div class="ph">“'+esc(ph)+'”</div><div class="ptip">'+(P.a===P.b ? 'Tip: tap another word to make it a longer phrase.' : 'Tap the first word again to start a new phrase.')+'</div>'
+    + (have ? '<div class="acts"><button class="big done" type="button" data-act="del">★ Saved · tap to remove</button><button class="icon" type="button" data-act="clear" aria-label="Close">✕</button></div>'
+      : '<input placeholder="Meaning in Vietnamese (optional)" aria-label="Meaning (optional)" maxlength="120" data-act="vi">'
+      + '<div class="acts"><button class="big" type="button" data-act="save">★ Save to My words</button><button class="icon" type="button" data-act="clear" aria-label="Close">✕</button></div>')
+
+  document.body.appendChild(pop);
+  // place it just under the chosen words, inside the screen
+  const r = P.toks[P.b].getBoundingClientRect(), r0 = P.toks[P.a].getBoundingClientRect(), w = pop.offsetWidth;
+  let left = Math.min(Math.max(8, r0.left), document.documentElement.clientWidth - w - 8);
+  let top = r.bottom + 8;
+  if(top + pop.offsetHeight > window.innerHeight - 8 && r0.top - pop.offsetHeight - 8 > 8) top = r0.top - pop.offsetHeight - 8;
+  pop.style.left = (left + window.scrollX) + 'px'; pop.style.top = (top + window.scrollY) + 'px';
+  const q = s => pop.querySelector('[data-act='+s+']');
   q('clear').onclick = () => { P.a=P.b=P.anchor=-1; drawPick(P); };
-  if(have) q('del').onclick = () => { removeWord(have.id); refreshSaved(); drawPick(P); };
+  if(have) q('del').onclick = () => { removeWord(have.id); refreshSaved(); P.a=P.b=P.anchor=-1; drawPick(P); };
   else {
     const save = () => { addWord({word:ph, vi:q('vi').value.trim(), example:findExample(P.text.replace(/\n+/g,' '), ph), topic:P.label});
-      P.a=P.b=P.anchor=-1; refreshSaved(); drawPick(P); bar.insertAdjacentHTML('afterbegin','<span class="note">✅ Saved to My words. </span>'); };
+      P.a=P.b=P.anchor=-1; refreshSaved(); drawPick(P, ph); };
     q('save').onclick = save;
     q('vi').onkeydown = ev => { if(ev.key==='Enter'){ ev.preventDefault(); save(); } };
   }
 }
+// Close the pop-up with Esc or by clicking somewhere else.
+document.addEventListener('keydown', e => { if(e.key==='Escape' && popFor){ const P = popFor; P.a=P.b=P.anchor=-1; drawPick(P); } });
+document.addEventListener('pointerdown', e => {
+  if(!popFor) return;
+  if(e.target.closest('#pickPop') || e.target.closest('.tok')) return;
+  const P = popFor; P.a=P.b=P.anchor=-1; drawPick(P);
+});
 
 // ---- My answers: every answer with its upgraded version (saved on this device) ----
 const jKey = () => 'rs_journal_' + (student ? (student.name+'|'+student.cls).toLowerCase() : 'guest');
