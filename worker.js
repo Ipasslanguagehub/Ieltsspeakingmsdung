@@ -12,15 +12,16 @@
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const allowed = (env.ALLOWED_ORIGIN || "*").trim();
+    // Accept the address with or without a trailing "/" and in any letter case.
+    const allowed = (env.ALLOWED_ORIGIN || "*").trim().replace(/\/+$/, "").toLowerCase() || "*";
     const cors = {
-      "Access-Control-Allow-Origin": allowed === "*" ? "*" : allowed,
+      "Access-Control-Allow-Origin": allowed === "*" ? "*" : (origin.toLowerCase() === allowed ? origin : allowed),
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     if (request.method !== "POST") return json({ error: "Use POST" }, 405, cors);
-    if (allowed !== "*" && origin !== allowed) return json({ error: "Not allowed" }, 403, cors);
+    if (allowed !== "*" && origin.toLowerCase() !== allowed) return json({ error: "Not allowed", origin, allowed }, 403, cors);
     if (!env.GEMINI_API_KEY) return json({ error: "Missing GEMINI_API_KEY" }, 500, cors);
 
     let body;
