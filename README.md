@@ -78,7 +78,7 @@ If the sheet can't be reached, the pages show "Offline – saved on this device 
 Note: anyone who types the same name and class sees that word bank.
 
 ## Lesson topics
-- **Cell phones (Lesson 2)** – Part 1 topic with 6 questions, sample answers and a review. The Lesson 2 page (https://ipasslanguagehub.github.io/ieltsmsdung082026/lesson2-technology.html) links to it with `?part=1&topic=cellphones`.
+- Lesson 2's speaking activity has its own built-in dice game on the lesson page (not this app).
 - `?open=words` opens My words straight away (used by the lesson pages).
 
 ## Review sessions
