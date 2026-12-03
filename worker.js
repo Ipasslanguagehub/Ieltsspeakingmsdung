@@ -140,6 +140,32 @@ Give 2-4 changes and 3-5 words. If the answer is off-topic or nearly empty, stil
   },
 };
 
+// Google refuses Gemini requests from some Cloudflare data centers ("User location is not supported",
+// e.g. Hong Kong). When that happens, send the same request through the teacher's Google Apps Script
+// (it runs on Google's own servers, so the location is always accepted). Needs SHEET_URL + SHEET_SECRET
+// and the sheet script version 4 or newer.
+let viaSheet = false;   // remembered while this Worker instance is running
+async function callGemini(env, model, reqBody) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  if (!viaSheet) {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY }, body: reqBody });
+    if (r.status !== 400 || !env.SHEET_URL || !env.SHEET_SECRET) return r;
+    const t = await r.text();
+    if (!/location is not supported/i.test(t)) return new Response(t, { status: r.status });
+    viaSheet = true;
+  }
+  const relay = await fetch(env.SHEET_URL, {
+    method: "POST", headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ secret: String(env.SHEET_SECRET).trim(), type: "gemini", key: env.GEMINI_API_KEY, url, body: reqBody }),
+  });
+  let j = null; try { j = JSON.parse(await relay.text()); } catch {}
+  if (!j || typeof j.status !== "number") {
+    viaSheet = false;   // the sheet script is old or not reachable – try directly next time
+    return new Response(JSON.stringify({ error: "Location not supported, and the Google Sheet script could not send the request. Update the sheet script to version 4.", reply: j }), { status: 400 });
+  }
+  return new Response(j.text || "", { status: j.status });
+}
+
 async function askGemini(env, prompt, cors) {
   // Each call to Google counts as one request (even failed ones), so keep it small:
   // at most 3 requests per click. Main model first; if it is busy (500/503) try it once more;
@@ -162,11 +188,7 @@ async function askGemini(env, prompt, cors) {
     }
     let r;
     try {
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-        body: reqBody,
-      });
+      r = await callGemini(env, model, reqBody);
     } catch (e) {
       last = { status: 0, detail: `${model}: ${e.message}` };
       continue;

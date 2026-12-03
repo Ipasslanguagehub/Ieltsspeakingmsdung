@@ -12,6 +12,7 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'bad data' }); }
   if (/^CHANGE-ME/.test(SECRET)) return out({ ok: false, error: 'wrong secret', why: 'SECRET in Apps Script was not changed' });
   if (!d || String(d.secret || '').trim() !== SECRET.trim()) return out({ ok: false, error: 'wrong secret' });
+  if (d.type === 'gemini') return gemini(d);
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -88,10 +89,22 @@ function words(ss, d) {
   return out({ ok: true });
 }
 
+// AI relay: Google sometimes refuses Gemini requests that come from Cloudflare ("User location is not supported").
+// The Worker then sends the request here, and this script (running on Google's servers) passes it to Gemini.
+function gemini(d) {
+  const url = String(d.url || '');
+  if (!/^https:\/\/generativelanguage\.googleapis\.com\//.test(url)) return out({ ok: false, error: 'bad url' });
+  const r = UrlFetchApp.fetch(url, {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { 'x-goog-api-key': String(d.key || '') }, payload: String(d.body || ''),
+  });
+  return out({ ok: true, status: r.getResponseCode(), text: r.getContentText() });
+}
+
 // Open the Web app link in a browser to check which version is running.
 function doGet() {
   const ready = !/^CHANGE-ME/.test(SECRET);
-  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 3 – with word banks). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line'));
+  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 4 – word banks + AI relay). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line'));
 }
 
 // Stops text that starts with = + - @ from being treated as a formula.
