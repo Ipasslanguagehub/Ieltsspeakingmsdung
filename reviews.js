@@ -433,6 +433,44 @@ R(1, 'shopping-p1', {
   s7: [["The last thing I bought was ...", "The last thing I bought was a scientific calculator for my Maths class."], ["I'm guilty of + -ing", "I'm guilty of buying stationery I never use."]],
   links: [["takeielts: Part 1 question practice (shopping, sport, holidays…)", "https://takeielts.britishcouncil.org/sites/default/files/speaking_part_1_question_making.pdf", "Worksheet"], P1_LINKS[1]],
 });
+
+R(1, 'cellphones', {
+  intro: "Lesson 2 – Technology. Questions 1–2 test what you learned in the reading (dates and names), so answer with facts. Questions 3–6 are about you, so give numbers and real examples." + P1_NOTE,
+  ideas: [
+    {q: "When was the first cell phone invented?", pts: [
+      "The first handheld phone call: 3 April 1973, on a street in New York.",
+      "The first phone people could buy: the Motorola DynaTAC 8000X in 1983, for $3,995.",
+      "Add one detail: it weighed about 1.1 kg and the battery lasted only about 30 minutes."],
+      say: "The first handheld cell phone call was made in 1973, but people couldn't buy one until 1983."},
+    {q: "Who invented the first cell phone?", pts: [
+      "Martin Cooper, an American engineer at Motorola, and his team.",
+      "He made the first call himself – to Joel Engel, his rival at Bell Labs.",
+      "He's often called \"the father of the cell phone\"."],
+      say: "It was Martin Cooper, an engineer at Motorola. He's often called the father of the cell phone."},
+    {q: "When did you get your current cell phone?", pts: [
+      "When: last year, after an exam, on your birthday, at Tet.",
+      "How: a present from your parents, a reward, bought with your lucky money or savings, a hand-me-down from a relative.",
+      "One feeling or detail: you were over the moon, it was your first smartphone, the old one had a cracked screen."],
+      say: "I got it about a year and a half ago. It was a present from my parents after I passed the Grade 10 entrance exam."},
+    {q: "What do you usually use your cell phone for?", pts: [
+      "Studying: the class Zalo group, dictionary apps, YouTube lessons, online tests.",
+      "Keeping in touch: calls and messages with family and friends.",
+      "Entertainment: music, short videos, games, photos."],
+      say: "Mainly for school – my teachers post homework in our class Zalo group – but also for music and videos."},
+    {q: "How much time do you spend on your phone for studying / for entertainment?", pts: [
+      "Give a number: \"about an hour a day\", \"two to three hours\", \"more at weekends\".",
+      "Compare the two: most students use their phone more for fun than for study – be honest!",
+      "Add a reason or a plan: before tests you study more; you use a screen-time limit to cut down."],
+      say: "About an hour a day for studying, but to be honest, two or three hours for entertainment."},
+  ],
+  facts: [
+    ["Martin Cooper of Motorola made the first public handheld cell phone call on 3 April 1973 in New York, to Joel Engel of rival Bell Labs.", "Britannica, Martin Cooper", "https://www.britannica.com/biography/Martin-Cooper"],
+    ["The first phone you could buy, the Motorola DynaTAC 8000X (1983), cost $3,995, gave about 30 minutes of talk time and took about 10 hours to charge.", "Wikipedia, DynaTAC", "https://en.wikipedia.org/wiki/DynaTAC"],
+  ],
+  s6: [["It was invented in + year.", "The first cell phone was invented in 1973."], ["I use it for + -ing / noun.", "I use it for checking homework and listening to music."]],
+  s7: [["It wasn't until ... that ...", "It wasn't until 1983 that people could actually buy a cell phone."], ["I'd say about ..., although ...", "I'd say about an hour a day, although it's more before exams."]],
+  links: [["Britannica: Martin Cooper, father of the cell phone", "https://www.britannica.com/biography/Martin-Cooper", "Read"], ["Wikipedia: Motorola DynaTAC", "https://en.wikipedia.org/wiki/DynaTAC", "Read"]],
+});
 // Part 2 review sessions: how to tell a 2-minute story for each type of cue card.
 
 const P2_LINKS = [
@@ -1134,6 +1172,17 @@ V('1:shopping-p1', [
   ["bargain", "mặc cả", "haggle*", "My mum is really good at bargaining at the market. She always gets a lower price, while I'm too shy to ask.", 0],
   ["on impulse", "một cách bốc đồng", "", "I'm guilty of buying things on impulse, especially cute pens and stickers. Then I realise I already have dozens at home.", 0],
   ["value for money", "đáng đồng tiền", "good value", "The local market is great value for money. You can get fresh vegetables and fruit for much less than in the supermarket.", 0],
+]);
+
+V('1:cellphones', [
+  ["invent", "phát minh", "create", "The cell phone was invented by a team at Motorola. Before that, you could only make calls from a phone connected to a wire.", 0],
+  ["handheld", "cầm tay", "portable", "Cooper's phone was the first handheld cell phone. Earlier mobile phones were built into cars because they were too big to carry.", 0],
+  ["a prototype", "mẫu thử đầu tiên", "a first model", "The phone Cooper used in 1973 was only a prototype. It took another ten years before Motorola could sell a real version to the public.", 1],
+  ["a rival", "đối thủ", "a competitor", "Cooper made his first call to Joel Engel, his rival at Bell Labs. Both companies were racing to build the first cell phone.", 0],
+  ["battery life", "thời lượng pin", "", "The first phones had terrible battery life. You could only talk for about thirty minutes, and then you had to charge it for ten hours.", 0],
+  ["a reward", "phần thưởng", "a prize", "My parents bought me a new phone as a reward for passing the Grade 10 entrance exam, so it means a lot to me.", 0],
+  ["screen time", "thời gian dùng màn hình", "", "My screen time is about four hours a day, but only one hour of that is for studying. The rest is music and short videos.", 0],
+  ["cut down on", "cắt giảm", "reduce", "I'm trying to cut down on my screen time before bed, because it stops me from falling asleep.", 0],
 ]);
 
 // ---------- Part 2 ----------

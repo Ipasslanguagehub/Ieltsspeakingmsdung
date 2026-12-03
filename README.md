@@ -71,6 +71,10 @@ Describe a teacher you remember well.
 and explain why you remember this teacher.
 ```
 
+## Lesson topics
+- **Cell phones (Lesson 2)** – Part 1 topic with 6 questions, sample answers and a review. The Lesson 2 page (https://ipasslanguagehub.github.io/ieltsmsdung082026/lesson2-technology.html) links to it with `?part=1&topic=cellphones`.
+- `?open=words` opens My words straight away (used by the lesson pages).
+
 ## Review sessions
 Part 1 ideas, sample answers and vocabulary examples are written for a **Grade 11 student at a public high school in a small town in northern Vietnam** (Phu Tho province): morning school, extra classes, a family shop, Zalo class groups, milk tea and karaoke with friends.
 

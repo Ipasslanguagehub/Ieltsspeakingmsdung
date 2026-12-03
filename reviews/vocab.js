@@ -125,6 +125,17 @@ V('1:shopping-p1', [
   ["value for money", "đáng đồng tiền", "good value", "The local market is great value for money. You can get fresh vegetables and fruit for much less than in the supermarket.", 0],
 ]);
 
+V('1:cellphones', [
+  ["invent", "phát minh", "create", "The cell phone was invented by a team at Motorola. Before that, you could only make calls from a phone connected to a wire.", 0],
+  ["handheld", "cầm tay", "portable", "Cooper's phone was the first handheld cell phone. Earlier mobile phones were built into cars because they were too big to carry.", 0],
+  ["a prototype", "mẫu thử đầu tiên", "a first model", "The phone Cooper used in 1973 was only a prototype. It took another ten years before Motorola could sell a real version to the public.", 1],
+  ["a rival", "đối thủ", "a competitor", "Cooper made his first call to Joel Engel, his rival at Bell Labs. Both companies were racing to build the first cell phone.", 0],
+  ["battery life", "thời lượng pin", "", "The first phones had terrible battery life. You could only talk for about thirty minutes, and then you had to charge it for ten hours.", 0],
+  ["a reward", "phần thưởng", "a prize", "My parents bought me a new phone as a reward for passing the Grade 10 entrance exam, so it means a lot to me.", 0],
+  ["screen time", "thời gian dùng màn hình", "", "My screen time is about four hours a day, but only one hour of that is for studying. The rest is music and short videos.", 0],
+  ["cut down on", "cắt giảm", "reduce", "I'm trying to cut down on my screen time before bed, because it stops me from falling asleep.", 0],
+]);
+
 // ---------- Part 2 ----------
 V('2:people', [
   ["look up to", "kính trọng, ngưỡng mộ", "admire, respect", "I've always looked up to my grandfather. He was a teacher for forty years, and even now former students visit him to say thank you.", 0],
