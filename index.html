@@ -250,6 +250,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 @media(prefers-reduced-motion:reduce){.cube{transition:none}.card.pop{animation:none}.live::before,.dots i{animation:none}}
 </style>
 <script src="config.js"></script>
+<script src="wordsync.js"></script>
 </head>
 <body>
 <header class="band"><div class="wrap">
@@ -1249,7 +1250,7 @@ $('signinForm').onsubmit = e => {
   e.preventDefault();
   const name = $('stName').value.trim().replace(/\s+/g,' '), cls = $('stClass').value.trim().replace(/\s+/g,' ');
   if(!name || !cls) return;
-  student = {name, cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); renderScoreBar(); journalCountShow();
+  student = {name, cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow();
   $('signin').close();
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
 };
@@ -1754,7 +1755,17 @@ const BOX_DAYS = [0, 1, 2, 4, 7, 14];   // box 1..5 → review after these days;
 const bankKey = () => 'rs_vocab_' + (student ? (student.name+'|'+student.cls).toLowerCase() : 'guest');
 let bank = [], bankMode = 'list';
 function loadBank(){ try{ bank = JSON.parse(store.get(bankKey())||'[]'); }catch(e){ bank = []; } $('bankCount').textContent = bank.length; }
-function saveBank(){ store.set(bankKey(), JSON.stringify(bank)); $('bankCount').textContent = bank.length; }
+function saveBank(){
+  if(student && window.WordSync) bank = WordSync.commit(student, bank); else store.set(bankKey(), JSON.stringify(bank));
+  $('bankCount').textContent = bank.length;
+}
+// Words saved on another device / in a lesson page arrive here.
+if(window.WordSync) WordSync.watch(() => {
+  if($('bank').open && bankMode!=='list') return;   // don't swap the words under an open flashcard / quiz
+  loadBank();
+  if($('bank').open && bankMode==='list') renderList();
+  if(typeof refreshSaved==='function') try{ refreshSaved(); }catch(e){}
+});
 const norm = s => String(s||'').toLowerCase().replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim();
 const findWord = w => bank.find(x => norm(x.word) === norm(w));
 function addWord(o){
@@ -1763,7 +1774,7 @@ function addWord(o){
     example:o.example||'', topic:o.topic||'', added:Date.now(), box:1, due:Date.now(), right:0, wrong:0});
   saveBank();
 }
-function removeWord(id){ bank = bank.filter(x=>x.id!==id); saveBank(); }
+function removeWord(id){ const x = bank.find(w=>w.id===id); if(x && student && window.WordSync) WordSync.remove(student, x.word); bank = bank.filter(w=>w.id!==id); saveBank(); }
 function findExample(text, w){
   const sents = String(text).match(/[^.!?]+[.!?]*/g) || [];
   const first = norm(w).split(' ')[0];

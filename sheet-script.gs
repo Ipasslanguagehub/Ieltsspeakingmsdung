@@ -1,7 +1,7 @@
 // Roll & Speak – saves student work into this Google Sheet (one tab per topic).
 // Paste this into the sheet: Extensions → Apps Script. See README.md, "Saving student work".
 
-const SECRET = 'Hochocnuahocmai8790'; // type the same password into Cloudflare as SHEET_SECRET
+const SECRET = 'CHANGE-ME-to-your-password'; // ← keep YOUR password here (the same one as SHEET_SECRET in Cloudflare)
 
 const HEADERS = ['Date & time', 'Name', 'Class', 'Question group', 'Question', 'Times listened', 'Used hint',
   'Thinking time (s)', 'Speaking time (s)', 'Time limit (s)', 'Words', 'Student answer', 'Upgraded answer', 'ID'];
@@ -17,6 +17,7 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (d.type === 'words_get' || d.type === 'words_put') return words(ss, d);
     const tabName = safe(d.topic || 'Other').replace(/[\[\]\*\?\/\\:]/g, ' ').slice(0, 90) || 'Other';
     let sh = ss.getSheetByName(tabName);
     if (!sh) {
@@ -54,10 +55,43 @@ function doPost(e) {
   }
 }
 
+// "My words" banks: one row per student (name + class) in the tab "Word banks".
+// The words are stored as text in the Data columns (split into pieces because a cell holds max 50,000 characters).
+const WB_TAB = 'Word banks', WB_HEAD = ['Student key', 'Name', 'Class', 'Words', 'Last updated'], WB_PIECE = 45000, WB_PIECES = 9;
+function words(ss, d) {
+  let sh = ss.getSheetByName(WB_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(WB_TAB);
+    const head = WB_HEAD.concat(Array.from({ length: WB_PIECES }, (_, i) => 'Data ' + (i + 1) + ' (do not edit)'));
+    sh.appendRow(head); sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#ffe08a');
+  }
+  const key = String(d.key || '').toLowerCase();
+  if (!key) return out({ ok: false, error: 'no student' });
+  const last = sh.getLastRow();
+  let row = -1;
+  if (last >= 2) {
+    const keys = sh.getRange(2, 1, last - 1, 1).getValues();
+    for (let i = 0; i < keys.length; i++) if (String(keys[i][0]).toLowerCase() === key) { row = i + 2; break; }
+  }
+  if (d.type === 'words_get') {
+    if (row < 0) return out({ ok: true, data: '' });
+    const parts = sh.getRange(row, WB_HEAD.length + 1, 1, WB_PIECES).getValues()[0];
+    return out({ ok: true, data: parts.join('') });
+  }
+  const data = String(d.data || '');
+  if (data.length > WB_PIECE * WB_PIECES) return out({ ok: false, error: 'word bank too big' });
+  const parts = Array.from({ length: WB_PIECES }, (_, i) => data.slice(i * WB_PIECE, (i + 1) * WB_PIECE));
+  const values = [["'" + key, safe(d.name), safe(d.cls), +d.count || 0, new Date()].concat(parts.map(p => p ? "'" + p : ''))];
+  if (row < 0) row = sh.getLastRow() + 1;
+  sh.getRange(row, 1, 1, values[0].length).setValues(values);
+  return out({ ok: true });
+}
+
 // Open the Web app link in a browser to check which version is running.
 function doGet() {
   const ready = !/^CHANGE-ME/.test(SECRET);
-  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 2). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line'));
+  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 3 – with word banks). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line'));
 }
 
 // Stops text that starts with = + - @ from being treated as a formula.

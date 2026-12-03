@@ -51,6 +51,27 @@ export default {
       }
     }
 
+    // "My words" bank sync: the same student (name + class) gets the same words on every device.
+    if (new URL(request.url).pathname === "/words") {
+      if (!env.SHEET_URL || !env.SHEET_SECRET) return json({ ok: false, error: "Sheet not connected" }, 200, cors);
+      const name = String(body.name || "").trim().slice(0, 60), cls = String(body.cls || "").trim().slice(0, 40);
+      if (!name || !cls) return json({ ok: false, error: "name and class needed" }, 200, cors);
+      const put = body.action === "put";
+      const data = put ? String(body.data || "") : "";
+      if (put && data.length > 400000) return json({ ok: false, error: "word bank too big" }, 200, cors);
+      const msg = { secret: String(env.SHEET_SECRET).trim(), type: put ? "words_put" : "words_get",
+        key: (name + "|" + cls).toLowerCase(), name, cls, data, count: +body.count || 0 };
+      try {
+        const r = await fetch(env.SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(msg) });
+        const txt = await r.text();
+        let reply; try { reply = JSON.parse(txt); } catch { reply = null; }
+        if (reply && typeof reply.ok === "boolean") return json(reply, 200, cors);
+        return json({ ok: false, error: "sheet link problem", status: r.status }, 200, cors);
+      } catch (e) {
+        return json({ ok: false, error: e.message }, 200, cors);
+      }
+    }
+
     // Estimated band score from several answers in one topic.
     if (new URL(request.url).pathname === "/score") {
       const items = (Array.isArray(body.answers) ? body.answers : []).slice(0, 8).map((x, i) => {

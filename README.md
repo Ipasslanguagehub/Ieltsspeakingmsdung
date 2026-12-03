@@ -71,6 +71,12 @@ Describe a teacher you remember well.
 and explain why you remember this teacher.
 ```
 
+## My words on every device (sync)
+Each student's word bank is saved in the browser **and** in the Google Sheet (tab **Word banks**, one row per student), so the same name + class gets the same words on any phone or computer – in Roll & Speak and on the lesson pages (`wordsync.js`, Worker route `/words`).
+Setup (once): paste the new `worker.js` into Cloudflare → Deploy; paste the new `sheet-script.gs` into Apps Script, put your own password in the SECRET line, then Deploy → Manage deployments → ✏️ → Version: New version → Deploy (the link stays the same). Opening the Web app link should say "version 3".
+If the sheet can't be reached, the pages show "Offline – saved on this device only" and sync later.
+Note: anyone who types the same name and class sees that word bank.
+
 ## Lesson topics
 - **Cell phones (Lesson 2)** – Part 1 topic with 6 questions, sample answers and a review. The Lesson 2 page (https://ipasslanguagehub.github.io/ieltsmsdung082026/lesson2-technology.html) links to it with `?part=1&topic=cellphones`.
 - `?open=words` opens My words straight away (used by the lesson pages).
