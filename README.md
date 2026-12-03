@@ -72,8 +72,10 @@ and explain why you remember this teacher.
 ```
 
 ## Review sessions
+Part 1 ideas, sample answers and vocabulary examples are written for a **Grade 11 student at a public high school in a small town in northern Vietnam** (Phu Tho province): morning school, extra classes, a family shop, Zalo class groups, milk tea and karaoke with friends.
+
 Every topic in every Part (30 in total) has a **📖 Review** button above the dice. It opens a review page with:
-- **Key ideas** – Part 3 shows two sides of each issue ("One view / Another view"); Part 1 shows angles to talk about; Part 2 shows how to plan the 2-minute talk.
+- **Key ideas** – Part 3 shows two sides of each issue ("One view / Another view"); Part 1 has one card per question with 3 detailed ideas and a "You could say" model sentence (🔊 to listen); Part 2 shows how to plan the 2-minute talk.
 - **Up-to-date facts** with their source (UN 2025, ITU 2025, UN Tourism 2026, Reuters Institute 2025, WEF 2025, WHO, Our World in Data).
 - **Topic vocabulary** – one list per topic (8–12 words/phrases) with Vietnamese meaning, **synonyms** where natural ones exist, an **example sentence** for every item, and **\*** for less common words. Click any word or synonym to hear it; + Save adds it (with its example and synonyms) to My words. Edit in `reviews/vocab.js`.
 - **Sentence structures** – simple and more advanced, with examples.
