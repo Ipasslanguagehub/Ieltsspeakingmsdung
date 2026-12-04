@@ -49,7 +49,7 @@ function doPost(e) {
       return out({ ok: false, error: 'attempt not found' });
     }
 
-    sh.appendRow([new Date(), safe(d.name), safe(d.cls), safe(d.group), safe(d.question),
+    sh.appendRow([new Date(), safe(d.name), txt(d.cls), safe(d.group), safe(d.question),
       +d.listens || 0, safe(d.hint), +d.thinkSecs || 0, +d.speakSecs || 0, +d.limitSecs || 0,
       +d.words || 0, safe(d.answer), '', safe(d.id)]);
     return out({ ok: true });
@@ -85,7 +85,7 @@ function words(ss, d) {
   const data = String(d.data || '');
   if (data.length > WB_PIECE * WB_PIECES) return out({ ok: false, error: 'word bank too big' });
   const parts = Array.from({ length: WB_PIECES }, (_, i) => data.slice(i * WB_PIECE, (i + 1) * WB_PIECE));
-  const values = [["'" + key, safe(d.name), safe(d.cls), +d.count || 0, new Date()].concat(parts.map(p => p ? "'" + p : ''))];
+  const values = [["'" + key, txt(d.name), txt(d.cls), +d.count || 0, new Date()].concat(parts.map(p => p ? "'" + p : ''))];
   if (row < 0) row = sh.getLastRow() + 1;
   sh.getRange(row, 1, 1, values[0].length).setValues(values);
   return out({ ok: true });
@@ -114,10 +114,14 @@ function tab(ss, name, head) {
 }
 function rows(sh) { const n = sh.getLastRow(); return n < 2 ? [] : sh.getRange(2, 1, n - 1, sh.getLastColumn()).getValues(); }
 const iso = v => v instanceof Date ? v.toISOString() : String(v || '');
-const key = (n, c) => String(n || '').trim().toLowerCase().replace(/\s+/g, ' ') + '|' + String(c || '').trim().toLowerCase();
+const normCls = c => String(c == null ? '' : c).trim().toLowerCase().replace(/^0+(?=\d)/, '');
+const key = (n, c) => String(n || '').trim().toLowerCase().replace(/\s+/g, ' ') + '|' + normCls(c);
+// Write as plain text, so Google Sheets doesn't turn "082026" into 82026 or "04.12.2026" into a date.
+const txt = v => "'" + String(v == null ? '' : v);
 function readAsg(ss) {
   return rows(tab(ss, 'Assignments', ASG_HEAD)).filter(r => r[0]).map(r => ({
-    id: String(r[0]), title: String(r[1]), cls: String(r[2]), items: (() => { try { return JSON.parse(r[3]); } catch (e) { return []; } })(),
+    id: String(r[0]), title: r[1] instanceof Date ? Utilities.formatDate(r[1], Session.getScriptTimeZone(), 'dd.MM.yyyy') : String(r[1]),
+    cls: typeof r[2] === 'number' ? String(r[2]).padStart(6, '0') : String(r[2]), items: (() => { try { return JSON.parse(r[3]); } catch (e) { return []; } })(),
     start: iso(r[4]), due: iso(r[5]), note: String(r[6] || ''), created: iso(r[7]) }));
 }
 function classroom(d) {
@@ -131,7 +135,7 @@ function classroom(d) {
     if (d.type === 'asg_save') {
       const a = d.assignment || {}, sh = tab(ss, 'Assignments', ASG_HEAD);
       const id = a.id || ('A' + Date.now().toString(36));
-      const row = [id, safe(a.title), safe(a.cls), JSON.stringify(a.items || []), a.start ? new Date(a.start) : new Date(), a.due ? new Date(a.due) : '', safe(a.note), new Date()];
+      const row = [id, txt(a.title), txt(a.cls), txt(JSON.stringify(a.items || [])), a.start ? new Date(a.start) : new Date(), a.due ? new Date(a.due) : '', txt(a.note), new Date()];
       const list = rows(sh); const i = list.findIndex(r => String(r[0]) === id);
       if (i >= 0) { row[7] = list[i][7]; sh.getRange(i + 2, 1, 1, row.length).setValues([row]); } else sh.appendRow(row);
       return out({ ok: true, id });
@@ -142,26 +146,26 @@ function classroom(d) {
       return out({ ok: true });
     }
     if (d.type === 'asg_list') {   // student: current assignments of the class + this student's results
-      const now = Date.now(), cls = String(d.cls || '').trim().toLowerCase();
-      const list = readAsg(ss).filter(a => a.cls.trim().toLowerCase() === cls && new Date(a.start).getTime() <= now);
+      const now = Date.now(), cls = normCls(d.cls);
+      const list = readAsg(ss).filter(a => normCls(a.cls) === cls && new Date(a.start).getTime() <= now);
       const ids = new Set(list.flatMap(a => a.items)), me = key(d.name, d.cls);
       const res = rows(tab(ss, 'Results', RES_HEAD)).filter(r => key(r[1], r[2]) === me && ids.has(String(r[3])))
         .map(r => ({ t: iso(r[0]), item: String(r[3]), score: +r[5], total: +r[6] }));
       return out({ ok: true, assignments: list, results: res, now: new Date().toISOString() });
     }
     if (d.type === 'res_add') {
-      tab(ss, 'Results', RES_HEAD).appendRow([new Date(), safe(d.name), safe(d.cls), safe(d.item), safe(d.label), +d.score || 0, +d.total || 0]);
+      tab(ss, 'Results', RES_HEAD).appendRow([new Date(), txt(d.name), txt(d.cls), txt(d.item), txt(d.label), +d.score || 0, +d.total || 0]);
       return out({ ok: true });
     }
     if (d.type === 'asg_report') {   // teacher: everything needed for one assignment's report
       const a = readAsg(ss).find(x => x.id === String(d.id)); if (!a) return out({ ok: false, error: 'not found' });
-      const items = new Set(a.items), cls = a.cls.trim().toLowerCase();
-      const res = rows(tab(ss, 'Results', RES_HEAD)).filter(r => items.has(String(r[3])) && String(r[2]).trim().toLowerCase() === cls)
+      const items = new Set(a.items), cls = normCls(a.cls);
+      const res = rows(tab(ss, 'Results', RES_HEAD)).filter(r => items.has(String(r[3])) && normCls(r[2]) === cls)
         .map(r => ({ t: iso(r[0]), name: String(r[1]), item: String(r[3]), score: +r[5], total: +r[6] }));
       // known students of this class (from word banks and all results), so students who did nothing also appear
       const names = {};
-      const wb = ss.getSheetByName(WB_TAB); if (wb) rows(wb).forEach(r => { if (String(r[2]).trim().toLowerCase() === cls) names[key(r[1], r[2])] = String(r[1]); });
-      rows(tab(ss, 'Results', RES_HEAD)).forEach(r => { if (String(r[2]).trim().toLowerCase() === cls) names[key(r[1], r[2])] = String(r[1]); });
+      const wb = ss.getSheetByName(WB_TAB); if (wb) rows(wb).forEach(r => { if (normCls(r[2]) === cls) names[key(r[1], r[2])] = String(r[1]); });
+      rows(tab(ss, 'Results', RES_HEAD)).forEach(r => { if (normCls(r[2]) === cls) names[key(r[1], r[2])] = String(r[1]); });
       return out({ ok: true, assignment: a, results: res, students: Object.values(names) });
     }
     return out({ ok: false, error: 'unknown type' });
@@ -172,7 +176,7 @@ function classroom(d) {
 function doGet() {
   const ready = !/^CHANGE-ME/.test(SECRET);
   const tReady = !/^CHANGE-ME/.test(TEACHER_PASSWORD);
-  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 5 – word banks + AI relay + assignments). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
+  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 6 – word banks + AI relay + assignments). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
 }
 
 // Stops text that starts with = + - @ from being treated as a formula.
