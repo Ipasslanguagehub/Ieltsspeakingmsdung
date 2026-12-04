@@ -106,10 +106,11 @@ function gemini(d) {
 // ================= Assignments & results (teacher page + students) =================
 // Tabs: "Assignments" (one row per assignment) and "Results" (one row per student result).
 const ASG_HEAD = ['ID', 'Title', 'Class', 'Items (do not edit)', 'Start', 'Deadline', 'Note', 'Created'];
-const RES_HEAD = ['Date & time', 'Name', 'Class', 'Exercise ID', 'Exercise', 'Score', 'Out of'];
+const RES_HEAD = ['Date & time', 'Name', 'Class', 'Exercise ID', 'Exercise', 'Score', 'Out of', 'Answers (for the teacher page)'];
 function tab(ss, name, head) {
   let sh = ss.getSheetByName(name);
   if (!sh) { sh = ss.insertSheet(name); sh.appendRow(head); sh.setFrozenRows(1); sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#ffe08a'); }
+  else if (sh.getLastColumn() < head.length) sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#ffe08a');   // older tab: add new headings
   return sh;
 }
 function rows(sh) { const n = sh.getLastRow(); return n < 2 ? [] : sh.getRange(2, 1, n - 1, sh.getLastColumn()).getValues(); }
@@ -154,19 +155,20 @@ function classroom(d) {
       return out({ ok: true, assignments: list, results: res, now: new Date().toISOString() });
     }
     if (d.type === 'res_add') {
-      tab(ss, 'Results', RES_HEAD).appendRow([new Date(), txt(d.name), txt(d.cls), txt(d.item), txt(d.label), +d.score || 0, +d.total || 0]);
+      const ans = Array.isArray(d.answers) ? JSON.stringify(d.answers).slice(0, 45000) : '';
+      tab(ss, 'Results', RES_HEAD).appendRow([new Date(), txt(d.name), txt(d.cls), txt(d.item), txt(d.label), +d.score || 0, +d.total || 0, ans ? txt(ans) : '']);
       return out({ ok: true });
     }
     if (d.type === 'asg_report') {   // teacher: everything needed for one assignment's report
       const a = readAsg(ss).find(x => x.id === String(d.id)); if (!a) return out({ ok: false, error: 'not found' });
       const items = new Set(a.items), cls = normCls(a.cls);
       const res = rows(tab(ss, 'Results', RES_HEAD)).filter(r => items.has(String(r[3])) && normCls(r[2]) === cls)
-        .map(r => ({ t: iso(r[0]), name: String(r[1]), item: String(r[3]), score: +r[5], total: +r[6] }));
+        .map(r => ({ t: iso(r[0]), name: String(r[1]), item: String(r[3]), score: +r[5], total: +r[6], answers: (() => { try { return r[7] ? JSON.parse(String(r[7]).replace(/^'/, '')) : null; } catch (e) { return null; } })() }));
       // known students of this class (from word banks and all results), so students who did nothing also appear
       const names = {};
       const wb = ss.getSheetByName(WB_TAB); if (wb) rows(wb).forEach(r => { if (normCls(r[2]) === cls) names[key(r[1], r[2])] = String(r[1]); });
       rows(tab(ss, 'Results', RES_HEAD)).forEach(r => { if (normCls(r[2]) === cls) names[key(r[1], r[2])] = String(r[1]); });
-      return out({ ok: true, assignment: a, results: res, students: Object.values(names) });
+      return out({ ok: true, version: 7, assignment: a, results: res, students: Object.values(names) });
     }
     return out({ ok: false, error: 'unknown type' });
   } finally { lock.releaseLock(); }
@@ -176,7 +178,7 @@ function classroom(d) {
 function doGet() {
   const ready = !/^CHANGE-ME/.test(SECRET);
   const tReady = !/^CHANGE-ME/.test(TEACHER_PASSWORD);
-  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 6 – word banks + AI relay + assignments). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
+  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 7 – word banks + AI relay + assignments + answers). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
 }
 
 // Stops text that starts with = + - @ from being treated as a formula.

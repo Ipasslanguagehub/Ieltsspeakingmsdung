@@ -79,7 +79,7 @@ Note: anyone who types the same name and class sees that word bank.
 
 ## Assignments (lesson site)
 The lesson site (repo ieltsmsdung082026) has a teacher page, `teacher.html`, to create assignments with a start time and a deadline and to see reports in the web app.
-It uses the Worker route `/class` and the sheet script (version 5), which stores the tabs **Assignments** and **Results**.
+It uses the Worker route `/class` and the sheet script (version 7), which stores the tabs **Assignments** and **Results** (version 7 also saves each answer, so the teacher page shows right/wrong per question).
 Set `TEACHER_PASSWORD` (line 5 of `sheet-script.gs`) – the teacher page asks for it.
 
 ## Lesson topics
