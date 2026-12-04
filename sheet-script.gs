@@ -2,6 +2,7 @@
 // Paste this into the sheet: Extensions → Apps Script. See README.md, "Saving student work".
 
 const SECRET = 'CHANGE-ME-to-your-password'; // ← keep YOUR password here (the same one as SHEET_SECRET in Cloudflare)
+const TEACHER_PASSWORD = 'CHANGE-ME-teacher'; // ← the password YOU type on the teacher page (assignments + reports). Keep it secret.
 
 const HEADERS = ['Date & time', 'Name', 'Class', 'Question group', 'Question', 'Times listened', 'Used hint',
   'Thinking time (s)', 'Speaking time (s)', 'Time limit (s)', 'Words', 'Student answer', 'Upgraded answer', 'ID'];
@@ -13,6 +14,7 @@ function doPost(e) {
   if (/^CHANGE-ME/.test(SECRET)) return out({ ok: false, error: 'wrong secret', why: 'SECRET in Apps Script was not changed' });
   if (!d || String(d.secret || '').trim() !== SECRET.trim()) return out({ ok: false, error: 'wrong secret' });
   if (d.type === 'gemini') return gemini(d);
+  if (/^(asg_|res_)/.test(d.type || '')) return classroom(d);
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -101,10 +103,76 @@ function gemini(d) {
   return out({ ok: true, status: r.getResponseCode(), text: r.getContentText() });
 }
 
+// ================= Assignments & results (teacher page + students) =================
+// Tabs: "Assignments" (one row per assignment) and "Results" (one row per student result).
+const ASG_HEAD = ['ID', 'Title', 'Class', 'Items (do not edit)', 'Start', 'Deadline', 'Note', 'Created'];
+const RES_HEAD = ['Date & time', 'Name', 'Class', 'Exercise ID', 'Exercise', 'Score', 'Out of'];
+function tab(ss, name, head) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) { sh = ss.insertSheet(name); sh.appendRow(head); sh.setFrozenRows(1); sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#ffe08a'); }
+  return sh;
+}
+function rows(sh) { const n = sh.getLastRow(); return n < 2 ? [] : sh.getRange(2, 1, n - 1, sh.getLastColumn()).getValues(); }
+const iso = v => v instanceof Date ? v.toISOString() : String(v || '');
+const key = (n, c) => String(n || '').trim().toLowerCase().replace(/\s+/g, ' ') + '|' + String(c || '').trim().toLowerCase();
+function readAsg(ss) {
+  return rows(tab(ss, 'Assignments', ASG_HEAD)).filter(r => r[0]).map(r => ({
+    id: String(r[0]), title: String(r[1]), cls: String(r[2]), items: (() => { try { return JSON.parse(r[3]); } catch (e) { return []; } })(),
+    start: iso(r[4]), due: iso(r[5]), note: String(r[6] || ''), created: iso(r[7]) }));
+}
+function classroom(d) {
+  const teacher = ['asg_save', 'asg_delete', 'asg_report', 'asg_all'].includes(d.type);
+  if (teacher && (/^CHANGE-ME/.test(TEACHER_PASSWORD) || String(d.tpass || '') !== TEACHER_PASSWORD))
+    return out({ ok: false, error: /^CHANGE-ME/.test(TEACHER_PASSWORD) ? 'Set TEACHER_PASSWORD in Apps Script first' : 'wrong teacher password' });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (d.type === 'asg_all') return out({ ok: true, assignments: readAsg(ss) });
+    if (d.type === 'asg_save') {
+      const a = d.assignment || {}, sh = tab(ss, 'Assignments', ASG_HEAD);
+      const id = a.id || ('A' + Date.now().toString(36));
+      const row = [id, safe(a.title), safe(a.cls), JSON.stringify(a.items || []), a.start ? new Date(a.start) : new Date(), a.due ? new Date(a.due) : '', safe(a.note), new Date()];
+      const list = rows(sh); const i = list.findIndex(r => String(r[0]) === id);
+      if (i >= 0) { row[7] = list[i][7]; sh.getRange(i + 2, 1, 1, row.length).setValues([row]); } else sh.appendRow(row);
+      return out({ ok: true, id });
+    }
+    if (d.type === 'asg_delete') {
+      const sh = tab(ss, 'Assignments', ASG_HEAD), list = rows(sh), i = list.findIndex(r => String(r[0]) === String(d.id));
+      if (i >= 0) sh.deleteRow(i + 2);
+      return out({ ok: true });
+    }
+    if (d.type === 'asg_list') {   // student: current assignments of the class + this student's results
+      const now = Date.now(), cls = String(d.cls || '').trim().toLowerCase();
+      const list = readAsg(ss).filter(a => a.cls.trim().toLowerCase() === cls && new Date(a.start).getTime() <= now);
+      const ids = new Set(list.flatMap(a => a.items)), me = key(d.name, d.cls);
+      const res = rows(tab(ss, 'Results', RES_HEAD)).filter(r => key(r[1], r[2]) === me && ids.has(String(r[3])))
+        .map(r => ({ t: iso(r[0]), item: String(r[3]), score: +r[5], total: +r[6] }));
+      return out({ ok: true, assignments: list, results: res, now: new Date().toISOString() });
+    }
+    if (d.type === 'res_add') {
+      tab(ss, 'Results', RES_HEAD).appendRow([new Date(), safe(d.name), safe(d.cls), safe(d.item), safe(d.label), +d.score || 0, +d.total || 0]);
+      return out({ ok: true });
+    }
+    if (d.type === 'asg_report') {   // teacher: everything needed for one assignment's report
+      const a = readAsg(ss).find(x => x.id === String(d.id)); if (!a) return out({ ok: false, error: 'not found' });
+      const items = new Set(a.items), cls = a.cls.trim().toLowerCase();
+      const res = rows(tab(ss, 'Results', RES_HEAD)).filter(r => items.has(String(r[3])) && String(r[2]).trim().toLowerCase() === cls)
+        .map(r => ({ t: iso(r[0]), name: String(r[1]), item: String(r[3]), score: +r[5], total: +r[6] }));
+      // known students of this class (from word banks and all results), so students who did nothing also appear
+      const names = {};
+      const wb = ss.getSheetByName(WB_TAB); if (wb) rows(wb).forEach(r => { if (String(r[2]).trim().toLowerCase() === cls) names[key(r[1], r[2])] = String(r[1]); });
+      rows(tab(ss, 'Results', RES_HEAD)).forEach(r => { if (String(r[2]).trim().toLowerCase() === cls) names[key(r[1], r[2])] = String(r[1]); });
+      return out({ ok: true, assignment: a, results: res, students: Object.values(names) });
+    }
+    return out({ ok: false, error: 'unknown type' });
+  } finally { lock.releaseLock(); }
+}
+
 // Open the Web app link in a browser to check which version is running.
 function doGet() {
   const ready = !/^CHANGE-ME/.test(SECRET);
-  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 4 – word banks + AI relay). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line'));
+  const tReady = !/^CHANGE-ME/.test(TEACHER_PASSWORD);
+  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 5 – word banks + AI relay + assignments). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
 }
 
 // Stops text that starts with = + - @ from being treated as a formula.

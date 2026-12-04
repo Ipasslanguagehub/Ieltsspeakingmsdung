@@ -73,6 +73,24 @@ export default {
       }
     }
 
+    // Assignments & results (lesson site): forward to the Google Sheet script, which checks the teacher password.
+    if (new URL(request.url).pathname === "/class") {
+      if (!env.SHEET_URL || !env.SHEET_SECRET) return json({ ok: false, error: "Sheet not connected" }, 200, cors);
+      const allowed = ["asg_list", "res_add", "asg_all", "asg_save", "asg_delete", "asg_report"];
+      if (!allowed.includes(body.type)) return json({ ok: false, error: "bad type" }, 200, cors);
+      const msg = { ...body, secret: String(env.SHEET_SECRET).trim() };
+      if (JSON.stringify(msg).length > 200000) return json({ ok: false, error: "too big" }, 200, cors);
+      try {
+        const r = await fetch(env.SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(msg) });
+        const txt = await r.text();
+        let reply; try { reply = JSON.parse(txt); } catch { reply = null; }
+        if (reply && typeof reply.ok === "boolean") return json(reply, 200, cors);
+        return json({ ok: false, error: "sheet link problem – is the sheet script version 5?", status: r.status }, 200, cors);
+      } catch (e) {
+        return json({ ok: false, error: e.message }, 200, cors);
+      }
+    }
+
     // Estimated band score from several answers in one topic.
     if (new URL(request.url).pathname === "/score") {
       const items = (Array.isArray(body.answers) ? body.answers : []).slice(0, 8).map((x, i) => {

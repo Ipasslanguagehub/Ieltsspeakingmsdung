@@ -77,6 +77,11 @@ Setup (once): paste the new `worker.js` into Cloudflare → Deploy; paste the ne
 If the sheet can't be reached, the pages show "Offline – saved on this device only" and sync later.
 Note: anyone who types the same name and class sees that word bank.
 
+## Assignments (lesson site)
+The lesson site (repo ieltsmsdung082026) has a teacher page, `teacher.html`, to create assignments with a start time and a deadline and to see reports in the web app.
+It uses the Worker route `/class` and the sheet script (version 5), which stores the tabs **Assignments** and **Results**.
+Set `TEACHER_PASSWORD` (line 5 of `sheet-script.gs`) – the teacher page asks for it.
+
 ## Lesson topics
 - Lesson 2's speaking activity has its own built-in dice game on the lesson page (not this app).
 - `?open=words` opens My words straight away (used by the lesson pages).
