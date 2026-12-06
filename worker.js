@@ -5,7 +5,7 @@
 // Settings (Cloudflare dashboard → your Worker → Settings → Variables and Secrets):
 //   GEMINI_API_KEY  (Secret, required)  – your key from https://aistudio.google.com/apikey
 //   ALLOWED_ORIGIN  (Text, optional)    – e.g. https://ipasslanguagehub.github.io  (blocks other websites)
-//   MODEL           (Text, optional)    – defaults to gemini-flash-latest
+//   MODEL           (Text, optional)    – defaults to gemini-flash-lite-latest (free tier: ~500 requests a day; gemini-flash-latest allows only ~20)
 //   SHEET_URL       (Secret, optional)  – your Google Apps Script web app link (saves student work to Google Sheets)
 //   SHEET_SECRET    (Secret, optional)  – the same password you typed in the Apps Script (SECRET = "...")
 //   ACCOUNTS_URL    (Text, optional)    – where accounts.js is; defaults to the Roll & Speak website
@@ -242,9 +242,10 @@ async function callGemini(env, model, reqBody) {
 async function askGemini(env, prompt, cors) {
   // Each call to Google counts as one request (even failed ones), so keep it small:
   // at most 3 requests per click. Main model first; if it is busy (500/503) try it once more;
-  // if it is out of quota (429) or busy again, try the "lite" model once.
-  const main = (env.MODEL || "gemini-flash-latest").trim();
-  const backup = "gemini-flash-lite-latest";
+  // if it is out of quota (429) or busy again, try the other Flash model once.
+  // Flash-Lite is the main model: its free daily limit is much bigger than Flash's.
+  const main = (env.MODEL || "gemini-flash-lite-latest").trim();
+  const backup = main === "gemini-flash-latest" ? "gemini-flash-lite-latest" : "gemini-flash-latest";
   const reqBody = JSON.stringify({
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: { responseMimeType: "application/json", temperature: 0.7 },
