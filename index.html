@@ -1270,7 +1270,8 @@ async function upgrade(){
     if(a && a.logged) a.logged.then(() => sendLog({type:'upgrade', id:a.id, topic:'P'+part+' '+topic.name, answer:said, upgraded:data.upgraded||''}));
   }catch(e){
     const msg = e && e.code==='rate_limited' ? LIMIT_MSG
-      : e && e.code==='http' && [500,502,503,504].includes(e.status) ? 'The AI is very busy right now. Wait 1 minute and press Upgrade again. Your answer is still here.'
+      : e && e.code==='http' && e.status===502 ? 'The AI is not set up correctly right now – please tell your teacher. Your answer is still here, and you can look at the 💡 Sample answer.'
+      : e && e.code==='http' && [500,503,504].includes(e.status) ? 'The AI is very busy right now. Wait 1 minute and press Upgrade again. Your answer is still here.'
       : 'Something went wrong. Press Upgrade again.';
     const detail = e && e.detail ? e.detail : (e && e.name==='TypeError' ? 'Could not reach the AI service (blocked or offline): '+e.message : String(e && (e.message||e.code)||e));
     box.innerHTML = '<div><p class="praise">'+esc(msg)+'</p>'+(e && e.code==='rate_limited' ? '' : '<p class="note" style="margin-top:8px">Details for teacher: '+esc(detail)+'</p>')+'</div>';
@@ -2447,6 +2448,7 @@ async function getScore(){
   if(!ok){
     body.innerHTML = status===429 ? '<p>'+esc(LIMIT_MSG_SCORE)+'</p>' : status===400
       ? '<p>Teacher: please paste the newest <b>worker.js</b> into Cloudflare to turn on band scores.</p>'
+      : status===502 ? '<p>The AI is not set up correctly right now – please tell your teacher.</p>'
       : '<p>Something went wrong. Please try again in a minute.</p>';
     return;
   }

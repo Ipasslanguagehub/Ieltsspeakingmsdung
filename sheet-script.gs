@@ -13,8 +13,8 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'bad data' }); }
   // which sheet answered (helps the teacher find a wrong SHEET_URL); never says anything about the password itself
   const sheetName = (() => { try { return SpreadsheetApp.getActiveSpreadsheet().getName(); } catch (err) { return '?'; } })();
-  if (/^CHANGE-ME/.test(SECRET)) return out({ ok: false, error: 'wrong secret', why: 'line 4 (SECRET) in Apps Script still says CHANGE-ME', sheet: sheetName, version: 9 });
-  if (!d || String(d.secret || '').trim() !== SECRET.trim()) return out({ ok: false, error: 'wrong secret', why: 'SECRET (line 4) is not the same as SHEET_SECRET in Cloudflare', sheet: sheetName, version: 9 });
+  if (/^CHANGE-ME/.test(SECRET)) return out({ ok: false, error: 'wrong secret', why: 'line 4 (SECRET) in Apps Script still says CHANGE-ME', sheet: sheetName, version: 10 });
+  if (!d || String(d.secret || '').trim() !== SECRET.trim()) return out({ ok: false, error: 'wrong secret', why: 'SECRET (line 4) is not the same as SHEET_SECRET in Cloudflare', sheet: sheetName, version: 10 });
   if (d.type === 'gemini') return gemini(d);
   if (/^(asg_|res_)/.test(d.type || '')) return classroom(d);
   if (d.type === 'acc_get' || d.type === 'acc_set') return accounts(d);
@@ -177,7 +177,7 @@ function rsTeacher(d) {
     });
   });
   list.sort((a, b) => a.t < b.t ? 1 : -1);
-  return out({ ok: true, version: 9, answers: list.slice(0, 3000), more: list.length > 3000, classes });
+  return out({ ok: true, version: 10, answers: list.slice(0, 3000), more: list.length > 3000, classes });
 }
 
 // Student passwords: one row per student who changed the class password (tab "Accounts").
@@ -203,11 +203,23 @@ function accounts(d) {
 function gemini(d) {
   const url = String(d.url || '');
   if (!/^https:\/\/generativelanguage\.googleapis\.com\//.test(url)) return out({ ok: false, error: 'bad url' });
-  const r = UrlFetchApp.fetch(url, {
-    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    headers: { 'x-goog-api-key': String(d.key || '') }, payload: String(d.body || ''),
-  });
-  return out({ ok: true, status: r.getResponseCode(), text: r.getContentText() });
+  try {
+    const r = UrlFetchApp.fetch(url, {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'x-goog-api-key': String(d.key || '') }, payload: String(d.body || ''),
+    });
+    return out({ ok: true, status: r.getResponseCode(), text: r.getContentText() });
+  } catch (err) {
+    // Usually: the script has not been allowed to "connect to an external service" yet. Run authorizeAI once (see below).
+    return out({ ok: false, error: 'relay failed', why: String(err && err.message || err).slice(0, 300), fix: 'In Apps Script choose the function authorizeAI, press Run and allow access. Then Deploy > Manage deployments > Edit > Version: New version > Deploy.', version: 10 });
+  }
+}
+
+// Run this ONCE in the Apps Script editor (choose "authorizeAI" at the top, press ▶ Run, then Allow).
+// It gives the script permission to pass AI requests to Gemini. After that, make a new deployment version.
+function authorizeAI() {
+  const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/', { muteHttpExceptions: true });
+  Logger.log('AI relay is allowed. Google answered with code ' + r.getResponseCode() + '. Now: Deploy > Manage deployments > Edit > New version > Deploy.');
 }
 
 // ================= Assignments & results (teacher page + students) =================
@@ -275,7 +287,7 @@ function classroom(d) {
       const names = {};
       const wb = ss.getSheetByName(WB_TAB); if (wb) rows(wb).forEach(r => { if (normCls(r[2]) === cls) names[key(r[1], r[2])] = String(r[1]); });
       rows(tab(ss, 'Results', RES_HEAD)).forEach(r => { if (normCls(r[2]) === cls) names[key(r[1], r[2])] = String(r[1]); });
-      return out({ ok: true, version: 9, assignment: a, results: res, students: Object.values(names) });
+      return out({ ok: true, version: 10, assignment: a, results: res, students: Object.values(names) });
     }
     return out({ ok: false, error: 'unknown type' });
   } finally { lock.releaseLock(); }
@@ -285,7 +297,7 @@ function classroom(d) {
 function doGet() {
   const ready = !/^CHANGE-ME/.test(SECRET);
   const tReady = !/^CHANGE-ME/.test(TEACHER_PASSWORD);
-  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 9 – word banks + AI relay + assignments + answers + student passwords + recordings). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
+  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 10 – word banks + AI relay + assignments + answers + student passwords + recordings). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
 }
 
 // Stops text that starts with = + - @ from being treated as a formula.

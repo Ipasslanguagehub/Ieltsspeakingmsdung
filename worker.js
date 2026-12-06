@@ -233,10 +233,14 @@ async function callGemini(env, model, reqBody) {
     method: "POST", headers: { "Content-Type": "text/plain" },
     body: JSON.stringify({ secret: String(env.SHEET_SECRET).trim(), type: "gemini", key: env.GEMINI_API_KEY, url, body: reqBody }),
   });
-  let j = null; try { j = JSON.parse(await relay.text()); } catch {}
+  const raw = await relay.text();
+  let j = null; try { j = JSON.parse(raw); } catch {}
   if (!j || typeof j.status !== "number") {
     viaSheet = false;   // the sheet script is old or not reachable – try directly next time
-    return new Response(JSON.stringify({ error: "Location not supported, and the Google Sheet script could not send the request. Update the sheet script to version 4.", reply: j }), { status: 400 });
+    const why = j ? (j.why || j.error || "")
+      : /<html|<!doctype/i.test(raw) ? "the sheet script sent a web page instead of an answer (it crashed, or it is not allowed to connect to Gemini yet)" : "no answer";
+    const fix = j && j.fix ? j.fix : "Open the sheet > Extensions > Apps Script. Paste the newest sheet-script.gs, choose the function authorizeAI, press Run and Allow. Then Deploy > Manage deployments > Edit > Version: New version > Deploy.";
+    return new Response(JSON.stringify({ error: "Gemini does not accept requests from Cloudflare's location, and the Google Sheet relay failed: " + why + ". Fix: " + fix, relayStatus: relay.status }), { status: 400 });
   }
   return new Response(j.text || "", { status: j.status });
 }
