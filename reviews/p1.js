@@ -466,3 +466,33 @@ R(1, 'cellphones', {
   s7: [["It wasn't until ... that ...", "It wasn't until 1983 that people could actually buy a cell phone."], ["I'd say about ..., although ...", "I'd say about an hour a day, although it's more before exams."]],
   links: [["Britannica: Martin Cooper, father of the cell phone", "https://www.britannica.com/biography/Martin-Cooper", "Read"], ["Wikipedia: Motorola DynaTAC", "https://en.wikipedia.org/wiki/DynaTAC", "Read"]],
 });
+
+R(1, 'sports', {
+  intro: "Talk about sport you played as a child, the teams you support and how you watch sport. Most Vietnamese teenagers have a story about football – use it!" + P1_NOTE,
+  ideas: [
+    {q: "Did you do any sport when you were younger?", pts: [
+      "What you played: football with the neighbourhood kids, badminton with your parents, swimming lessons in summer.",
+      "Where and how often: in the yard, on the school field, every afternoon after school.",
+      "Why: fun, making friends, burning off energy – or why not: too much homework, not sporty."],
+      say: "Yes, I used to play football with the kids in my neighbourhood almost every afternoon, just for fun."},
+    {q: "Have you ever supported a sports team?", pts: [
+      "The national football team: the whole family watches, the town celebrates when Vietnam wins.",
+      "A foreign club: Manchester United, Real Madrid – posters, shirts, staying up late.",
+      "Your class team at the school sports festival."],
+      say: "Like almost everyone in Vietnam, I support the national football team, and I never miss an important match."},
+    {q: "Do you enjoy watching sports?", pts: [
+      "Big matches with family or at a café with a big screen – the atmosphere.",
+      "Sports you don't enjoy watching and why (too slow, hard to understand).",
+      "Playing vs watching; watching highlights on YouTube."],
+      say: "It depends on the sport. I love big football matches, but to be honest, I prefer playing to watching."},
+    {q: "Do you think there is too much sport on television in your country?", pts: [
+      "Football everywhere during big tournaments.",
+      "Other sports (athletics, volleyball, swimming) hardly get any coverage.",
+      "Your opinion: a better balance, or 'it's fine – people love it'."],
+      say: "Not too much sport, but definitely too much football. Other sports hardly get any coverage."},
+  ],
+  facts: [],
+  s6: P1_S6,
+  s7: [["When I was younger, I used to ...", "When I was younger, I used to play football every afternoon."], ["It depends on ...", "It depends on the sport: I love football, but golf is too slow for me."]],
+  links: [P1_LINKS[0], P1_LINKS[1]],
+});

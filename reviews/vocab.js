@@ -104,6 +104,16 @@ V('1:friends', [
   ["meet up", "gặp gỡ", "get together", "We usually meet up at a milk tea shop after our extra classes, just for half an hour before we go home for dinner.", 0],
   ["someone I can rely on", "người tôi có thể tin cậy", "someone I can count on", "For me, a good friend is someone I can rely on. When I was ill last term, my best friend brought me her notes every day.", 0],
 ]);
+V('1:sports', [
+  ["play for fun", "chơi cho vui", "", "I never joined a club. I used to play for fun with the kids in my neighbourhood, usually on the school field after class.", 0],
+  ["keep fit", "giữ sức khỏe", "stay in shape", "I play badminton with my dad on Sunday mornings to keep fit after sitting at my desk all week.", 0],
+  ["support the national team", "ủng hộ đội tuyển quốc gia", "cheer for", "Like most people in my town, I support the national team, and I never miss an important match.", 0],
+  ["a big fan of", "người hâm mộ lớn của", "", "My brother is a big fan of Manchester United. He even has a poster of the players above his bed.", 0],
+  ["live on TV", "trực tiếp trên TV", "", "The final was shown live on TV, so the whole street gathered at a café to watch it on a big screen.", 0],
+  ["highlights", "những pha nổi bật", "", "I don't have time to watch whole matches, so I usually watch the highlights on YouTube the next morning.", 0],
+  ["coverage", "việc đưa tin, phát sóng", "broadcasting", "Football gets a lot of coverage on Vietnamese TV, but sports like athletics or swimming hardly appear.", 1],
+  ["go wild", "vỡ òa, phát cuồng", "", "Whenever Vietnam scores a goal, people in my town go wild: they ride around on motorbikes waving flags.", 0],
+]);
 V('1:phones', [
   ["screen time", "thời gian dùng màn hình", "", "To be honest, my screen time is about four hours a day, mostly in the evening. My phone even sends me a weekly report, which makes me feel guilty.", 0],
   ["glued to my phone", "dán mắt vào điện thoại", "", "My brother is glued to his phone the moment he gets home. My mum has to call him three times before he comes down for dinner.", 0],

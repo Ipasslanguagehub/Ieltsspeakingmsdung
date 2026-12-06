@@ -471,6 +471,36 @@ R(1, 'cellphones', {
   s7: [["It wasn't until ... that ...", "It wasn't until 1983 that people could actually buy a cell phone."], ["I'd say about ..., although ...", "I'd say about an hour a day, although it's more before exams."]],
   links: [["Britannica: Martin Cooper, father of the cell phone", "https://www.britannica.com/biography/Martin-Cooper", "Read"], ["Wikipedia: Motorola DynaTAC", "https://en.wikipedia.org/wiki/DynaTAC", "Read"]],
 });
+
+R(1, 'sports', {
+  intro: "Talk about sport you played as a child, the teams you support and how you watch sport. Most Vietnamese teenagers have a story about football – use it!" + P1_NOTE,
+  ideas: [
+    {q: "Did you do any sport when you were younger?", pts: [
+      "What you played: football with the neighbourhood kids, badminton with your parents, swimming lessons in summer.",
+      "Where and how often: in the yard, on the school field, every afternoon after school.",
+      "Why: fun, making friends, burning off energy – or why not: too much homework, not sporty."],
+      say: "Yes, I used to play football with the kids in my neighbourhood almost every afternoon, just for fun."},
+    {q: "Have you ever supported a sports team?", pts: [
+      "The national football team: the whole family watches, the town celebrates when Vietnam wins.",
+      "A foreign club: Manchester United, Real Madrid – posters, shirts, staying up late.",
+      "Your class team at the school sports festival."],
+      say: "Like almost everyone in Vietnam, I support the national football team, and I never miss an important match."},
+    {q: "Do you enjoy watching sports?", pts: [
+      "Big matches with family or at a café with a big screen – the atmosphere.",
+      "Sports you don't enjoy watching and why (too slow, hard to understand).",
+      "Playing vs watching; watching highlights on YouTube."],
+      say: "It depends on the sport. I love big football matches, but to be honest, I prefer playing to watching."},
+    {q: "Do you think there is too much sport on television in your country?", pts: [
+      "Football everywhere during big tournaments.",
+      "Other sports (athletics, volleyball, swimming) hardly get any coverage.",
+      "Your opinion: a better balance, or 'it's fine – people love it'."],
+      say: "Not too much sport, but definitely too much football. Other sports hardly get any coverage."},
+  ],
+  facts: [],
+  s6: P1_S6,
+  s7: [["When I was younger, I used to ...", "When I was younger, I used to play football every afternoon."], ["It depends on ...", "It depends on the sport: I love football, but golf is too slow for me."]],
+  links: [P1_LINKS[0], P1_LINKS[1]],
+});
 // Part 2 review sessions: how to tell a 2-minute story for each type of cue card.
 
 const P2_LINKS = [
@@ -515,7 +545,7 @@ R(2, 'objects', {
 });
 
 R(2, 'experiences', {
-  intro: "Experience cards: helping someone, a happy childhood event, learning something new, a journey, a busy time. Tell it as a story: set the scene → what happened → how it ended → how you felt.",
+  intro: "Experience cards: helping someone, a happy childhood event, learning something new, a journey, a busy time, a live sports event. Tell it as a story: set the scene → what happened → how it ended → how you felt.",
   ideas: [["Story shape", "Beginning: when, where, who.", "Middle: the problem or main event. End: result and feelings."], ["Use story language", "Past simple and past continuous: 'I was waiting when…'", "Time linkers: at first, then, suddenly, in the end."], ["Reflect", "What you learned.", "Would you do it again?"]],
   facts: [],
   v6: [["at first", "lúc đầu", "At first, I was nervous."], ["suddenly", "đột nhiên", "Suddenly, it started to rain."], ["in the end", "cuối cùng", "In the end, everything was fine."], ["happy / proud", "vui / tự hào", "I felt really proud."], ["remember", "nhớ", "I still remember that day."]],
@@ -1008,12 +1038,14 @@ R(3, 'cities', {
 });
 
 R(3, 'sport', {
-  intro: "Sport questions are about why people watch and play sport, professional athletes, big events and how to get people moving.",
+  intro: "Sport questions are about why people watch and play sport, professional athletes, big events, sport on TV and how to get people moving.",
   ideas: [
     ["Are athletes paid too much?", "Top players earn far more than nurses or teachers, which seems unfair.", "Their careers are short, the risks are high, and they bring in huge money from tickets and advertising."],
     ["Should governments host big sports events?", "Events attract tourists, create jobs and make people proud.", "They are very expensive, and new stadiums are sometimes left empty afterwards."],
     ["Team sports or individual sports?", "Team sports teach cooperation and communication.", "Individual sports build self-discipline and let people train on their own schedule."],
     ["How can people be encouraged to exercise?", "Free public facilities, cycle paths and workplace programmes help.", "People also need time and motivation; making exercise social and fun matters as much as facilities."],
+    ["Does the crowd affect athletes?", "Cheering makes athletes more confident and gives them extra energy, which is one reason teams often play better at home.", "A demanding crowd can add pressure: some players get nervous and make mistakes."],
+    ["Why is football so popular to watch in Vietnam?", "It is easy to follow, and watching big matches in cafés or on the street brings people together.", "Some people feel it gets too much attention, while other sports like athletics or swimming are hardly shown."],
   ],
   facts: [
     ["Nearly a third of adults worldwide (about 1.8 billion people) were not active enough in 2022.", "WHO news release (June 2024)", "https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity"],
@@ -1152,6 +1184,16 @@ V('1:friends', [
   ["lose touch with", "mất liên lạc với", "drift apart*", "Sadly, I've lost touch with a few friends from primary school. Their families moved to the city, and we just stopped messaging.", 0],
   ["meet up", "gặp gỡ", "get together", "We usually meet up at a milk tea shop after our extra classes, just for half an hour before we go home for dinner.", 0],
   ["someone I can rely on", "người tôi có thể tin cậy", "someone I can count on", "For me, a good friend is someone I can rely on. When I was ill last term, my best friend brought me her notes every day.", 0],
+]);
+V('1:sports', [
+  ["play for fun", "chơi cho vui", "", "I never joined a club. I used to play for fun with the kids in my neighbourhood, usually on the school field after class.", 0],
+  ["keep fit", "giữ sức khỏe", "stay in shape", "I play badminton with my dad on Sunday mornings to keep fit after sitting at my desk all week.", 0],
+  ["support the national team", "ủng hộ đội tuyển quốc gia", "cheer for", "Like most people in my town, I support the national team, and I never miss an important match.", 0],
+  ["a big fan of", "người hâm mộ lớn của", "", "My brother is a big fan of Manchester United. He even has a poster of the players above his bed.", 0],
+  ["live on TV", "trực tiếp trên TV", "", "The final was shown live on TV, so the whole street gathered at a café to watch it on a big screen.", 0],
+  ["highlights", "những pha nổi bật", "", "I don't have time to watch whole matches, so I usually watch the highlights on YouTube the next morning.", 0],
+  ["coverage", "việc đưa tin, phát sóng", "broadcasting", "Football gets a lot of coverage on Vietnamese TV, but sports like athletics or swimming hardly appear.", 1],
+  ["go wild", "vỡ òa, phát cuồng", "", "Whenever Vietnam scores a goal, people in my town go wild: they ride around on motorbikes waving flags.", 0],
 ]);
 V('1:phones', [
   ["screen time", "thời gian dùng màn hình", "", "To be honest, my screen time is about four hours a day, mostly in the evening. My phone even sends me a weekly report, which makes me feel guilty.", 0],

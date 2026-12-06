@@ -42,7 +42,7 @@ R(2, 'objects', {
 });
 
 R(2, 'experiences', {
-  intro: "Experience cards: helping someone, a happy childhood event, learning something new, a journey, a busy time. Tell it as a story: set the scene → what happened → how it ended → how you felt.",
+  intro: "Experience cards: helping someone, a happy childhood event, learning something new, a journey, a busy time, a live sports event. Tell it as a story: set the scene → what happened → how it ended → how you felt.",
   ideas: [["Story shape", "Beginning: when, where, who.", "Middle: the problem or main event. End: result and feelings."], ["Use story language", "Past simple and past continuous: 'I was waiting when…'", "Time linkers: at first, then, suddenly, in the end."], ["Reflect", "What you learned.", "Would you do it again?"]],
   facts: [],
   v6: [["at first", "lúc đầu", "At first, I was nervous."], ["suddenly", "đột nhiên", "Suddenly, it started to rain."], ["in the end", "cuối cùng", "In the end, everything was fine."], ["happy / proud", "vui / tự hào", "I felt really proud."], ["remember", "nhớ", "I still remember that day."]],

@@ -101,7 +101,7 @@ Every topic in every Part (30 in total) has a **📖 Review** button above the d
 Edit the content in `reviews/` and rebuild `reviews.js` by joining the files (see the top of `reviews.js`).
 
 ## Sample answers (no AI needed)
-Every built-in question (Part 1, 2 and 3 – 186 in total) has a ready-made sample answer in `samples.js`, with highlighted vocabulary and Vietnamese meanings. After answering, students press **💡 Sample answer** to see it, listen to it, save words (with the example sentence) to **My words**, or **Try again using these words**. This works even when the AI limit is used up.
+Every built-in question (Part 1, 2 and 3 – 195 in total) has a ready-made sample answer in `samples.js`, with highlighted vocabulary and Vietnamese meanings. After answering, students press **💡 Sample answer** to see it, listen to it, save words (with the example sentence) to **My words**, or **Try again using these words**. This works even when the AI limit is used up.
 
 To edit samples, change the files in `samples/` (one line per question: `S("question", "answer", "phrase=meaning; phrase=meaning")`), then rebuild `samples.js` by joining them (see the top of `samples.js`). Teacher-made questions don't have samples, so the button doesn't appear for them.
 

@@ -206,12 +206,14 @@ R(3, 'cities', {
 });
 
 R(3, 'sport', {
-  intro: "Sport questions are about why people watch and play sport, professional athletes, big events and how to get people moving.",
+  intro: "Sport questions are about why people watch and play sport, professional athletes, big events, sport on TV and how to get people moving.",
   ideas: [
     ["Are athletes paid too much?", "Top players earn far more than nurses or teachers, which seems unfair.", "Their careers are short, the risks are high, and they bring in huge money from tickets and advertising."],
     ["Should governments host big sports events?", "Events attract tourists, create jobs and make people proud.", "They are very expensive, and new stadiums are sometimes left empty afterwards."],
     ["Team sports or individual sports?", "Team sports teach cooperation and communication.", "Individual sports build self-discipline and let people train on their own schedule."],
     ["How can people be encouraged to exercise?", "Free public facilities, cycle paths and workplace programmes help.", "People also need time and motivation; making exercise social and fun matters as much as facilities."],
+    ["Does the crowd affect athletes?", "Cheering makes athletes more confident and gives them extra energy, which is one reason teams often play better at home.", "A demanding crowd can add pressure: some players get nervous and make mistakes."],
+    ["Why is football so popular to watch in Vietnam?", "It is easy to follow, and watching big matches in cafés or on the street brings people together.", "Some people feel it gets too much attention, while other sports like athletics or swimming are hardly shown."],
   ],
   facts: [
     ["Nearly a third of adults worldwide (about 1.8 billion people) were not active enough in 2022.", "WHO news release (June 2024)", "https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity"],
