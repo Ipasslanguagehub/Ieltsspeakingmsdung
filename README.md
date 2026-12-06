@@ -187,3 +187,15 @@ Setup (once):
 1. Cloudflare: paste the new `worker.js` → **Deploy**.
 2. Apps Script: paste the new `sheet-script.gs`, put your own passwords back in the SECRET and TEACHER_PASSWORD lines → 💾 Save → **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. Google will ask you to allow access to **Google Drive** (for the recordings folder): click **Allow**.
 3. Open the Web app link: it should say "version 9".
+
+---
+
+## Homework
+
+**Teacher:** open the teacher page → **📚 Homework**. Give it a title and a class (e.g. `msha2026`), choose when students see it and the deadline, and add tasks: a part, a topic and how many answers (e.g. *Part 3 · Art – 3 answers*). Click **Give this homework**.
+- **Who has done it?** shows every student in the class (from `accounts.js`) with their progress for each task. Click a name to read and listen to their answers.
+- **Edit** keeps students' progress for tasks you did not change. **Delete** hides the homework from students; their answers stay in the sheet.
+
+**Students:** the **📚 My homework** button (with the number still to do) and the homework cards at the top of the app. On phones the cards are in one column; on computers and iPads they are in one row (scroll sideways if there are many). **Start** opens the right part and topic. Every answer they give on that topic counts, until the task is done.
+
+Homework is kept in the sheet tabs **Assignments** and **Results** (sheet script version 9 – nothing new to set up).

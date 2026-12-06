@@ -247,6 +247,30 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .chip:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 @media(max-width:760px){.stage,.result,.tgrid{grid-template-columns:minmax(0,1fr)}.table{min-height:300px}.card{min-height:0}}
+.hw{margin-bottom:clamp(22px,3vw,34px)}
+.hw-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hw-head h2{margin:0;font-size:clamp(24px,3vw,30px)}
+.hw-list{display:flex;flex-direction:column;gap:14px}
+.hwc{background:var(--card);border-radius:24px;padding:18px 20px;box-shadow:0 8px 0 rgba(0,0,0,.1);display:flex;flex-direction:column;gap:10px;border-top:8px solid var(--blue)}
+.hwc.late{border-top-color:var(--coral)}.hwc.done{border-top-color:#2f9e5b}
+.hwc h3{margin:0;font-size:21px;line-height:1.2}
+.hw-due{font-weight:700;font-size:14px;color:var(--soft)}
+.hwc.late .hw-due{color:var(--coral)}.hwc.done .hw-due{color:#2f9e5b}
+.hw-note{margin:0;font-size:15px;white-space:pre-wrap}
+.hw-tasks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hw-tasks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 12px;border-radius:16px;background:light-dark(#fff6dc,#34315a)}
+.hw-tasks b{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;display:block}
+.hw-tasks small{color:var(--soft);font-weight:700}
+.hw-bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.hw-bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.hw-tasks li.ok .hw-bar i{background:#2f9e5b}
+.hw-go{min-height:40px;padding:6px 16px;font-size:16px}
+.hw-empty{background:var(--card);border-radius:20px;padding:16px 20px;margin:0;color:var(--soft);font-weight:600}
+/* phones: one column; computers and iPads: one row of cards that scrolls sideways */
+@media (min-width:700px) and (min-height:560px){
+ .hw-list{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 14px;align-items:stretch}
+ .hwc{flex:0 0 min(360px,calc(50% - 7px));scroll-snap-align:start}
+}
 @media(prefers-reduced-motion:reduce){.cube{transition:none}.card.pop{animation:none}.live::before,.dots i{animation:none}}
 </style>
 <script src="config.js"></script>
@@ -258,6 +282,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
  <div class="top">
   <h1>Roll &amp; Speak</h1>
   <div class="topbtns">
+   <button class="who" id="hwBtn" type="button"><span class="av" style="background:#e07b00">📚</span>My homework <span class="badge" id="hwCount" style="background:#e07b00">0</span></button>
    <button class="who" id="journalBtn" type="button"><span class="av" style="background:#2f9e5b">✎</span>My answers <span class="badge" id="journalCount" style="background:#2f9e5b">0</span></button>
    <button class="who" id="bankBtn" type="button"><span class="av" style="background:var(--blue)">★</span>My words <span class="badge" id="bankCount">0</span></button>
    <button class="who" id="who" type="button"><span class="av" id="whoAv">?</span><span id="whoTxt">Log in</span></button>
@@ -321,6 +346,10 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 </dialog>
 
 <main class="band"><div class="wrap">
+ <section class="hw" id="hw" hidden aria-labelledby="hwTitle">
+  <div class="hw-head"><h2 id="hwTitle">📚 My homework</h2><span class="note" id="hwInfo"></span></div>
+  <div class="hw-list" id="hwList"></div>
+ </section>
  <nav class="parts" id="parts" aria-label="Choose a speaking part"></nav>
  <nav class="topics" id="topics" aria-label="Choose a topic"><h2>Choose a topic</h2></nav>
  <div class="scorebar" id="scorebar" aria-live="polite"></div>
@@ -1016,6 +1045,7 @@ function finish(){
     a.logged = new Promise(res => setTimeout(() => {
       const said = $('ans').value.trim();
       recordAnswer(current.q, said, a.speakSecs, secs);
+      hwCount({part, topic:topic.id, question:current.q || current.title || '', answer:said});
       journalAdd({id:a.id, part, topic:topic.name, group:current.topic||'', q:current.q, a:said, secs:a.speakSecs, limit:secs, t:Date.now()});
       sendLog({type:'attempt', id:a.id, name:student&&student.name, cls:student&&student.cls,
         topic:'P'+part+' '+topic.name, group:current.topic||'', question:current.q, listens, hint:hintUsed,
@@ -1283,7 +1313,7 @@ $('signinForm').onsubmit = async e => {
   if(r && r.acc && (r.ok || r.error === 'wrong password')){ ok = r.ok; isDefault = !!r.isDefault; }
   else { ok = h === acc.hash; isDefault = false; }   // password service not reachable: only the class password works (no prompt to change it)
   if(!ok) return bad('Wrong password. Please try again.');
-  student = {user: acc.user, name: acc.name, cls: acc.cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow();
+  student = {user: acc.user, name: acc.name, cls: acc.cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow(); hwLoad();
   if(isDefault && !store.get('rs_pwskip_'+acc.user)){ openPw(true); return; }   // first log-in: suggest choosing their own password
   $('signin').close();
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
@@ -1335,7 +1365,7 @@ $('pwForm').onsubmit = async e => {
   setTimeout(() => { closePw(); $('signin').close(); if(rollAfterSignin){ rollAfterSignin = false; roll(); } }, 1400);
 };
 $('stOut').onclick = () => {
-  student = null; store.set('rs_student', ''); showWho(); loadBank(); renderScoreBar(); journalCountShow();
+  student = null; store.set('rs_student', ''); showWho(); loadBank(); renderScoreBar(); journalCountShow(); hwRender();
   rollAfterSignin = false; openSignin(false);
 };
 $('stCancel').onclick = () => { rollAfterSignin = false; closePw(); $('signin').close(); };
@@ -1346,6 +1376,7 @@ $('who').onclick = () => openSignin(false);
 try{ const s = JSON.parse(store.get('rs_student')||'null'); const a = s && findAcc(s.user); if(a) student = {user:a.user, name:a.name, cls:a.cls}; }catch(e){}
 showWho();
 if(!student) setTimeout(() => openSignin(false), 0);
+setTimeout(hwLoad, 0);
 
 // ---- Teacher: test the Google Sheet connection ----
 $('testSheet').onclick = async () => {
@@ -1369,6 +1400,97 @@ $('testSheet').onclick = async () => {
     err==='sheet link problem' ? '❌ SHEET_URL is wrong, or the Apps Script web app is not set to "Anyone". Copy the Web app URL (ends with /exec) again. ('+(d.status||'')+')' :
     '❌ Problem: HTTP '+r.status+' '+t.slice(0,200);
 };
+
+// ---- My homework (set on the teacher page; kept in the Google Sheet tabs "Assignments" and "Results") ----
+// A task id looks like "rs:3:art:3:k2x9": Part 3, topic "art", answer 3 questions (k2x9 makes it unique to one homework).
+const HW_CACHE = 'rs_hw_cache';
+let hw = {assignments:[], results:[], who:''}, hwLoaded = false, hwError = '';
+try{ hw = JSON.parse(store.get(HW_CACHE)||'null') || hw; }catch(e){}
+const hwParse = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+)/); return m ? {part:+m[1], topic:m[2], need:+m[3]} : null; };
+const hwTopic = t => (PARTS[t.part] && PARTS[t.part].topics.find(x => x.id === t.topic)) || null;
+const hwLabel = id => { const t = hwParse(id); if(!t) return id; const tp = hwTopic(t); return 'Part '+t.part+' · '+(tp ? tp.name : t.topic); };
+const hwDone = id => hw.results.filter(r => r.item === id).length;
+const hwWho = () => student ? (student.name+'|'+student.cls) : '';
+async function classCall(body){
+  if(!AI_URL) throw new Error('no worker');
+  const r = await fetch(AI_URL.replace(/\/+$/,'')+'/class', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if(!j.ok) throw new Error(j.error || 'HTTP '+r.status);
+  return j;
+}
+async function hwLoad(){
+  if(!student){ hwRender(); return; }
+  if(hw.who !== hwWho()){ hw = {assignments:[], results:[], who:hwWho()}; hwLoaded = false; }
+  hwRender();
+  try{
+    const j = await classCall({type:'asg_list', name:student.name, cls:student.cls});
+    if(!('assignments' in j)) throw new Error('old script');
+    // keep only homework made for Roll & Speak
+    hw = {assignments:(j.assignments||[]).filter(a => (a.items||[]).some(hwParse)), results:j.results||[], who:hwWho()};
+    hwLoaded = true; hwError = ''; store.set(HW_CACHE, JSON.stringify(hw));
+  }catch(e){ hwError = e.message; }
+  hwRender();
+}
+function hwDueText(a, done){
+  if(!a.due) return done ? '✅ Finished' : 'No deadline';
+  const d = new Date(a.due), now = Date.now(), days = Math.ceil((d - now)/86400000);
+  const when = d.toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit', minute:'2-digit'});
+  if(done) return '✅ Finished · due '+when;
+  if(d < now) return '⏰ Late – it was due '+when;
+  return 'Due '+when+' · '+(days<=1 ? (d - now < 86400000 && new Date().getDate()===d.getDate() ? 'today' : 'tomorrow') : days+' days left');
+}
+function hwRender(){
+  const sec = $('hw'), list = $('hwList');
+  if(!student){ sec.hidden = true; $('hwCount').textContent = '0'; return; }
+  sec.hidden = false;
+  const items = hw.assignments.map(a => {
+    const tasks = a.items.map(id => ({id, t:hwParse(id)})).filter(x => x.t);
+    const done = tasks.every(x => hwDone(x.id) >= x.t.need);
+    return {a, tasks, done, late: !done && a.due && new Date(a.due) < Date.now()};
+  }).sort((x,y) => (x.done - y.done) || ((x.a.due ? Date.parse(x.a.due) : 9e15) - (y.a.due ? Date.parse(y.a.due) : 9e15)));
+  const open = items.filter(x => !x.done).length;
+  $('hwCount').textContent = open;
+  $('hwInfo').textContent = items.length ? (open ? open+' to do' : 'All done – great work! 🎉') : '';
+  if(!items.length){
+    list.innerHTML = '<p class="hw-empty">'+(hwLoaded ? '🎉 No homework right now. When your teacher gives you homework, it will appear here.'
+      : hwError ? 'Your homework could not be loaded. Check the internet, then reload the page.' : 'Loading your homework…')+'</p>';
+    return;
+  }
+  list.innerHTML = items.map(({a, tasks, done, late}) => `<article class="hwc${done?' done':late?' late':''}">
+    <div><h3>${esc(a.title || 'Homework')}</h3><div class="hw-due">${esc(hwDueText(a, done))}</div></div>
+    ${a.note ? `<p class="hw-note">${esc(a.note)}</p>` : ''}
+    <ul class="hw-tasks">${tasks.map(({id, t}) => { const n = Math.min(hwDone(id), t.need), ok = n >= t.need;
+      return `<li class="${ok?'ok':''}"><div><b>${esc(hwLabel(id))}</b><small>${ok ? '✅ Done' : 'Answer '+t.need+' '+(t.part===2?'cue card'+(t.need>1?'s':''):'question'+(t.need>1?'s':''))} · ${n} of ${t.need}</small></div>
+        <button class="btn ${ok?'ghost':''} hw-go" type="button" data-hw="${esc(id)}">${ok ? 'Practise' : n ? 'Continue' : 'Start'}</button>
+        <div class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*n/t.need)}%"></i></div></li>`; }).join('')}</ul>
+  </article>`).join('');
+}
+$('hwList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-hw]'); if(!b) return;
+  const t = hwParse(b.dataset.hw); if(!t || tick || rolling) return;
+  choosePart(t.part, t.topic);
+  $('dice').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'center'});
+  $('hint').textContent = 'Tap the dice to start your homework!';
+});
+$('hwBtn').onclick = () => {
+  if(!student){ openSignin(false); return; }
+  $('hw').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  hwLoad();
+};
+// After a finished answer: count it for the first unfinished homework task with this part and topic.
+function hwCount(info){
+  if(!student || !info.answer) return;
+  const cand = [];
+  hw.assignments.forEach(a => a.items.forEach(id => { const t = hwParse(id);
+    if(t && t.part === info.part && t.topic === info.topic && hwDone(id) < t.need) cand.push({id, due: a.due ? Date.parse(a.due) : 9e15}); }));
+  if(!cand.length) return;
+  cand.sort((x,y) => x.due - y.due);
+  const id = cand[0].id;
+  hw.results.push({t:new Date().toISOString(), item:id, score:1, total:1}); store.set(HW_CACHE, JSON.stringify(hw)); hwRender();
+  classCall({type:'res_add', name:student.name, cls:student.cls, item:id, label:hwLabel(id), score:1, total:1,
+    answers:[{q:1, s:String(info.question).slice(0,400), a:String(info.answer).slice(0,400), ok:true, c:''}]}).catch(()=>{});
+}
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && student) hwLoad(); });
 
 // ---- Record the spoken answer (for the teacher page) ----
 // Voice-to-text and recording share the microphone. That works in Chrome/Edge on computers;

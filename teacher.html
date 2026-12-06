@@ -52,12 +52,35 @@ audio{height:40px;max-width:100%}
 .up summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:15px}
 .up p{margin:6px 0 0;white-space:pre-wrap}
 [hidden]{display:none!important}
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tab{appearance:none;border:0;border-radius:999px;min-height:44px;padding:8px 20px;font:600 18px Fredoka,sans-serif;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--card)}
+.tab:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+h2{margin:0 0 12px;font-size:24px}
+.form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.form input,.form select,.form textarea{width:100%}
+textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-height:70px;resize:vertical}
+.task{display:grid;grid-template-columns:120px minmax(0,1fr) 120px 44px;gap:10px;align-items:end}
+.task .x{min-height:44px;padding:0;width:44px}
+@media(max-width:620px){.task{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.task .tp{grid-column:1/-1}}
+.hwi{background:var(--card);border-radius:20px;padding:16px 18px;margin-top:12px;box-shadow:0 6px 0 rgba(0,0,0,.08);display:grid;gap:8px}
+.hwi h3{margin:0;font-size:20px}
+.hwi ul{margin:0;padding-left:20px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{min-height:40px;padding:6px 14px;font-size:15px}
+.rep{overflow-x:auto}
+.rep table{border-collapse:collapse;width:100%;font-size:15px}
+.rep th,.rep td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rep th{font-family:Fredoka,sans-serif;font-weight:600}
+.ok{color:var(--green);font-weight:700}.no{color:var(--coral);font-weight:700}.part{color:#c77700;font-weight:700}
+.linkbtn{appearance:none;border:0;background:none;color:var(--blue);font:700 15px Nunito,sans-serif;cursor:pointer;padding:0;text-decoration:underline}
 </style>
 </head>
 <body>
 <div class="wrap">
  <h1>Roll &amp; Speak · Teacher</h1>
- <p class="sub">Students' answers with their recordings. <a href="./">Back to the app</a></p>
+ <p class="sub">Students' answers, recordings and homework. <a href="./">Back to the app</a></p>
 
  <section class="card" id="loginBox">
   <form id="loginForm" style="display:grid;gap:14px;max-width:420px">
@@ -69,6 +92,11 @@ audio{height:40px;max-width:100%}
  </section>
 
  <div id="main" hidden>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="tA" aria-selected="true" aria-controls="tabAnswers" type="button">🎧 Answers</button>
+   <button class="tab" role="tab" id="tH" aria-selected="false" aria-controls="tabHomework" type="button">📚 Homework</button>
+  </div>
+  <div id="tabAnswers" role="tabpanel" aria-labelledby="tA">
   <section class="card">
    <div class="filters">
     <div><label for="fCls">Class</label><select id="fCls"><option value="">All classes</option></select></div>
@@ -81,9 +109,37 @@ audio{height:40px;max-width:100%}
   </section>
   <div class="stats" id="stats"></div>
   <div id="list"></div>
+  </div>
+  <div id="tabHomework" role="tabpanel" aria-labelledby="tH" hidden>
+   <section class="card">
+    <h2 id="hwFormTitle">New homework</h2>
+    <form class="form" id="hwForm">
+     <div class="two">
+      <div><label for="hTitle">Title</label><input id="hTitle" required maxlength="80" placeholder="e.g. Week 1 speaking"></div>
+      <div><label for="hCls">Class</label><input id="hCls" required maxlength="40" list="clsList" placeholder="e.g. msha2026"><datalist id="clsList"></datalist></div>
+     </div>
+     <div class="two">
+      <div><label for="hStart">Students see it from</label><input id="hStart" type="datetime-local" required></div>
+      <div><label for="hDue">Deadline</label><input id="hDue" type="datetime-local"></div>
+     </div>
+     <div>
+      <label>Tasks</label>
+      <div id="hTasks" style="display:grid;gap:10px"></div>
+      <button class="btn ghost" id="hAdd" type="button" style="margin-top:10px">+ Add a task</button>
+     </div>
+     <div><label for="hNote">Note for students (optional)</label><textarea id="hNote" maxlength="500" placeholder="e.g. Try to speak for the full time. Use 2 new words in each answer."></textarea></div>
+     <div class="acts"><button class="btn coral" id="hSave" type="submit">Give this homework</button><button class="btn ghost" id="hCancel" type="button" hidden>Cancel editing</button></div>
+     <p class="msg" id="hMsg" role="status" hidden></p>
+    </form>
+   </section>
+   <h2 style="margin-top:26px">Homework given</h2>
+   <p class="msg" id="hwListMsg" role="status" hidden></p>
+   <div id="hwList"></div>
+  </div>
  </div>
 </div>
 <script src="config.js"></script>
+<script src="accounts.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const AI_URL = ((window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl) || '').trim().replace(/\/+$/, '');
@@ -100,7 +156,7 @@ async function call(body){
 }
 function explain(err){
   if(err === 'wrong teacher password') return 'Wrong teacher password.';
-  if(/bad type|Missing question|version 9/i.test(err || '')) return 'The teacher page is not switched on yet: paste the newest worker.js into Cloudflare and the newest sheet-script.gs into Apps Script (see README).';
+  if(/bad type|Missing question|version 9|version 5/i.test(err || '')) return 'The teacher page is not switched on yet: paste the newest worker.js into Cloudflare and the newest sheet-script.gs into Apps Script (see README).';
   return 'Something went wrong: ' + (err || 'no answer');
 }
 
@@ -116,7 +172,7 @@ async function load(first){
   answers = r.answers || [];
   const sel = $('fCls'), keep = sel.value;
   sel.innerHTML = '<option value="">All classes</option>' + Object.keys(r.classes || {}).sort().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  sel.value = keep;
+  sel.value = keep; fillClassList();
   m.hidden = !r.more; m.textContent = r.more ? 'Showing the newest 3,000 answers. Choose a class or fewer days to see the rest.' : '';
   render();
   return true;
@@ -168,6 +224,140 @@ document.addEventListener('click', async e => {
   b.replaceWith(au); au.play().catch(() => {});
 });
 
+
+// ================= Homework =================
+// A task id: "rs:<part>:<topic id>:<how many answers>:<random>" – the app counts a student's answers for it.
+let TOPICS = {1:[], 2:[], 3:[]}, hwAll = [], editId = '';
+const topicsReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then(html => {
+  const block = (from, to) => { const a = html.indexOf(from), b = html.indexOf(to, a); return a < 0 ? '' : html.slice(a, b); };
+  const grab = t => [...t.matchAll(/\{id:'([\w-]+)',\s*name:'([^']+)'/g)].map(m => ({id:m[1], name:m[2]}));
+  TOPICS = {3: grab(block('const TOPICS = [', 'const P1_TOPICS')), 1: grab(block('const P1_TOPICS = [', 'const P2_TOPICS')), 2: grab(block('const P2_TOPICS = [', 'const PARTS'))};
+}).catch(() => {});
+const parseItem = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+)/); return m ? {part:+m[1], topic:m[2], need:+m[3]} : null; };
+const topicName = (p, id) => ((TOPICS[p] || []).find(t => t.id === id) || {name:id}).name;
+const itemLabel = id => { const t = parseItem(id); return t ? `Part ${t.part} · ${topicName(t.part, t.topic)} – ${t.need} ${t.part===2 ? 'cue card' : 'answer'}${t.need>1?'s':''}` : id; };
+const rid = () => Math.random().toString(36).slice(2, 6);
+const localInput = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*60000); return z.toISOString().slice(0, 16); };
+const fmtDate = iso => iso ? new Date(iso).toLocaleString('en-GB', {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '—';
+
+async function classCall(body){
+  if(!AI_URL) return {ok:false, error:'No Worker link in config.js'};
+  try{
+    const r = await fetch(AI_URL + '/class', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...body, tpass})});
+    return await r.json();
+  }catch(e){ return {ok:false, error:'Could not reach the Worker'}; }
+}
+function taskRow(t){
+  t = t || {part:3, topic:'', need:3};
+  const div = document.createElement('div'); div.className = 'task';
+  const n = document.querySelectorAll('.task').length + 1;
+  div.innerHTML = `<div><label for="tp${n}">Part</label><select id="tp${n}" class="p"><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option></select></div>
+    <div class="tp"><label for="tt${n}">Topic</label><select id="tt${n}" class="t"></select></div>
+    <div><label for="tn${n}">Answers</label><input id="tn${n}" class="n" type="number" min="1" max="20" value="${t.need}" required></div>
+    <button class="btn ghost x" type="button" aria-label="Remove this task">✕</button>`;
+  const p = div.querySelector('.p'), tt = div.querySelector('.t');
+  const fill = () => { tt.innerHTML = (TOPICS[p.value] || []).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(''); };
+  p.value = t.part; fill(); if(t.topic) tt.value = t.topic;
+  p.onchange = fill;
+  div.querySelector('.x').onclick = () => { div.remove(); if(!document.querySelector('.task')) $('hTasks').appendChild(taskRow()); };
+  return div;
+}
+function resetForm(){
+  editId = ''; $('hwForm').reset(); $('hwFormTitle').textContent = 'New homework'; $('hSave').textContent = 'Give this homework'; $('hCancel').hidden = true;
+  const now = new Date(), due = new Date(now.getTime() + 7*86400000); due.setHours(21, 0, 0, 0);
+  $('hStart').value = localInput(now); $('hDue').value = localInput(due);
+  if($('fCls').value) $('hCls').value = $('fCls').value;
+  $('hTasks').innerHTML = ''; $('hTasks').appendChild(taskRow());
+}
+$('hAdd').onclick = () => $('hTasks').appendChild(taskRow());
+$('hCancel').onclick = () => { resetForm(); $('hMsg').hidden = true; };
+$('hwForm').onsubmit = async e => {
+  e.preventDefault();
+  const m = $('hMsg'); m.hidden = false; m.className = 'msg';
+  const items = [...document.querySelectorAll('.task')].map(d => {
+    const p = d.querySelector('.p').value, t = d.querySelector('.t').value, n = Math.max(1, Math.min(20, +d.querySelector('.n').value || 1));
+    return t ? `rs:${p}:${t}:${n}:${rid()}` : '';
+  }).filter(Boolean);
+  if(!items.length){ m.className = 'msg bad'; m.textContent = 'Add at least one task.'; return; }
+  if($('hDue').value && $('hDue').value <= $('hStart').value){ m.className = 'msg bad'; m.textContent = 'The deadline must be after the start.'; return; }
+  // when editing, keep the ids of unchanged tasks so students keep their progress
+  const old = editId ? (hwAll.find(a => a.id === editId) || {items:[]}).items : [];
+  const kept = items.map(id => { const t = parseItem(id); const same = old.find(o => { const x = parseItem(o); return x && x.part === t.part && x.topic === t.topic && x.need === t.need; }); return same || id; });
+  m.textContent = 'Saving…'; $('hSave').disabled = true;
+  const r = await classCall({type:'asg_save', assignment:{id: editId || undefined, title:$('hTitle').value.trim(), cls:$('hCls').value.trim(),
+    items:[...new Set(kept)], start:new Date($('hStart').value).toISOString(), due:$('hDue').value ? new Date($('hDue').value).toISOString() : '', note:$('hNote').value.trim()}});
+  $('hSave').disabled = false;
+  if(!r.ok){ m.className = 'msg bad'; m.textContent = explain(r.error); return; }
+  m.textContent = editId ? '✅ Homework updated.' : '✅ Homework given. Students see it the next time they open the app.';
+  resetForm(); loadHw();
+};
+async function loadHw(){
+  const m = $('hwListMsg'); m.hidden = false; m.className = 'msg'; m.textContent = 'Loading…';
+  await topicsReady;
+  const r = await classCall({type:'asg_all'});
+  if(!r.ok){ m.className = 'msg bad'; m.textContent = explain(r.error); return; }
+  hwAll = (r.assignments || []).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+  m.hidden = !!hwAll.length; m.textContent = 'No homework yet.';
+  const now = Date.now();
+  $('hwList').innerHTML = hwAll.map(a => `<article class="hwi" data-id="${esc(a.id)}">
+    <h3>${esc(a.title)} <span class="note">· ${esc(a.cls)}</span></h3>
+    <div class="note">From ${esc(fmtDate(a.start))} · Deadline ${esc(fmtDate(a.due))}${a.due && Date.parse(a.due) < now ? ' (finished)' : new Date(a.start) > now ? ' (not started yet)' : ''}</div>
+    <ul>${a.items.map(id => `<li>${esc(itemLabel(id))}</li>`).join('')}</ul>
+    ${a.note ? `<div class="note" style="white-space:pre-wrap">${esc(a.note)}</div>` : ''}
+    <div class="acts"><button class="btn" type="button" data-act="report">Who has done it?</button><button class="btn ghost" type="button" data-act="edit">Edit</button><button class="btn ghost" type="button" data-act="delete">Delete</button></div>
+    <div class="rep" hidden></div>
+  </article>`).join('');
+}
+$('hwList').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-act]'), lb = e.target.closest('button[data-name]');
+  if(lb){ $('fName').value = lb.dataset.name; showTab('A'); render(); return; }
+  if(!b) return;
+  const card = b.closest('.hwi'), a = hwAll.find(x => x.id === card.dataset.id); if(!a) return;
+  if(b.dataset.act === 'delete'){
+    if(!confirm('Delete "' + a.title + '"? Students will no longer see it. Their answers stay in the sheet.')) return;
+    b.disabled = true; const r = await classCall({type:'asg_delete', id:a.id});
+    if(!r.ok){ b.disabled = false; alert(explain(r.error)); return; } loadHw(); return;
+  }
+  if(b.dataset.act === 'edit'){
+    editId = a.id; $('hwFormTitle').textContent = 'Edit homework'; $('hSave').textContent = 'Save changes'; $('hCancel').hidden = false;
+    $('hTitle').value = a.title; $('hCls').value = a.cls; $('hNote').value = a.note || '';
+    $('hStart').value = a.start ? localInput(new Date(a.start)) : ''; $('hDue').value = a.due ? localInput(new Date(a.due)) : '';
+    $('hTasks').innerHTML = ''; a.items.map(parseItem).filter(Boolean).forEach(t => $('hTasks').appendChild(taskRow(t)));
+    $('hTitle').focus(); window.scrollTo({top:0, behavior:'smooth'}); return;
+  }
+  // report
+  const box = card.querySelector('.rep');
+  if(!box.hidden){ box.hidden = true; return; }
+  box.hidden = false; box.innerHTML = '<p class="note">Loading…</p>';
+  const r = await classCall({type:'asg_report', id:a.id});
+  if(!r.ok){ box.innerHTML = `<p class="msg bad">${esc(explain(r.error))}</p>`; return; }
+  const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const roster = (window.ROLL_SPEAK_ACCOUNTS || []).filter(x => norm(x.cls) === norm(a.cls)).map(x => x.name);
+  const names = [...new Set([...roster, ...(r.students || []), ...(r.results || []).map(x => x.name)])].sort((x, y) => x.split(' ').pop().localeCompare(y.split(' ').pop(), 'vi') || x.localeCompare(y, 'vi'));
+  const tasks = a.items.map(id => ({id, t:parseItem(id)})).filter(x => x.t);
+  const count = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id).length;
+  let finished = 0;
+  const rowsHtml = names.map(n => {
+    const cells = tasks.map(({id, t}) => { const c = count(n, id); return `<td class="${c >= t.need ? 'ok' : c ? 'part' : 'no'}">${Math.min(c, t.need)}/${t.need}</td>`; });
+    const all = tasks.every(({id, t}) => count(n, id) >= t.need); if(all) finished++;
+    const any = tasks.some(({id}) => count(n, id));
+    return `<tr><td><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button></td>${cells.join('')}<td class="${all ? 'ok' : any ? 'part' : 'no'}">${all ? '✅ Done' : any ? 'Started' : 'Not started'}</td></tr>`;
+  }).join('');
+  box.innerHTML = `<p class="note" style="margin:4px 0 8px"><b>${finished} of ${names.length}</b> students finished. Click a name to read and listen to their answers.</p>
+    <table><thead><tr><th>Student</th>${tasks.map(({id}) => `<th>${esc(itemLabel(id).replace(/ – .*/, ''))}</th>`).join('')}<th>Status</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>`;
+});
+function showTab(w){
+  $('tA').setAttribute('aria-selected', w === 'A'); $('tH').setAttribute('aria-selected', w === 'H');
+  $('tabAnswers').hidden = w !== 'A'; $('tabHomework').hidden = w !== 'H';
+  if(w === 'H'){ if(!$('hTasks').children.length) topicsReady.then(resetForm); loadHw(); }
+  if(w === 'A' && tpass) {} // answers already loaded
+}
+$('tA').onclick = () => showTab('A');
+$('tH').onclick = () => showTab('H');
+function fillClassList(){
+  const cls = new Set([...(window.ROLL_SPEAK_ACCOUNTS || []).map(x => x.cls), ...[...$('fCls').options].map(o => o.value).filter(Boolean)]);
+  $('clsList').innerHTML = [...cls].map(c => `<option value="${esc(c)}">`).join('');
+}
 $('loginForm').onsubmit = async e => {
   e.preventDefault();
   tpass = $('tpass').value; $('loginMsg').hidden = true; $('loginBtn').disabled = true;
