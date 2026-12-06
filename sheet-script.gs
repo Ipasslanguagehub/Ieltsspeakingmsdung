@@ -100,6 +100,15 @@ function words(ss, d) {
 // Each recording is saved as an audio file in the Drive folder "Roll & Speak recordings" (only you can open it),
 // listed in the tab "Recordings", and linked in the answer's row (column "Recording").
 const REC_HEAD = ['Date & time', 'Name', 'Class', 'Topic', 'Question', 'Recording', 'ID'];
+const KEEP_DAYS = 30; // ← recordings older than this are moved to the Drive trash (Google empties the trash after 30 more days)
+// Runs at most twice a day, when a new recording arrives.
+function cleanOldRecordings(folder) {
+  const props = PropertiesService.getScriptProperties(), now = Date.now();
+  if (now - (+props.getProperty('REC_CLEANED') || 0) < 12 * 3600000) return;
+  props.setProperty('REC_CLEANED', String(now));
+  const cutoff = now - KEEP_DAYS * 86400000, files = folder.getFiles();
+  while (files.hasNext()) { const f = files.next(); if (f.getDateCreated().getTime() < cutoff) f.setTrashed(true); }
+}
 function recFolder() {
   const props = PropertiesService.getScriptProperties();
   const id = props.getProperty('REC_FOLDER');
@@ -114,7 +123,9 @@ function audio(d) {
   const ext = /mp4|m4a|aac/.test(mime) ? '.m4a' : /ogg/.test(mime) ? '.ogg' : '.webm';
   const when = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH.mm');
   const fname = (when + ' ' + String(d.name || '?') + ' (' + String(d.cls || '?') + ') ' + String(d.topic || '')).replace(/[\/\\:*?"<>|]/g, ' ').slice(0, 150) + ext;
-  const file = recFolder().createFile(Utilities.newBlob(Utilities.base64Decode(String(d.data || '')), mime, fname));
+  const folder = recFolder();
+  try { cleanOldRecordings(folder); } catch (e) {}
+  const file = folder.createFile(Utilities.newBlob(Utilities.base64Decode(String(d.data || '')), mime, fname));
   const url = file.getUrl();
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {

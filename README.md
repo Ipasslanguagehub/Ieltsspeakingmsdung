@@ -178,9 +178,10 @@ Open **https://ipasslanguagehub.github.io/Ieltsspeakingmsdung/teacher.html** (al
 
 - Choose a class and how many days back, type a student's name, or tick "Only with recordings".
 - Click a student to see each question, how long they spoke, their words (speech-to-text) and the upgraded answer, then press **▶ Play recording**.
-- Recordings are saved in your Google Drive, folder **Roll & Speak recordings** (about 0.2 MB per minute). Only you can open them. Each recording is also listed in the sheet tab **Recordings**, and linked in the answer's row (column **Recording**).
+- Recordings are saved in your Google Drive, folder **Roll & Speak recordings** (about 0.12 MB per minute). Only you can open them. Each recording is also listed in the sheet tab **Recordings**, and linked in the answer's row (column **Recording**).
 - Recording works on computers (Chrome or Edge). On phones and tablets the app only does speech-to-text, because recording and speech-to-text at the same time can break the microphone there; you still see their words.
-- To free Drive space, delete old files in the folder; the page will say "deleted" for those.
+- Recordings older than 30 days are moved to the Drive trash automatically (Google empties the trash 30 days later). Change `KEEP_DAYS` in `sheet-script.gs` to keep them longer or shorter. A class of 25 doing about 15 answers a week each uses roughly 350–400 MB at most.
+- You can also delete files in the folder yourself; the page will say "deleted" for those.
 
 Setup (once):
 1. Cloudflare: paste the new `worker.js` → **Deploy**.

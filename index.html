@@ -1380,10 +1380,10 @@ async function startRec(){
   rec = null; recChunks = [];
   if(!canRecord() || !AI_URL) return;
   try{
-    recStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}});
+    recStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, channelCount:1}});
     if(phase !== 'speak'){ recStream.getTracks().forEach(t => t.stop()); recStream = null; return; }
     const type = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)) || '';
-    rec = new MediaRecorder(recStream, type ? {mimeType:type, audioBitsPerSecond:32000} : {audioBitsPerSecond:32000});
+    rec = new MediaRecorder(recStream, type ? {mimeType:type, audioBitsPerSecond:16000} : {audioBitsPerSecond:16000});
     rec.ondataavailable = e => { if(e.data && e.data.size) recChunks.push(e.data); };
     rec.start(1000);
   }catch(e){ rec = null; if(recStream){ recStream.getTracks().forEach(t => t.stop()); recStream = null; } }
