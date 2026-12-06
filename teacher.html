@@ -74,6 +74,25 @@ textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark
 .rep th,.rep td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .rep th{font-family:Fredoka,sans-serif;font-weight:600}
 .ok{color:var(--green);font-weight:700}.no{color:var(--coral);font-weight:700}.part{color:#c77700;font-weight:700}
+.ov-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 18px;align-items:end}
+.ov-bar select,.ov-bar input[type=search]{width:100%}
+.ovt{background:var(--card);border-radius:20px;padding:18px 20px;margin-top:14px;box-shadow:0 6px 0 rgba(0,0,0,.08);break-inside:avoid-page}
+.ovt h3{margin:0 0 2px;font-size:22px}
+.ovt h4{margin:16px 0 6px;font:600 18px Fredoka,sans-serif}
+.ovt ol{margin:0;padding-left:26px;display:grid;gap:4px}
+.ovt ol ul{margin:2px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.ovt .exp{font-style:italic;color:var(--soft);white-space:normal}
+.ovt table{border-collapse:collapse;width:100%;font-size:15px}
+.ovt th,.ovt td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ovt th{font-family:Fredoka,sans-serif;font-weight:600}
+.ovt td:first-child{font-weight:700;white-space:nowrap}
+.phr{columns:2 300px;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15px}
+.phr li{break-inside:avoid;padding:3px 0;border-bottom:1px dashed var(--line)}
+.phr .qn{color:var(--soft);font-size:13px}
+mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
+.p-part{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font:600 14px Fredoka,sans-serif;vertical-align:middle;margin-right:6px}
+@media print{body{background:#fff;color:#000;font-size:12pt}.wrap{max-width:none;padding:0}h1,.sub,.tabs,#ovControls,#tabAnswers,#tabHomework,.noprint{display:none!important}
+ #tabOverview{display:block!important}.ovt{box-shadow:none;border:1px solid #ccc;border-radius:8px;padding:10px 12px;margin-top:10px}.ovt .exp,.phr .qn{color:#444}}
 .linkbtn{appearance:none;border:0;background:none;color:var(--blue);font:700 15px Nunito,sans-serif;cursor:pointer;padding:0;text-decoration:underline}
 </style>
 </head>
@@ -95,6 +114,7 @@ textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="tA" aria-selected="true" aria-controls="tabAnswers" type="button">🎧 Answers</button>
    <button class="tab" role="tab" id="tH" aria-selected="false" aria-controls="tabHomework" type="button">📚 Homework</button>
+   <button class="tab" role="tab" id="tO" aria-selected="false" aria-controls="tabOverview" type="button">📖 Topic overview</button>
   </div>
   <div id="tabAnswers" role="tabpanel" aria-labelledby="tA">
   <section class="card">
@@ -136,10 +156,28 @@ textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark
    <p class="msg" id="hwListMsg" role="status" hidden></p>
    <div id="hwList"></div>
   </div>
+  <div id="tabOverview" role="tabpanel" aria-labelledby="tO" hidden>
+   <section class="card" id="ovControls">
+    <h2>All questions and vocabulary, topic by topic</h2>
+    <p class="note" style="margin:-4px 0 14px">Every built-in question, the topic words (Learn the words) and the key phrases from the Band 7 sample answers, for Parts 1, 2 and 3.</p>
+    <div class="ov-bar">
+     <div><label for="oPart">Part</label><select id="oPart"><option value="">All parts</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option></select></div>
+     <div><label for="oTopic">Topic</label><select id="oTopic"><option value="">All topics</option></select></div>
+     <div><label for="oShow">Show</label><select id="oShow"><option value="all">Questions + vocabulary</option><option value="q">Questions only</option><option value="v">Vocabulary only</option></select></div>
+     <div><label for="oFind">Search</label><input id="oFind" type="search" placeholder="A word or a question" autocomplete="off"></div>
+    </div>
+    <label class="check" style="margin-top:8px"><input id="oEx" type="checkbox" checked> Show example sentences for topic words</label>
+    <div class="acts" style="margin-top:10px"><button class="btn" id="oPrint" type="button">🖨️ Print / save as PDF</button><button class="btn ghost" id="oCsv" type="button">⬇️ Download for Excel (CSV)</button></div>
+    <div class="stats" id="oStats" style="margin:14px 0 0"></div>
+   </section>
+   <div id="ovList"></div>
+  </div>
  </div>
 </div>
 <script src="config.js"></script>
 <script src="accounts.js"></script>
+<script src="reviews.js"></script>
+<script src="samples.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const AI_URL = ((window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl) || '').trim().replace(/\/+$/, '');
@@ -360,14 +398,96 @@ $('hwList').addEventListener('click', async e => {
   box.innerHTML = `<p class="note" style="margin:4px 0 8px"><b>${finished} of ${names.length}</b> students finished. Scores for activities = right the first time / total. Click a name to read and listen to their spoken answers.</p>
     <table><thead><tr><th>Student</th>${tasks.map(({id}) => `<th>${esc(itemLabel(id).replace(/^Part (\d) · /, 'P$1 ').replace(' – ', ' · '))}</th>`).join('')}<th>Status</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>`;
 });
+// ================= Topic overview =================
+// Questions come from the topic lists in index.html; topic words from reviews.js; key phrases from samples.js.
+let OV = null;
+const ovReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then(html => {
+  const arr = name => { const i = html.indexOf('const ' + name + ' = ['); if(i < 0) return [];
+    let d = 0, j = html.indexOf('[', i);
+    for(let k = j; k < html.length; k++){ const c = html[k]; if(c === '[') d++; else if(c === ']' && !--d) return new Function('return ' + html.slice(j, k + 1))(); }
+    return []; };
+  const lines = t => String(t || '').split('\n').map(x => x.trim());
+  const qsOf = (part, t) => {
+    if(part === 2){   // cue cards: "Describe…" then "- bullet" lines and "and explain…"
+      const cards = []; let cur = null;
+      for(const l of lines(t.text)){
+        if(!l){ cur = null; continue; }
+        const s = l.replace(/^\d+[.)]\s*/, '');
+        if(/^(describe|talk)\b/i.test(s)){ cur = {q:s, bullets:[]}; cards.push(cur); }
+        else if(cur) cur.bullets.push(s.replace(/^[-•]\s*/, ''));
+      }
+      return cards;
+    }
+    return lines(t.text).filter(Boolean).filter(l => !(/^[A-Z][.)]\s+/.test(l) && !/\?\s*$/.test(l))).map(l => ({q:l.replace(/^\d+[.)]\s*/, ''), bullets:[]}));
+  };
+  const S = window.SAMPLES || {}, R = window.REVIEWS || {};
+  OV = [];
+  for(const [part, name] of [[1,'P1_TOPICS'], [2,'P2_TOPICS'], [3,'TOPICS']]){
+    for(const t of arr(name)){
+      const qs = qsOf(part, t), seen = new Set(), phrases = [];
+      qs.forEach((x, i) => { const sm = S[x.q.trim().toLowerCase()]; if(!sm) return;
+        for(const [ph, vi] of sm.v){ const k = ph.toLowerCase(); if(seen.has(k)) continue; seen.add(k); phrases.push({ph, vi, n:i+1}); } });
+      const rv = R[part + ':' + t.id] || {};
+      const words = (rv.vocab || []).map(v => ({w:v[0], vi:v[1], syn:v[2] || '', ex:v[3] || '', rare:!!v[4]}));
+      OV.push({part, id:t.id, name:t.name, qs, words, phrases});
+    }
+  }
+  fillOvTopics(); renderOv();
+}).catch(e => { $('ovList').innerHTML = '<p class="msg bad">Could not load the topics: ' + esc(e.message) + '</p>'; });
+function fillOvTopics(){
+  const p = $('oPart').value, keep = $('oTopic').value;
+  $('oTopic').innerHTML = '<option value="">All topics</option>' + (OV || []).filter(t => !p || t.part == p)
+    .map(t => `<option value="${t.part}:${esc(t.id)}">${p ? '' : 'P' + t.part + ' · '}${esc(t.name)}</option>`).join('');
+  if([...$('oTopic').options].some(o => o.value === keep)) $('oTopic').value = keep;
+}
+function ovFiltered(){
+  const p = $('oPart').value, tk = $('oTopic').value, f = $('oFind').value.trim().toLowerCase();
+  const has = s => !f || String(s).toLowerCase().includes(f);
+  return (OV || []).filter(t => (!p || t.part == p) && (!tk || tk === t.part + ':' + t.id)).map(t => f ? {...t,
+    qs: t.qs.filter(x => has(x.q) || x.bullets.some(has)),
+    words: t.words.filter(w => has(w.w) || has(w.vi) || has(w.syn) || has(w.ex)),
+    phrases: t.phrases.filter(x => has(x.ph) || has(x.vi))} : t).filter(t => t.qs.length || t.words.length || t.phrases.length);
+}
+function renderOv(){
+  if(!OV) return;
+  const list = ovFiltered(), show = $('oShow').value, ex = $('oEx').checked, f = $('oFind').value.trim();
+  const hi = s => { const e = esc(s); if(!f) return e; const re = new RegExp('(' + esc(f).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'); return e.replace(re, '<mark>$1</mark>'); };
+  const nQ = list.reduce((a, t) => a + t.qs.length, 0), nW = list.reduce((a, t) => a + t.words.length, 0), nP = list.reduce((a, t) => a + t.phrases.length, 0);
+  $('oStats').innerHTML = `<span class="pill">${list.length} topics</span><span class="pill">${nQ} questions</span><span class="pill">${nW} topic words</span><span class="pill">${nP} sample-answer phrases</span>`;
+  $('ovList').innerHTML = list.map(t => {
+    const qHtml = show === 'v' ? '' : `<h4>${t.part === 2 ? 'Cue cards' : 'Questions'} (${t.qs.length})</h4><ol>${t.qs.map(x => `<li>${hi(x.q)}${x.bullets.length ? '<ul>' + x.bullets.map(b => '<li>' + hi(b) + '</li>').join('') + '</ul>' : ''}</li>`).join('')}</ol>`;
+    const wHtml = show === 'q' || !t.words.length ? '' : `<h4>Topic words (${t.words.length})</h4><table><thead><tr><th>Word</th><th>Vietnamese</th><th>Synonyms</th>${ex ? '<th>Example (Band 7)</th>' : ''}</tr></thead><tbody>${
+      t.words.map(w => `<tr><td>${hi(w.w)}${w.rare ? ' <span title="less common – good for a higher band">*</span>' : ''}</td><td>${hi(w.vi)}</td><td>${hi(w.syn.replace(/\*/g, ''))}</td>${ex ? `<td class="exp">${hi(w.ex)}</td>` : ''}</tr>`).join('')}</tbody></table>`;
+    const pHtml = show === 'q' || !t.phrases.length ? '' : `<h4>Key phrases from the sample answers (${t.phrases.length})</h4><ul class="phr">${
+      t.phrases.map(x => `<li><b>${hi(x.ph)}</b> – ${hi(x.vi)} <span class="qn">(${t.part === 2 ? 'card' : 'Q'}${x.n})</span></li>`).join('')}</ul>`;
+    return `<article class="ovt"><h3><span class="p-part">Part ${t.part}</span>${esc(t.name)}</h3>${qHtml}${wHtml}${pHtml}</article>`;
+  }).join('') || '<p class="note">Nothing matches your search.</p>';
+}
+function ovCsv(){
+  const list = ovFiltered(), rows = [['Part', 'Topic', 'Type', 'No.', 'Question / word / phrase', 'Vietnamese', 'Synonyms', 'Example / cue card points']];
+  for(const t of list){
+    t.qs.forEach((x, i) => rows.push([t.part, t.name, t.part === 2 ? 'Cue card' : 'Question', i + 1, x.q, '', '', x.bullets.join(' | ')]));
+    t.words.forEach((w, i) => rows.push([t.part, t.name, 'Topic word', i + 1, w.w + (w.rare ? ' *' : ''), w.vi, w.syn.replace(/\*/g, ''), w.ex]));
+    t.phrases.forEach((x, i) => rows.push([t.part, t.name, 'Sample-answer phrase', i + 1, x.ph, x.vi, '', (t.part === 2 ? 'Card ' : 'Q') + x.n]));
+  }
+  const csv = '﻿' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = 'roll-and-speak-topics.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$('oPart').onchange = () => { fillOvTopics(); renderOv(); };
+$('oTopic').onchange = renderOv; $('oShow').onchange = renderOv; $('oEx').onchange = renderOv; $('oFind').oninput = renderOv;
+$('oPrint').onclick = () => window.print();
+$('oCsv').onclick = ovCsv;
+
 function showTab(w){
-  $('tA').setAttribute('aria-selected', w === 'A'); $('tH').setAttribute('aria-selected', w === 'H');
-  $('tabAnswers').hidden = w !== 'A'; $('tabHomework').hidden = w !== 'H';
+  $('tA').setAttribute('aria-selected', w === 'A'); $('tH').setAttribute('aria-selected', w === 'H'); $('tO').setAttribute('aria-selected', w === 'O');
+  $('tabAnswers').hidden = w !== 'A'; $('tabHomework').hidden = w !== 'H'; $('tabOverview').hidden = w !== 'O';
   if(w === 'H'){ if(!$('hTasks').children.length) topicsReady.then(resetForm); loadHw(); }
   if(w === 'A' && tpass) {} // answers already loaded
 }
 $('tA').onclick = () => showTab('A');
 $('tH').onclick = () => showTab('H');
+$('tO').onclick = () => showTab('O');
 function fillClassList(){
   const cls = new Set([...(window.ROLL_SPEAK_ACCOUNTS || []).map(x => x.cls), ...[...$('fCls').options].map(o => o.value).filter(Boolean)]);
   $('clsList').innerHTML = [...cls].map(c => `<option value="${esc(c)}">`).join('');

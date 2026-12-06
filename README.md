@@ -107,6 +107,9 @@ All sample answers, the vocabulary example sentences, the Part 1 "You could say"
 
 To edit samples, change the files in `samples/` (one line per question: `S("question", "answer", "phrase=meaning; phrase=meaning", "Step: key words | Step: key words")`), then rebuild `samples.js` by joining them (see the top of `samples.js`). Teacher-made questions don't have samples, so the button doesn't appear for them.
 
+## 📖 Topic overview (teacher page)
+On the teacher page, the **📖 Topic overview** tab lists, for every topic in Parts 1, 2 and 3: all the questions (Part 2: the cue cards with their points), the topic words from "Learn the words" (Vietnamese, synonyms, Band 7 example) and the key phrases from the sample answers (with the question number). Filter by part or topic, search for a word, print it / save it as a PDF, or download it as a CSV file for Excel. It updates itself whenever the questions, `reviews/` or `samples/` change.
+
 ## 📝 Answer outline (optional aid)
 While thinking and speaking, students can press **📝 Outline** next to Start. It shows the key points of a Band 7 answer as short key words (for Part 2, one step for each point on the cue card, then "Why"), so students build their own sentences instead of reading a model. The outline is the 4th part of each `S(...)` line in `samples/`. Teacher-made questions get a general plan for the part (Part 1: answer → reason → detail → extra; Part 3: opinion → reason → example → other side → conclusion). Pressing it is saved in the sheet: the **Used hint** column says `Outline` or `Yes + outline`, and the teacher page shows "used outline" (needs the latest `worker.js` in Cloudflare).
 
