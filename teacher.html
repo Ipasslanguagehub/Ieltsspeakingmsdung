@@ -61,7 +61,7 @@ h2{margin:0 0 12px;font-size:24px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .form input,.form select,.form textarea{width:100%}
 textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-height:70px;resize:vertical}
-.task{display:grid;grid-template-columns:120px minmax(0,1fr) 120px 44px;gap:10px;align-items:end}
+.task{display:grid;grid-template-columns:120px minmax(0,1fr) 170px 44px;gap:10px;align-items:end}
 .task .x{min-height:44px;padding:0;width:44px}
 @media(max-width:620px){.task{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.task .tp{grid-column:1/-1}}
 .hwi{background:var(--card);border-radius:20px;padding:16px 18px;margin-top:12px;box-shadow:0 6px 0 rgba(0,0,0,.08);display:grid;gap:8px}
@@ -253,12 +253,13 @@ function taskRow(t){
   const n = document.querySelectorAll('.task').length + 1;
   div.innerHTML = `<div><label for="tp${n}">Part</label><select id="tp${n}" class="p"><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option></select></div>
     <div class="tp"><label for="tt${n}">Topic</label><select id="tt${n}" class="t"></select></div>
-    <div><label for="tn${n}">Answers</label><input id="tn${n}" class="n" type="number" min="1" max="20" value="${t.need}" required></div>
+    <div><label for="tn${n}" class="nl">Questions to answer</label><input id="tn${n}" class="n" type="number" min="1" max="20" value="${t.need}" required></div>
     <button class="btn ghost x" type="button" aria-label="Remove this task">✕</button>`;
   const p = div.querySelector('.p'), tt = div.querySelector('.t');
   const fill = () => { tt.innerHTML = (TOPICS[p.value] || []).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(''); };
   p.value = t.part; fill(); if(t.topic) tt.value = t.topic;
-  p.onchange = fill;
+  const lab = () => { div.querySelector('.nl').textContent = p.value === '2' ? 'Cue cards to answer' : 'Questions to answer'; };
+  lab(); p.onchange = () => { fill(); lab(); };
   div.querySelector('.x').onclick = () => { div.remove(); if(!document.querySelector('.task')) $('hTasks').appendChild(taskRow()); };
   return div;
 }
