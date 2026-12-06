@@ -250,6 +250,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 @media(prefers-reduced-motion:reduce){.cube{transition:none}.card.pop{animation:none}.live::before,.dots i{animation:none}}
 </style>
 <script src="config.js"></script>
+<script src="accounts.js"></script>
 <script src="wordsync.js"></script>
 </head>
 <body>
@@ -259,7 +260,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
   <div class="topbtns">
    <button class="who" id="journalBtn" type="button"><span class="av" style="background:#2f9e5b">✎</span>My answers <span class="badge" id="journalCount" style="background:#2f9e5b">0</span></button>
    <button class="who" id="bankBtn" type="button"><span class="av" style="background:var(--blue)">★</span>My words <span class="badge" id="bankCount">0</span></button>
-   <button class="who" id="who" type="button"><span class="av" id="whoAv">?</span><span id="whoTxt">Add your name and class</span></button>
+   <button class="who" id="who" type="button"><span class="av" id="whoAv">?</span><span id="whoTxt">Log in</span></button>
   </div>
  </div>
  <p class="sub">Choose a part and a topic, then tap the dice. Answer out loud, then see an upgraded version of your answer.</p>
@@ -302,12 +303,13 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
  </div>
 </dialog>
 <dialog class="signin" id="signin" aria-labelledby="signinTitle">
- <h2 id="signinTitle">Who is practising?</h2>
- <p class="note" style="margin:0">Please enter your name and class to start. Your teacher will see your topic, questions, time and answers.</p>
+ <h2 id="signinTitle">Log in</h2>
+ <p class="note" style="margin:0" id="signinNote">Log in with the username and password your teacher gave you. Your teacher will see your topic, questions, time and answers.</p>
  <form id="signinForm" method="dialog">
-  <div><label class="lbl" for="stName">Your name</label><input id="stName" autocomplete="name" maxlength="60" required></div>
-  <div><label class="lbl" for="stClass">Your class</label><input id="stClass" maxlength="40" required placeholder="e.g. IELTS 6.5 Tue-Thu"></div>
-  <div class="row"><button class="btn coral" id="stSave" type="submit">Save and start</button><button class="btn ghost" id="stCancel" type="button">Cancel</button></div>
+  <div><label class="lbl" for="stUser">Username</label><input id="stUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required placeholder="e.g. vantienhung"></div>
+  <div><label class="lbl" for="stPass">Password</label><input id="stPass" type="password" autocomplete="current-password" maxlength="60" required></div>
+  <p class="note" id="stErr" role="alert" style="margin:0;color:var(--coral);font-weight:700" hidden></p>
+  <div class="row"><button class="btn coral" id="stSave" type="submit">Log in</button><button class="btn ghost" id="stOut" type="button" hidden>Log out</button><button class="btn ghost" id="stCancel" type="button">Cancel</button></div>
  </form>
 </dialog>
 
@@ -1223,36 +1225,58 @@ $('saveQ').onclick = () => { store.set(qKey(topic),$('qlist').value); store.set(
 $('resetQ').onclick = () => { $('qlist').value = topic.text; parseQs(); $('saved').textContent = 'Sample questions loaded. Press Save to keep them.'; };
 $('secs').onchange = () => { secs = +$('secs').value; if(!tick){ left=secs; setRing(); } };
 document.addEventListener('keydown', e => { if(e.code==='Space' && e.target===document.body){ e.preventDefault(); roll(); } });
-// ---- Student name and class (remembered on this device) ----
+// ---- Student log-in (accounts in accounts.js; remembered on this device) ----
+const ACCOUNTS = window.ROLL_SPEAK_ACCOUNTS || [];
+const findAcc = u => ACCOUNTS.find(a => a.user === u);
+async function sha256(t){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+}
 function showWho(){
   if(student){
     $('whoAv').textContent = student.name.trim().charAt(0).toUpperCase() || '?';
-    $('whoTxt').innerHTML = esc(student.name)+' <small>· '+esc(student.cls)+' · change</small>';
-  } else { $('whoAv').textContent = '?'; $('whoTxt').textContent = 'Add your name and class'; }
+    $('whoTxt').innerHTML = esc(student.name)+' <small>· '+esc(student.cls)+' · account</small>';
+  } else { $('whoAv').textContent = '?'; $('whoTxt').textContent = 'Log in'; }
 }
 let rollAfterSignin = false;
 function openSignin(thenRoll){
   if(tick) return;
   rollAfterSignin = !!thenRoll;
-  $('stName').value = student ? student.name : ''; $('stClass').value = student ? student.cls : '';
-  $('stCancel').hidden = !student;               // no "Cancel" until the student has signed in once
-  $('signinTitle').textContent = student ? 'Change name or class' : 'Welcome! Who is practising?';
+  $('stErr').hidden = true; $('stPass').value = '';
+  $('stUser').value = student ? student.user : '';
+  const inn = !!student;
+  $('stUser').disabled = $('stPass').disabled = $('stSave').hidden = inn;
+  $('stUser').closest('div').hidden = $('stPass').closest('div').hidden = inn;
+  $('stOut').hidden = !inn; $('stCancel').hidden = !inn;   // no "Cancel" until the student has logged in
+  $('signinTitle').textContent = inn ? 'Logged in as '+student.name : 'Welcome! Please log in';
+  $('signinNote').textContent = inn ? 'Username: '+student.user+' · Class: '+student.cls+'. Not you? Log out, then log in with your own account.'
+    : 'Log in with the username and password your teacher gave you. Your teacher will see your topic, questions, time and answers.';
   if(!$('signin').open) $('signin').showModal();
-  $('stName').focus();
+  (inn ? $('stCancel') : $('stUser')).focus();
 }
-$('signinForm').onsubmit = e => {
+$('signinForm').onsubmit = async e => {
   e.preventDefault();
-  const name = $('stName').value.trim().replace(/\s+/g,' '), cls = $('stClass').value.trim().replace(/\s+/g,' ');
-  if(!name || !cls) return;
-  student = {name, cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow();
+  const user = $('stUser').value.trim().toLowerCase().replace(/\s+/g,''), pass = $('stPass').value;
+  const bad = m => { $('stErr').textContent = m; $('stErr').hidden = false; };
+  if(!user || !pass) return;
+  const acc = findAcc(user);
+  let ok = false;
+  try{ ok = !!acc && (await sha256(user+':'+pass)) === acc.hash; }catch(err){ return bad('This browser cannot check passwords. Please use Google Chrome.'); }
+  if(!ok) return bad(acc ? 'Wrong password. Please try again.' : 'Username not found. Check the spelling (no accents, no spaces).');
+  student = {user: acc.user, name: acc.name, cls: acc.cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow();
   $('signin').close();
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
 };
+$('stOut').onclick = () => {
+  student = null; store.set('rs_student', ''); showWho(); loadBank(); renderScoreBar(); journalCountShow();
+  rollAfterSignin = false; openSignin(false);
+};
 $('stCancel').onclick = () => { rollAfterSignin = false; $('signin').close(); };
-// The name and class are required: the box cannot be closed with Esc before the student signs in.
+// Logging in is required: the box cannot be closed with Esc before the student logs in.
 $('signin').addEventListener('cancel', e => { if(!student) e.preventDefault(); });
 $('who').onclick = () => openSignin(false);
-try{ const s = JSON.parse(store.get('rs_student')||'null'); if(s && s.name && s.cls) student = s; }catch(e){}
+// Keep the student logged in on this device, but only if the account still exists (old name+class sign-ins are cleared).
+try{ const s = JSON.parse(store.get('rs_student')||'null'); const a = s && findAcc(s.user); if(a) student = {user:a.user, name:a.name, cls:a.cls}; }catch(e){}
 showWho();
 if(!student) setTimeout(() => openSignin(false), 0);
 
