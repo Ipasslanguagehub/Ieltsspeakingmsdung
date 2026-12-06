@@ -158,4 +158,4 @@ Only students listed in `accounts.js` can use the app. They log in once with a u
 - Passwords are not written in the file. Each line keeps only a fingerprint: SHA-256 of `username:password`.
 - To add a class or a student, ask Claude, or make the fingerprint yourself (any online SHA-256 tool, text `username:password`) and add a line like the others.
 
-Class **msha2026**: 23 students.
+Class **msha2026**: 24 students.

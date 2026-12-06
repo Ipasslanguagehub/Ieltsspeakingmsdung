@@ -1,7 +1,7 @@
 // Roll & Speak student accounts. Only students listed here can use the app.
 // Passwords are NOT stored here – only a fingerprint (SHA-256 of "username:password").
 // To add or change accounts, ask Claude, or see README.md → "Student accounts".
-// Class msha2026 – 23 students – password given by the teacher.
+// Class msha2026 – 24 students – password given by the teacher.
 window.ROLL_SPEAK_ACCOUNTS = [
   {user:"vantienhung", name:"Văn Tiến Hùng", cls:"msha2026", hash:"2512ff8ebc94826cd7d2ef7f74c90ff67d0cea2ca9cd51702edc9ee9d2d22731"},
   {user:"duongmailinh", name:"Dương Mai Linh", cls:"msha2026", hash:"186d19ffddacf9d4f207a9df59dc581f748c1c1a3c87a21c5883ba55d0a7962e"},
@@ -26,4 +26,5 @@ window.ROLL_SPEAK_ACCOUNTS = [
   {user:"daovuanh", name:"Đào Vũ Anh", cls:"msha2026", hash:"c50c26b775f19cafdbbd5318c87b016c34732e37f497c5b58840032f43e3bec8"},
   {user:"domanhtien", name:"Đỗ Mạnh Tiến", cls:"msha2026", hash:"e19ddbfaa3fa7ca0f0156c365d711102c224063c2b33f30988ad3f55f4900fba"},
   {user:"buithaotrang", name:"Bùi Thảo Trang", cls:"msha2026", hash:"0139cb3026278c55f7d7774d6a85265f4683dc1c7be7ed1f82cf5cdca886f5ab"},
+  {user:"ngonhatminh", name:"Ngô Nhật Minh", cls:"msha2026", hash:"97f36f837f55fd77c2d99d2865b8202545de288cc3f8e99fd6d8aa525b1ca886"},
 ];
