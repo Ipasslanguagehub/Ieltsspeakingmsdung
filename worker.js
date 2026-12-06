@@ -92,6 +92,28 @@ export default {
       }
     }
 
+    // Recorded answer → the teacher's Google Drive (folder "Roll & Speak recordings"), linked from the answer row.
+    if (new URL(request.url).pathname === "/audio") {
+      if (!env.SHEET_URL || !env.SHEET_SECRET) return json({ ok: false, error: "Sheet not connected" }, 200, cors);
+      const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
+      const data = String(body.data || "");
+      if (!data || data.length > 4200000 || !/^[A-Za-z0-9+/=]+$/.test(data)) return json({ ok: false, error: "bad recording" }, 200, cors);
+      const mime = /^audio\/[a-z0-9.+-]+(;\s*codecs=[a-z0-9.,-]+)?$/i.test(String(body.mime || "")) ? String(body.mime) : "audio/webm";
+      const msg = { secret: String(env.SHEET_SECRET).trim(), type: "audio", id: clip(body.id, 40), name: clip(body.name, 60),
+        cls: clip(body.cls, 40), topic: clip(body.topic, 60), question: clip(body.question, 400), mime, data };
+      return forwardToSheet(env, msg, cors);
+    }
+
+    // Teacher page (Roll & Speak): list answers and play recordings. The sheet script checks the teacher password.
+    if (new URL(request.url).pathname === "/teacher") {
+      if (!env.SHEET_URL || !env.SHEET_SECRET) return json({ ok: false, error: "Sheet not connected" }, 200, cors);
+      if (!["rs_list", "rs_audio"].includes(body.type)) return json({ ok: false, error: "bad type" }, 200, cors);
+      const msg = { type: body.type, tpass: String(body.tpass || "").slice(0, 200), cls: String(body.cls || "").slice(0, 40),
+        days: Math.min(Math.max(parseInt(body.days) || 14, 1), 365), file: String(body.file || "").slice(0, 100),
+        secret: String(env.SHEET_SECRET).trim() };
+      return forwardToSheet(env, msg, cors);
+    }
+
     // Student accounts: check a log-in, or change a password. Default passwords come from accounts.js on the website;
     // changed ones are kept (as fingerprints only) in the Google Sheet tab "Accounts" and never sent to the browser.
     if (new URL(request.url).pathname === "/account") {
@@ -110,7 +132,7 @@ export default {
         const acc = list.find(a => a.user === user);
         if (!acc) return json({ acc: true, ok: false, error: "no such user" }, 200, cors);
         const got = await sheet({ type: "acc_get", user });
-        if (!got.ok) return json({ acc: true, ok: false, error: got.error || "sheet problem – is the sheet script version 8?" }, 200, cors);
+        if (!got.ok) return json({ acc: true, ok: false, error: got.error || "sheet problem – is the sheet script version 9?" }, 200, cors);
         const current = got.hash || acc.hash;
         if (hash !== current) return json({ acc: true, ok: false, error: "wrong password" }, 200, cors);
         if (body.action === "change") {
@@ -265,6 +287,18 @@ async function askGemini(env, prompt, cors) {
 }
 
 function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
+
+async function forwardToSheet(env, msg, cors) {
+  try {
+    const r = await fetch(env.SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(msg) });
+    const txt = await r.text();
+    let reply; try { reply = JSON.parse(txt); } catch { reply = null; }
+    if (reply && typeof reply.ok === "boolean") return json(reply, 200, cors);
+    return json({ ok: false, error: "sheet link problem – is the sheet script version 9?", status: r.status }, 200, cors);
+  } catch (e) {
+    return json({ ok: false, error: e.message }, 200, cors);
+  }
+}
 
 // The student list (with default password fingerprints) is read from the website's accounts.js, kept for 1 minute.
 let accCache = null, accTime = 0;

@@ -168,4 +168,21 @@ After logging in with the class password, a student is asked to choose their own
 - **Forgot password?** Delete that student's row in the **Accounts** tab. Their password goes back to the class password.
 - Log-ins are checked by the Worker (route `/account`), which reads the class list from `accounts.js` on the website.
 
-Setup (once): paste the new `worker.js` into Cloudflare → **Deploy**; paste the new `sheet-script.gs` into Apps Script (put your own passwords back in the SECRET and TEACHER_PASSWORD lines), then **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. Opening the Web app link should say "version 8". Until then, students log in with the class password and "Change password" says it is not switched on yet.
+Setup (once): paste the new `worker.js` into Cloudflare → **Deploy**; paste the new `sheet-script.gs` into Apps Script (put your own passwords back in the SECRET and TEACHER_PASSWORD lines), then **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. Opening the Web app link should say "version 9" (see "Teacher page" below – one update switches on both). Until then, students log in with the class password and "Change password" says it is not switched on yet.
+
+---
+
+## Teacher page: listen to students' answers
+
+Open **https://ipasslanguagehub.github.io/Ieltsspeakingmsdung/teacher.html** (also linked in "Teacher settings" at the bottom of the app) and type your teacher password (TEACHER_PASSWORD in Apps Script).
+
+- Choose a class and how many days back, type a student's name, or tick "Only with recordings".
+- Click a student to see each question, how long they spoke, their words (speech-to-text) and the upgraded answer, then press **▶ Play recording**.
+- Recordings are saved in your Google Drive, folder **Roll & Speak recordings** (about 0.2 MB per minute). Only you can open them. Each recording is also listed in the sheet tab **Recordings**, and linked in the answer's row (column **Recording**).
+- Recording works on computers (Chrome or Edge). On phones and tablets the app only does speech-to-text, because recording and speech-to-text at the same time can break the microphone there; you still see their words.
+- To free Drive space, delete old files in the folder; the page will say "deleted" for those.
+
+Setup (once):
+1. Cloudflare: paste the new `worker.js` → **Deploy**.
+2. Apps Script: paste the new `sheet-script.gs`, put your own passwords back in the SECRET and TEACHER_PASSWORD lines → 💾 Save → **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. Google will ask you to allow access to **Google Drive** (for the recordings folder): click **Allow**.
+3. Open the Web app link: it should say "version 9".

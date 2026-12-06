@@ -304,7 +304,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 </dialog>
 <dialog class="signin" id="signin" aria-labelledby="signinTitle">
  <h2 id="signinTitle">Log in</h2>
- <p class="note" style="margin:0" id="signinNote">Log in with the username and password your teacher gave you. Your teacher will see your topic, questions, time and answers.</p>
+ <p class="note" style="margin:0" id="signinNote">Log in with the username and password your teacher gave you. Your teacher will see your topic, questions, time and answers, and can listen to your recorded answers.</p>
  <form id="signinForm" method="dialog">
   <div><label class="lbl" for="stUser">Username</label><input id="stUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required placeholder="e.g. vantienhung"></div>
   <div><label class="lbl" for="stPass">Password</label><input id="stPass" type="password" autocomplete="current-password" maxlength="60" required></div>
@@ -383,6 +383,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
  <section style="margin-top:clamp(24px,4vw,44px)">
   <details class="teacher" id="teacher">
    <summary>Teacher settings: questions and level</summary>
+   <p style="margin:4px 0 12px"><a href="teacher.html" style="color:var(--blue);font-weight:700">🎧 Teacher page: students' answers and recordings →</a></p>
    <div class="tgrid">
     <div>
      <label class="lbl" for="qlist">Questions for <span id="tname">this topic</span> (one per line)</label>
@@ -941,6 +942,7 @@ function startSpeaking(){
   // dictation must start directly in the click
   $('ans').value = ''; $('ans').dataset.base = '';
   startListening();
+  startRec();
   $('start').hidden = true; $('stop').hidden = false; $('answerBox').hidden = false;
   if(attempt) attempt.tStart = Date.now();
   left = secs; setRing();
@@ -1004,8 +1006,10 @@ function stopListening(){
 }
 function finish(){
   stopTimer(); stopListening(); phase = 'done';
+  const recDone = stopRec();
   if(attempt && attempt.tStart && !attempt.logged){
     const a = attempt, end = Date.now();
+    const recInfo = {id:a.id, name:student&&student.name, cls:student&&student.cls, topic:'P'+part+' '+topic.name, question:current.q || current.title || ''};
     a.speakSecs = Math.round((end - a.tStart)/1000);
     a.thinkSecs = Math.round((a.tStart - a.tShown)/1000);
     // wait a moment so the last spoken words reach the box
@@ -1018,6 +1022,8 @@ function finish(){
         thinkSecs:a.thinkSecs, speakSecs:a.speakSecs, limitSecs:secs,
         words: said ? said.split(/\s+/).length : 0, answer:said}).then(res);
     }, 1500));
+    // after the answer row is in the sheet, send the recording so the teacher can listen to it
+    a.logged.then(() => recDone).then(blob => { if(blob) sendAudio(recInfo, blob); });
   }
   left = Math.max(left,0); setRing();
   $('stop').hidden = true;
@@ -1258,7 +1264,7 @@ function openSignin(thenRoll){
   closePw();   // no "Cancel" until the student has logged in
   $('signinTitle').textContent = inn ? 'Logged in as '+student.name : 'Welcome! Please log in';
   $('signinNote').textContent = inn ? 'Username: '+student.user+' · Class: '+student.cls+'. Not you? Log out, then log in with your own account.'
-    : 'Log in with the username and password your teacher gave you. Your teacher will see your topic, questions, time and answers.';
+    : 'Log in with the username and password your teacher gave you. Your teacher will see your topic, questions, time and answers, and can listen to your recorded answers.';
   if(!$('signin').open) $('signin').showModal();
   (inn ? $('stCancel') : $('stUser')).focus();
 }
@@ -1363,6 +1369,48 @@ $('testSheet').onclick = async () => {
     err==='sheet link problem' ? '❌ SHEET_URL is wrong, or the Apps Script web app is not set to "Anyone". Copy the Web app URL (ends with /exec) again. ('+(d.status||'')+')' :
     '❌ Problem: HTTP '+r.status+' '+t.slice(0,200);
 };
+
+// ---- Record the spoken answer (for the teacher page) ----
+// Voice-to-text and recording share the microphone. That works in Chrome/Edge on computers;
+// on phones and tablets the two can fight over the microphone, so phones only do voice-to-text.
+let rec = null, recChunks = [], recStream = null, recDoneFn = null;
+const canRecord = () => !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
+  && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+async function startRec(){
+  rec = null; recChunks = [];
+  if(!canRecord() || !AI_URL) return;
+  try{
+    recStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}});
+    if(phase !== 'speak'){ recStream.getTracks().forEach(t => t.stop()); recStream = null; return; }
+    const type = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+    rec = new MediaRecorder(recStream, type ? {mimeType:type, audioBitsPerSecond:32000} : {audioBitsPerSecond:32000});
+    rec.ondataavailable = e => { if(e.data && e.data.size) recChunks.push(e.data); };
+    rec.start(1000);
+  }catch(e){ rec = null; if(recStream){ recStream.getTracks().forEach(t => t.stop()); recStream = null; } }
+}
+function stopRec(){
+  const r = rec, stream = recStream; rec = null; recStream = null;
+  if(!r) return Promise.resolve(null);
+  return new Promise(done => {
+    r.onstop = () => { if(stream) stream.getTracks().forEach(t => t.stop());
+      const blob = recChunks.length ? new Blob(recChunks, {type: r.mimeType || 'audio/webm'}) : null; recChunks = [];
+      done(blob && blob.size > 2000 ? blob : null); };
+    try{ r.stop(); }catch(e){ if(stream) stream.getTracks().forEach(t => t.stop()); done(null); }
+  });
+}
+function sendAudio(info, blob){
+  if(!AI_URL || !blob || blob.size > 3000000) return Promise.resolve();
+  return new Promise(done => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const data = String(fr.result).split(',')[1] || '';
+      fetch(AI_URL.replace(/\/+$/,'')+'/audio', {method:'POST', headers:{'Content-Type':'text/plain'},
+        body:JSON.stringify({...info, mime: blob.type, data})}).catch(()=>{}).then(done);
+    };
+    fr.onerror = () => done();
+    fr.readAsDataURL(blob);
+  });
+}
 
 // ---- Send student work to the teacher's Google Sheet (through the Worker) ----
 function sendLog(data){

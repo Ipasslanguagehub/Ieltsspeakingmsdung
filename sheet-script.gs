@@ -5,19 +5,21 @@ const SECRET = 'CHANGE-ME-to-your-password'; // ← keep YOUR password here (the
 const TEACHER_PASSWORD = 'CHANGE-ME-teacher'; // ← the password YOU type on the teacher page (assignments + reports). Keep it secret.
 
 const HEADERS = ['Date & time', 'Name', 'Class', 'Question group', 'Question', 'Times listened', 'Used hint',
-  'Thinking time (s)', 'Speaking time (s)', 'Time limit (s)', 'Words', 'Student answer', 'Upgraded answer', 'ID'];
-const COL_ANSWER = 12, COL_UPGRADED = 13, COL_ID = 14;
+  'Thinking time (s)', 'Speaking time (s)', 'Time limit (s)', 'Words', 'Student answer', 'Upgraded answer', 'ID', 'Recording'];
+const COL_ANSWER = 12, COL_UPGRADED = 13, COL_ID = 14, COL_REC = 15;
 
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'bad data' }); }
   // which sheet answered (helps the teacher find a wrong SHEET_URL); never says anything about the password itself
   const sheetName = (() => { try { return SpreadsheetApp.getActiveSpreadsheet().getName(); } catch (err) { return '?'; } })();
-  if (/^CHANGE-ME/.test(SECRET)) return out({ ok: false, error: 'wrong secret', why: 'line 4 (SECRET) in Apps Script still says CHANGE-ME', sheet: sheetName, version: 8 });
-  if (!d || String(d.secret || '').trim() !== SECRET.trim()) return out({ ok: false, error: 'wrong secret', why: 'SECRET (line 4) is not the same as SHEET_SECRET in Cloudflare', sheet: sheetName, version: 8 });
+  if (/^CHANGE-ME/.test(SECRET)) return out({ ok: false, error: 'wrong secret', why: 'line 4 (SECRET) in Apps Script still says CHANGE-ME', sheet: sheetName, version: 9 });
+  if (!d || String(d.secret || '').trim() !== SECRET.trim()) return out({ ok: false, error: 'wrong secret', why: 'SECRET (line 4) is not the same as SHEET_SECRET in Cloudflare', sheet: sheetName, version: 9 });
   if (d.type === 'gemini') return gemini(d);
   if (/^(asg_|res_)/.test(d.type || '')) return classroom(d);
   if (d.type === 'acc_get' || d.type === 'acc_set') return accounts(d);
+  if (d.type === 'audio') return audio(d);
+  if (d.type === 'rs_list' || d.type === 'rs_audio') return rsTeacher(d);
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -92,6 +94,79 @@ function words(ss, d) {
   if (row < 0) row = sh.getLastRow() + 1;
   sh.getRange(row, 1, 1, values[0].length).setValues(values);
   return out({ ok: true });
+}
+
+// ================= Recorded answers =================
+// Each recording is saved as an audio file in the Drive folder "Roll & Speak recordings" (only you can open it),
+// listed in the tab "Recordings", and linked in the answer's row (column "Recording").
+const REC_HEAD = ['Date & time', 'Name', 'Class', 'Topic', 'Question', 'Recording', 'ID'];
+function recFolder() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('REC_FOLDER');
+  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
+  const f = DriveApp.createFolder('Roll & Speak recordings');
+  props.setProperty('REC_FOLDER', f.getId());
+  return f;
+}
+const tabNameOf = t => safe(t || 'Other').replace(/[\[\]\*\?\/\\:]/g, ' ').slice(0, 90) || 'Other';
+function audio(d) {
+  const mime = String(d.mime || 'audio/webm').split(';')[0];
+  const ext = /mp4|m4a|aac/.test(mime) ? '.m4a' : /ogg/.test(mime) ? '.ogg' : '.webm';
+  const when = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH.mm');
+  const fname = (when + ' ' + String(d.name || '?') + ' (' + String(d.cls || '?') + ') ' + String(d.topic || '')).replace(/[\/\\:*?"<>|]/g, ' ').slice(0, 150) + ext;
+  const file = recFolder().createFile(Utilities.newBlob(Utilities.base64Decode(String(d.data || '')), mime, fname));
+  const url = file.getUrl();
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    tab(ss, 'Recordings', REC_HEAD).appendRow([new Date(), txt(d.name), txt(d.cls), txt(d.topic), safe(d.question), url, txt(d.id)]);
+    const sh = ss.getSheetByName(tabNameOf(d.topic));
+    if (sh && sh.getLastRow() >= 2) {
+      if (!sh.getRange(1, COL_REC).getValue()) sh.getRange(1, COL_REC).setValue('Recording').setFontWeight('bold').setBackground('#ffe08a');
+      const last = sh.getLastRow(), from = Math.max(2, last - 499);
+      const ids = sh.getRange(from, COL_ID, last - from + 1, 1).getValues();
+      for (let i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === String(d.id)) { sh.getRange(from + i, COL_REC).setValue(url); break; }
+    }
+    return out({ ok: true });
+  } finally { lock.releaseLock(); }
+}
+const fileIdOf = u => (String(u || '').match(/[-\w]{25,}/) || [''])[0];
+function rsTeacher(d) {
+  if (/^CHANGE-ME/.test(TEACHER_PASSWORD) || String(d.tpass || '') !== TEACHER_PASSWORD)
+    return out({ ok: false, error: /^CHANGE-ME/.test(TEACHER_PASSWORD) ? 'Set TEACHER_PASSWORD in Apps Script first' : 'wrong teacher password' });
+  if (d.type === 'rs_audio') {
+    const folder = recFolder(), id = fileIdOf(d.file);
+    let file; try { file = DriveApp.getFileById(id); } catch (e) { return out({ ok: false, error: 'recording not found' }); }
+    const parents = file.getParents(); let inFolder = false;
+    while (parents.hasNext()) if (parents.next().getId() === folder.getId()) inFolder = true;
+    if (!inFolder || file.isTrashed()) return out({ ok: false, error: 'recording not found' });
+    const blob = file.getBlob();
+    return out({ ok: true, mime: blob.getContentType(), data: Utilities.base64Encode(blob.getBytes()) });
+  }
+  // rs_list: answers of the last N days (optionally one class), newest first, with their recordings
+  const ss = SpreadsheetApp.getActiveSpreadsheet(), since = Date.now() - (+d.days || 14) * 86400000, want = normCls(d.cls);
+  const recs = {};
+  const rt = ss.getSheetByName('Recordings');
+  if (rt) rows(rt).forEach(r => { if (r[6]) recs[String(r[6]).replace(/^'/, '')] = fileIdOf(r[5]); });
+  const list = [], classes = {};
+  ss.getSheets().forEach(sh => {
+    if (sh.getLastRow() < 2 || sh.getLastColumn() < COL_ID) return;
+    const head = sh.getRange(1, 1, 1, COL_ID).getValues()[0];
+    if (head[0] !== HEADERS[0] || head[COL_ID - 1] !== 'ID') return;
+    sh.getRange(2, 1, sh.getLastRow() - 1, COL_REC).getValues().forEach(r => {
+      const t = r[0] instanceof Date ? r[0].getTime() : 0;
+      if (t < since || String(r[1]).indexOf('TEST') === 0) return;
+      const cls = typeof r[2] === 'number' ? String(r[2]).padStart(6, '0') : String(r[2]).replace(/^'/, '');
+      classes[cls] = (classes[cls] || 0) + 1;
+      if (want && normCls(cls) !== want) return;
+      const id = String(r[COL_ID - 1]);
+      list.push({ t: new Date(t).toISOString(), name: String(r[1]).replace(/^'/, ''), cls, topic: sh.getName(), group: String(r[3]), question: String(r[4]),
+        listens: +r[5] || 0, hint: String(r[6]), think: +r[7] || 0, speak: +r[8] || 0, limit: +r[9] || 0, words: +r[10] || 0,
+        answer: String(r[11]), upgraded: String(r[12]), id, rec: fileIdOf(r[COL_REC - 1]) || recs[id] || '' });
+    });
+  });
+  list.sort((a, b) => a.t < b.t ? 1 : -1);
+  return out({ ok: true, version: 9, answers: list.slice(0, 3000), more: list.length > 3000, classes });
 }
 
 // Student passwords: one row per student who changed the class password (tab "Accounts").
@@ -189,7 +264,7 @@ function classroom(d) {
       const names = {};
       const wb = ss.getSheetByName(WB_TAB); if (wb) rows(wb).forEach(r => { if (normCls(r[2]) === cls) names[key(r[1], r[2])] = String(r[1]); });
       rows(tab(ss, 'Results', RES_HEAD)).forEach(r => { if (normCls(r[2]) === cls) names[key(r[1], r[2])] = String(r[1]); });
-      return out({ ok: true, version: 8, assignment: a, results: res, students: Object.values(names) });
+      return out({ ok: true, version: 9, assignment: a, results: res, students: Object.values(names) });
     }
     return out({ ok: false, error: 'unknown type' });
   } finally { lock.releaseLock(); }
@@ -199,7 +274,7 @@ function classroom(d) {
 function doGet() {
   const ready = !/^CHANGE-ME/.test(SECRET);
   const tReady = !/^CHANGE-ME/.test(TEACHER_PASSWORD);
-  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 8 – word banks + AI relay + assignments + answers + student passwords). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
+  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 9 – word banks + AI relay + assignments + answers + student passwords + recordings). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
 }
 
 // Stops text that starts with = + - @ from being treated as a formula.
