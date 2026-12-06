@@ -5,10 +5,10 @@
 R(3, 'art', {
   intro: "Part 3 art questions are about why art matters, who it is for, and how it should be taught. Examiners want you to see more than one side.",
   ideas: [
-    ["Is art a necessity or a luxury?", "Supporters say art helps people express feelings, reduces stress and keeps a culture's identity alive.", "Others argue that when money is tight, governments should spend on hospitals and schools first, and that art can be funded privately."],
-    ["Should art be compulsory at school?", "Art builds creativity and problem-solving, which employers increasingly value, and it gives less academic students a chance to shine.", "Some parents feel it takes time away from exam subjects, and teenagers who are forced to study it may lose interest."],
-    ["Is talent born or made?", "Some people clearly have a natural eye for colour or shape.", "Many teachers believe drawing is a trainable skill: with practice and good feedback, most people improve a lot."],
-    ["Should museums return objects to their country of origin?", "Many people argue that treasures taken in colonial times should go home.", "Others say big museums protect these objects and let millions of visitors see them for free."],
+    ["Is art a necessity or a luxury?", "Supporters argue that art gives people an outlet for their emotions, relieves stress and keeps a nation's cultural identity alive.", "Others contend that when budgets are tight, governments should prioritise hospitals and schools, leaving art to be funded by private donors."],
+    ["Should art be compulsory at school?", "Art nurtures creativity and problem-solving – qualities employers increasingly prize – and gives less academic students a rare chance to shine.", "Some parents feel it eats into time for exam subjects, and teenagers who are forced to take it may simply lose interest."],
+    ["Is talent born or made?", "Some people are clearly born with a natural eye for colour, shape or proportion, which gives them a head start.", "Many teachers insist that drawing is a trainable skill: with steady practice and constructive feedback, most people can improve dramatically."],
+    ["Should museums return objects to their country of origin?", "Many people argue that treasures taken during colonial times should be returned to the communities they were taken from.", "Others maintain that major museums have the expertise to preserve these objects and allow millions of visitors to see them for free."],
   ],
   facts: [
     ["Museums face a debate about whether treasures taken in imperial times, such as the Parthenon marbles and the Benin bronzes, should be returned. Criminal networks also steal and trade ancient objects.", "BBC Learning English, 6 Minute English", "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250925"],
@@ -30,12 +30,12 @@ R(3, 'art', {
     ["thought-provoking", "gợi suy nghĩ", "Some street art is surprisingly thought-provoking."],
   ],
   s6: [
-    ["I think + clause + because ...", "I think art is important because it helps people relax."],
-    ["Although ..., ...", "Although art is not an exam subject, it teaches useful skills."],
+    ["I think + clause + because ...", "I think art is important because it helps people unwind and see the world from a different perspective."],
+    ["Although ..., ...", "Although art isn't an exam subject, it nurtures skills like creativity and patience that are invaluable in any career."],
   ],
   s7: [
-    ["While some people argue that ..., others believe that ...", "While some people argue that art is a luxury, others believe it is essential for a healthy society."],
-    ["What makes art valuable is ...", "What makes art valuable is not its price but the emotions it creates."],
+    ["While some people argue that ..., others believe that ...", "While some people argue that art is a luxury, others believe it is essential for a healthy, well-balanced society."],
+    ["What makes art valuable is ...", "What makes art truly valuable is not its price tag but the emotions it stirs in people."],
   ],
   links: [
     ["BBC 6 Minute English: criminal networks and stolen artefacts", "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250925", "Listen + transcript"],
@@ -46,10 +46,10 @@ R(3, 'art', {
 R(3, 'education', {
   intro: "Education questions usually compare ways of learning: school vs. university, practical vs. academic, online vs. face-to-face. Use examples from your own country.",
   ideas: [
-    ["Is university necessary for success?", "A degree opens doors in fields like medicine, law and engineering, and graduates usually earn more over a lifetime.", "Employers now value skills and experience more, and many successful people learned through vocational training or online courses."],
-    ["Practical skills or academic subjects?", "Academic subjects build a strong foundation in thinking and knowledge.", "Many young people leave school without knowing how to manage money or communicate at work, so practical life skills deserve more time."],
-    ["Can online learning replace classrooms?", "Online courses are flexible, cheap and available anywhere.", "Face-to-face classes give motivation, discipline and social skills that are hard to get from a screen. Many experts expect a blended model."],
-    ["Can we compare education systems?", "International tests such as PISA rank countries in maths, reading and science.", "Critics say rankings miss creativity, well-being and the pressure students are under."],
+    ["Is university necessary for success?", "A degree is essential in fields like medicine, law and engineering, and graduates tend to earn considerably more over their lifetime.", "Employers increasingly value practical skills and experience, and plenty of successful people built their careers through vocational training or online courses."],
+    ["Practical skills or academic subjects?", "Academic subjects lay a solid foundation of knowledge and train students to think logically and critically.", "Yet many young people leave school without knowing how to manage money or communicate professionally, so practical life skills deserve far more attention."],
+    ["Can online learning replace classrooms?", "Online courses are flexible, affordable and accessible from anywhere, which is a lifeline for people in remote areas.", "Face-to-face classes foster motivation, discipline and social skills that are hard to develop in front of a screen, so many experts predict a blended model."],
+    ["Can we compare education systems?", "International assessments such as PISA allow countries to benchmark their performance in maths, reading and science.", "Critics point out that league tables overlook creativity and well-being, as well as the intense pressure many students are under."],
   ],
   facts: [
     ["The OECD's PISA tests are used to rank countries' school systems, but there is debate about what these rankings really measure.", "BBC Learning English, 6 Minute English (Jan 2025)", "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250116"],
@@ -72,12 +72,12 @@ R(3, 'education', {
     ["lifelong learning", "học tập suốt đời", "In a changing job market, lifelong learning is essential."],
   ],
   s6: [
-    ["It depends on ...", "It depends on the subject and the student."],
-    ["If + present, will ...", "If students learn practical skills, they will find jobs more easily."],
+    ["It depends on ...", "It depends on the subject and the student, because some people thrive in groups while others need to work alone."],
+    ["If + present, will ...", "If students learn practical skills at school, they will find it far easier to land a job after graduating."],
   ],
   s7: [
-    ["Not only ... but also ...", "University not only gives you knowledge but also teaches you to be independent."],
-    ["It is often argued that ..., but ...", "It is often argued that exams are fair, but they only measure one type of intelligence."],
+    ["Not only ... but also ...", "University not only gives you specialist knowledge but also teaches you to stand on your own two feet."],
+    ["It is often argued that ..., but ...", "It is often argued that exams are the fairest way to assess students, but they only measure one narrow type of intelligence."],
   ],
   links: [
     ["BBC 6 Minute English: Which country has the best schools?", "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250116", "Listen + transcript"],
@@ -88,10 +88,10 @@ R(3, 'education', {
 R(3, 'technology', {
   intro: "Technology questions ask how phones, the internet and AI change communication, work and children's lives. Balance the benefits with the risks.",
   ideas: [
-    ["Does technology make us less social?", "People spend hours scrolling instead of talking to the person next to them.", "Technology also keeps families in touch across countries and helps people find communities with the same interests."],
-    ["Will AI take our jobs?", "AI can already do many repetitive tasks, so some jobs will disappear.", "New jobs are also being created, and people who learn to work with AI may become more productive."],
-    ["Should children's internet use be limited?", "Too much screen time can affect sleep, eyesight and attention, and children may see harmful content.", "The internet is a huge learning tool; teaching digital skills may work better than strict bans."],
-    ["Is the digital divide closing?", "Most young people are online and mobile internet is nearly everywhere.", "Billions of people, mostly in poorer and rural areas, are still offline or cannot afford good connections."],
+    ["Does technology make us less social?", "People often spend hours scrolling rather than engaging with the person sitting right next to them.", "On the other hand, technology keeps families connected across borders and helps people find communities who share their interests."],
+    ["Will AI take our jobs?", "AI can already handle a wide range of repetitive tasks, so certain jobs are bound to disappear.", "At the same time, new roles are emerging, and workers who learn to collaborate with AI may become far more productive."],
+    ["Should children's internet use be limited?", "Excessive screen time can disrupt children's sleep, strain their eyes and shorten their attention span, and they may stumble across harmful content.", "The internet is also an extraordinary learning tool, so teaching digital skills may prove more effective than imposing strict bans."],
+    ["Is the digital divide closing?", "The vast majority of young people are now online, and mobile internet has reached almost every corner of the country.", "Even so, billions of people worldwide, mostly in poorer and rural areas, remain offline or can't afford a decent connection."],
   ],
   facts: [
     ["About 6 billion people – around three-quarters of the world – use the internet in 2025, but 2.2 billion are still offline.", "ITU, Facts and Figures 2025 (Nov 2025)", "https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-facts-and-figures.aspx"],
@@ -114,12 +114,12 @@ R(3, 'technology', {
     ["misinformation", "thông tin sai lệch", "Misinformation spreads quickly online."],
   ],
   s6: [
-    ["On the one hand ... On the other hand ...", "On the one hand, phones are useful. On the other hand, they can be addictive."],
-    ["... so that ...", "Parents use apps so that they can control screen time."],
+    ["On the one hand ... On the other hand ...", "On the one hand, smartphones are incredibly useful tools. On the other hand, they can be highly addictive, especially for teenagers."],
+    ["... so that ...", "Many parents install monitoring apps so that they can keep their children's screen time in check."],
   ],
   s7: [
-    ["The more ..., the more ...", "The more we rely on technology, the less we remember."],
-    ["Unless ..., ...", "Unless children learn digital literacy, they may believe fake news."],
+    ["The more ..., the more ...", "The more we rely on technology, the less we bother to remember, from phone numbers to directions."],
+    ["Unless ..., ...", "Unless children learn digital literacy at school, they may easily fall for fake news and online scams."],
   ],
   links: [
     ["ITU Facts and Figures 2025: who is online?", "https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-facts-and-figures.aspx", "Read"],
@@ -130,10 +130,10 @@ R(3, 'technology', {
 R(3, 'environment', {
   intro: "Environment questions ask about causes, effects and solutions – and who is responsible. A strong answer mentions individuals, governments and businesses.",
   ideas: [
-    ["Who should protect the environment?", "Individuals can recycle, use less plastic and choose public transport.", "Others argue that the biggest changes need governments and companies: laws, clean energy and better waste collection."],
-    ["Should plastic bags be banned?", "Bans quickly reduce litter and change habits.", "Some people say bans hurt small businesses and poor families, and that charging a small fee or improving recycling works better."],
-    ["Is plastic pollution mainly about using too much plastic?", "Cutting single-use plastic reduces waste at the source.", "Research suggests that most ocean plastic comes from waste that is not collected or managed properly, so cheap waste management is key."],
-    ["Can public transport solve city pollution?", "More buses and metro lines mean fewer motorbikes and less smoke.", "It only works if transport is cheap, reliable and comfortable enough for people to switch."],
+    ["Who should protect the environment?", "Individuals can make a difference by recycling, cutting down on plastic and choosing public transport over private vehicles.", "Others argue that meaningful change requires governments and companies to act – through tougher laws, investment in clean energy and better waste collection."],
+    ["Should plastic bags be banned?", "Bans can slash litter almost overnight and force people to change their habits quickly.", "Critics say outright bans hit small traders and low-income families hardest, and that a small charge or better recycling may be more effective."],
+    ["Is plastic pollution mainly about using too much plastic?", "Cutting down on single-use plastic tackles the problem at its source by reducing the amount of waste produced.", "Research suggests most ocean plastic comes from waste that is never properly collected, so affordable waste management may be the real key."],
+    ["Can public transport solve city pollution?", "More buses and metro lines would mean fewer motorbikes on the road and noticeably cleaner air.", "However, it only works if public transport is cheap, reliable and comfortable enough to persuade people to switch."],
   ],
   facts: [
     ["The world produced about 2 million tonnes of plastic in 1950; it now produces over 450 million tonnes a year.", "Our World in Data", "https://ourworldindata.org/plastic-pollution"],
@@ -156,12 +156,12 @@ R(3, 'environment', {
     ["have a knock-on effect", "gây hiệu ứng dây chuyền", "Pollution has a knock-on effect on public health."],
   ],
   s6: [
-    ["... is caused by ...", "Air pollution is mainly caused by traffic and factories."],
-    ["We should + verb ... instead of ...", "We should use cloth bags instead of plastic ones."],
+    ["... is caused by ...", "Air pollution in Hanoi is mainly caused by heavy traffic, construction and coal-fired power stations."],
+    ["We should + verb ... instead of ...", "We should get into the habit of using cloth bags instead of single-use plastic ones."],
   ],
   s7: [
-    ["If ... had ..., ... would have ...", "If we had acted earlier, the problem would not have become so serious."],
-    ["It is not only ... that ...; ... also ...", "It is not only individuals who must change; governments also need stricter laws."],
+    ["If ... had ..., ... would have ...", "If we had acted earlier, the problem of plastic waste would not have become so serious."],
+    ["It is not only ... that ...; ... also ...", "It is not only individuals who must change their habits; governments also need to introduce and enforce stricter laws."],
   ],
   links: [
     ["Our World in Data: Plastic pollution", "https://ourworldindata.org/plastic-pollution", "Read"],
@@ -172,10 +172,10 @@ R(3, 'environment', {
 R(3, 'work', {
   intro: "Work questions are about choosing jobs, salaries, work-life balance and the future of work. Recent reports give you strong, up-to-date examples.",
   ideas: [
-    ["Is salary the most important thing?", "A good salary gives security and lets people support their families.", "Many young people now care just as much about flexibility, purpose, learning and a friendly team."],
-    ["Will technology destroy jobs?", "Automation and AI will replace some roles, especially routine office work.", "Forecasts also show many new jobs appearing, so the real challenge is retraining workers."],
-    ["Work from home or in the office?", "Remote work saves commuting time and can increase productivity.", "Offices are better for teamwork, training new staff and separating work from home life; many companies choose a hybrid model."],
-    ["Should students work part-time?", "Part-time jobs teach responsibility and give real experience for a CV.", "Too many hours can hurt grades and health, so balance is important."],
+    ["Is salary the most important thing?", "A decent salary provides financial security and allows people to support their families, which is a top priority for many.", "Increasingly, though, young people place just as much value on flexibility, a sense of purpose, opportunities to learn and a supportive team."],
+    ["Will technology destroy jobs?", "Automation and AI are likely to replace a number of roles, particularly routine office work.", "Forecasts also suggest that plenty of new jobs will emerge, so the real challenge lies in retraining the workforce."],
+    ["Work from home or in the office?", "Remote work cuts out the daily commute and can boost productivity by reducing interruptions.", "Offices are better for teamwork, mentoring new staff and keeping work separate from home life, which is why many firms are opting for a hybrid model."],
+    ["Should students work part-time?", "Part-time jobs instil a sense of responsibility and provide genuine experience that looks good on a CV.", "Working too many hours, however, can take a toll on students' grades and health, so striking a balance is crucial."],
   ],
   facts: [
     ["Employers expect a net increase of 78 million jobs worldwide by 2030 (14% job growth, 8% decline).", "World Economic Forum, Future of Jobs Report 2025", "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-whats-shaping-the-future-of-the-global-workforce"],
@@ -198,12 +198,12 @@ R(3, 'work', {
     ["burnout", "kiệt sức vì công việc", "Long hours can lead to burnout."],
   ],
   s6: [
-    ["The main reason is that ...", "The main reason is that young people want more freedom."],
-    ["It's better to ... than to ...", "It's better to enjoy your job than to earn a lot and feel unhappy."],
+    ["The main reason is that ...", "The main reason is that young people value freedom and flexibility far more than a job for life."],
+    ["It's better to ... than to ...", "It's better to enjoy your job on a modest salary than to earn a fortune and feel miserable every day."],
   ],
   s7: [
-    ["Whereas ..., ...", "Whereas older generations valued job security, young people value flexibility."],
-    ["Should + subject + verb, ... (formal 'if')", "Should AI take over routine tasks, workers will need new skills."],
+    ["Whereas ..., ...", "Whereas older generations valued job security above all else, young people tend to prioritise flexibility and personal growth."],
+    ["Should + subject + verb, ... (formal 'if')", "Should AI take over routine tasks, workers will need to retrain and develop skills that machines can't replicate."],
   ],
   links: [
     ["World Economic Forum: Future of Jobs Report 2025", "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-whats-shaping-the-future-of-the-global-workforce", "Read"],
@@ -213,10 +213,10 @@ R(3, 'work', {
 R(3, 'health', {
   intro: "Health questions cover lifestyle, sleep, stress, food and who is responsible for our health. Mix personal habits with public policy.",
   ideas: [
-    ["Who is responsible for our health?", "Individuals make daily choices about food, exercise and sleep.", "Governments and companies shape those choices through food prices, advertising, city design and healthcare."],
-    ["Are people healthier than in the past?", "Modern medicine means we live longer and survive more diseases.", "But we move less, eat more processed food and feel more stress, so lifestyle diseases are rising."],
-    ["Should unhealthy food be taxed?", "Taxes on sugary drinks can reduce consumption and fund healthcare.", "Critics say such taxes hit poorer families hardest; making healthy food cheaper may be fairer."],
-    ["Why is sleep important?", "Sleep helps the body repair itself and the brain process information.", "Many students and workers sacrifice sleep to study or work longer, which can backfire."],
+    ["Who is responsible for our health?", "Individuals make countless daily decisions about what they eat, how much they exercise and when they go to bed.", "Yet governments and companies shape those decisions through food prices, advertising, urban design and access to healthcare."],
+    ["Are people healthier than in the past?", "Thanks to modern medicine, people are living longer and surviving diseases that were once fatal.", "However, we move far less, eat more processed food and suffer more stress, so lifestyle-related diseases are on the rise."],
+    ["Should unhealthy food be taxed?", "Taxes on sugary drinks have been shown to reduce consumption, and the revenue can be ploughed back into healthcare.", "Critics argue such taxes hit poorer families hardest, and that making healthy food cheaper would be a fairer approach."],
+    ["Why is sleep important?", "Sleep allows the body to repair itself and the brain to process and store information.", "Many students and workers sacrifice sleep to study or work longer hours, which tends to backfire by undermining their concentration."],
   ],
   facts: [
     ["31% of adults (about 1.8 billion people) and 80% of adolescents do not meet the recommended levels of physical activity.", "WHO, Physical activity fact sheet (2024)", "https://www.who.int/news-room/fact-sheets/detail/physical-activity"],
@@ -239,12 +239,12 @@ R(3, 'health', {
     ["lifestyle diseases", "bệnh do lối sống", "Lifestyle diseases such as diabetes are becoming more common."],
   ],
   s6: [
-    ["It's important to ...", "It's important to get enough sleep every night."],
-    ["... which means ...", "Many people sit all day, which means they don't move enough."],
+    ["It's important to ...", "It's important to get enough sleep every night, since a tired brain simply can't absorb new information."],
+    ["... which means ...", "Many office workers sit at a desk all day, which means they get hardly any physical activity."],
   ],
   s7: [
-    ["Not until ... do/did ...", "Not until people get ill do they start to take their health seriously."],
-    ["There is growing evidence that ...", "There is growing evidence that exercise improves mental well-being."],
+    ["Not until ... do/did ...", "Not until people actually fall ill do they start to take their health seriously."],
+    ["There is growing evidence that ...", "There is growing evidence that regular exercise significantly improves mental well-being, not just physical fitness."],
   ],
   links: [
     ["WHO: Physical activity – key facts", "https://www.who.int/news-room/fact-sheets/detail/physical-activity", "Read"],

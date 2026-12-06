@@ -5,7 +5,8 @@
 // Settings (Cloudflare dashboard → your Worker → Settings → Variables and Secrets):
 //   GEMINI_API_KEY  (Secret, required)  – your key from https://aistudio.google.com/apikey
 //   ALLOWED_ORIGIN  (Text, optional)    – e.g. https://ipasslanguagehub.github.io  (blocks other websites)
-//   MODEL           (Text, optional)    – defaults to gemini-flash-lite-latest (free tier: ~500 requests a day; gemini-flash-latest allows only ~20)
+//   MODEL           (Text, optional)    – defaults to gemini-flash-lite-latest (Flash-Lite: the biggest free daily limit, so more students can use the AI)
+//   BACKUP_MODEL    (Text, optional)    – a second model to try when the main one is busy; none by default (Flash's free limit is tiny)
 //   SHEET_URL       (Secret, optional)  – your Google Apps Script web app link (saves student work to Google Sheets)
 //   SHEET_SECRET    (Secret, optional)  – the same password you typed in the Apps Script (SECRET = "...")
 //   ACCOUNTS_URL    (Text, optional)    – where accounts.js is; defaults to the Roll & Speak website
@@ -37,7 +38,8 @@ export default {
         type: body.type === "upgrade" ? "upgrade" : "attempt",
         id: clip(body.id, 40), name: clip(body.name, 60), cls: clip(body.cls, 40),
         topic: clip(body.topic, 60), group: clip(body.group, 80), question: clip(body.question, 400),
-        listens: +body.listens || 0, hint: body.hint ? "Yes" : "No",
+        listens: +body.listens || 0,
+        hint: body.hint && body.outline ? "Yes + outline" : body.outline ? "Outline" : body.hint ? "Yes" : "No",
         thinkSecs: +body.thinkSecs || 0, speakSecs: +body.speakSecs || 0, limitSecs: +body.limitSecs || 0,
         words: +body.words || 0, answer: clip(body.answer, 3000), upgraded: clip(body.upgraded, 3000),
       };
@@ -240,25 +242,25 @@ async function callGemini(env, model, reqBody) {
 }
 
 async function askGemini(env, prompt, cors) {
-  // Each call to Google counts as one request (even failed ones), so keep it small:
-  // at most 3 requests per click. Main model first; if it is busy (500/503) try it once more;
-  // if it is out of quota (429) or busy again, try the other Flash model once.
-  // Flash-Lite is the main model: its free daily limit is much bigger than Flash's.
+  // Flash-Lite only (it has by far the biggest free limit), so the whole class shares one big quota.
+  // Each call to Google counts as one request (even failed ones), so keep it small: at most 2 tries per click,
+  // and only try again when Google is busy (500/503).
+  // When the per-MINUTE limit is hit (many students clicking at once), tell the app to wait and try again
+  // ("kind":"minute"), instead of saying the daily limit is used up.
   const main = (env.MODEL || "gemini-flash-lite-latest").trim();
-  const backup = main === "gemini-flash-latest" ? "gemini-flash-lite-latest" : "gemini-flash-latest";
+  const backup = (env.BACKUP_MODEL || "").trim();
   const reqBody = JSON.stringify({
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: { responseMimeType: "application/json", temperature: 0.7 },
   });
-  const plan = main === backup ? [main, main] : [main, main, backup];
+  const plan = backup && backup !== main ? [main, main, backup] : [main, main];
 
   let last = { status: 0, detail: "" };
-  let saw429 = false;
   for (let i = 0; i < plan.length; i++) {
     const model = plan[i];
-    if (i > 0 && plan[i - 1] === model) {
-      if (last.status !== 500 && last.status !== 503) continue;   // only retry the same model when it was busy
-      await sleep(1500);
+    if (i > 0) {
+      if (last.status !== 500 && last.status !== 503 && last.status !== 0) break;   // only try again when Google was busy
+      if (plan[i - 1] === model) await sleep(1500);
     }
     let r;
     try {
@@ -278,11 +280,17 @@ async function askGemini(env, prompt, cors) {
         continue;
       }
     }
-    last = { status: r.status, detail: `${model}: ${(await r.text()).slice(0, 300)}` };
+    const errText = await r.text();
+    last = { status: r.status, detail: `${model}: ${errText.slice(0, 300)}` };
     if (r.status === 401 || r.status === 403) return json({ error: "AI key problem", status: r.status, detail: last.detail }, 502, cors);
-    if (r.status === 429) saw429 = true;
+    if (r.status === 429) {
+      // Google names the limit that was hit, e.g. "...PerDay..." or "...PerMinute...", and often a "retryDelay".
+      const perDay = /per\s*day|PerDay|daily/i.test(errText) && !/PerMinute|per\s*minute/i.test(errText);
+      const m = errText.match(/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/);
+      const retryAfter = Math.min(60, Math.max(10, m ? Math.ceil(+m[1]) : 20));
+      return json({ error: "Too many requests", kind: perDay ? "day" : "minute", retryAfter, detail: last.detail }, 429, cors);
+    }
   }
-  if (saw429 && (last.status === 429 || last.status === 0)) return json({ error: "Too many requests", detail: last.detail }, 429, cors);
   if (last.status === 400 || last.status === 404) return json({ error: "AI setup problem", status: last.status, detail: last.detail }, 502, cors);
   return json({ error: "AI busy", status: last.status, detail: last.detail }, 503, cors);
 }

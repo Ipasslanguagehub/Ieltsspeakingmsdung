@@ -103,7 +103,12 @@ Edit the content in `reviews/` and rebuild `reviews.js` by joining the files (se
 ## Sample answers (no AI needed)
 Every built-in question (Part 1, 2 and 3 – 195 in total) has a ready-made sample answer in `samples.js`, with highlighted vocabulary and Vietnamese meanings. After answering, students press **💡 Sample answer** to see it, listen to it, save words (with the example sentence) to **My words**, or **Try again using these words**. This works even when the AI limit is used up.
 
-To edit samples, change the files in `samples/` (one line per question: `S("question", "answer", "phrase=meaning; phrase=meaning")`), then rebuild `samples.js` by joining them (see the top of `samples.js`). Teacher-made questions don't have samples, so the button doesn't appear for them.
+All sample answers, the vocabulary example sentences, the Part 1 "You could say" sentences, the Part 3 key ideas and the sentence-structure examples are written at **Band 7** (natural, less common vocabulary and idioms, a range of complex sentences, clear linking). Part 1 and Part 2 samples follow the same student: a Grade 11 student in a small town in Phu Tho.
+
+To edit samples, change the files in `samples/` (one line per question: `S("question", "answer", "phrase=meaning; phrase=meaning", "Step: key words | Step: key words")`), then rebuild `samples.js` by joining them (see the top of `samples.js`). Teacher-made questions don't have samples, so the button doesn't appear for them.
+
+## 📝 Answer outline (optional aid)
+While thinking and speaking, students can press **📝 Outline** next to Start. It shows the key points of a Band 7 answer as short key words (for Part 2, one step for each point on the cue card, then "Why"), so students build their own sentences instead of reading a model. The outline is the 4th part of each `S(...)` line in `samples/`. Teacher-made questions get a general plan for the part (Part 1: answer → reason → detail → extra; Part 3: opinion → reason → example → other side → conclusion). Pressing it is saved in the sheet: the **Used hint** column says `Outline` or `Yes + outline`, and the teacher page shows "used outline" (needs the latest `worker.js` in Cloudflare).
 
 ## My answers
 The **My answers** button (top right) shows every answer the student has given: the question, what they said and the upgraded answer side by side, with date, part, topic and speaking time. Students can filter by Part, search, listen to the upgraded answer, and delete entries. Students don't have to upgrade straight away: after answering they can press **Next question (upgrade later)**, then upgrade answers one by one or press **✨ Upgrade all waiting answers** in My answers (upgrades also go to the Google Sheet). Saved on the student's device (the last 300 answers).
@@ -142,9 +147,9 @@ B. Another topic
 ## If the upgrade doesn't work
 - "AI upgrade is not connected yet": `config.js` is still empty (step 3).
 - "Something went wrong": open the Worker link in a browser. If it says `Use POST`, the Worker is running, so check that `GEMINI_API_KEY` is set correctly.
-- "Too many tries": the free Gemini plan has a per-minute limit. Wait a minute.
-- "The AI is very busy": Google's Gemini servers were overloaded (error 503). The Worker tries the main model (`gemini-flash-lite-latest`, about 500 free requests a day) twice and then `gemini-flash-latest` (at most 3 requests per click). Every call to Gemini counts as one request, even failed ones.
-- "The free AI limit is used up": your free Gemini quota is used (error 429). Wait 2 minutes; if it still fails, the daily limit is used and resets at 3 pm Vietnam time. Check usage at aistudio.google.com.
+- **The app only uses Flash-Lite** (`gemini-flash-lite-latest`), the Gemini model with the biggest free limit, for both the upgraded answer and the band score. The Worker no longer falls back to Flash (its free limit is tiny, so it wasted requests). At most 2 requests per click, and the second one only when Google is busy (error 503). To use another model, set `MODEL` (and optionally `BACKUP_MODEL`) in the Worker's Variables.
+- "Lots of students are using the AI right now. You are in the queue…": the whole class clicked at the same moment and Google's **per-minute** limit was reached. The app now waits (10–60 seconds, with a countdown) and tries again by itself, up to 4 times – students don't need to do anything. "Upgrade all waiting answers" waits too.
+- "The free AI limit is used up": only shown when Google says the **daily** limit is used. It resets at 3 pm Vietnam time. Check usage at aistudio.google.com.
 - **After changing `worker.js` in this repo, you must paste it into Cloudflare again** (Worker → Edit code → paste → Deploy). GitHub does not update the Worker by itself.
 
 ---

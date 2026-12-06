@@ -199,7 +199,7 @@ function render(){
       <span class="cnt">${g.length} answer${g.length===1?'':'s'}<br>🎧 ${nRec}</span></summary>
       ${g.map(a => `<div class="ans">
         <div class="top"><span>${esc(fmtTime(a.t))}</span><span class="tag">${esc(a.topic)}</span>${a.group ? `<span>${esc(a.group)}</span>` : ''}
-          <span>${a.speak}s of ${a.limit}s · ${a.words} words</span>${a.hint === 'Yes' ? '<span>used hint</span>' : ''}</div>
+          <span>${a.speak}s of ${a.limit}s · ${a.words} words</span>${/^Yes/.test(a.hint) ? '<span>used hint</span>' : ''}${/outline/i.test(a.hint) ? '<span>used outline</span>' : ''}</div>
         <p class="qq">${esc(a.question)}</p>
         <div class="player">${a.rec ? `<button class="btn" type="button" data-rec="${esc(a.rec)}">▶ Play recording</button>` : '<span class="note">No recording (phone, or before recordings started)</span>'}</div>
         <p class="said${a.answer ? '' : ' none'}">${a.answer ? esc(a.answer) : 'No words were recognised.'}</p>

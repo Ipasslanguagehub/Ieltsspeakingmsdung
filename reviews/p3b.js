@@ -3,10 +3,10 @@
 R(3, 'family', {
   intro: "Family questions are about how families are changing, relationships between generations, and who should care for children and older people.",
   ideas: [
-    ["Are families getting smaller?", "People have fewer children because raising a child in the city is expensive and both parents work.", "In many places, extended families still live together or nearby and support each other."],
-    ["Should grandparents help raise children?", "Grandparents bring experience, love and free childcare, and pass on traditions.", "Different parenting styles can cause conflict, and older people also deserve rest."],
-    ["Why do generations disagree?", "Young and old grew up in very different worlds, so their values and expectations differ.", "Talking openly and spending time together can reduce the generation gap."],
-    ["Who should care for the elderly?", "Many people feel it is a family duty to look after their parents.", "As populations age quickly, governments need to provide care homes, pensions and healthcare too."],
+    ["Are families getting smaller?", "People are having fewer children, largely because raising a child in the city is so costly and both parents usually work full-time.", "In many places, though, extended families still live together or close by and provide each other with vital support."],
+    ["Should grandparents help raise children?", "Grandparents offer a wealth of experience, unconditional love and free childcare, and they pass down family traditions.", "Clashing parenting styles can lead to tension, and older people have also earned the right to rest in retirement."],
+    ["Why do generations disagree?", "Young and old grew up in very different worlds, so it's only natural that their values and expectations diverge.", "Open conversation and spending quality time together can go a long way towards bridging the generation gap."],
+    ["Who should care for the elderly?", "Many Vietnamese people see looking after their elderly parents as a moral duty that families must fulfil.", "As the population ages rapidly, however, governments will also need to provide care homes, adequate pensions and accessible healthcare."],
   ],
   facts: [
     ["By the late 2070s, people aged 65 and over are expected to outnumber children under 18 worldwide; people aged 80+ will outnumber babies by the mid-2030s.", "United Nations, World Population Prospects 2024", "https://www.un.org/sustainabledevelopment/blog/2024/07/press-release-wpp2024/"],
@@ -28,12 +28,12 @@ R(3, 'family', {
     ["filial duty", "đạo hiếu", "Many people see caring for parents as a filial duty."],
   ],
   s6: [
-    ["used to + verb", "Families used to be much bigger."],
-    ["... more ... than ...", "Young people are more independent than before."],
+    ["used to + verb", "Families used to be much bigger, with three or even four generations living under one roof."],
+    ["... more ... than ...", "Young people today are far more independent than previous generations, partly because they move away for study and work."],
   ],
   s7: [
-    ["Compared with ..., ...", "Compared with my grandparents' generation, we have far more choices."],
-    ["The reason why ... is that ...", "The reason why families are shrinking is that living costs are rising."],
+    ["Compared with ..., ...", "Compared with my grandparents' generation, we have far more choices about where to live, what to study and whom to marry."],
+    ["The reason why ... is that ...", "The reason why families are shrinking is that the cost of raising and educating a child keeps rising."],
   ],
   links: [
     ["UN: World Population Prospects 2024 – population ageing", "https://www.un.org/sustainabledevelopment/blog/2024/07/press-release-wpp2024/", "Read"],
@@ -44,10 +44,10 @@ R(3, 'family', {
 R(3, 'travel', {
   intro: "Tourism questions ask about the benefits for the economy and the problems for local people and the environment. Overtourism is a hot topic.",
   ideas: [
-    ["Is tourism good for a country?", "Tourism creates jobs, brings foreign money and improves roads and airports.", "It can also push up prices, damage nature and turn local culture into a show for visitors."],
-    ["Should famous places limit visitors?", "Limits and booking systems protect fragile sites and improve the visitor experience.", "They may make travel more expensive and less fair, and hurt businesses that depend on tourists."],
-    ["Travel alone or in a group?", "Solo travel builds confidence and freedom.", "Group travel is safer, cheaper and more social."],
-    ["What can tourists learn?", "Travel opens minds and helps people understand other cultures.", "Short package trips may only show tourists a 'postcard' version of a place."],
+    ["Is tourism good for a country?", "Tourism generates jobs, brings in foreign currency and drives investment in roads, airports and other infrastructure.", "It can also push up living costs, damage fragile ecosystems and reduce local culture to a performance for visitors."],
+    ["Should famous places limit visitors?", "Visitor limits and booking systems help protect fragile sites while making the experience far more enjoyable.", "Such measures may make travel more expensive and less accessible, and hurt local businesses that rely on tourists."],
+    ["Travel alone or in a group?", "Travelling solo builds self-confidence and gives you complete freedom to follow your own plans.", "Travelling in a group tends to be safer, cheaper and more sociable, especially for younger travellers."],
+    ["What can tourists learn?", "Travel broadens the mind and fosters a deeper understanding of other cultures and ways of life.", "Short package tours, however, may only offer tourists a superficial, postcard-perfect version of a place."],
   ],
   facts: [
     ["An estimated 1.52 billion international tourist trips were recorded in 2025 – a new record, about 4% more than in 2024.", "UN Tourism, World Tourism Barometer (Jan 2026)", "https://www.untourism.int/news/international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world"],
@@ -69,12 +69,12 @@ R(3, 'travel', {
     ["a fragile ecosystem", "hệ sinh thái dễ tổn thương", "Coral reefs are a fragile ecosystem."],
   ],
   s6: [
-    ["One advantage/disadvantage is that ...", "One disadvantage is that prices go up for local people."],
-    ["When + clause, ...", "When too many tourists come, the streets become dirty."],
+    ["One advantage/disadvantage is that ...", "One major disadvantage is that property prices and rents shoot up, pushing local people out of their own neighbourhoods."],
+    ["When + clause, ...", "When too many tourists descend on a town at once, the streets become congested and littered."],
   ],
   s7: [
-    ["Despite + noun/-ing, ...", "Despite bringing in money, tourism can harm local communities."],
-    ["Were + subject + to ..., ... would ...", "Were the government to limit visitors, the site would be better protected."],
+    ["Despite + noun/-ing, ...", "Despite bringing in much-needed income, mass tourism can seriously harm local communities and fragile environments."],
+    ["Were + subject + to ..., ... would ...", "Were the government to limit visitor numbers, the site would be far better protected for future generations."],
   ],
   links: [
     ["UN Tourism: International arrivals in 2025", "https://www.untourism.int/news/international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world", "Read"],
@@ -85,10 +85,10 @@ R(3, 'travel', {
 R(3, 'media', {
   intro: "Media questions are about where people get news, trust, advertising and social media influencers. Recent data shows a big move to video and social platforms.",
   ideas: [
-    ["Can we trust news on social media?", "Social media is fast and shows many voices, including ordinary people on the scene.", "It also spreads rumours and fake news, so people should check the source and compare reports."],
-    ["Should advertising to children be controlled?", "Children cannot always tell ads from real information, so rules protect them.", "Some argue parents, not governments, should teach children to be smart consumers."],
-    ["Why are influencers popular?", "They feel more relatable than celebrities and give practical tips.", "Their content is often sponsored, so followers may not get honest opinions."],
-    ["Should news focus on good stories?", "Constant bad news makes people anxious, and positive stories can inspire action.", "The media's job is to report problems so that society can solve them."],
+    ["Can we trust news on social media?", "Social media spreads news at lightning speed and gives a platform to ordinary people reporting from the scene.", "It's also a breeding ground for rumours and fake news, so it's essential to check the source and compare several reports."],
+    ["Should advertising to children be controlled?", "Young children can't always distinguish adverts from genuine information, so regulations are needed to protect them.", "Some argue that it's up to parents, rather than governments, to teach children to become savvy consumers."],
+    ["Why are influencers popular?", "Influencers come across as more relatable than traditional celebrities and often share genuinely useful tips.", "Much of their content is sponsored, though, so followers can't always be sure they're getting an honest opinion."],
+    ["Should news focus on good stories?", "A constant stream of bad news can leave people anxious and helpless, whereas positive stories may inspire them to take action.", "The media's core duty is to expose problems so that society can address them, even when the stories are uncomfortable."],
   ],
   facts: [
     ["Across 48 markets, the share of people using social video for news rose from 52% in 2020 to 65% in 2025.", "Reuters Institute, Digital News Report 2025", "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary"],
@@ -111,12 +111,12 @@ R(3, 'media', {
     ["media literacy", "khả năng hiểu và đánh giá truyền thông", "Media literacy should be taught at school."],
   ],
   s6: [
-    ["Most people ... , but ...", "Most people get news from their phones, but not all of it is true."],
-    ["too + adjective + to ...", "Some news is too depressing to watch."],
+    ["Most people ... , but ...", "Most people get their news from their phones these days, but a worrying amount of it is inaccurate or misleading."],
+    ["too + adjective + to ...", "Some news is simply too depressing to watch, which is why many people switch off altogether."],
   ],
   s7: [
-    ["It is worth + -ing", "It is worth checking several sources before believing a story."],
-    ["Given that ..., ...", "Given that most teenagers use TikTok for news, schools should teach media literacy."],
+    ["It is worth + -ing", "It is always worth checking several reliable sources before believing, let alone sharing, a shocking story."],
+    ["Given that ..., ...", "Given that most teenagers rely on TikTok for news, schools should make media literacy a core part of the curriculum."],
   ],
   links: [
     ["Reuters Institute: Digital News Report 2025 – key findings", "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary", "Read"],
@@ -127,10 +127,10 @@ R(3, 'media', {
 R(3, 'shopping', {
   intro: "Shopping questions are about consumerism, online vs. offline shopping, brands and money management. Consider the effect on people, businesses and the planet.",
   ideas: [
-    ["Do people buy too much?", "Online sales, ads and influencers make it easy to buy things we don't need.", "Buying also supports jobs and the economy, and for some people shopping is a harmless way to relax."],
-    ["Online shops vs. local businesses", "Online shopping is cheaper and more convenient, so small shops struggle.", "Many small businesses now sell online too, reaching customers all over the country."],
-    ["Are brands worth the price?", "Brands often mean better quality, design and after-sales service.", "Some people pay mainly for the logo or to show status."],
-    ["Fast fashion", "Cheap clothes let more people dress well.", "They are worn only a few times and then thrown away, which harms the environment and garment workers."],
+    ["Do people buy too much?", "Online sales, targeted ads and influencers make it all too easy to buy things we don't really need.", "Then again, consumer spending supports jobs and the wider economy, and for many people shopping is a harmless way to unwind."],
+    ["Online shops vs. local businesses", "Online platforms are often cheaper and more convenient, so many small shops are struggling to stay afloat.", "Many small businesses have embraced online selling themselves, reaching customers right across the country."],
+    ["Are brands worth the price?", "Well-known brands usually offer better quality, design and after-sales service, which can justify a higher price.", "Some consumers are essentially paying for the logo, or buying branded goods mainly as a status symbol."],
+    ["Fast fashion", "Cheap clothing allows more people to dress fashionably on a limited budget.", "However, such garments are often worn only a handful of times before being thrown away, which harms both the environment and poorly paid factory workers."],
   ],
   facts: [],
   v6: [
@@ -150,12 +150,12 @@ R(3, 'shopping', {
     ["a status symbol", "biểu tượng địa vị", "For some people, an expensive phone is a status symbol."],
   ],
   s6: [
-    ["prefer ... to ...", "I prefer shopping online to going to the mall."],
-    ["As a result, ...", "Online shops are cheaper. As a result, many small shops have closed."],
+    ["prefer ... to ...", "I prefer shopping online to going to the mall, mainly because there's a much wider range and I can compare prices instantly."],
+    ["As a result, ...", "Online shops can undercut local retailers. As a result, quite a few small shops in my town have had to close down."],
   ],
   s7: [
-    ["What worries me is that ...", "What worries me is that people buy clothes they hardly ever wear."],
-    ["No matter how ..., ...", "No matter how cheap something is, it's a waste if you never use it."],
+    ["What worries me is that ...", "What worries me is that people keep buying cheap clothes they hardly ever wear, which creates mountains of waste."],
+    ["No matter how ..., ...", "No matter how cheap something is, it's a complete waste of money if it just sits in a drawer."],
   ],
   links: [
     ["BBC 6 Minute English: all 2025 episodes (search 'shopping' or 'fashion')", "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025", "Listen"],
@@ -166,10 +166,10 @@ R(3, 'shopping', {
 R(3, 'cities', {
   intro: "City and housing questions are about urbanisation, traffic, house prices, green space and the future of homes. Recent UN data is very useful here.",
   ideas: [
-    ["Why do people move to cities?", "Cities offer more jobs, higher salaries, better schools and hospitals.", "City life brings high living costs, pollution, long commutes and sometimes loneliness."],
-    ["Rent or buy?", "Buying a home gives security and is seen as an investment, especially in Vietnam.", "Renting is more flexible and avoids huge loans, which suits young people who move for work."],
-    ["How to reduce traffic jams?", "Better public transport, cycle lanes and flexible working hours.", "Some cities charge drivers to enter the centre, though this can be unpopular."],
-    ["Do cities need more green space?", "Parks cool the city, clean the air and are good for mental health.", "Land is expensive, so green space competes with housing and offices."],
+    ["Why do people move to cities?", "Cities offer a far wider range of jobs, higher wages and better schools and hospitals.", "Yet city life comes with a high cost of living, pollution, long commutes and, for some, a surprising sense of loneliness."],
+    ["Rent or buy?", "Owning a home provides long-term security and is widely regarded as a sound investment, particularly in Vietnam.", "Renting offers greater flexibility and avoids crippling mortgages, which suits young people who may need to relocate for work."],
+    ["How to reduce traffic jams?", "Investing in public transport and cycle lanes, and encouraging flexible working hours, could ease congestion considerably.", "Some cities charge drivers to enter the centre at peak times, although such schemes tend to be politically unpopular."],
+    ["Do cities need more green space?", "Parks help cool the city, filter polluted air and offer a much-needed boost to people's mental health.", "However, urban land is extremely valuable, so green space inevitably competes with housing and commercial development."],
   ],
   facts: [
     ["In 2025, cities are home to 45% of the world's 8.2 billion people – more than double the 20% share in 1950.", "United Nations, World Urbanization Prospects 2025 (Nov 2025)", "https://www.un.org/sustainabledevelopment/blog/2025/11/press-release-wup2025/"],
@@ -192,12 +192,12 @@ R(3, 'cities', {
     ["infrastructure", "cơ sở hạ tầng", "The city's infrastructure can't keep up with growth."],
   ],
   s6: [
-    ["There are more/fewer ... than ...", "There are more opportunities in the city than in the countryside."],
-    ["If I could ..., I would ...", "If I could choose, I would live near a park."],
+    ["There are more/fewer ... than ...", "There are far more job opportunities in the city than in the countryside, which explains the steady flow of young people to Hanoi."],
+    ["If I could ..., I would ...", "If I could choose, I would live within walking distance of a park, so I could jog every morning."],
   ],
   s7: [
-    ["Not only ... but ... as well", "Cities not only offer jobs but provide better healthcare as well."],
-    ["Unless ... , ... will ...", "Unless the city invests in the metro, traffic will keep getting worse."],
+    ["Not only ... but ... as well", "Cities not only offer better-paid jobs but provide far superior healthcare and education as well."],
+    ["Unless ... , ... will ...", "Unless the city invests heavily in the metro, traffic congestion will only continue to get worse."],
   ],
   links: [
     ["UN: Cities are home to 45% of the global population (2025)", "https://www.un.org/sustainabledevelopment/blog/2025/11/press-release-wup2025/", "Read"],
@@ -208,12 +208,12 @@ R(3, 'cities', {
 R(3, 'sport', {
   intro: "Sport questions are about why people watch and play sport, professional athletes, big events, sport on TV and how to get people moving.",
   ideas: [
-    ["Are athletes paid too much?", "Top players earn far more than nurses or teachers, which seems unfair.", "Their careers are short, the risks are high, and they bring in huge money from tickets and advertising."],
-    ["Should governments host big sports events?", "Events attract tourists, create jobs and make people proud.", "They are very expensive, and new stadiums are sometimes left empty afterwards."],
-    ["Team sports or individual sports?", "Team sports teach cooperation and communication.", "Individual sports build self-discipline and let people train on their own schedule."],
-    ["How can people be encouraged to exercise?", "Free public facilities, cycle paths and workplace programmes help.", "People also need time and motivation; making exercise social and fun matters as much as facilities."],
-    ["Does the crowd affect athletes?", "Cheering makes athletes more confident and gives them extra energy, which is one reason teams often play better at home.", "A demanding crowd can add pressure: some players get nervous and make mistakes."],
-    ["Why is football so popular to watch in Vietnam?", "It is easy to follow, and watching big matches in cafés or on the street brings people together.", "Some people feel it gets too much attention, while other sports like athletics or swimming are hardly shown."],
+    ["Are athletes paid too much?", "Top players earn many times more than nurses or teachers, which strikes many people as deeply unfair.", "Their careers are short and physically risky, and they generate enormous revenue through ticket sales, sponsorship and TV rights."],
+    ["Should governments host big sports events?", "Major events attract tourists, create jobs and give the whole nation a powerful sense of pride.", "They come with an enormous price tag, and purpose-built stadiums are sometimes left empty and unused once the event is over."],
+    ["Team sports or individual sports?", "Team sports teach cooperation, communication and how to win and lose graciously as a group.", "Individual sports build self-discipline and allow people to train flexibly on their own schedule."],
+    ["How can people be encouraged to exercise?", "Free public facilities, cycle paths and workplace fitness schemes can all make exercise more accessible.", "People also need the time and motivation to be active, so making exercise sociable and enjoyable matters as much as the facilities themselves."],
+    ["Does the crowd affect athletes?", "Cheering crowds boost athletes' confidence and energy, which partly explains why teams often perform better at home.", "A demanding crowd can also pile on pressure, causing some players to become nervous and make costly mistakes."],
+    ["Why is football so popular to watch in Vietnam?", "Football is easy to follow, and watching big matches together in cafés or out on the street creates a real sense of community.", "Some people feel it receives far too much attention, while sports like athletics and swimming barely get any airtime."],
   ],
   facts: [
     ["Nearly a third of adults worldwide (about 1.8 billion people) were not active enough in 2022.", "WHO news release (June 2024)", "https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity"],
@@ -235,12 +235,12 @@ R(3, 'sport', {
     ["a sense of belonging", "cảm giác thuộc về", "Supporting a team gives people a sense of belonging."],
   ],
   s6: [
-    ["Playing/Doing ... is good for ...", "Playing team sports is good for children's confidence."],
-    ["I'd say that ...", "I'd say that watching sport brings people together."],
+    ["Playing/Doing ... is good for ...", "Playing team sports is good for children's confidence, as well as teaching them how to cooperate and handle defeat."],
+    ["I'd say that ...", "I'd say that watching sport brings people together like almost nothing else, especially when the national team is playing."],
   ],
   s7: [
-    ["Even though ..., ... still ...", "Even though athletes earn a lot, they still face huge pressure."],
-    ["Had ..., ... would have ...", "Had the city planned better, the stadium would not be empty now."],
+    ["Even though ..., ... still ...", "Even though top athletes earn enormous salaries, they still face relentless pressure and very short careers."],
+    ["Had ..., ... would have ...", "Had the city planned more carefully, the stadium would not be standing empty for most of the year."],
   ],
   links: [
     ["WHO: Nearly 1.8 billion adults not active enough", "https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity", "Read"],

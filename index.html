@@ -239,6 +239,12 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .cue ul{margin:6px 0 8px;padding-left:22px;font:500 18px/1.45 Nunito,sans-serif}
 .cue-e{display:block;font:600 18px/1.4 Nunito,sans-serif}
 #notesBox textarea{min-height:90px}
+.outline{margin-top:12px;padding:10px 14px 12px;border-radius:14px;background:light-dark(#fff6e0,#352d1c);border:1.5px dashed light-dark(#e3b347,#8a6d2a)}
+.outline h4{margin:0;font:700 16px Nunito,sans-serif}
+.outline .note{margin:2px 0 0}
+.outline ol{margin:8px 0 0;padding-left:24px;display:grid;gap:6px;font:500 16px/1.45 Nunito,sans-serif}
+.outline ol b{color:light-dark(#9a5b00,#ffc46b)}
+#outlineBtn[aria-pressed="true"]{background:light-dark(#fff1cc,#4a3d20)}
 .topics{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(18px,3vw,28px);padding:0;list-style:none}
 .topics h2{flex-basis:100%;font-size:19px;margin:0;font-weight:600}
 .chip{appearance:none;border:0;border-radius:999px;min-height:44px;padding:8px 18px;font:600 16px Fredoka,sans-serif;cursor:pointer;
@@ -474,10 +480,12 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
         <button class="btn ghost" id="stop" hidden>I'm finished</button>
         <button class="btn ghost" id="listenQ" hidden>Hear question</button>
         <button class="btn ghost" id="hintQ" hidden>Hint: show the question</button>
+        <button class="btn ghost" id="outlineBtn" type="button" aria-pressed="false" aria-controls="outlineBox" hidden>📝 Outline</button>
        </div>
        <p class="status" id="status">Think for a moment, then press Start.</p>
       </div>
      </div>
+     <div id="outlineBox" class="outline" hidden></div>
      <div id="notesBox" hidden>
       <label class="lbl" for="notes">Your notes <span style="font-weight:400">(key words only)</span></label>
       <textarea id="notes" placeholder="Write a few key words for each point…"></textarea>
@@ -935,7 +943,7 @@ let questions = [], pool = [], asked = 0, current = '', topic = TOPICS[0];
 let secs = 60, left = 60, tick = null, rolling = false, rot = {x:-24,y:32};
 let dict = null, tts = null, webRec = null, listening = false;
 let micHeard = false, micErr = '', micFails = 0;
-let listens = 0, revealed = false, hintUsed = false;
+let listens = 0, revealed = false, hintUsed = false, outlineUsed = false;
 let student = null, attempt = null;
 const canSpeak = () => !!(tts || window.speechSynthesis);
 const AI_URL = (window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl || '').trim();
@@ -993,6 +1001,7 @@ function resetCard(){
   $('count').textContent = PARTS[part].name+' · '+topic.name; $('q').className='q'; $('q').textContent = 'Tap the dice to get a '+(part===2?'cue card':'question')+' about '+topic.name.toLowerCase()+'.';
   $('notesBox').hidden = true; phase = 'ready';
   $('timerRow').hidden = true; $('answerBox').hidden = true; $('afterRow').hidden = true; $('resultWrap').hidden = true; $('sampleWrap').hidden = true;
+  showOutline(false);
   $('hint').textContent = 'Tap the dice!';
 }
 function loadQs(){
@@ -1065,7 +1074,8 @@ function showQuestion(keepQ){
   $('timerRow').hidden = false; $('start').hidden = false; $('start').disabled = false; $('stop').hidden = true;
   $('listenQ').hidden = !canSpeak();
   phase = 'ready';
-  if(!keepQ){ listens = 0; revealed = part===2 || !canSpeak(); hintUsed = false; $('notes').value = ''; }
+  if(!keepQ){ listens = 0; revealed = part===2 || !canSpeak(); hintUsed = false; outlineUsed = false; $('notes').value = ''; }
+  showOutline(!!keepQ && $('outlineBtn').getAttribute('aria-pressed')==='true'); $('outlineBtn').hidden = false;
   attempt = {id: Date.now().toString(36)+Math.random().toString(36).slice(2,8), tShown: Date.now(), tStart: 0, logged: null};
   showQText();
   if(!keepQ && canSpeak() && part!==2) setTimeout(listenQ, 250);
@@ -1159,7 +1169,7 @@ function finish(){
       hwCount({part, topic:topic.id, question:current.q || current.title || '', answer:said});
       journalAdd({id:a.id, part, topic:topic.name, group:current.topic||'', q:current.q, a:said, secs:a.speakSecs, limit:secs, t:Date.now()});
       sendLog({type:'attempt', id:a.id, name:student&&student.name, cls:student&&student.cls,
-        topic:'P'+part+' '+topic.name, group:current.topic||'', question:current.q, listens, hint:hintUsed,
+        topic:'P'+part+' '+topic.name, group:current.topic||'', question:current.q, listens, hint:hintUsed, outline:outlineUsed,
         thinkSecs:a.thinkSecs, speakSecs:a.speakSecs, limitSecs:secs,
         words: said ? said.split(/\s+/).length : 0, answer:said}).then(res);
     }, 1500));
@@ -1204,6 +1214,45 @@ function listenQ(){
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+// ---- Ask the AI (Flash-Lite) and wait in line when the class is busy ----
+// The free Flash-Lite limit is shared by the whole class. When many students click at the same time,
+// Google's per-MINUTE limit is reached: the Worker answers 429 + kind "minute", so we wait and try again
+// (with a countdown) instead of saying "come back tomorrow". Only kind "day" means the daily limit is used up.
+async function aiPost(path, payload, onWait){
+  const url = AI_URL.replace(/\/+$/,'') + path;
+  let busyTries = 0, queueWaits = 0, last = {status:0, detail:''};
+  for(;;){
+    let r;
+    try{ r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}); }
+    catch(e){ return {ok:false, status:0, detail:'Could not reach the AI service (blocked or offline): '+e.message}; }
+    if(r.ok){ try{ return {ok:true, data: await r.json()}; }catch(e){ return {ok:false, status:200, detail:'Bad answer from the AI'}; } }
+    let t = ''; try{ t = await r.text(); }catch(_){}
+    let j = null; try{ j = JSON.parse(t); }catch(_){}
+    last = {status:r.status, detail:'HTTP '+r.status+' '+t.slice(0,300)};
+    let wait = 0;
+    if(r.status===429 && j && j.kind==='minute' && queueWaits < 4){
+      queueWaits++; wait = (Math.min(60, Math.max(10, +j.retryAfter || 20)) + Math.floor(Math.random()*8)) * 1000;   // spread the class out a little
+      if(onWait) onWait('queue', wait);
+    } else if((r.status===503 || r.status===504) && busyTries < 1){
+      busyTries++; wait = 5000;
+      if(onWait) onWait('busy', wait);
+    } else if(r.status===429 && j && j.kind==='minute'){
+      return {ok:false, status:503, detail:last.detail};   // still crowded after several waits: "busy", not "come back tomorrow"
+    } else return {ok:false, status:r.status, limit: r.status===429, detail:last.detail};
+    await new Promise(res => setTimeout(res, wait));
+  }
+}
+function waitHTML(kind, ms){
+  const secs = Math.round(ms/1000);
+  return '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> ' + (kind==='queue'
+    ? 'Lots of students are using the AI right now. You are in the queue – trying again in <b class="qcount">'+secs+'</b> s…'
+    : 'The AI is busy. Trying again…') + '</div>';
+}
+function countDown(box){   // make the "in Ns" number tick down
+  const el = box.querySelector('.qcount'); if(!el) return;
+  let n = +el.textContent; const t = setInterval(() => { n--; if(n<=0 || !el.isConnected){ clearInterval(t); return; } el.textContent = n; }, 1000);
+}
+
 async function upgrade(){
   const said = $('ans').value.trim();
   if(!said){ $('status').textContent = 'Say your answer first: press Try again and speak.'; return; }
@@ -1212,23 +1261,9 @@ async function upgrade(){
   box.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> Upgrading your answer…</div>';
   $('upgrade').disabled = true;
   try{
-    // Every try counts against the free AI limit, so try at most twice, and never retry when the limit is reached (429).
-    const waits = [0, 5000];
-    let data = null, err = null;
-    for(let i=0;i<waits.length;i++){
-      if(waits[i]){
-        box.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> The AI is busy. Trying again ('+(i+1)+'/'+waits.length+')…</div>';
-        await new Promise(res=>setTimeout(res,waits[i]));
-      }
-      const r = await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({question:current.q,answer:said,level,secs,part})});
-      if(r.ok){ data = await r.json(); break; }
-      let t=''; try{t=await r.text()}catch(_){};
-      err = r.status===429 ? {code:'rate_limited',detail:'HTTP 429 '+t.slice(0,300)} : {code:'http',status:r.status,detail:'HTTP '+r.status+' '+t.slice(0,300)};
-      const busy = r.status===503 || r.status===504;
-      if(!busy) break;
-    }
-    if(!data) throw err;
+    const res = await aiPost('', {question:current.q,answer:said,level,secs,part}, (kind, ms) => { box.innerHTML = waitHTML(kind, ms); countDown(box); });
+    if(!res.ok) throw (res.limit ? {code:'rate_limited', detail:res.detail} : res.status ? {code:'http', status:res.status, detail:res.detail} : {code:'net', detail:res.detail});
+    const data = res.data;
     renderResult(said, data);
     const a = attempt;
     if(a && a.logged) a.logged.then(() => journalSetUp(a.id, said, data));
@@ -1675,6 +1710,39 @@ function sendLog(data){
     body:JSON.stringify(data), keepalive:true}).catch(()=>{});
 }
 
+// ---- 📝 Answer outline: an optional aid while thinking and speaking ----
+// Built-in questions have their own outline in samples.js (the 4th part of each S(...) line).
+// Teacher-made questions get a general plan for the part.
+const OUTLINE_PLAN = {
+  1: ["Answer: give a direct answer in the first sentence", "Reason: say why – \"mainly because…\"", "Detail: add one real example from your own life", "Extra: a contrast or a change – \"although…\" / \"these days…\""],
+  2: ["Start: \"I'd like to talk about…\" – say what or who it is", "Cover each point on the card, with 1–2 real details for each", "Tell one short story or moment (past tenses)", "Explain why: the last line on the card – spend about 30 seconds on it", "Wrap up: \"Looking back, …\" / \"All in all, …\""],
+  3: ["Opinion: answer the question clearly – \"I'd argue that…\"", "Main reason: explain why", "Example: something from Vietnam, your town or the news", "Other side: \"That said, some people believe…\"", "Conclusion: \"So on balance, …\""],
+};
+function outlineFor(c){
+  const sm = sampleFor(c);
+  if(sm && sm.o && sm.o.length) return {steps: sm.o, own: true};
+  const steps = OUTLINE_PLAN[part].slice();
+  if(part===2 && c && c.bullets && c.bullets.length) steps.splice(1, 1, ...c.bullets.map(b => b + ': 1–2 real details'));
+  return {steps, own: false};
+}
+function showOutline(on){
+  const box = $('outlineBox'), btn = $('outlineBtn');
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btn.textContent = on ? '📝 Hide outline' : '📝 Outline';
+  if(!on || !current){ box.hidden = true; return; }
+  const o = outlineFor(current);
+  const step = t => { const i = t.indexOf(':'); return i > 0 && i < 40 ? '<b>' + esc(t.slice(0, i)) + ':</b>' + esc(t.slice(i + 1)) : esc(t); };
+  box.innerHTML = `<h4>📝 Answer outline</h4>
+    <p class="note">${o.own ? 'Key points for a Band 7 answer. Build your own sentences – don\'t just read them.' : 'A plan for this kind of question. Fill it with your own ideas.'}</p>
+    <ol>${o.steps.map(t => '<li>' + step(t) + '</li>').join('')}</ol>`;
+  box.hidden = false;
+}
+$('outlineBtn').onclick = () => {
+  const on = $('outlineBtn').getAttribute('aria-pressed') !== 'true';
+  if(on) outlineUsed = true;
+  showOutline(on);
+};
+
 // ---- Ready-made sample answers (samples.js) – no AI needed ----
 function sampleFor(c){
   if(!c || !window.SAMPLES) return null;
@@ -1837,20 +1905,15 @@ function showPending(){
   if(n) $('openPending').onclick = e => { e.preventDefault(); openJournal(true); };
 }
 // One upgrade request with retries (used by My answers).
-async function aiUpgrade(x){
-  for(const wait of [0, 5000]){
-    if(wait) await new Promise(r=>setTimeout(r,wait));
-    const r = await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({question:x.q, answer:x.a, level:$('level').value, secs:x.limit||PARTS[x.part||3].secs, part:x.part})});
-    if(r.ok) return await r.json();
-    if(r.status===429){ const e = new Error('limit'); e.limit = true; throw e; }
-    if(![503,504].includes(r.status)) throw new Error('HTTP '+r.status);
-  }
-  throw new Error('busy');
+async function aiUpgrade(x, onWait){
+  const res = await aiPost('', {question:x.q, answer:x.a, level:$('level').value, secs:x.limit||PARTS[x.part||3].secs, part:x.part}, onWait);
+  if(res.ok) return res.data;
+  if(res.limit){ const e = new Error('limit'); e.limit = true; throw e; }
+  throw new Error(res.status ? 'HTTP '+res.status : 'busy');
 }
-async function upgradeEntry(id){
+async function upgradeEntry(id, onWait){
   const x = loadJournal().find(y=>y.id===id); if(!x || x.up) return false;
-  const d = await aiUpgrade(x);
+  const d = await aiUpgrade(x, onWait);
   journalSetUp(id, x.a, d);
   sendLog({type:'upgrade', id, topic:'P'+(x.part||3)+' '+x.topic, answer:x.a, upgraded:d.upgraded||''});
   return true;
@@ -1903,7 +1966,7 @@ $('journal').addEventListener('click', async e => {
   btn.disabled = true; let done = 0, failed = 0, limitHit = false;
   for(const id of ids){
     $('upAllMsg').textContent = 'Upgrading '+(done+failed+1)+' of '+ids.length+'…';
-    try{ await upgradeEntry(id); done++; }
+    try{ await upgradeEntry(id, (kind, ms) => { $('upAllMsg').textContent = kind==='queue' ? 'Lots of students are using the AI – waiting about '+Math.round(ms/1000)+' s, then carrying on…' : 'The AI is busy – trying again…'; }); done++; }
     catch(err){ failed++; if(err.limit){ limitHit = true; break; } }
     await new Promise(r=>setTimeout(r,5000));   // one upgrade every few seconds, so the class shares the free AI limit
   }
@@ -2377,17 +2440,9 @@ async function getScore(){
   $('scoreDlg').showModal();
   if(!AI_URL){ body.innerHTML = '<p>The AI is not connected yet.</p>'; return; }
   body.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> The examiner is reading your '+list.length+' answers…</div>';
-  let d = null, status = 0;
-  for(const wait of [0, 5000]){
-    if(wait){ body.innerHTML = '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> The AI is busy. Trying again…</div>'; await new Promise(r=>setTimeout(r,wait)); }
-    try{
-      const r = await fetch(AI_URL.replace(/\/+$/,'')+'/score', {method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({part, topic:topic.name, answers:list.map(x=>({question:x.q, answer:x.a, secs:x.secs}))})});
-      status = r.status;
-      if(r.ok){ d = await r.json(); break; }
-      if(![503,504].includes(r.status)) break;
-    }catch(e){ status = 0; }
-  }
+  const res = await aiPost('/score', {part, topic:topic.name, answers:list.map(x=>({question:x.q, answer:x.a, secs:x.secs}))},
+    (kind, ms) => { body.innerHTML = waitHTML(kind, ms); countDown(body); });
+  const d = res.ok ? res.data : null, status = res.ok ? 200 : res.status;
   const ok = d && d.fc && d.lr && d.gra;
   if(!ok){
     body.innerHTML = status===429 ? '<p>'+esc(LIMIT_MSG_SCORE)+'</p>' : status===400
