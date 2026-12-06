@@ -309,7 +309,14 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
   <div><label class="lbl" for="stUser">Username</label><input id="stUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required placeholder="e.g. vantienhung"></div>
   <div><label class="lbl" for="stPass">Password</label><input id="stPass" type="password" autocomplete="current-password" maxlength="60" required></div>
   <p class="note" id="stErr" role="alert" style="margin:0;color:var(--coral);font-weight:700" hidden></p>
-  <div class="row"><button class="btn coral" id="stSave" type="submit">Log in</button><button class="btn ghost" id="stOut" type="button" hidden>Log out</button><button class="btn ghost" id="stCancel" type="button">Cancel</button></div>
+  <div class="row"><button class="btn coral" id="stSave" type="submit">Log in</button><button class="btn ghost" id="stPwOpen" type="button" hidden>Change password</button><button class="btn ghost" id="stOut" type="button" hidden>Log out</button><button class="btn ghost" id="stCancel" type="button">Cancel</button></div>
+ </form>
+ <form id="pwForm" method="dialog" hidden>
+  <div><label class="lbl" for="pwOld">Current password</label><input id="pwOld" type="password" autocomplete="current-password" maxlength="60" required></div>
+  <div><label class="lbl" for="pwNew">New password (at least 6 letters or numbers)</label><input id="pwNew" type="password" autocomplete="new-password" minlength="6" maxlength="60" required></div>
+  <div><label class="lbl" for="pwNew2">New password again</label><input id="pwNew2" type="password" autocomplete="new-password" minlength="6" maxlength="60" required></div>
+  <p class="note" id="pwMsg" role="alert" style="margin:0;font-weight:700" hidden></p>
+  <div class="row"><button class="btn coral" id="pwSave" type="submit">Save new password</button><button class="btn ghost" id="pwBack" type="button">Not now</button></div>
  </form>
 </dialog>
 
@@ -1247,7 +1254,8 @@ function openSignin(thenRoll){
   const inn = !!student;
   $('stUser').disabled = $('stPass').disabled = $('stSave').hidden = inn;
   $('stUser').closest('div').hidden = $('stPass').closest('div').hidden = inn;
-  $('stOut').hidden = !inn; $('stCancel').hidden = !inn;   // no "Cancel" until the student has logged in
+  $('stOut').hidden = $('stPwOpen').hidden = !inn; $('stCancel').hidden = !inn;
+  closePw();   // no "Cancel" until the student has logged in
   $('signinTitle').textContent = inn ? 'Logged in as '+student.name : 'Welcome! Please log in';
   $('signinNote').textContent = inn ? 'Username: '+student.user+' · Class: '+student.cls+'. Not you? Log out, then log in with your own account.'
     : 'Log in with the username and password your teacher gave you. Your teacher will see your topic, questions, time and answers.';
@@ -1260,18 +1268,71 @@ $('signinForm').onsubmit = async e => {
   const bad = m => { $('stErr').textContent = m; $('stErr').hidden = false; };
   if(!user || !pass) return;
   const acc = findAcc(user);
-  let ok = false;
-  try{ ok = !!acc && (await sha256(user+':'+pass)) === acc.hash; }catch(err){ return bad('This browser cannot check passwords. Please use Google Chrome.'); }
-  if(!ok) return bad(acc ? 'Wrong password. Please try again.' : 'Username not found. Check the spelling (no accents, no spaces).');
+  if(!acc) return bad('Username not found. Check the spelling (no accents, no spaces).');
+  let h; try{ h = await sha256(user+':'+pass); }catch(err){ return bad('This browser cannot check passwords. Please use Google Chrome.'); }
+  $('stSave').disabled = true; $('stSave').textContent = 'Checking…';
+  const r = await accountCall({action:'login', user, hash:h});
+  $('stSave').disabled = false; $('stSave').textContent = 'Log in';
+  let ok, isDefault;
+  if(r && r.acc && (r.ok || r.error === 'wrong password')){ ok = r.ok; isDefault = !!r.isDefault; }
+  else { ok = h === acc.hash; isDefault = false; }   // password service not reachable: only the class password works (no prompt to change it)
+  if(!ok) return bad('Wrong password. Please try again.');
   student = {user: acc.user, name: acc.name, cls: acc.cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow();
+  if(isDefault && !store.get('rs_pwskip_'+acc.user)){ openPw(true); return; }   // first log-in: suggest choosing their own password
   $('signin').close();
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
+};
+// Ask the Worker to check a log-in or change a password. Returns null if the service cannot be reached.
+async function accountCall(body){
+  if(!AI_URL) return null;
+  try{
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
+    const res = await fetch(AI_URL.replace(/\/+$/,'')+'/account', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), signal:ctl.signal});
+    clearTimeout(t);
+    return await res.json();
+  }catch(e){ return null; }
+}
+// ---- Change password ----
+let pwFirst = false;
+function openPw(first){
+  pwFirst = !!first;
+  $('signinForm').hidden = true; $('pwForm').hidden = false; $('pwMsg').hidden = true;
+  ['pwOld','pwNew','pwNew2'].forEach(id => $(id).value = '');
+  $('signinTitle').textContent = first ? 'Welcome, '+student.name+'! Choose your own password' : 'Change your password';
+  $('signinNote').textContent = first ? 'You logged in with the class password. Make a password only you know. Your current password is the one your teacher gave you.'
+    : 'Your new password works on every phone and computer.';
+  $('pwBack').textContent = first ? 'Not now' : 'Back';
+  $('stCancel').hidden = false;
+  if(!$('signin').open) $('signin').showModal();
+  $('pwOld').focus();
+}
+function closePw(){ $('pwForm').hidden = true; $('signinForm').hidden = false; }
+$('stPwOpen').onclick = () => openPw(false);
+$('pwBack').onclick = () => {
+  if(pwFirst){ store.set('rs_pwskip_'+student.user, '1'); closePw(); $('signin').close(); if(rollAfterSignin){ rollAfterSignin = false; roll(); } }
+  else { closePw(); openSignin(rollAfterSignin); }
+};
+$('pwForm').onsubmit = async e => {
+  e.preventDefault();
+  const msg = (m, good) => { $('pwMsg').textContent = m; $('pwMsg').style.color = good ? 'var(--green, #2a9d5b)' : 'var(--coral)'; $('pwMsg').hidden = false; };
+  const o = $('pwOld').value, n = $('pwNew').value, n2 = $('pwNew2').value;
+  if(n.length < 6) return msg('The new password needs at least 6 letters or numbers.');
+  if(n !== n2) return msg('The two new passwords are not the same.');
+  if(n === o) return msg('The new password is the same as the old one.');
+  $('pwSave').disabled = true; $('pwSave').textContent = 'Saving…';
+  const r = await accountCall({action:'change', user:student.user, hash:await sha256(student.user+':'+o), newHash:await sha256(student.user+':'+n)});
+  $('pwSave').disabled = false; $('pwSave').textContent = 'Save new password';
+  if(!r || !r.acc) return msg('Changing passwords is not switched on yet. Please ask your teacher.');
+  if(!r.ok) return msg(r.error === 'wrong password' ? 'Your current password is not right.' : 'Sorry, the password could not be saved. Please try again later.');
+  store.set('rs_pwskip_'+student.user, '1');
+  msg('✅ Saved! Use your new password next time you log in.', true);
+  setTimeout(() => { closePw(); $('signin').close(); if(rollAfterSignin){ rollAfterSignin = false; roll(); } }, 1400);
 };
 $('stOut').onclick = () => {
   student = null; store.set('rs_student', ''); showWho(); loadBank(); renderScoreBar(); journalCountShow();
   rollAfterSignin = false; openSignin(false);
 };
-$('stCancel').onclick = () => { rollAfterSignin = false; $('signin').close(); };
+$('stCancel').onclick = () => { rollAfterSignin = false; closePw(); $('signin').close(); };
 // Logging in is required: the box cannot be closed with Esc before the student logs in.
 $('signin').addEventListener('cancel', e => { if(!student) e.preventDefault(); });
 $('who').onclick = () => openSignin(false);

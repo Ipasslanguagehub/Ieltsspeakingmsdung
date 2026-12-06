@@ -8,6 +8,7 @@
 //   MODEL           (Text, optional)    – defaults to gemini-flash-latest
 //   SHEET_URL       (Secret, optional)  – your Google Apps Script web app link (saves student work to Google Sheets)
 //   SHEET_SECRET    (Secret, optional)  – the same password you typed in the Apps Script (SECRET = "...")
+//   ACCOUNTS_URL    (Text, optional)    – where accounts.js is; defaults to the Roll & Speak website
 
 export default {
   async fetch(request, env) {
@@ -88,6 +89,38 @@ export default {
         return json({ ok: false, error: "sheet link problem – is the sheet script version 5?", status: r.status }, 200, cors);
       } catch (e) {
         return json({ ok: false, error: e.message }, 200, cors);
+      }
+    }
+
+    // Student accounts: check a log-in, or change a password. Default passwords come from accounts.js on the website;
+    // changed ones are kept (as fingerprints only) in the Google Sheet tab "Accounts" and never sent to the browser.
+    if (new URL(request.url).pathname === "/account") {
+      if (!env.SHEET_URL || !env.SHEET_SECRET) return json({ acc: true, ok: false, error: "Sheet not connected" }, 200, cors);
+      const user = String(body.user || "").trim().toLowerCase().slice(0, 60);
+      const hex = v => /^[0-9a-f]{64}$/.test(String(v || "")) ? String(v) : "";
+      const hash = hex(body.hash), newHash = hex(body.newHash);
+      if (!user || !hash) return json({ acc: true, ok: false, error: "missing" }, 200, cors);
+      const sheet = async msg => {
+        const r = await fetch(env.SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ ...msg, secret: String(env.SHEET_SECRET).trim() }) });
+        try { return JSON.parse(await r.text()); } catch { return { ok: false, error: "sheet link problem" }; }
+      };
+      try {
+        const list = await defaultAccounts(env);
+        const acc = list.find(a => a.user === user);
+        if (!acc) return json({ acc: true, ok: false, error: "no such user" }, 200, cors);
+        const got = await sheet({ type: "acc_get", user });
+        if (!got.ok) return json({ acc: true, ok: false, error: got.error || "sheet problem – is the sheet script version 8?" }, 200, cors);
+        const current = got.hash || acc.hash;
+        if (hash !== current) return json({ acc: true, ok: false, error: "wrong password" }, 200, cors);
+        if (body.action === "change") {
+          if (!newHash) return json({ acc: true, ok: false, error: "missing" }, 200, cors);
+          const put = await sheet({ type: "acc_set", user, name: acc.name, cls: acc.cls, hash: newHash });
+          return json({ acc: true, ok: !!put.ok, error: put.ok ? undefined : (put.error || "sheet problem") }, 200, cors);
+        }
+        return json({ acc: true, ok: true, isDefault: !got.hash }, 200, cors);
+      } catch (e) {
+        return json({ acc: true, ok: false, error: e.message }, 200, cors);
       }
     }
 
@@ -232,6 +265,20 @@ async function askGemini(env, prompt, cors) {
 }
 
 function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
+
+// The student list (with default password fingerprints) is read from the website's accounts.js, kept for 1 minute.
+let accCache = null, accTime = 0;
+async function defaultAccounts(env) {
+  if (accCache && Date.now() - accTime < 60000) return accCache;
+  const url = env.ACCOUNTS_URL || "https://ipasslanguagehub.github.io/Ieltsspeakingmsdung/accounts.js";
+  const r = await fetch(url + "?t=" + Date.now(), { cf: { cacheTtl: 0 } });
+  if (!r.ok) throw new Error("could not read accounts.js");
+  const text = await r.text(), out = [];
+  const re = /user:\s*"([^"]+)"[^}]*?name:\s*"([^"]*)"[^}]*?cls:\s*"([^"]*)"[^}]*?hash:\s*"([0-9a-f]{64})"/g;
+  for (const m of text.matchAll(re)) out.push({ user: m[1].toLowerCase(), name: m[2], cls: m[3], hash: m[4] });
+  accCache = out; accTime = Date.now();
+  return out;
+}
 
 function json(obj, status, cors) {
   return new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json" } });

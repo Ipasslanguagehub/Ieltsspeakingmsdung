@@ -13,10 +13,11 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'bad data' }); }
   // which sheet answered (helps the teacher find a wrong SHEET_URL); never says anything about the password itself
   const sheetName = (() => { try { return SpreadsheetApp.getActiveSpreadsheet().getName(); } catch (err) { return '?'; } })();
-  if (/^CHANGE-ME/.test(SECRET)) return out({ ok: false, error: 'wrong secret', why: 'line 4 (SECRET) in Apps Script still says CHANGE-ME', sheet: sheetName, version: 7 });
-  if (!d || String(d.secret || '').trim() !== SECRET.trim()) return out({ ok: false, error: 'wrong secret', why: 'SECRET (line 4) is not the same as SHEET_SECRET in Cloudflare', sheet: sheetName, version: 7 });
+  if (/^CHANGE-ME/.test(SECRET)) return out({ ok: false, error: 'wrong secret', why: 'line 4 (SECRET) in Apps Script still says CHANGE-ME', sheet: sheetName, version: 8 });
+  if (!d || String(d.secret || '').trim() !== SECRET.trim()) return out({ ok: false, error: 'wrong secret', why: 'SECRET (line 4) is not the same as SHEET_SECRET in Cloudflare', sheet: sheetName, version: 8 });
   if (d.type === 'gemini') return gemini(d);
   if (/^(asg_|res_)/.test(d.type || '')) return classroom(d);
+  if (d.type === 'acc_get' || d.type === 'acc_set') return accounts(d);
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -91,6 +92,24 @@ function words(ss, d) {
   if (row < 0) row = sh.getLastRow() + 1;
   sh.getRange(row, 1, 1, values[0].length).setValues(values);
   return out({ ok: true });
+}
+
+// Student passwords: one row per student who changed the class password (tab "Accounts").
+// Only a fingerprint of the password is kept. To reset a student to the class password, delete their row.
+const ACC_HEAD = ['Username', 'Full name', 'Class', 'Password fingerprint (do not edit)', 'Changed on'];
+function accounts(d) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = tab(SpreadsheetApp.getActiveSpreadsheet(), 'Accounts', ACC_HEAD);
+    const user = String(d.user || '').trim().toLowerCase();
+    if (!user) return out({ ok: false, error: 'no user' });
+    const list = rows(sh), i = list.findIndex(r => String(r[0]).replace(/^'/, '').toLowerCase() === user);
+    if (d.type === 'acc_get') return out({ ok: true, hash: i >= 0 ? String(list[i][3]).replace(/^'/, '') : '' });
+    if (!/^[0-9a-f]{64}$/.test(String(d.hash || ''))) return out({ ok: false, error: 'bad password' });
+    const row = [txt(user), txt(d.name), txt(d.cls), txt(d.hash), new Date()];
+    if (i >= 0) sh.getRange(i + 2, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
+    return out({ ok: true });
+  } finally { lock.releaseLock(); }
 }
 
 // AI relay: Google sometimes refuses Gemini requests that come from Cloudflare ("User location is not supported").
@@ -170,7 +189,7 @@ function classroom(d) {
       const names = {};
       const wb = ss.getSheetByName(WB_TAB); if (wb) rows(wb).forEach(r => { if (normCls(r[2]) === cls) names[key(r[1], r[2])] = String(r[1]); });
       rows(tab(ss, 'Results', RES_HEAD)).forEach(r => { if (normCls(r[2]) === cls) names[key(r[1], r[2])] = String(r[1]); });
-      return out({ ok: true, version: 7, assignment: a, results: res, students: Object.values(names) });
+      return out({ ok: true, version: 8, assignment: a, results: res, students: Object.values(names) });
     }
     return out({ ok: false, error: 'unknown type' });
   } finally { lock.releaseLock(); }
@@ -180,7 +199,7 @@ function classroom(d) {
 function doGet() {
   const ready = !/^CHANGE-ME/.test(SECRET);
   const tReady = !/^CHANGE-ME/.test(TEACHER_PASSWORD);
-  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 7 – word banks + AI relay + assignments + answers). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
+  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 8 – word banks + AI relay + assignments + answers + student passwords). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
 }
 
 // Stops text that starts with = + - @ from being treated as a formula.

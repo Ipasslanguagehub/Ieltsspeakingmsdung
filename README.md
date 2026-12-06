@@ -159,3 +159,13 @@ Only students listed in `accounts.js` can use the app. They log in once with a u
 - To add a class or a student, ask Claude, or make the fingerprint yourself (any online SHA-256 tool, text `username:password`) and add a line like the others.
 
 Class **msha2026**: 24 students.
+
+### Students choose their own password
+
+After logging in with the class password, a student is asked to choose their own password ("Not now" skips it). They can also change it any time: tap their name at the top right → **Change password**. The new password works on every device.
+
+- The new password is saved in your Google Sheet, tab **Accounts**, as a fingerprint only (you cannot read it, and neither can anyone else).
+- **Forgot password?** Delete that student's row in the **Accounts** tab. Their password goes back to the class password.
+- Log-ins are checked by the Worker (route `/account`), which reads the class list from `accounts.js` on the website.
+
+Setup (once): paste the new `worker.js` into Cloudflare → **Deploy**; paste the new `sheet-script.gs` into Apps Script (put your own passwords back in the SECRET and TEACHER_PASSWORD lines), then **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. Opening the Web app link should say "version 8". Until then, students log in with the class password and "Change password" says it is not switched on yet.
