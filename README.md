@@ -204,12 +204,12 @@ Homework is kept in the sheet tabs **Assignments** and **Results** (sheet script
 
 ## Topic page: 3 columns
 
-When a student chooses a topic they see **1 · Vocabulary & activities**, **2 · Review ideas** and **3 · Roll the dice** side by side on a computer (screens 1100 px wide or more). On phones and iPads the three are tabs at the top.
+When a student chooses a topic they see **1 · Learn the words**, **2 · Explore the ideas** and **3 · Roll the dice** side by side on a computer (screens 1100 px wide or more). On phones and iPads the three are tabs at the top.
 
-Vocabulary & activities (all from the topic's word list in `reviews.js` and the sample answers in `samples.js`, so they work for every topic with no AI):
+Learn the words (all from the topic's word list in `reviews.js` and the sample answers in `samples.js`, so they work for every topic with no AI):
 - **📖 Words** – the topic words with meaning, synonyms, example, pronunciation and + Save.
 - **🧩 Match** – drag each Vietnamese meaning to its word (or tap the meaning, then the word). 12-word topics are played in two rounds.
 - **🎮 Word Rush** – a 60-second game: hear the word, read its meaning, or fill the gap in a sentence; pick the right word from 4. Points, streak bonus and a personal best for each topic.
 - **✍️ Complete** – the topic's sample answers with the key phrases taken out; students drag them back into the gaps, check, and listen to the full answer.
 
-**Homework:** on the teacher page each task now has a type: 🎲 Speaking (number of questions), 🧩 Match, 🎮 Word Rush, ✍️ Complete, or 💡 Read the review ideas (students press "✅ I've read these ideas"). Students' **Start** button opens the right column and activity. The report shows ✅ and the score (right the first time / total) for activities. Nothing new to set up in the sheet or Worker.
+**Homework:** on the teacher page each task now has a type: 🎲 Speaking (number of questions), 🧩 Match, 🎮 Word Rush, ✍️ Complete, or 💡 Explore the ideas (students press "✅ I've read these ideas"). Students' **Start** button opens the right column and activity. The report shows ✅ and the score (right the first time / total) for activities. Nothing new to set up in the sheet or Worker.

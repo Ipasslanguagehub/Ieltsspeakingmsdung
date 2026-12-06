@@ -233,7 +233,7 @@ const topicsReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then
   const grab = t => [...t.matchAll(/\{id:'([\w-]+)',\s*name:'([^']+)'/g)].map(m => ({id:m[1], name:m[2]}));
   TOPICS = {3: grab(block('const TOPICS = [', 'const P1_TOPICS')), 1: grab(block('const P1_TOPICS = [', 'const P2_TOPICS')), 2: grab(block('const P2_TOPICS = [', 'const PARTS'))};
 }).catch(() => {});
-const KINDS = {speak:'🎲 Speaking (roll the dice)', match:'🧩 Vocabulary: match the meanings', game:'🎮 Vocabulary: Word Rush game', fill:'✍️ Vocabulary: complete sample answers', ideas:'💡 Read the review ideas'};
+const KINDS = {speak:'🎲 Speaking (roll the dice)', match:'🧩 Vocabulary: match the meanings', game:'🎮 Vocabulary: Word Rush game', fill:'✍️ Vocabulary: complete sample answers', ideas:'💡 Explore the ideas'};
 const SHORT = {match:'🧩 Match', game:'🎮 Word Rush', fill:'✍️ Complete', ideas:'💡 Ideas'};
 const parseItem = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas)(?::|$)/); if(!m) return null;
   return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };

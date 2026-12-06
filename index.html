@@ -425,13 +425,13 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
  <nav class="parts" id="parts" aria-label="Choose a speaking part"></nav>
  <nav class="topics" id="topics" aria-label="Choose a topic"><h2>Choose a topic</h2></nav>
  <div class="coltabs" id="colTabs" role="tablist" aria-label="Topic sections">
-  <button type="button" role="tab" data-col="vocab" aria-controls="colVocab">📚 Vocabulary</button>
-  <button type="button" role="tab" data-col="ideas" aria-controls="colIdeas">💡 Ideas</button>
+  <button type="button" role="tab" data-col="vocab" aria-controls="colVocab">📚 Learn the words</button>
+  <button type="button" role="tab" data-col="ideas" aria-controls="colIdeas">💡 Explore the ideas</button>
   <button type="button" role="tab" data-col="dice" aria-controls="colDice">🎲 Roll the dice</button>
  </div>
  <div class="cols3" id="cols3">
   <section class="col col-card" id="colVocab" data-col="vocab" role="tabpanel" aria-labelledby="colVocabH">
-   <h2 class="colh" id="colVocabH"><span class="colnum">1</span>Vocabulary &amp; activities</h2>
+   <h2 class="colh" id="colVocabH"><span class="colnum">1</span>Learn the words</h2>
    <div class="acttabs" role="group" aria-label="Vocabulary activities">
     <button class="chip" type="button" data-act="words">📖 Words</button>
     <button class="chip" type="button" data-act="match">🧩 Match</button>
@@ -441,7 +441,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
    <div id="actBody" class="actbody"></div>
   </section>
   <section class="col col-card" id="colIdeas" data-col="ideas" role="tabpanel" aria-labelledby="colIdeasH">
-   <h2 class="colh" id="colIdeasH"><span class="colnum">2</span>Review ideas</h2>
+   <h2 class="colh" id="colIdeasH"><span class="colnum">2</span>Explore the ideas</h2>
    <div id="ideasBody" class="rv"></div>
   </section>
   <section class="col col-dice" id="colDice" data-col="dice" role="tabpanel" aria-labelledby="colDiceH">
@@ -1503,7 +1503,7 @@ $('testSheet').onclick = async () => {
 const HW_CACHE = 'rs_hw_cache';
 let hw = {assignments:[], results:[], who:''}, hwLoaded = false, hwError = '';
 try{ hw = JSON.parse(store.get(HW_CACHE)||'null') || hw; }catch(e){}
-const HW_KINDS = {match:'🧩 Match the meanings', game:'🎮 Play Word Rush', fill:'✍️ Complete sample answers', ideas:'💡 Read the review ideas'};
+const HW_KINDS = {match:'🧩 Match the meanings', game:'🎮 Play Word Rush', fill:'✍️ Complete sample answers', ideas:'💡 Explore the ideas'};
 const hwParse = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas)(?::|$)/); if(!m) return null;
   return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };
 const hwTopic = t => (PARTS[t.part] && PARTS[t.part].topics.find(x => x.id === t.topic)) || null;
@@ -2303,7 +2303,7 @@ function fillAnswerDone(){
   $('fBank').innerHTML = '<span class="note">Great – press “Next answer” for another one, or roll the dice and use these words yourself.</span>';
 }
 
-// ---- 💡 Column 2: review ideas ----
+// ---- 💡 Column 2: explore the ideas ----
 function renderIdeas(){
   const r = reviewFor(), box = $('ideasBody');
   if(!r){ box.innerHTML = '<p class="act-intro">There are no review ideas for this topic yet.</p>'; return; }
