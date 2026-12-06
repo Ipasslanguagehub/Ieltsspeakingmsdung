@@ -271,6 +271,78 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
  .hw-list{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 14px;align-items:stretch}
  .hwc{flex:0 0 min(360px,calc(50% - 7px));scroll-snap-align:start}
 }
+/* ===== Topic page: 3 columns (Vocabulary & activities · Review ideas · Roll the dice) ===== */
+.wrap.wide{max-width:1560px}
+.cols3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,1.6vw,24px);align-items:start;margin-top:4px}
+.col-card{background:var(--card);border-radius:28px;padding:18px clamp(16px,1.4vw,22px) 22px;box-shadow:0 10px 0 rgba(0,0,0,.1);
+ position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain}
+.colh{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:clamp(21px,1.8vw,25px);line-height:1.15}
+.colnum{width:32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:17px;flex:none}
+.col-dice .colh{margin-left:4px}
+.col-dice .stage{grid-template-columns:minmax(0,1fr);gap:16px}
+.col-dice .table{min-height:250px}
+.col-dice .card{min-height:0}
+@media (min-width:1100px){.col-dice .scene{transform:scale(.72)}.col-dice .table{min-height:240px}.col-dice .hint{bottom:10px}.col-dice .q{font-size:clamp(22px,1.65vw,28px)}.col-dice .card{padding:22px 24px}}
+.col-dice .result{grid-template-columns:minmax(0,1fr)}
+.col-dice #sampleWrap,.col-dice #resultWrap{margin-top:18px!important}
+.col-dice .scorebar{margin:0 0 14px}
+.coltabs{display:none}
+.acttabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.acttabs .chip{min-height:40px;padding:6px 12px;font-size:15px}
+.actbody{display:grid;gap:12px}
+#ideasBody section{margin:0 0 18px}#ideasBody h3{margin:0 0 8px;font-size:19px}
+#ideasBody .two{grid-template-columns:minmax(0,1fr)}
+@media (max-width:1099px){
+ .coltabs{display:flex;gap:8px;position:sticky;top:0;z-index:5;padding:8px 0;margin:0 0 10px;background:var(--bg)}
+ .coltabs button{flex:1 1 0;appearance:none;border:0;border-radius:16px;min-height:52px;padding:6px 8px;cursor:pointer;background:var(--card);color:var(--ink);font:600 clamp(15px,2.4vw,18px) Fredoka,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+ .coltabs button[aria-selected=true]{background:var(--ink);color:var(--card)}
+ .coltabs button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+ .cols3{display:block}
+ .col{display:none}.col.on{display:block}
+ .col-card{position:static;max-height:none;overflow:visible}
+ .col-dice .stage{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+ .col-dice .table{min-height:340px}
+}
+@media (max-width:760px){.col-dice .stage{grid-template-columns:minmax(0,1fr)}.col-dice .table{min-height:280px}}
+/* activity pieces */
+.act-intro{margin:0;font-size:15px;color:var(--soft)}
+.act-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;color:var(--soft)}
+.bankchips{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:18px;background:light-dark(#fff6dc,#34315a);min-height:56px}
+.mchip{appearance:none;border:0;border-radius:12px;padding:8px 12px;min-height:44px;font:600 15px/1.25 Nunito,sans-serif;cursor:grab;background:var(--card);color:var(--ink);
+ box-shadow:0 3px 0 rgba(0,0,0,.15),inset 0 0 0 2px var(--line);touch-action:none;user-select:none;-webkit-user-select:none;text-align:left}
+.mchip[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.mchip:focus-visible,.slot:focus-visible,.gap:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.mchip.ghost{position:fixed;z-index:1000;pointer-events:none;opacity:.92;transform:rotate(-3deg) scale(1.05);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.mchip.dragging{opacity:.3}
+.mrows{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.mrow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;align-items:center}
+.mrow .w{font:600 17px Fredoka,sans-serif}
+.slot{appearance:none;border:2px dashed var(--line);border-radius:12px;min-height:48px;padding:6px 10px;background:transparent;color:var(--soft);font:600 15px/1.25 Nunito,sans-serif;text-align:left;cursor:pointer;width:100%}
+.slot.hot{border-color:var(--blue);background:light-dark(#eef3ff,#2c3566)}
+.slot.ok{border-style:solid;border-color:#2f9e5b;background:light-dark(#e7f6ec,#1e3b2a);color:var(--ink);cursor:default}
+.slot.bad,.gap.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.donebox{border-radius:18px;padding:14px 16px;background:light-dark(#e7f6ec,#1e3b2a);display:grid;gap:10px}
+.donebox b{font:600 20px Fredoka,sans-serif}
+.rush-q{border-radius:20px;padding:18px;background:light-dark(#fff6dc,#34315a);min-height:120px;display:grid;place-items:center;text-align:center;gap:8px}
+.rush-q .kind{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.rush-q .big{font:600 22px/1.3 Fredoka,sans-serif}
+.rush-q .gapline{font-size:17px;line-height:1.5}
+.rush-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rush-opts button{appearance:none;border:0;border-radius:14px;min-height:56px;padding:8px 10px;font:600 16px/1.2 Fredoka,sans-serif;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.rush-opts button.right{background:#2f9e5b}.rush-opts button.wrong{background:var(--coral)}
+.rush-opts button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.timebar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.timebar i{display:block;height:100%;background:var(--coral);transition:width .25s linear}
+.combo{color:var(--coral)}
+.fillq{margin:0;font-weight:700}
+.filltext{margin:0;line-height:2.05;font-size:16px}
+.gap{appearance:none;border:0;border-bottom:2px solid var(--blue);border-radius:8px 8px 0 0;min-width:90px;min-height:34px;padding:2px 8px;margin:0 2px;background:light-dark(#eef3ff,#2c3566);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer;vertical-align:baseline}
+.gap.empty{color:transparent}
+.gap.hot{background:light-dark(#dfe8ff,#38427a)}
+.gap.ok{border-bottom-color:#2f9e5b;background:light-dark(#e7f6ec,#1e3b2a);cursor:default}
+.gap.bad{border-bottom-color:var(--coral);background:light-dark(#ffe5e5,#4a2430)}
+.read-done{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.slot.bad,.gap.bad{animation:none}.timebar i{transition:none}}
 @media(prefers-reduced-motion:reduce){.cube{transition:none}.card.pop{animation:none}.live::before,.dots i{animation:none}}
 </style>
 <script src="config.js"></script>
@@ -345,69 +417,93 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
  </form>
 </dialog>
 
-<main class="band"><div class="wrap">
+<main class="band"><div class="wrap wide">
  <section class="hw" id="hw" hidden aria-labelledby="hwTitle">
   <div class="hw-head"><h2 id="hwTitle">📚 My homework</h2><span class="note" id="hwInfo"></span></div>
   <div class="hw-list" id="hwList"></div>
  </section>
  <nav class="parts" id="parts" aria-label="Choose a speaking part"></nav>
  <nav class="topics" id="topics" aria-label="Choose a topic"><h2>Choose a topic</h2></nav>
+ <div class="coltabs" id="colTabs" role="tablist" aria-label="Topic sections">
+  <button type="button" role="tab" data-col="vocab" aria-controls="colVocab">📚 Vocabulary</button>
+  <button type="button" role="tab" data-col="ideas" aria-controls="colIdeas">💡 Ideas</button>
+  <button type="button" role="tab" data-col="dice" aria-controls="colDice">🎲 Roll the dice</button>
+ </div>
+ <div class="cols3" id="cols3">
+  <section class="col col-card" id="colVocab" data-col="vocab" role="tabpanel" aria-labelledby="colVocabH">
+   <h2 class="colh" id="colVocabH"><span class="colnum">1</span>Vocabulary &amp; activities</h2>
+   <div class="acttabs" role="group" aria-label="Vocabulary activities">
+    <button class="chip" type="button" data-act="words">📖 Words</button>
+    <button class="chip" type="button" data-act="match">🧩 Match</button>
+    <button class="chip" type="button" data-act="game">🎮 Word Rush</button>
+    <button class="chip" type="button" data-act="fill">✍️ Complete</button>
+   </div>
+   <div id="actBody" class="actbody"></div>
+  </section>
+  <section class="col col-card" id="colIdeas" data-col="ideas" role="tabpanel" aria-labelledby="colIdeasH">
+   <h2 class="colh" id="colIdeasH"><span class="colnum">2</span>Review ideas</h2>
+   <div id="ideasBody" class="rv"></div>
+  </section>
+  <section class="col col-dice" id="colDice" data-col="dice" role="tabpanel" aria-labelledby="colDiceH">
+   <h2 class="colh" id="colDiceH"><span class="colnum">3</span>Roll the dice</h2>
  <div class="scorebar" id="scorebar" aria-live="polite"></div>
- <section class="stage">
-  <div class="table">
-   <div class="shadow"></div>
-   <button class="scene" id="dice" aria-label="Roll the dice">
-    <div class="cube" id="cube">
-     <div class="face f1"><i style="grid-area:2/2"></i></div>
-     <div class="face f2"><i style="grid-area:1/1"></i><i style="grid-area:3/3"></i></div>
-     <div class="face f3"><i style="grid-area:1/1"></i><i style="grid-area:2/2"></i><i style="grid-area:3/3"></i></div>
-     <div class="face f4"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div>
-     <div class="face f5"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/2"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div>
-     <div class="face f6"><i style="grid-area:1/1"></i><i style="grid-area:2/1"></i><i style="grid-area:3/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/3"></i><i style="grid-area:3/3"></i></div>
+   <section class="stage">
+    <div class="table">
+     <div class="shadow"></div>
+     <button class="scene" id="dice" aria-label="Roll the dice">
+      <div class="cube" id="cube">
+       <div class="face f1"><i style="grid-area:2/2"></i></div>
+       <div class="face f2"><i style="grid-area:1/1"></i><i style="grid-area:3/3"></i></div>
+       <div class="face f3"><i style="grid-area:1/1"></i><i style="grid-area:2/2"></i><i style="grid-area:3/3"></i></div>
+       <div class="face f4"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div>
+       <div class="face f5"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/2"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div>
+       <div class="face f6"><i style="grid-area:1/1"></i><i style="grid-area:2/1"></i><i style="grid-area:3/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/3"></i><i style="grid-area:3/3"></i></div>
+      </div>
+     </button>
+     <span class="hint" id="hint">Tap the dice!</span>
     </div>
-   </button>
-   <span class="hint" id="hint">Tap the dice!</span>
-  </div>
-
-  <div class="card empty" id="card" aria-live="polite">
-   <div class="meta"><span id="count">Question –</span><span id="left"></span></div>
-   <div class="q" id="q">Your question will appear here.</div>
-   <div class="row" id="timerRow" hidden>
-    <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" id="fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><span class="num" id="num">60</span></div>
-    <div style="display:grid;gap:8px;flex:1 1 200px">
-     <div class="row">
-      <button class="btn coral" id="start">Start speaking</button>
-      <button class="btn ghost" id="stop" hidden>I'm finished</button>
-      <button class="btn ghost" id="listenQ" hidden>Hear question</button>
-      <button class="btn ghost" id="hintQ" hidden>Hint: show the question</button>
+  
+    <div class="card empty" id="card" aria-live="polite">
+     <div class="meta"><span id="count">Question –</span><span id="left"></span></div>
+     <div class="q" id="q">Your question will appear here.</div>
+     <div class="row" id="timerRow" hidden>
+      <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" id="fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><span class="num" id="num">60</span></div>
+      <div style="display:grid;gap:8px;flex:1 1 200px">
+       <div class="row">
+        <button class="btn coral" id="start">Start speaking</button>
+        <button class="btn ghost" id="stop" hidden>I'm finished</button>
+        <button class="btn ghost" id="listenQ" hidden>Hear question</button>
+        <button class="btn ghost" id="hintQ" hidden>Hint: show the question</button>
+       </div>
+       <p class="status" id="status">Think for a moment, then press Start.</p>
+      </div>
      </div>
-     <p class="status" id="status">Think for a moment, then press Start.</p>
+     <div id="notesBox" hidden>
+      <label class="lbl" for="notes">Your notes <span style="font-weight:400">(key words only)</span></label>
+      <textarea id="notes" placeholder="Write a few key words for each point…"></textarea>
+     </div>
+     <div id="answerBox" hidden>
+      <label class="lbl" for="ans">What you said <span style="font-weight:400">(written from your voice)</span></label>
+      <textarea id="ans" readonly placeholder="Your words will appear here while you speak…"></textarea>
+     </div>
+     <div class="row" id="afterRow" hidden>
+      <button class="btn" id="upgrade">Upgrade my answer</button>
+      <button class="btn coral" id="sampleBtn" hidden>💡 Sample answer</button>
+      <button class="btn ghost" id="later">Next question (upgrade later)</button>
+      <button class="btn ghost" id="again">Try again</button>
+     </div>
+     <p class="note" id="pendingNote" hidden style="margin:0"></p>
     </div>
-   </div>
-   <div id="notesBox" hidden>
-    <label class="lbl" for="notes">Your notes <span style="font-weight:400">(key words only)</span></label>
-    <textarea id="notes" placeholder="Write a few key words for each point…"></textarea>
-   </div>
-   <div id="answerBox" hidden>
-    <label class="lbl" for="ans">What you said <span style="font-weight:400">(written from your voice)</span></label>
-    <textarea id="ans" readonly placeholder="Your words will appear here while you speak…"></textarea>
-   </div>
-   <div class="row" id="afterRow" hidden>
-    <button class="btn" id="upgrade">Upgrade my answer</button>
-    <button class="btn coral" id="sampleBtn" hidden>💡 Sample answer</button>
-    <button class="btn ghost" id="later">Next question (upgrade later)</button>
-    <button class="btn ghost" id="again">Try again</button>
-   </div>
-   <p class="note" id="pendingNote" hidden style="margin:0"></p>
-  </div>
- </section>
-
- <section id="sampleWrap" style="margin-top:clamp(24px,4vw,44px)" hidden>
-  <div class="result sample" id="sample"></div>
- </section>
- <section id="resultWrap" style="margin-top:clamp(24px,4vw,44px)" hidden>
-  <div class="result" id="result"></div>
- </section>
+   </section>
+  
+   <section id="sampleWrap" style="margin-top:clamp(24px,4vw,44px)" hidden>
+    <div class="result sample" id="sample"></div>
+   </section>
+   <section id="resultWrap" style="margin-top:clamp(24px,4vw,44px)" hidden>
+    <div class="result" id="result"></div>
+   </section>
+  </section>
+ </div>
 
  <section style="margin-top:clamp(24px,4vw,44px)">
   <details class="teacher" id="teacher">
@@ -874,7 +970,7 @@ function chooseTopic(id){
   $('tname').textContent = topic.name;
   $('qlist').value = store.get(qKey(topic)) || topic.text;
   $('saved').textContent = '';
-  parseQs(); resetCard(); renderScoreBar();
+  parseQs(); resetCard(); renderScoreBar(); renderTopicCols();
 }
 function resetCard(){
   stopListening();
@@ -1403,10 +1499,13 @@ $('testSheet').onclick = async () => {
 
 // ---- My homework (set on the teacher page; kept in the Google Sheet tabs "Assignments" and "Results") ----
 // A task id looks like "rs:3:art:3:k2x9": Part 3, topic "art", answer 3 questions (k2x9 makes it unique to one homework).
+// Other kinds: "rs:3:art:match:k2x9" (🧩 match meanings), ":game:" (🎮 Word Rush), ":fill:" (✍️ complete sample answers), ":ideas:" (💡 read the review ideas) – each done once.
 const HW_CACHE = 'rs_hw_cache';
 let hw = {assignments:[], results:[], who:''}, hwLoaded = false, hwError = '';
 try{ hw = JSON.parse(store.get(HW_CACHE)||'null') || hw; }catch(e){}
-const hwParse = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+)/); return m ? {part:+m[1], topic:m[2], need:+m[3]} : null; };
+const HW_KINDS = {match:'🧩 Match the meanings', game:'🎮 Play Word Rush', fill:'✍️ Complete sample answers', ideas:'💡 Read the review ideas'};
+const hwParse = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas)(?::|$)/); if(!m) return null;
+  return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };
 const hwTopic = t => (PARTS[t.part] && PARTS[t.part].topics.find(x => x.id === t.topic)) || null;
 const hwLabel = id => { const t = hwParse(id); if(!t) return id; const tp = hwTopic(t); return 'Part '+t.part+' · '+(tp ? tp.name : t.topic); };
 const hwDone = id => hw.results.filter(r => r.item === id).length;
@@ -1460,7 +1559,9 @@ function hwRender(){
     <div><h3>${esc(a.title || 'Homework')}</h3><div class="hw-due">${esc(hwDueText(a, done))}</div></div>
     ${a.note ? `<p class="hw-note">${esc(a.note)}</p>` : ''}
     <ul class="hw-tasks">${tasks.map(({id, t}) => { const n = Math.min(hwDone(id), t.need), ok = n >= t.need;
-      return `<li class="${ok?'ok':''}"><div><b>${esc(hwLabel(id))}</b><small>${ok ? '✅ Done' : 'Answer '+t.need+' '+(t.part===2?'cue card'+(t.need>1?'s':''):'question'+(t.need>1?'s':''))} · ${n} of ${t.need}</small></div>
+      const what = t.kind === 'speak' ? (ok ? '✅ Done' : '🎲 Answer '+t.need+' '+(t.part===2?'cue card'+(t.need>1?'s':''):'question'+(t.need>1?'s':''))) + ' · ' + n + ' of ' + t.need
+        : (ok ? '✅ Done · ' : '') + HW_KINDS[t.kind];
+      return `<li class="${ok?'ok':''}"><div><b>${esc(hwLabel(id))}</b><small>${what}</small></div>
         <button class="btn ${ok?'ghost':''} hw-go" type="button" data-hw="${esc(id)}">${ok ? 'Practise' : n ? 'Continue' : 'Start'}</button>
         <div class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*n/t.need)}%"></i></div></li>`; }).join('')}</ul>
   </article>`).join('');
@@ -1469,8 +1570,12 @@ $('hwList').addEventListener('click', e => {
   const b = e.target.closest('button[data-hw]'); if(!b) return;
   const t = hwParse(b.dataset.hw); if(!t || tick || rolling) return;
   choosePart(t.part, t.topic);
-  $('dice').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'center'});
-  $('hint').textContent = 'Tap the dice to start your homework!';
+  if(t.kind === 'speak'){
+    showCol('dice');
+    $('dice').scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block:'center'});
+    $('hint').textContent = 'Tap the dice to start your homework!';
+  } else if(t.kind === 'ideas'){ showCol('ideas', true); }
+  else { showCol('vocab', true); setAct(t.kind); }
 });
 $('hwBtn').onclick = () => {
   if(!student){ openSignin(false); return; }
@@ -1482,13 +1587,27 @@ function hwCount(info){
   if(!student || !info.answer) return;
   const cand = [];
   hw.assignments.forEach(a => a.items.forEach(id => { const t = hwParse(id);
-    if(t && t.part === info.part && t.topic === info.topic && hwDone(id) < t.need) cand.push({id, due: a.due ? Date.parse(a.due) : 9e15}); }));
+    if(t && t.kind === 'speak' && t.part === info.part && t.topic === info.topic && hwDone(id) < t.need) cand.push({id, due: a.due ? Date.parse(a.due) : 9e15}); }));
   if(!cand.length) return;
   cand.sort((x,y) => x.due - y.due);
   const id = cand[0].id;
   hw.results.push({t:new Date().toISOString(), item:id, score:1, total:1}); store.set(HW_CACHE, JSON.stringify(hw)); hwRender();
   classCall({type:'res_add', name:student.name, cls:student.cls, item:id, label:hwLabel(id), score:1, total:1,
     answers:[{q:1, s:String(info.question).slice(0,400), a:String(info.answer).slice(0,400), ok:true, c:''}]}).catch(()=>{});
+}
+// A vocabulary activity or the review ideas were finished: tick every matching homework task that is not done yet.
+// Returns how many tasks were ticked.
+function hwActivityDone(kind, score, total){
+  if(!student) return 0;
+  let n = 0;
+  hw.assignments.forEach(a => a.items.forEach(id => { const t = hwParse(id);
+    if(!t || t.kind !== kind || t.part !== part || t.topic !== topic.id || hwDone(id) >= 1) return;
+    n++;
+    hw.results.push({t:new Date().toISOString(), item:id, score, total});
+    classCall({type:'res_add', name:student.name, cls:student.cls, item:id, label:hwLabel(id)+' – '+HW_KINDS[kind], score, total}).catch(()=>{});
+  }));
+  if(n){ store.set(HW_CACHE, JSON.stringify(hw)); hwRender(); }
+  return n;
 }
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && student) hwLoad(); });
 
@@ -1921,6 +2040,292 @@ function openReview(){
 }
 $('reviewClose').onclick = () => $('reviewDlg').close();
 
+// ================= Topic page: 1 Vocabulary & activities · 2 Review ideas · 3 Roll the dice =================
+// On wide screens the 3 columns sit side by side; on phones and iPads they are 3 tabs.
+let colNow = store.get('rs_col') || 'vocab', actNow = 'words';
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const topicLabel = () => PARTS[part].name + ' · ' + topic.name;
+function showCol(c, scroll){
+  colNow = c; store.set('rs_col', c);
+  document.querySelectorAll('#colTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.col === c));
+  document.querySelectorAll('#cols3 .col').forEach(x => x.classList.toggle('on', x.dataset.col === c));
+  if(scroll){
+    const el = matchMedia('(max-width:1099px)').matches ? $('colTabs') : $({vocab:'colVocab', ideas:'colIdeas', dice:'colDice'}[c]);
+    el.scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block:'start'});
+  }
+}
+document.querySelectorAll('#colTabs button').forEach(b => b.onclick = () => showCol(b.dataset.col));
+document.querySelectorAll('.acttabs .chip').forEach(b => b.onclick = () => setAct(b.dataset.act));
+function setAct(a){
+  actNow = a; stopRush();
+  document.querySelectorAll('.acttabs .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.act === a));
+  ({words:renderWords, match:startMatch, game:renderRushStart, fill:startFill}[a] || renderWords)();
+}
+function renderTopicCols(){
+  showCol(colNow);
+  setAct(actNow);
+  renderIdeas();
+}
+
+// ---- 📖 Words ----
+function renderWords(){
+  const r = reviewFor(), box = $('actBody');
+  if(!r || !(r.vocab||[]).length){ box.innerHTML = '<p class="act-intro">There is no word list for this topic yet.</p>'; return; }
+  const saved = w => !!findWord(w);
+  const btn = w => `<button class="save" type="button" data-w="${esc(w)}" aria-pressed="${saved(w)}">${saved(w)?'★ Saved':'+ Save'}</button>`;
+  const synHTML = t => t.split(/\s*,\s*/).filter(Boolean).map(x => pw(x.replace(/\*/g,'')) + (x.includes('*') ? '<sup class="lowf" title="less common">*</sup>' : '')).join(', ');
+  box.innerHTML = `<p class="act-intro">Learn these ${r.vocab.length} words first, then try the activities. Click a word to hear it · <sup class="lowf">*</sup> = less common (great for a higher band).</p>
+    <ul class="vwl" style="grid-template-columns:minmax(0,1fr)">${r.vocab.map(([w,vi,syn,ex,low]) => `<li class="vw">
+      <div class="vw-top"><span><b>${pw(w)}</b>${low ? '<sup class="lowf" title="less common">*</sup>' : ''} ${ipaSpan(w)}</span>${btn(w)}</div>
+      <div class="vw-vi">${esc(vi)}</div>
+      ${syn ? `<div class="vw-syn"><span class="lbl2">Synonyms:</span> ${synHTML(syn)}</div>` : ''}
+      <div class="vw-ex">“${esc(ex)}”</div></li>`).join('')}</ul>
+    <div class="row"><button class="btn" type="button" data-go="match">🧩 Practise: match the meanings</button></div>`;
+  box.querySelectorAll('.save').forEach(b => b.onclick = () => {
+    const w = b.dataset.w, it = r.vocab.find(x => x[0] === w) || [];
+    if(saved(w)) removeWord(findWord(w).id);
+    else addWord({word:w, vi:it[1]||'', example:it[3]||'', note: it[2] ? 'Synonyms: '+it[2].replace(/\*/g,'') : '', topic:topicLabel()+' (vocabulary)'});
+    const on = saved(w); b.setAttribute('aria-pressed', on); b.textContent = on ? '★ Saved' : '+ Save';
+  });
+  box.querySelector('[data-go]').onclick = () => setAct('match');
+  fillPron(box);
+}
+
+// ---- Drag (mouse and touch) or tap: shared by Match and Complete ----
+// chips: .mchip buttons; targets: elements with [data-drop]. onDrop(chip, target) is called for a drop or a tap-tap.
+function makeDraggable(root, onDrop){
+  // one set of listeners per container: remove the ones from the last round
+  if(root._dd){ root.removeEventListener('click', root._dd.click); root.removeEventListener('pointerdown', root._dd.down); }
+  let sel = null;
+  const clear = () => { if(sel) sel.setAttribute('aria-pressed','false'); sel = null; root.querySelectorAll('[data-drop].hot').forEach(t => t.classList.remove('hot')); };
+  const click = e => {
+    const chip = e.target.closest('.mchip'), tgt = e.target.closest('[data-drop]');
+    if(chip && root.contains(chip)){ if(chip.dataset.justDragged){ delete chip.dataset.justDragged; return; }
+      const was = sel === chip; clear(); if(!was){ sel = chip; chip.setAttribute('aria-pressed','true'); } return; }
+    if(tgt && sel){ const c = sel; clear(); onDrop(c, tgt); return; }
+    if(tgt && !sel && tgt.dataset.filled){ onDrop(null, tgt); }   // tap a filled gap to take the word back
+  };
+  const down = e => {
+    const chip = e.target.closest('.mchip'); if(!chip || e.button > 0) return;
+    const sx = e.clientX, sy = e.clientY; let ghost = null, over = null;
+    const move = ev => {
+      if(!ghost){ if(Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
+        ghost = chip.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = chip.offsetWidth + 'px'; document.body.appendChild(ghost); chip.classList.add('dragging'); }
+      ev.preventDefault();
+      ghost.style.left = (ev.clientX - chip.offsetWidth/2) + 'px'; ghost.style.top = (ev.clientY - 22) + 'px';
+      const t = document.elementFromPoint(ev.clientX, ev.clientY); const tgt = t && t.closest('[data-drop]');
+      if(over && over !== tgt) over.classList.remove('hot'); over = tgt && root.contains(tgt) ? tgt : null; if(over) over.classList.add('hot');
+    };
+    const up = () => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      if(!ghost) return;
+      ghost.remove(); chip.classList.remove('dragging'); chip.dataset.justDragged = '1'; setTimeout(() => delete chip.dataset.justDragged, 50);
+      if(over){ over.classList.remove('hot'); clear(); onDrop(chip, over); }
+    };
+    addEventListener('pointermove', move, {passive:false}); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  };
+  root.addEventListener('click', click); root.addEventListener('pointerdown', down);
+  root._dd = {click, down};
+}
+
+// ---- 🧩 Activity 1: drag the meaning to the word ----
+let match = null;
+function startMatch(){
+  const r = reviewFor(), box = $('actBody');
+  if(!r || !(r.vocab||[]).length){ box.innerHTML = '<p class="act-intro">There is no word list for this topic yet.</p>'; return; }
+  const all = shuffle(r.vocab), rounds = [];
+  if(all.length <= 8) rounds.push(all); else for(let i = 0; i < all.length; i += 6) rounds.push(all.slice(i, i+6));
+  if(rounds.length > 1 && rounds[rounds.length-1].length < 3) rounds[rounds.length-2].push(...rounds.pop());
+  match = {rounds, ri:0, first:0, total:all.length, tries:{}};
+  renderMatch();
+}
+function renderMatch(){
+  const box = $('actBody'), m = match, list = m.rounds[m.ri];
+  box.innerHTML = `<p class="act-intro">Drag each meaning to its word – or tap a meaning, then tap the word.</p>
+    <div class="act-top"><span>Round ${m.ri+1} of ${m.rounds.length}</span><span id="mScore">✅ ${m.first} right first time</span></div>
+    <div class="bankchips" id="mBank" aria-label="Meanings">${shuffle(list).map(v => `<button class="mchip" type="button" aria-pressed="false" data-w="${esc(v[0])}">${esc(v[1])}</button>`).join('')}</div>
+    <ul class="mrows">${list.map(v => `<li class="mrow"><span class="w">${pw(v[0])}</span><button class="slot" type="button" data-drop data-w="${esc(v[0])}" aria-label="Meaning of ${esc(v[0])}">Drop here</button></li>`).join('')}</ul>`;
+  fillPron(box);
+  makeDraggable(box, (chip, slot) => {
+    if(!chip || slot.classList.contains('ok')) return;
+    const w = slot.dataset.w;
+    if(chip.dataset.w === w){
+      if(!m.tries[w]) m.first++;
+      slot.textContent = chip.textContent; slot.classList.add('ok'); slot.removeAttribute('data-drop'); slot.setAttribute('aria-label', w + ': ' + chip.textContent + ' – correct');
+      chip.remove(); sayWord(w);
+      $('mScore').textContent = '✅ ' + m.first + ' right first time';
+      if(!box.querySelector('#mBank .mchip')) setTimeout(matchRoundDone, 500);
+    } else {
+      m.tries[w] = (m.tries[w]||0) + 1; m.tries[chip.dataset.w] = (m.tries[chip.dataset.w]||0) + 1;
+      slot.classList.remove('bad'); void slot.offsetWidth; slot.classList.add('bad');
+    }
+  });
+}
+function matchRoundDone(){
+  const m = match, last = m.ri >= m.rounds.length - 1, box = $('actBody');
+  if(!last){ m.ri++; renderMatch(); return; }
+  hwActivityDone('match', m.first, m.total);
+  box.innerHTML = `<div class="donebox"><b>🎉 Well done!</b><span>You matched all ${m.total} words – ${m.first} right the first time.</span>
+    <div class="row"><button class="btn" type="button" id="mAgain">Play again</button><button class="btn ghost" type="button" id="mNext">🎮 Next: Word Rush</button></div></div>`;
+  $('mAgain').onclick = startMatch; $('mNext').onclick = () => setAct('game');
+}
+
+// ---- 🎮 Activity 2: Word Rush (60-second game) ----
+let rush = null;
+const RUSH_SECS = 60;
+const bestKey = () => 'rs_rush_best_' + part + '_' + topic.id;
+function stopRush(){ if(rush && rush.timer){ clearInterval(rush.timer); rush.timer = null; } }
+function renderRushStart(){
+  const r = reviewFor(), box = $('actBody');
+  if(!r || (r.vocab||[]).length < 4){ box.innerHTML = '<p class="act-intro">There are not enough words for this game yet.</p>'; return; }
+  const best = +store.get(bestKey()) || 0;
+  box.innerHTML = `<p class="act-intro">You have <b>${RUSH_SECS} seconds</b>. Each round gives you a clue – <b>🔊 listen</b>, <b>🇻🇳 the meaning</b> or <b>✏️ a sentence with a gap</b>. Pick the right word as fast as you can. Answer in a row for bonus points!</p>
+    <div class="rush-q"><div><div class="big">🎮 Word Rush</div><div class="note">${best ? 'Your best score: <b>' + best + '</b>' : 'Set your first high score!'}</div></div></div>
+    <div class="row"><button class="btn coral" type="button" id="rushGo">▶ Start the game</button></div>`;
+  $('rushGo').onclick = startRush;
+}
+function startRush(){
+  const r = reviewFor();
+  rush = {words:r.vocab, score:0, right:0, asked:0, streak:0, end:Date.now() + RUSH_SECS*1000, timer:null, last:''};
+  rush.timer = setInterval(() => { const left = Math.max(0, rush.end - Date.now());
+    const bar = $('rushBar'), num = $('rushLeft'); if(bar) bar.style.width = (100*left/(RUSH_SECS*1000)) + '%'; if(num) num.textContent = Math.ceil(left/1000) + 's';
+    if(!left) endRush(); }, 250);
+  nextRush();
+}
+function gapSentence(ex, w){
+  const i = ex.toLowerCase().indexOf(w.toLowerCase());
+  return i < 0 ? null : esc(ex.slice(0, i)) + '<b>______</b>' + esc(ex.slice(i + w.length));
+}
+function nextRush(){
+  if(!rush || !rush.timer) return;
+  const box = $('actBody'), words = rush.words;
+  let x; do{ x = words[Math.floor(Math.random()*words.length)]; } while(words.length > 1 && x[0] === rush.last);
+  rush.last = x[0];
+  const kinds = ['say','vi','gap'].filter(k => k !== 'gap' || gapSentence(x[3], x[0])).filter(k => k !== 'say' || canSpeak());
+  const kind = kinds[Math.floor(Math.random()*kinds.length)];
+  const opts = shuffle([x, ...shuffle(words.filter(y => y[0] !== x[0])).slice(0, 3)]);
+  const clue = kind === 'say' ? `<div class="kind">🔊 Listen</div><button class="btn" type="button" id="rushHear">🔊 Play again</button>`
+    : kind === 'vi' ? `<div class="kind">🇻🇳 Which word means…</div><div class="big">${esc(x[1])}</div>`
+    : `<div class="kind">✏️ Complete the sentence</div><div class="gapline">${gapSentence(x[3], x[0])}</div>`;
+  box.innerHTML = `<div class="act-top"><span>⭐ ${rush.score} points</span><span class="combo">${rush.streak >= 2 ? '🔥 ' + rush.streak + ' in a row' : ''}</span><span id="rushLeft">${Math.ceil(Math.max(0, rush.end - Date.now())/1000)}s</span></div>
+    <div class="timebar" aria-hidden="true"><i id="rushBar" style="width:${100*Math.max(0, rush.end - Date.now())/(RUSH_SECS*1000)}%"></i></div>
+    <div class="rush-q" aria-live="polite"><div>${clue}</div></div>
+    <div class="rush-opts">${opts.map(o => `<button type="button" data-w="${esc(o[0])}">${esc(o[0])}</button>`).join('')}</div>`;
+  if(kind === 'say'){ sayWord(x[0]); $('rushHear').onclick = () => sayWord(x[0]); }
+  box.querySelectorAll('.rush-opts button').forEach(b => b.onclick = () => {
+    if(!rush || !rush.timer) return;
+    const ok = b.dataset.w === x[0]; rush.asked++;
+    box.querySelectorAll('.rush-opts button').forEach(o => { o.disabled = true; if(o.dataset.w === x[0]) o.classList.add('right'); });
+    if(ok){ rush.right++; rush.streak++; rush.score += 10 + Math.min(rush.streak - 1, 5) * 2; }
+    else { b.classList.add('wrong'); rush.streak = 0; }
+    setTimeout(nextRush, ok ? 450 : 1200);
+  });
+  const first = box.querySelector('.rush-opts button'); if(first && kind !== 'say') first.focus({preventScroll:true});
+}
+function endRush(){
+  if(!rush) return; stopRush();
+  const best = +store.get(bestKey()) || 0, isBest = rush.score > best;
+  if(isBest) store.set(bestKey(), rush.score);
+  if(rush.right) hwActivityDone('game', rush.right, rush.asked);
+  $('actBody').innerHTML = `<div class="donebox"><b>${isBest ? '🏆 New high score!' : '⏱ Time is up!'}</b>
+    <span><b style="font-size:28px">${rush.score}</b> points · ${rush.right} of ${rush.asked} right${isBest ? '' : ' · best: ' + best}</span>
+    <div class="row"><button class="btn coral" type="button" id="rushAgain">Play again</button><button class="btn ghost" type="button" id="rushNext">✍️ Next: Complete answers</button></div></div>`;
+  $('rushAgain').onclick = startRush; $('rushNext').onclick = () => setAct('fill');
+}
+
+// ---- ✍️ Activity 3: use the words to complete sample answers ----
+let fill = null;
+function startFill(){
+  const box = $('actBody');
+  const items = questions.map(q => ({q, sm:sampleFor(q)})).filter(x => x.sm && x.sm.v.length);
+  if(!items.length){ box.innerHTML = '<p class="act-intro">There are no sample answers for these questions yet.</p>'; return; }
+  fill = {items: shuffle(items), i:0, done:0, firstRight:0, gapsTotal:0};
+  renderFill();
+}
+function renderFill(){
+  const box = $('actBody'), f = fill, it = f.items[f.i], text = it.sm.a, low = text.toLowerCase();
+  // find each phrase once in the answer; those become the gaps
+  const ranges = [];
+  it.sm.v.map(x => x[0]).sort((a,b) => b.length - a.length).forEach(p => {
+    const k = low.indexOf(p.toLowerCase());
+    if(k >= 0 && !ranges.some(r => k < r[1] && k + p.length > r[0])) ranges.push([k, k + p.length, text.slice(k, k + p.length)]);
+  });
+  ranges.sort((a,b) => a[0] - b[0]);
+  let html = '', at = 0;
+  ranges.forEach(([s0,e0,p], n) => { html += esc(text.slice(at, s0)) + `<button class="gap empty" type="button" data-drop data-ans="${esc(p)}" aria-label="Gap ${n+1}">______</button>`; at = e0; });
+  html += esc(text.slice(at));
+  const qText = it.q.title || it.q.q || '';
+  box.innerHTML = `<p class="act-intro">Put the words into the gaps – drag them, or tap a word and then a gap. Tap a filled gap to take the word out.</p>
+    <div class="act-top"><span>Answer ${f.i+1} of ${f.items.length}</span><span>✅ ${f.done} completed</span></div>
+    <p class="fillq">❓ ${esc(qText.split('\n')[0])}</p>
+    <div class="bankchips" id="fBank" aria-label="Words to use">${shuffle(ranges.map(r => r[2])).map(p => `<button class="mchip" type="button" aria-pressed="false" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+    <p class="filltext" id="fText">${html}</p>
+    <div class="row"><button class="btn" type="button" id="fCheck">Check</button><button class="btn ghost" type="button" id="fShow">Show answers</button><button class="btn ghost" type="button" id="fNext">Next answer ›</button></div>
+    <p class="status" id="fMsg" role="status"></p>`;
+  f.checked = false; f.gaps = ranges.length;
+  const bank = $('fBank');
+  const putBack = gap => { if(!gap.dataset.filled) return;
+    const c = document.createElement('button'); c.className = 'mchip'; c.type = 'button'; c.setAttribute('aria-pressed','false'); c.dataset.p = gap.dataset.filled; c.textContent = gap.dataset.filled;
+    bank.appendChild(c); delete gap.dataset.filled; gap.textContent = '______'; gap.classList.add('empty'); gap.classList.remove('bad'); };
+  makeDraggable(box, (chip, gap) => {
+    if(gap.classList.contains('ok')) return;
+    if(!chip){ putBack(gap); return; }
+    putBack(gap);
+    gap.dataset.filled = chip.dataset.p; gap.textContent = chip.dataset.p; gap.classList.remove('empty','bad'); chip.remove();
+    $('fMsg').textContent = '';
+  });
+  $('fCheck').onclick = () => {
+    const gaps = [...box.querySelectorAll('.gap')];
+    if(gaps.some(g => !g.dataset.filled && !g.classList.contains('ok'))){ $('fMsg').textContent = 'Fill every gap first.'; return; }
+    let right = 0;
+    gaps.forEach(g => { if(g.classList.contains('ok')){ right++; return; }
+      if(g.dataset.filled.toLowerCase() === g.dataset.ans.toLowerCase()){ right++; g.classList.add('ok'); g.removeAttribute('data-drop'); delete g.dataset.filled; }
+      else { g.classList.remove('bad'); void g.offsetWidth; g.classList.add('bad'); } });
+    if(!f.checked){ f.checked = true; f.firstRight += right; f.gapsTotal += gaps.length; }
+    if(right === gaps.length) fillAnswerDone();
+    else $('fMsg').textContent = right + ' of ' + gaps.length + ' correct. Tap the red words to take them out and try again.';
+  };
+  $('fShow').onclick = () => {
+    box.querySelectorAll('.gap').forEach(g => { g.textContent = g.dataset.ans; g.classList.remove('empty','bad'); g.classList.add('ok'); g.removeAttribute('data-drop'); delete g.dataset.filled; });
+    bank.innerHTML = ''; if(!f.checked){ f.checked = true; f.gapsTotal += f.gaps; }
+    $('fMsg').innerHTML = 'Here is the full answer. <button class="btn ghost sm" type="button" id="fHear">🔊 Listen</button>';
+    $('fHear').onclick = () => speak(text, $('fHear'));
+  };
+  $('fNext').onclick = () => { f.i = (f.i + 1) % f.items.length; renderFill(); };
+}
+function fillAnswerDone(){
+  const f = fill; f.done++;
+  hwActivityDone('fill', f.firstRight, f.gapsTotal);
+  const text = f.items[f.i].sm.a;
+  $('fMsg').innerHTML = `🎉 All correct! <button class="btn ghost sm" type="button" id="fHear">🔊 Listen</button>`;
+  $('fHear').onclick = () => speak(text, $('fHear'));
+  $('fBank').innerHTML = '<span class="note">Great – press “Next answer” for another one, or roll the dice and use these words yourself.</span>';
+}
+
+// ---- 💡 Column 2: review ideas ----
+function renderIdeas(){
+  const r = reviewFor(), box = $('ideasBody');
+  if(!r){ box.innerHTML = '<p class="act-intro">There are no review ideas for this topic yet.</p>'; return; }
+  const sides = part===3 ? ['One view', 'Another view'] : part===2 ? ['How to do it', 'Tip'] : ['Talk about', 'Add'];
+  const structs = (list, cls) => `<div class="band ${cls}"><h4>${cls==='b6'?'Simple':'More advanced'}</h4>${list.map(([pat,ex]) => `<p class="st"><code>${esc(pat)}</code><br>“${esc(ex)}”</p>`).join('')}</div>`;
+  box.innerHTML = `
+    <p class="lead">${esc(r.intro)}</p>
+    <section><h3>💡 ${part===3 ? 'Key ideas – see both sides' : part===2 ? 'How to plan your 2 minutes' : 'What to talk about'}</h3>
+      <div style="display:grid;gap:10px">${r.ideas.map((it,i) => Array.isArray(it) ? (([q,a,b]) => `<div class="idea"><b>${esc(q)}</b><div class="two">
+        <p class="side a"><span class="tag">${sides[0]}</span>${esc(a)}</p><p class="side b"><span class="tag">${sides[1]}</span>${esc(b)}</p></div></div>`)(it)
+        : `<div class="idea"><b>${i+1}. ${esc(it.q)}</b><ul class="ipts">${it.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${it.say ? `<p class="say"><span class="tag">💬 You could say</span> “${esc(it.say)}” <button class="btn ghost sm sayit" type="button" data-say="${esc(it.say)}" title="Listen">🔊</button></p>` : ''}</div>`).join('')}</div>
+    </section>
+    ${(r.facts||[]).length ? `<section><h3>📊 Up-to-date facts you can use</h3>${r.facts.map(([t,src,url]) => `<p class="fact">${esc(t)}<br><small>Source: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(src)}</a></small></p>`).join('')}</section>` : ''}
+    <section><h3>🧱 Sentence structures</h3><div class="two">${structs(r.s6||[],'b6')}${structs(r.s7||[],'b7')}</div></section>
+    <section><h3>🔗 Read, watch or listen to learn more</h3><ul class="links">${(r.links||[]).map(([t,u,k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> <span class="note">· ${esc(k)}</span></li>`).join('')}</ul></section>
+    <div class="row read-done"><button class="btn ghost" type="button" id="ideasRead">✅ I've read these ideas</button><button class="btn coral" type="button" id="ideasGo">🎲 I'm ready – roll the dice</button></div>
+    <p class="status" id="ideasMsg" role="status"></p>`;
+  box.querySelectorAll('.sayit').forEach(b => b.onclick = () => speak(b.dataset.say, b));
+  $('ideasRead').onclick = () => { const n = hwActivityDone('ideas', 1, 1); $('ideasMsg').textContent = n ? '✅ Homework task done!' : '✅ Great! Now practise speaking with these ideas.'; };
+  $('ideasGo').onclick = () => { showCol('dice', true); if(!tick && !rolling) roll(); };
+}
+
 // ---- Estimated band score (after 5 questions in a topic) ----
 const needFor = () => Math.min(5, Math.max(3, questions.length));
 const histKey = () => 'rs_hist_' + (student ? (student.name+'|'+student.cls).toLowerCase() : 'guest');
@@ -1939,7 +2344,7 @@ function renderScoreBar(){
   if(!$('scorebar') || !topic) return;
   const NEED = needFor(), H = loadHist(), n = (H[topicHistKey()]||[]).length, last = H['score:'+topicHistKey()];
   const dots = '<span class="dots" aria-hidden="true">'+Array.from({length:NEED},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>';
-  const rv = reviewFor() ? '<button class="btn" type="button" id="reviewBtn">📖 Review: ideas &amp; vocabulary</button>' : '';
+  const rv = '';
   $('scorebar').innerHTML = rv + (n < NEED
     ? dots+'<span class="txt">Answer '+NEED+' different questions in '+esc(topic.name)+' to see your estimated band score ('+Math.min(n,NEED)+'/'+NEED+').</span>'
       +'<button class="btn ghost" type="button" disabled>📊 See my band score</button>'
