@@ -107,6 +107,9 @@ All sample answers, the vocabulary example sentences, the Part 1 "You could say"
 
 To edit samples, change the files in `samples/` (one line per question: `S("question", "answer", "phrase=meaning; phrase=meaning", "Step: key words | Step: key words")`), then rebuild `samples.js` by joining them (see the top of `samples.js`). Teacher-made questions don't have samples, so the button doesn't appear for them.
 
+## 🎯 Homework with questions you choose
+On the teacher page → 📚 Homework → Task: **🎯 Speaking: questions I choose**. Pick the part and topic, then tick the exact questions (or cue cards). Each ticked question becomes its own task: the student's **Start** button opens that question directly (no dice), and it is ticked off when they finish answering it. "Who has done it?" shows one column per question. If you later change a question's wording in the app, homework that used the old wording asks students to answer any question on that topic instead.
+
 ## 📖 Topic overview (teacher page)
 On the teacher page, the **📖 Topic overview** tab lists, for every topic in Parts 1, 2 and 3: all the questions (Part 2: the cue cards with their points), the topic words from "Learn the words" (Vietnamese, synonyms, Band 7 example) and the key phrases from the sample answers (with the question number). Filter by part or topic, search for a word, print it / save it as a PDF, or download it as a CSV file for Excel. It updates itself whenever the questions, `reviews/` or `samples/` change.
 

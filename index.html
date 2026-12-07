@@ -1555,8 +1555,22 @@ const HW_CACHE = 'rs_hw_cache';
 let hw = {assignments:[], results:[], who:''}, hwLoaded = false, hwError = '';
 try{ hw = JSON.parse(store.get(HW_CACHE)||'null') || hw; }catch(e){}
 const HW_KINDS = {match:'🧩 Match the meanings', game:'🎮 Play Word Rush', fill:'✍️ Complete sample answers', ideas:'💡 Explore the ideas'};
-const hwParse = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas)(?::|$)/); if(!m) return null;
+// One specific question: "rs:3:art:q-1x2y3z:k2x9" – q-<code made from the question's words> (see qCode; the same code is made on the teacher page).
+const hwParse = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
+  if(m[3].startsWith('q-')) return {part:+m[1], topic:m[2], need:1, kind:'q', qk:m[3].slice(2)};
   return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };
+// A short code for a question: its first line, lower case, without numbers in front or spaces/punctuation at the end.
+function qCode(text){
+  const s = String(text || '').split('\n')[0].trim().replace(/^\d+[.)]\s*/, '').toLowerCase().replace(/\s+/g, ' ').replace(/[\s.?!:]+$/, '');
+  let h = 5381; for(let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+// The question text for a "q-" task (from the topic's question list), or '' if the teacher has changed the question.
+function hwQText(t){
+  const tp = hwTopic(t); if(!tp) return '';
+  for(const raw of String(tp.text || '').split('\n')){ const l = raw.trim().replace(/^\d+[.)]\s*/, ''); if(l && !/^[-•*–]/.test(l) && qCode(l) === t.qk) return l; }
+  return '';
+}
 const hwTopic = t => (PARTS[t.part] && PARTS[t.part].topics.find(x => x.id === t.topic)) || null;
 const hwLabel = id => { const t = hwParse(id); if(!t) return id; const tp = hwTopic(t); return 'Part '+t.part+' · '+(tp ? tp.name : t.topic); };
 const hwDone = id => hw.results.filter(r => r.item === id).length;
@@ -1611,6 +1625,7 @@ function hwRender(){
     ${a.note ? `<p class="hw-note">${esc(a.note)}</p>` : ''}
     <ul class="hw-tasks">${tasks.map(({id, t}) => { const n = Math.min(hwDone(id), t.need), ok = n >= t.need;
       const what = t.kind === 'speak' ? (ok ? '✅ Done' : '🎲 Answer '+t.need+' '+(t.part===2?'cue card'+(t.need>1?'s':''):'question'+(t.need>1?'s':''))) + ' · ' + n + ' of ' + t.need
+        : t.kind === 'q' ? (ok ? '✅ Done · ' : '🎯 Answer this '+(t.part===2 ? 'cue card' : 'question')+': ') + '“' + (hwQText(t) || 'a question your teacher chose') + '”'
         : (ok ? '✅ Done · ' : '') + HW_KINDS[t.kind];
       return `<li class="${ok?'ok':''}"><div><b>${esc(hwLabel(id))}</b><small>${what}</small></div>
         <button class="btn ${ok?'ghost':''} hw-go" type="button" data-hw="${esc(id)}">${ok ? 'Practise' : n ? 'Continue' : 'Start'}</button>
@@ -1621,6 +1636,17 @@ $('hwList').addEventListener('click', e => {
   const b = e.target.closest('button[data-hw]'); if(!b) return;
   const t = hwParse(b.dataset.hw); if(!t || tick || rolling) return;
   choosePart(t.part, t.topic);
+  if(t.kind === 'q'){
+    showCol('dice');
+    if(!student){ openSignin(true); return; }
+    stopListening();
+    const qi = questions.findIndex(x => qCode(x.q || x.title) === t.qk);
+    if(qi < 0){ $('hint').textContent = 'This question has changed – tap the dice and answer any question about this topic.'; return; }
+    current = questions[qi]; const pi = pool.indexOf(current); if(pi >= 0) pool.splice(pi, 1); asked++;
+    showQuestion();
+    $('card').scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block:'center'});
+    return;
+  }
   if(t.kind === 'speak'){
     showCol('dice');
     $('dice').scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block:'center'});
@@ -1636,6 +1662,16 @@ $('hwBtn').onclick = () => {
 // After a finished answer: count it for the first unfinished homework task with this part and topic.
 function hwCount(info){
   if(!student || !info.answer) return;
+  // a homework task for exactly this question comes first
+  const k = qCode(info.question); let qid = '';
+  hw.assignments.forEach(a => a.items.forEach(id => { const t = hwParse(id);
+    if(!qid && t && t.kind === 'q' && t.part === info.part && t.topic === info.topic && t.qk === k && !hwDone(id)) qid = id; }));
+  if(qid){
+    hw.results.push({t:new Date().toISOString(), item:qid, score:1, total:1}); store.set(HW_CACHE, JSON.stringify(hw)); hwRender();
+    classCall({type:'res_add', name:student.name, cls:student.cls, item:qid, label:hwLabel(qid)+' – '+String(info.question).split('\n')[0].slice(0,120), score:1, total:1,
+      answers:[{q:1, s:String(info.question).slice(0,400), a:String(info.answer).slice(0,400), ok:true, c:''}]}).catch(()=>{});
+    return;
+  }
   const cand = [];
   hw.assignments.forEach(a => a.items.forEach(id => { const t = hwParse(id);
     if(t && t.kind === 'speak' && t.part === info.part && t.topic === info.topic && hwDone(id) < t.need) cand.push({id, due: a.due ? Date.parse(a.due) : 9e15}); }));

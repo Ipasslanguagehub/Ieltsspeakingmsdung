@@ -93,6 +93,13 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
 .p-part{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font:600 14px Fredoka,sans-serif;vertical-align:middle;margin-right:6px}
 @media print{body{background:#fff;color:#000;font-size:12pt}.wrap{max-width:none;padding:0}h1,.sub,.tabs,#ovControls,#tabAnswers,#tabHomework,.noprint{display:none!important}
  #tabOverview{display:block!important}.ovt{box-shadow:none;border:1px solid #ccc;border-radius:8px;padding:10px 12px;margin-top:10px}.ovt .exp,.phr .qn{color:#444}}
+.qpick{grid-column:1/-1;background:light-dark(#fff8e6,#24223f);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.qpick .qh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-weight:700;font-size:15px}
+.qpick ol{margin:0;padding-left:0;list-style:none;display:grid;gap:2px;max-height:320px;overflow:auto}
+.qpick li label{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;margin:0;padding:5px 4px;border-radius:8px;cursor:pointer}
+.qpick li label:hover{background:light-dark(#fff1c7,#33305a)}
+.qpick input{width:20px;height:20px;min-height:0;flex:none;margin:2px 0 0}
+.qpick .num{color:var(--soft);min-width:22px}
 .linkbtn{appearance:none;border:0;background:none;color:var(--blue);font:700 15px Nunito,sans-serif;cursor:pointer;padding:0;text-decoration:underline}
 </style>
 </head>
@@ -273,13 +280,23 @@ const topicsReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then
   const grab = t => [...t.matchAll(/\{id:'([\w-]+)',\s*name:'([^']+)'/g)].map(m => ({id:m[1], name:m[2]}));
   TOPICS = {3: grab(block('const TOPICS = [', 'const P1_TOPICS')), 1: grab(block('const P1_TOPICS = [', 'const P2_TOPICS')), 2: grab(block('const P2_TOPICS = [', 'const PARTS'))};
 }).catch(() => {});
-const KINDS = {speak:'🎲 Speaking (roll the dice)', match:'🧩 Vocabulary: match the meanings', game:'🎮 Vocabulary: Word Rush game', fill:'✍️ Vocabulary: complete sample answers', ideas:'💡 Explore the ideas'};
+const KINDS = {speak:'🎲 Speaking (roll the dice)', q:'🎯 Speaking: questions I choose', match:'🧩 Vocabulary: match the meanings', game:'🎮 Vocabulary: Word Rush game', fill:'✍️ Vocabulary: complete sample answers', ideas:'💡 Explore the ideas'};
 const SHORT = {match:'🧩 Match', game:'🎮 Word Rush', fill:'✍️ Complete', ideas:'💡 Ideas'};
-const parseItem = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas)(?::|$)/); if(!m) return null;
+// One chosen question: "rs:3:art:q-1x2y3z:k2x9" – q-<code of the question> (the app makes the same code with qCode).
+const parseItem = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
+  if(m[3].startsWith('q-')) return {part:+m[1], topic:m[2], need:1, kind:'q', qk:m[3].slice(2)};
   return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };
+function qCode(text){   // must stay the same as qCode in index.html
+  const s = String(text || '').split('\n')[0].trim().replace(/^\d+[.)]\s*/, '').toLowerCase().replace(/\s+/g, ' ').replace(/[\s.?!:]+$/, '');
+  let h = 5381; for(let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+const topicQs = (p, id) => { const t = (OV || []).find(x => x.part == p && x.id === id); return t ? t.qs : []; };
+const qText = t => { const qs = topicQs(t.part, t.topic), i = qs.findIndex(x => qCode(x.q) === t.qk); return i < 0 ? '' : {n:i+1, q:qs[i].q}; };
 const topicName = (p, id) => ((TOPICS[p] || []).find(t => t.id === id) || {name:id}).name;
 const itemLabel = id => { const t = parseItem(id); if(!t) return id;
   const base = `Part ${t.part} · ${topicName(t.part, t.topic)}`;
+  if(t.kind === 'q'){ const x = qText(t); return x ? `${base} – 🎯 Q${x.n}: ${x.q}` : `${base} – 🎯 a chosen question (changed since)`; }
   return t.kind === 'speak' ? `${base} – 🎲 ${t.need} ${t.part===2 ? 'cue card' : 'answer'}${t.need>1?'s':''}` : `${base} – ${SHORT[t.kind]}`; };
 const rid = () => Math.random().toString(36).slice(2, 6);
 const localInput = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*60000); return z.toISOString().slice(0, 16); };
@@ -300,15 +317,30 @@ function taskRow(t){
     <div><label for="tp${n}">Part</label><select id="tp${n}" class="p"><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option></select></div>
     <div class="tp"><label for="tt${n}">Topic</label><select id="tt${n}" class="t"></select></div>
     <div><label for="tn${n}" class="nl">Questions to answer</label><input id="tn${n}" class="n" type="number" min="1" max="20" value="${t.need}" required></div>
-    <button class="btn ghost x" type="button" aria-label="Remove this task">✕</button>`;
-  const p = div.querySelector('.p'), tt = div.querySelector('.t');
+    <button class="btn ghost x" type="button" aria-label="Remove this task">✕</button>
+    <div class="qpick" hidden></div>`;
+  const p = div.querySelector('.p'), tt = div.querySelector('.t'), qp = div.querySelector('.qpick');
   const fill = () => { tt.innerHTML = (TOPICS[p.value] || []).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(''); };
   p.value = t.part; fill(); if(t.topic) tt.value = t.topic;
   const k = div.querySelector('.k'), nBox = div.querySelector('.n').parentElement;
+  let chosen = new Set(t.qks || []);
+  const pick = () => {   // the list of questions to tick (only for "questions I choose")
+    qp.hidden = k.value !== 'q'; if(qp.hidden) return;
+    const qs = topicQs(p.value, tt.value), what = p.value === '2' ? 'cue cards' : 'questions';
+    if(!OV){ qp.innerHTML = '<p class="note" style="margin:0">Loading the questions…</p>'; ovReady.then(pick); return; }
+    qp.innerHTML = `<div class="qh"><span>Tick the ${what} students must answer</span><button class="linkbtn" type="button" data-all="1">Tick all</button><button class="linkbtn" type="button" data-all="0">Untick all</button><span class="note cnt" style="margin-left:auto"></span></div>
+      <ol>${qs.map((x, i) => { const key = qCode(x.q), id = 'q' + n + '_' + i;
+        return `<li><label for="${id}"><input type="checkbox" id="${id}" value="${key}"${chosen.has(key) ? ' checked' : ''}><span class="num">${i + 1}.</span><span>${esc(x.q)}</span></label></li>`; }).join('')}</ol>`;
+    const count = () => { const c = qp.querySelectorAll('input:checked').length; qp.querySelector('.cnt').textContent = c + ' of ' + qs.length + ' chosen'; };
+    qp.onchange = e => { if(e.target.type === 'checkbox'){ e.target.checked ? chosen.add(e.target.value) : chosen.delete(e.target.value); count(); } };
+    qp.onclick = e => { const b = e.target.closest('[data-all]'); if(!b) return;
+      qp.querySelectorAll('input[type=checkbox]').forEach(c => { c.checked = b.dataset.all === '1'; c.checked ? chosen.add(c.value) : chosen.delete(c.value); }); count(); };
+    count();
+  };
   const lab = () => { div.querySelector('.nl').textContent = p.value === '2' ? 'Cue cards to answer' : 'Questions to answer';
-    nBox.style.visibility = k.value === 'speak' ? 'visible' : 'hidden'; };
+    nBox.style.visibility = k.value === 'speak' ? 'visible' : 'hidden'; pick(); };
   k.value = t.kind || 'speak';
-  lab(); p.onchange = () => { fill(); lab(); }; k.onchange = lab;
+  lab(); p.onchange = () => { fill(); chosen = new Set(); lab(); }; k.onchange = lab; tt.onchange = () => { chosen = new Set(); pick(); };
   div.querySelector('.x').onclick = () => { div.remove(); if(!document.querySelector('.task')) $('hTasks').appendChild(taskRow()); };
   return div;
 }
@@ -324,15 +356,20 @@ $('hCancel').onclick = () => { resetForm(); $('hMsg').hidden = true; };
 $('hwForm').onsubmit = async e => {
   e.preventDefault();
   const m = $('hMsg'); m.hidden = false; m.className = 'msg';
-  const items = [...document.querySelectorAll('.task')].map(d => {
+  let noQ = false;
+  const items = [...document.querySelectorAll('.task')].flatMap(d => {
     const p = d.querySelector('.p').value, t = d.querySelector('.t').value, k = d.querySelector('.k').value, n = Math.max(1, Math.min(20, +d.querySelector('.n').value || 1));
-    return t ? `rs:${p}:${t}:${k === 'speak' ? n : k}:${rid()}` : '';
-  }).filter(Boolean);
+    if(!t) return [];
+    if(k === 'q'){ const ks = [...d.querySelectorAll('.qpick input:checked')].map(c => c.value); if(!ks.length) noQ = true;
+      return ks.map(key => `rs:${p}:${t}:q-${key}:${rid()}`); }
+    return [`rs:${p}:${t}:${k === 'speak' ? n : k}:${rid()}`];
+  });
+  if(noQ){ m.className = 'msg bad'; m.textContent = 'Tick at least one question for each "questions I choose" task.'; return; }
   if(!items.length){ m.className = 'msg bad'; m.textContent = 'Add at least one task.'; return; }
   if($('hDue').value && $('hDue').value <= $('hStart').value){ m.className = 'msg bad'; m.textContent = 'The deadline must be after the start.'; return; }
   // when editing, keep the ids of unchanged tasks so students keep their progress
   const old = editId ? (hwAll.find(a => a.id === editId) || {items:[]}).items : [];
-  const kept = items.map(id => { const t = parseItem(id); const same = old.find(o => { const x = parseItem(o); return x && x.part === t.part && x.topic === t.topic && x.need === t.need && x.kind === t.kind; }); return same || id; });
+  const kept = items.map(id => { const t = parseItem(id); const same = old.find(o => { const x = parseItem(o); return x && x.part === t.part && x.topic === t.topic && x.need === t.need && x.kind === t.kind && x.qk === t.qk; }); return same || id; });
   m.textContent = 'Saving…'; $('hSave').disabled = true;
   const r = await classCall({type:'asg_save', assignment:{id: editId || undefined, title:$('hTitle').value.trim(), cls:$('hCls').value.trim(),
     items:[...new Set(kept)], start:new Date($('hStart').value).toISOString(), due:$('hDue').value ? new Date($('hDue').value).toISOString() : '', note:$('hNote').value.trim()}});
@@ -343,7 +380,7 @@ $('hwForm').onsubmit = async e => {
 };
 async function loadHw(){
   const m = $('hwListMsg'); m.hidden = false; m.className = 'msg'; m.textContent = 'Loading…';
-  await topicsReady;
+  await topicsReady; await ovReady;
   const r = await classCall({type:'asg_all'});
   if(!r.ok){ m.className = 'msg bad'; m.textContent = explain(r.error); return; }
   hwAll = (r.assignments || []).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
@@ -372,7 +409,14 @@ $('hwList').addEventListener('click', async e => {
     editId = a.id; $('hwFormTitle').textContent = 'Edit homework'; $('hSave').textContent = 'Save changes'; $('hCancel').hidden = false;
     $('hTitle').value = a.title; $('hCls').value = a.cls; $('hNote').value = a.note || '';
     $('hStart').value = a.start ? localInput(new Date(a.start)) : ''; $('hDue').value = a.due ? localInput(new Date(a.due)) : '';
-    $('hTasks').innerHTML = ''; a.items.map(parseItem).filter(Boolean).forEach(t => $('hTasks').appendChild(taskRow(t)));
+    $('hTasks').innerHTML = '';
+    const rowsT = [];   // chosen questions of the same topic go back into one task
+    a.items.map(parseItem).filter(Boolean).forEach(t => {
+      if(t.kind !== 'q'){ rowsT.push(t); return; }
+      const g = rowsT.find(x => x.kind === 'q' && x.part === t.part && x.topic === t.topic);
+      g ? g.qks.push(t.qk) : rowsT.push({...t, qks:[t.qk]});
+    });
+    rowsT.forEach(t => $('hTasks').appendChild(taskRow(t)));
     $('hTitle').focus(); window.scrollTo({top:0, behavior:'smooth'}); return;
   }
   // report
@@ -398,7 +442,7 @@ $('hwList').addEventListener('click', async e => {
     return `<tr><td><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button></td>${cells.join('')}<td class="${all ? 'ok' : any ? 'part' : 'no'}">${all ? '✅ Done' : any ? 'Started' : 'Not started'}</td></tr>`;
   }).join('');
   box.innerHTML = `<p class="note" style="margin:4px 0 8px"><b>${finished} of ${names.length}</b> students finished. Scores for activities = right the first time / total. Click a name to read and listen to their spoken answers.</p>
-    <table><thead><tr><th>Student</th>${tasks.map(({id}) => `<th>${esc(itemLabel(id).replace(/^Part (\d) · /, 'P$1 ').replace(' – ', ' · '))}</th>`).join('')}<th>Status</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>`;
+    <table><thead><tr><th>Student</th>${tasks.map(({id}) => `<th${parseItem(id).kind === 'q' ? ` title="${esc(itemLabel(id))}"` : ''}>${esc((t => { const l = itemLabel(id).replace(/^Part (\d) · /, 'P$1 ').replace(' – ', ' · '); return t.kind === 'q' && l.length > 60 ? l.slice(0, 58) + '…' : l; })(parseItem(id)))}</th>`).join('')}<th>Status</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>`;
 });
 // ================= Topic overview =================
 // Questions come from the topic lists in index.html; topic words from reviews.js; key phrases from samples.js.
