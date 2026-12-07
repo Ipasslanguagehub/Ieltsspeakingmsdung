@@ -162,7 +162,7 @@ B. Another topic
 
 Only students listed in `accounts.js` can use the app. They log in once with a username and password and stay logged in on that device (the **Log out** button is in the name box at the top right).
 
-- Username = full name without accents, all joined, lower case (Văn Tiến Hùng → `vantienhung`).
+- Username = full name without accents, all joined, lower case (e.g. Nguyễn Văn An → `nguyenvanan`).
 - The sheet log shows each student's full name and class (`cls`) from `accounts.js`.
 - Passwords are not written in the file. Each line keeps only a fingerprint: SHA-256 of `username:password`.
 - To add a class or a student, ask Claude, or make the fingerprint yourself (any online SHA-256 tool, text `username:password`) and add a line like the others.
