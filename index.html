@@ -271,10 +271,25 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .hw-bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
 .hw-tasks li.ok .hw-bar i{background:#2f9e5b}
 .hw-go{min-height:40px;padding:6px 16px;font-size:16px}
+.hwc .hw-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.hwc .hw-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hw-pbtns{display:flex;gap:8px;flex-wrap:wrap}
+.hw-pbtn{appearance:none;border:0;cursor:pointer;display:inline-flex;flex-direction:column;align-items:stretch;gap:4px;min-width:96px;min-height:48px;padding:7px 12px 8px;border-radius:14px;
+ background:light-dark(#fff6dc,#34315a);color:var(--ink);font:600 16px Fredoka,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.hw-pbtn small{font:700 12px Nunito,sans-serif;color:var(--soft)}
+.hw-pbtn .hw-bar{height:5px}
+.hw-pbtn.ok .hw-bar i{background:#2f9e5b}
+.hw-pbtn[aria-expanded="true"]{background:var(--ink);color:var(--card)}.hw-pbtn[aria-expanded="true"] small{color:var(--card)}
+.hw-pbtn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hwc .hw-tasks{gap:6px}
+.hwc .hw-tasks li{grid-template-columns:minmax(0,1fr) auto;padding:7px 8px 7px 12px;border-radius:12px}
+.hwc .hw-tasks b{font-size:15px}
+.hwc .hw-tasks small{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hwc .hw-go{min-height:36px;padding:4px 12px;font-size:15px}
 .hw-empty{background:var(--card);border-radius:20px;padding:16px 20px;margin:0;color:var(--soft);font-weight:600}
 /* phones: one column; computers and iPads: one row of cards that scrolls sideways */
 @media (min-width:700px) and (min-height:560px){
- .hw-list{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 14px;align-items:stretch}
+ .hw-list{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 14px;align-items:flex-start}
  .hwc{flex:0 0 min(360px,calc(50% - 7px));scroll-snap-align:start}
 }
 /* ===== Topic page: 3 columns (Vocabulary & activities · Review ideas · Roll the dice) ===== */
@@ -1628,25 +1643,43 @@ function hwRender(){
       if(seen[g]) seen[g].parts.push(x); else { seen[g] = {id:x.id, t:{...x.t, kind:'vocab'}, parts:[x]}; out.push(seen[g]); } });
     out.forEach(x => { if(x.parts && x.parts.length === 1){ x.t = x.parts[0].t; delete x.parts; } });
     return out; };
-  list.innerHTML = items.map(({a, tasks, done, late}) => `<article class="hwc${done?' done':late?' late':''}">
-    <div><h3>${esc(a.title || 'Homework')}</h3><div class="hw-due">${esc(hwDueText(a, done))}</div></div>
-    ${a.note ? `<p class="hw-note">${esc(a.note)}</p>` : ''}
-    <ul class="hw-tasks">${grouped(tasks).map(({id, t, parts}) => {
-      if(parts){   // 📚 Vocabulary: all activities
-        const left = parts.filter(x => !hwDone(x.id)), n = parts.length - left.length, ok = !left.length, next = (left[0] || parts[0]).id;
-        return `<li class="${ok?'ok':''}"><div><b>${esc(hwLabel(id))}</b><small>${ok ? '✅ Done · ' : ''}📚 Vocabulary – do all ${parts.length}: ${parts.map(x => (hwDone(x.id) ? '✅ ' : '') + VOC_ICON[x.t.kind]).join(' · ')} · ${n} of ${parts.length}</small></div>
-        <button class="btn ${ok?'ghost':''} hw-go" type="button" data-hw="${esc(next)}">${ok ? 'Practise' : n ? 'Continue' : 'Start'}</button>
-        <div class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*n/parts.length)}%"></i></div></li>`;
-      }
-      const n = Math.min(hwDone(id), t.need), ok = n >= t.need;
-      const what = t.kind === 'speak' ? (ok ? '✅ Done' : '🎲 Answer '+t.need+' '+(t.part===2?'cue card'+(t.need>1?'s':''):'question'+(t.need>1?'s':''))) + ' · ' + n + ' of ' + t.need
-        : t.kind === 'q' ? (ok ? '✅ Done · ' : '🎯 Answer this '+(t.part===2 ? 'cue card' : 'question')+': ') + '“' + (hwQText(t) || 'a question your teacher chose') + '”'
-        : (ok ? '✅ Done · ' : '') + HW_KINDS[t.kind];
-      return `<li class="${ok?'ok':''}"><div><b>${esc(hwLabel(id))}</b><small>${what}</small></div>
-        <button class="btn ${ok?'ghost':''} hw-go" type="button" data-hw="${esc(id)}">${ok ? 'Practise' : n ? 'Continue' : 'Start'}</button>
-        <div class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*n/t.need)}%"></i></div></li>`; }).join('')}</ul>
-  </article>`).join('');
+  const topicOf = t => { const tp = hwTopic(t); return tp ? tp.name : t.topic; };
+  const isDone = ({id, t, parts}) => parts ? parts.every(x => hwDone(x.id)) : hwDone(id) >= t.need;
+  // one short task line (inside the open part)
+  const taskHtml = ({id, t, parts}) => {
+    let n, need, what, go = id;
+    if(parts){   // 📚 Vocabulary: all 3 activities
+      const left = parts.filter(x => !hwDone(x.id)); need = parts.length; n = need - left.length; go = (left[0] || parts[0]).id;
+      what = '📚 Vocabulary ' + parts.map(x => hwDone(x.id) ? '✅' : VOC_ICON[x.t.kind].split(' ')[0]).join(' ');
+    } else {
+      need = t.need; n = Math.min(hwDone(id), need);
+      what = t.kind === 'speak' ? '🎲 ' + need + ' ' + (t.part === 2 ? 'cue card' : 'question') + (need > 1 ? 's' : '')
+        : t.kind === 'q' ? '🎯 “' + (hwQText(t) || 'a question your teacher chose') + '”'
+        : HW_KINDS[t.kind];
+    }
+    const ok = n >= need;
+    return `<li class="${ok ? 'ok' : ''}"><div><b>${ok ? '✅ ' : ''}${esc(topicOf(t))}${need > 1 ? ` <span class="note">· ${n}/${need}</span>` : ''}</b><small title="${esc(what)}">${esc(what)}</small></div>
+      <button class="btn ${ok ? 'ghost' : ''} hw-go" type="button" data-hw="${esc(go)}">${ok ? 'Practise' : n ? 'Continue' : 'Start'}</button></li>`;
+  };
+  // Each card: title, deadline and one small button per part. A click on a part shows only that part's tasks.
+  list.innerHTML = items.map(({a, tasks, done, late}) => {
+    const all = grouped(tasks), parts = [1, 2, 3].map(p => ({p, list: all.filter(x => x.t.part === p)})).filter(x => x.list.length);
+    const open = parts.find(x => x.p === hwOpen[a.id]);
+    return `<article class="hwc${done ? ' done' : late ? ' late' : ''}">
+    <div class="hw-top"><h3>${esc(a.title || 'Homework')}</h3><div class="hw-due">${esc(hwDueText(a, done))}</div></div>
+    ${a.note ? `<p class="hw-note" title="${esc(a.note)}">${esc(a.note)}</p>` : ''}
+    <div class="hw-pbtns">${parts.map(({p, list}) => { const d = list.filter(isDone).length, ok = d === list.length;
+      return `<button class="hw-pbtn${ok ? ' ok' : ''}" type="button" data-hwpart="${esc(a.id)}|${p}" aria-expanded="${open && open.p === p}">Part ${p}<small>${ok ? '✅ Done' : d + '/' + list.length + ' tasks'}</small><span class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*d/list.length)}%"></i></span></button>`; }).join('')}</div>
+    ${open ? `<ul class="hw-tasks">${open.list.map(taskHtml).join('')}</ul>` : ''}
+  </article>`; }).join('');
 }
+var hwOpen = {};   // homework id → the part that is open (kept when the list is drawn again)
+$('hwList').addEventListener('click', e => {
+  const pb = e.target.closest('button[data-hwpart]'); if(!pb) return;
+  const [aid, p] = pb.dataset.hwpart.split('|');
+  hwOpen[aid] = hwOpen[aid] === +p ? 0 : +p; hwRender();
+  const again = document.querySelector(`button[data-hwpart="${CSS.escape(pb.dataset.hwpart)}"]`); if(again) again.focus();
+});
 $('hwList').addEventListener('click', e => {
   const b = e.target.closest('button[data-hw]'); if(!b) return;
   const t = hwParse(b.dataset.hw); if(!t || tick || rolling) return;
