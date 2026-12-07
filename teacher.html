@@ -209,7 +209,9 @@ async function load(first){
   }
   answers = r.answers || [];
   const sel = $('fCls'), keep = sel.value;
-  sel.innerHTML = '<option value="">All classes</option>' + Object.keys(r.classes || {}).sort().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  // every class from the student accounts, plus any class that has answers in the sheet
+  const allCls = [...new Set([...(window.ROLL_SPEAK_ACCOUNTS || []).map(x => String(x.cls || '').trim()), ...Object.keys(r.classes || {}), keep].filter(Boolean))].sort();
+  sel.innerHTML = '<option value="">All classes</option>' + allCls.map(c => `<option value="${esc(c)}">${esc(c)}${r.classes && r.classes[c] ? '' : ' (no answers yet)'}</option>`).join('');
   sel.value = keep; fillClassList();
   m.hidden = !r.more; m.textContent = r.more ? 'Showing the newest 3,000 answers. Choose a class or fewer days to see the rest.' : '';
   render();
