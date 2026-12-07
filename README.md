@@ -107,6 +107,9 @@ All sample answers, the vocabulary example sentences, the Part 1 "You could say"
 
 To edit samples, change the files in `samples/` (one line per question: `S("question", "answer", "phrase=meaning; phrase=meaning", "Step: key words | Step: key words")`), then rebuild `samples.js` by joining them (see the top of `samples.js`). Teacher-made questions don't have samples, so the button doesn't appear for them.
 
+## 📚 Vocabulary homework
+In the homework form each task is **Part → Topic → Task**. The task **📚 Vocabulary (all 3 activities)** means 🧩 match the meanings + 🎮 Word Rush + ✍️ complete the sample answers. Students see it as one task ("1 of 3", with Continue opening the next activity), and it is only done when all three are finished. In "Who has done it?" it is one column with the score of each activity. (Homework given before this change keeps its separate vocabulary tasks; if you edit it, they become one 📚 Vocabulary task.)
+
 ## 🎯 Homework with questions you choose
 On the teacher page → 📚 Homework → Task: **🎯 Speaking: questions I choose**. Pick the part and topic, then tick the exact questions (or cue cards). Each ticked question becomes its own task: the student's **Start** button opens that question directly (no dice), and it is ticked off when they finish answering it. "Who has done it?" shows one column per question. If you later change a question's wording in the app, homework that used the old wording asks students to answer any question on that topic instead.
 

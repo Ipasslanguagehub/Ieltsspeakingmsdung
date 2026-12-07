@@ -280,8 +280,20 @@ const topicsReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then
   const grab = t => [...t.matchAll(/\{id:'([\w-]+)',\s*name:'([^']+)'/g)].map(m => ({id:m[1], name:m[2]}));
   TOPICS = {3: grab(block('const TOPICS = [', 'const P1_TOPICS')), 1: grab(block('const P1_TOPICS = [', 'const P2_TOPICS')), 2: grab(block('const P2_TOPICS = [', 'const PARTS'))};
 }).catch(() => {});
-const KINDS = {speak:'🎲 Speaking (roll the dice)', q:'🎯 Speaking: questions I choose', match:'🧩 Vocabulary: match the meanings', game:'🎮 Vocabulary: Word Rush game', fill:'✍️ Vocabulary: complete sample answers', ideas:'💡 Explore the ideas'};
-const SHORT = {match:'🧩 Match', game:'🎮 Word Rush', fill:'✍️ Complete', ideas:'💡 Ideas'};
+// 📚 Vocabulary = all three activities (match, Word Rush, complete). It is saved as 3 items with the same ending (":k2x9").
+const KINDS = {speak:'🎲 Speaking (roll the dice)', q:'🎯 Speaking: questions I choose', vocab:'📚 Vocabulary (all 3 activities)', ideas:'💡 Explore the ideas'};
+const VOC = ['match', 'game', 'fill'];
+const vocGroup = id => { const t = parseItem(id); return t && VOC.includes(t.kind) ? t.part + ':' + t.topic + ':' + String(id).split(':')[4] : ''; };
+// a list of items → tasks as the teacher sees them: {ids:[...], t}
+function groupItems(items){
+  const out = [], seen = {};
+  items.forEach(id => { const t = parseItem(id); if(!t) return; const g = vocGroup(id);
+    if(!g){ out.push({ids:[id], t}); return; }
+    if(seen[g]) seen[g].ids.push(id); else { seen[g] = {ids:[id], t:{...t, kind:'vocab'}}; out.push(seen[g]); } });
+  out.forEach(x => { if(x.t.kind === 'vocab' && x.ids.length === 1) x.t = parseItem(x.ids[0]); });   // an older single activity
+  return out;
+}
+const SHORT = {match:'🧩 Match', game:'🎮 Word Rush', fill:'✍️ Complete', ideas:'💡 Ideas', vocab:'📚 Vocabulary (🧩 Match + 🎮 Word Rush + ✍️ Complete)'};
 // One chosen question: "rs:3:art:q-1x2y3z:k2x9" – q-<code of the question> (the app makes the same code with qCode).
 const parseItem = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
   if(m[3].startsWith('q-')) return {part:+m[1], topic:m[2], need:1, kind:'q', qk:m[3].slice(2)};
@@ -362,6 +374,7 @@ $('hwForm').onsubmit = async e => {
     if(!t) return [];
     if(k === 'q'){ const ks = [...d.querySelectorAll('.qpick input:checked')].map(c => c.value); if(!ks.length) noQ = true;
       return ks.map(key => `rs:${p}:${t}:q-${key}:${rid()}`); }
+    if(k === 'vocab'){ const r = rid(); return VOC.map(v => `rs:${p}:${t}:${v}:${r}`); }
     return [`rs:${p}:${t}:${k === 'speak' ? n : k}:${rid()}`];
   });
   if(noQ){ m.className = 'msg bad'; m.textContent = 'Tick at least one question for each "questions I choose" task.'; return; }
@@ -369,7 +382,9 @@ $('hwForm').onsubmit = async e => {
   if($('hDue').value && $('hDue').value <= $('hStart').value){ m.className = 'msg bad'; m.textContent = 'The deadline must be after the start.'; return; }
   // when editing, keep the ids of unchanged tasks so students keep their progress
   const old = editId ? (hwAll.find(a => a.id === editId) || {items:[]}).items : [];
-  const kept = items.map(id => { const t = parseItem(id); const same = old.find(o => { const x = parseItem(o); return x && x.part === t.part && x.topic === t.topic && x.need === t.need && x.kind === t.kind && x.qk === t.qk; }); return same || id; });
+  const used = new Set();
+  const kept = items.map(id => { const t = parseItem(id); const same = old.find(o => { const x = parseItem(o); return !used.has(o) && x && x.part === t.part && x.topic === t.topic && x.need === t.need && x.kind === t.kind && x.qk === t.qk; });
+    if(same) used.add(same); return same || id; });
   m.textContent = 'Saving…'; $('hSave').disabled = true;
   const r = await classCall({type:'asg_save', assignment:{id: editId || undefined, title:$('hTitle').value.trim(), cls:$('hCls').value.trim(),
     items:[...new Set(kept)], start:new Date($('hStart').value).toISOString(), due:$('hDue').value ? new Date($('hDue').value).toISOString() : '', note:$('hNote').value.trim()}});
@@ -389,7 +404,7 @@ async function loadHw(){
   $('hwList').innerHTML = hwAll.map(a => `<article class="hwi" data-id="${esc(a.id)}">
     <h3>${esc(a.title)} <span class="note">· ${esc(a.cls)}</span></h3>
     <div class="note">From ${esc(fmtDate(a.start))} · Deadline ${esc(fmtDate(a.due))}${a.due && Date.parse(a.due) < now ? ' (finished)' : new Date(a.start) > now ? ' (not started yet)' : ''}</div>
-    <ul>${a.items.map(id => `<li>${esc(itemLabel(id))}</li>`).join('')}</ul>
+    <ul>${groupItems(a.items).map(x => `<li>${esc(x.t.kind === 'vocab' ? `Part ${x.t.part} · ${topicName(x.t.part, x.t.topic)} – ${SHORT.vocab}` : itemLabel(x.ids[0]))}</li>`).join('')}</ul>
     ${a.note ? `<div class="note" style="white-space:pre-wrap">${esc(a.note)}</div>` : ''}
     <div class="acts"><button class="btn" type="button" data-act="report">Who has done it?</button><button class="btn ghost" type="button" data-act="edit">Edit</button><button class="btn ghost" type="button" data-act="delete">Delete</button></div>
     <div class="rep" hidden></div>
@@ -411,7 +426,7 @@ $('hwList').addEventListener('click', async e => {
     $('hStart').value = a.start ? localInput(new Date(a.start)) : ''; $('hDue').value = a.due ? localInput(new Date(a.due)) : '';
     $('hTasks').innerHTML = '';
     const rowsT = [];   // chosen questions of the same topic go back into one task
-    a.items.map(parseItem).filter(Boolean).forEach(t => {
+    groupItems(a.items).map(x => VOC.includes(x.t.kind) ? {...x.t, kind:'vocab'} : x.t).forEach(t => {   // an older single activity becomes 📚 Vocabulary
       if(t.kind !== 'q'){ rowsT.push(t); return; }
       const g = rowsT.find(x => x.kind === 'q' && x.part === t.part && x.topic === t.topic);
       g ? g.qks.push(t.qk) : rowsT.push({...t, qks:[t.qk]});
@@ -428,21 +443,32 @@ $('hwList').addEventListener('click', async e => {
   const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
   const roster = (window.ROLL_SPEAK_ACCOUNTS || []).filter(x => norm(x.cls) === norm(a.cls)).map(x => x.name);
   const names = [...new Set([...roster, ...(r.students || []), ...(r.results || []).map(x => x.name)])].sort((x, y) => x.split(' ').pop().localeCompare(y.split(' ').pop(), 'vi') || x.localeCompare(y, 'vi'));
-  const tasks = a.items.map(id => ({id, t:parseItem(id)})).filter(x => x.t);
+  const tasks = groupItems(a.items);   // 📚 Vocabulary = one column for its 3 activities
   const count = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id).length;
+  const best = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id)
+    .reduce((b, x) => !b || (x.total && x.score/x.total > b.score/b.total) ? x : b, null);
+  const ICON = {match:'🧩', game:'🎮', fill:'✍️'};
+  const taskDone = (n, {ids, t}) => t.kind === 'vocab' ? ids.every(id => count(n, id)) : count(n, ids[0]) >= t.need;
   let finished = 0;
   const rowsHtml = names.map(n => {
-    const cells = tasks.map(({id, t}) => { const c = count(n, id);
-      if(t.kind !== 'speak'){ const rs = (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id);
-        const best = rs.reduce((b, x) => !b || (x.total && x.score/x.total > b.score/b.total) ? x : b, null);
-        return `<td class="${c ? 'ok' : 'no'}">${c ? '✅' + (t.kind !== 'ideas' && best && best.total ? ' ' + best.score + '/' + best.total : '') : '—'}</td>`; }
+    const cells = tasks.map(({ids, t}) => {
+      if(t.kind === 'vocab'){
+        const done = ids.filter(id => count(n, id)).length;
+        const detail = ids.map(id => { const k = parseItem(id).kind, b = best(n, id); return ICON[k] + ' ' + (b ? (b.total ? b.score + '/' + b.total : '✅') : '—'); }).join('  ');
+        return `<td class="${done === ids.length ? 'ok' : done ? 'part' : 'no'}" title="${esc(detail)}">${done === ids.length ? '✅ ' : ''}${done}/${ids.length}<br><small class="note">${esc(detail)}</small></td>`;
+      }
+      const id = ids[0], c = count(n, id);
+      if(t.kind !== 'speak'){ const b = best(n, id);
+        return `<td class="${c ? 'ok' : 'no'}">${c ? '✅' + (t.kind !== 'ideas' && t.kind !== 'q' && b && b.total ? ' ' + b.score + '/' + b.total : '') : '—'}</td>`; }
       return `<td class="${c >= t.need ? 'ok' : c ? 'part' : 'no'}">${Math.min(c, t.need)}/${t.need}</td>`; });
-    const all = tasks.every(({id, t}) => count(n, id) >= t.need); if(all) finished++;
-    const any = tasks.some(({id}) => count(n, id));
+    const all = tasks.every(x => taskDone(n, x)); if(all) finished++;
+    const any = tasks.some(({ids}) => ids.some(id => count(n, id)));
     return `<tr><td><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button></td>${cells.join('')}<td class="${all ? 'ok' : any ? 'part' : 'no'}">${all ? '✅ Done' : any ? 'Started' : 'Not started'}</td></tr>`;
   }).join('');
-  box.innerHTML = `<p class="note" style="margin:4px 0 8px"><b>${finished} of ${names.length}</b> students finished. Scores for activities = right the first time / total. Click a name to read and listen to their spoken answers.</p>
-    <table><thead><tr><th>Student</th>${tasks.map(({id}) => `<th${parseItem(id).kind === 'q' ? ` title="${esc(itemLabel(id))}"` : ''}>${esc((t => { const l = itemLabel(id).replace(/^Part (\d) · /, 'P$1 ').replace(' – ', ' · '); return t.kind === 'q' && l.length > 60 ? l.slice(0, 58) + '…' : l; })(parseItem(id)))}</th>`).join('')}<th>Status</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>`;
+  const head = ({ids, t}) => { const l = (t.kind === 'vocab' ? `Part ${t.part} · ${topicName(t.part, t.topic)} – 📚 Vocabulary` : itemLabel(ids[0])).replace(/^Part (\d) · /, 'P$1 ').replace(' – ', ' · ');
+    return `<th${t.kind === 'q' ? ` title="${esc(itemLabel(ids[0]))}"` : ''}>${esc(t.kind === 'q' && l.length > 60 ? l.slice(0, 58) + '…' : l)}</th>`; };
+  box.innerHTML = `<p class="note" style="margin:4px 0 8px"><b>${finished} of ${names.length}</b> students finished. 📚 Vocabulary is done when all 3 activities are done (🧩 match · 🎮 Word Rush · ✍️ complete: right the first time / total). Click a name to read and listen to their spoken answers.</p>
+    <table><thead><tr><th>Student</th>${tasks.map(head).join('')}<th>Status</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>`;
 });
 // ================= Topic overview =================
 // Questions come from the topic lists in index.html; topic words from reviews.js; key phrases from samples.js.

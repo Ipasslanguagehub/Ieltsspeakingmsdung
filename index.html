@@ -1620,10 +1620,25 @@ function hwRender(){
       : hwError ? 'Your homework could not be loaded. Check the internet, then reload the page.' : 'Loading your homework…')+'</p>';
     return;
   }
+  // The three vocabulary activities given together (same ending, e.g. ":k2x9") are shown as ONE task: 📚 Vocabulary.
+  const VOC = ['match', 'game', 'fill'], VOC_ICON = {match:'🧩 Match', game:'🎮 Word Rush', fill:'✍️ Complete'};
+  const grouped = tasks => { const out = [], seen = {};
+    tasks.forEach(x => { if(!VOC.includes(x.t.kind)){ out.push(x); return; }
+      const g = x.t.part + ':' + x.t.topic + ':' + String(x.id).split(':')[4];
+      if(seen[g]) seen[g].parts.push(x); else { seen[g] = {id:x.id, t:{...x.t, kind:'vocab'}, parts:[x]}; out.push(seen[g]); } });
+    out.forEach(x => { if(x.parts && x.parts.length === 1){ x.t = x.parts[0].t; delete x.parts; } });
+    return out; };
   list.innerHTML = items.map(({a, tasks, done, late}) => `<article class="hwc${done?' done':late?' late':''}">
     <div><h3>${esc(a.title || 'Homework')}</h3><div class="hw-due">${esc(hwDueText(a, done))}</div></div>
     ${a.note ? `<p class="hw-note">${esc(a.note)}</p>` : ''}
-    <ul class="hw-tasks">${tasks.map(({id, t}) => { const n = Math.min(hwDone(id), t.need), ok = n >= t.need;
+    <ul class="hw-tasks">${grouped(tasks).map(({id, t, parts}) => {
+      if(parts){   // 📚 Vocabulary: all activities
+        const left = parts.filter(x => !hwDone(x.id)), n = parts.length - left.length, ok = !left.length, next = (left[0] || parts[0]).id;
+        return `<li class="${ok?'ok':''}"><div><b>${esc(hwLabel(id))}</b><small>${ok ? '✅ Done · ' : ''}📚 Vocabulary – do all ${parts.length}: ${parts.map(x => (hwDone(x.id) ? '✅ ' : '') + VOC_ICON[x.t.kind]).join(' · ')} · ${n} of ${parts.length}</small></div>
+        <button class="btn ${ok?'ghost':''} hw-go" type="button" data-hw="${esc(next)}">${ok ? 'Practise' : n ? 'Continue' : 'Start'}</button>
+        <div class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*n/parts.length)}%"></i></div></li>`;
+      }
+      const n = Math.min(hwDone(id), t.need), ok = n >= t.need;
       const what = t.kind === 'speak' ? (ok ? '✅ Done' : '🎲 Answer '+t.need+' '+(t.part===2?'cue card'+(t.need>1?'s':''):'question'+(t.need>1?'s':''))) + ' · ' + n + ' of ' + t.need
         : t.kind === 'q' ? (ok ? '✅ Done · ' : '🎯 Answer this '+(t.part===2 ? 'cue card' : 'question')+': ') + '“' + (hwQText(t) || 'a question your teacher chose') + '”'
         : (ok ? '✅ Done · ' : '') + HW_KINDS[t.kind];
