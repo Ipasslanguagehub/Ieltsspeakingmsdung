@@ -27,5 +27,5 @@ window.ROLL_SPEAK_ACCOUNTS = [
   {user:"domanhtien", name:"Đỗ Mạnh Tiến", cls:"msha2026", hash:"e19ddbfaa3fa7ca0f0156c365d711102c224063c2b33f30988ad3f55f4900fba"},
   {user:"buithaotrang", name:"Bùi Thảo Trang", cls:"msha2026", hash:"0139cb3026278c55f7d7774d6a85265f4683dc1c7be7ed1f82cf5cdca886f5ab"},
   {user:"ngonhatminh", name:"Ngô Nhật Minh", cls:"msha2026", hash:"97f36f837f55fd77c2d99d2865b8202545de288cc3f8e99fd6d8aa525b1ca886"},
-  {user:"dothaongan", name:"Đỗ Thảo Ngân", cls:"msha2026", hash:"35d5b2bdaaa8278ad21d4ee728dc2a764ac635392e21e52b884a8bfb7caf50d2"},
+  {user:"dothaongan", name:"Đỗ Thảo Ngân", cls:"msha2026", hash:"94473f4688635c1dba9ab6e202a96c0bf7ed5d5e6de4096365a3faf7cf783eb8"},
 ];
