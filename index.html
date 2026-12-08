@@ -515,6 +515,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
       <button class="btn ghost" id="later">Next question (upgrade later)</button>
       <button class="btn ghost" id="again">Try again</button>
      </div>
+     <p class="note" id="aiLeft" hidden style="margin:0" role="status"></p>
      <p class="note" id="pendingNote" hidden style="margin:0"></p>
     </div>
    </section>
@@ -1203,7 +1204,8 @@ function finish(){
       : 'No words were recorded. Check that the right microphone is on and speak clearly, then press Try again. Recording works best in Google Chrome or Microsoft Edge.';
   }, 1600);
   $('afterRow').hidden = false;
-  $('upgrade').disabled = !AI_URL;
+  $('upgrade').disabled = !AI_URL || (aiUsage && aiUsage.left <= 0);
+  if(!aiUsage) loadAiLeft();
   $('sampleBtn').hidden = !sampleFor(current);
   if(attempt && attempt.logged) attempt.logged.then(showPending);
   if(!AI_URL) $('status').textContent += ' (Teacher: the AI upgrade is not connected yet. See README.)';
@@ -1238,13 +1240,14 @@ async function aiPost(path, payload, onWait){
   let busyTries = 0, queueWaits = 0, last = {status:0, detail:''};
   for(;;){
     let r;
-    try{ r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}); }
+    try{ r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...payload, user: student ? student.user : ''})}); }
     catch(e){ return {ok:false, status:0, detail:'Could not reach the AI service (blocked or offline): '+e.message}; }
-    if(r.ok){ try{ return {ok:true, data: await r.json()}; }catch(e){ return {ok:false, status:200, detail:'Bad answer from the AI'}; } }
+    if(r.ok){ try{ const data = await r.json(); if(data && data.usage) showAiLeft(data.usage); return {ok:true, data}; }catch(e){ return {ok:false, status:200, detail:'Bad answer from the AI'}; } }
     let t = ''; try{ t = await r.text(); }catch(_){}
     let j = null; try{ j = JSON.parse(t); }catch(_){}
     last = {status:r.status, detail:'HTTP '+r.status+' '+t.slice(0,300)};
     let wait = 0;
+    if(r.status===429 && j && j.kind==='student'){ showAiLeft(j); return {ok:false, status:429, limit:true, mine:true, usage:j, detail:last.detail}; }
     if(r.status===429 && j && j.kind==='minute' && queueWaits < 4){
       queueWaits++; wait = (Math.min(60, Math.max(10, +j.retryAfter || 20)) + Math.floor(Math.random()*8)) * 1000;   // spread the class out a little
       if(onWait) onWait('queue', wait);
@@ -1263,6 +1266,31 @@ function waitHTML(kind, ms){
     ? 'Lots of students are using the AI right now. You are in the queue – trying again in <b class="qcount">'+secs+'</b> s…'
     : 'The AI is busy. Trying again…') + '</div>';
 }
+// ---- Each student's daily AI allowance (Upgrade my answer + See my band score) ----
+// The Worker shares the free Flash-Lite daily quota equally between all students and resets it
+// when Google does (midnight Pacific time = 3 pm in Vietnam in winter, 2 pm in summer).
+let aiUsage = null;
+const resetTime = u => { try{ return new Date(u.resetAt).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); }catch(e){ return 'tomorrow'; } };
+function myLimitMsg(u, what){
+  u = u || aiUsage || {};
+  return 'You have used all '+(u.limit||'your')+' AI uses for today. You get '+(u.limit||'new')+' new ones at '+resetTime(u)+'. '
+    + (what==='score' ? '' : 'You can still look at the 💡 Sample answer.');
+}
+function showAiLeft(u){
+  if(!u || !u.limit) return;
+  aiUsage = u;
+  const el = $('aiLeft'); if(!el) return;
+  el.hidden = false;
+  el.textContent = u.left > 0 ? '✨ AI uses left today: '+u.left+' of '+u.limit : '✨ No AI uses left today – new ones at '+resetTime(u);
+  if(u.left <= 0) $('upgrade').disabled = true;
+}
+async function loadAiLeft(){
+  if(!AI_URL || !student) return;
+  try{
+    const r = await fetch(AI_URL.replace(/\/+$/,'')+'/usage', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({user:student.user})});
+    if(r.ok) showAiLeft(await r.json());
+  }catch(e){}
+}
 function countDown(box){   // make the "in Ns" number tick down
   const el = box.querySelector('.qcount'); if(!el) return;
   let n = +el.textContent; const t = setInterval(() => { n--; if(n<=0 || !el.isConnected){ clearInterval(t); return; } el.textContent = n; }, 1000);
@@ -1277,21 +1305,22 @@ async function upgrade(){
   $('upgrade').disabled = true;
   try{
     const res = await aiPost('', {question:current.q,answer:said,level,secs,part}, (kind, ms) => { box.innerHTML = waitHTML(kind, ms); countDown(box); });
-    if(!res.ok) throw (res.limit ? {code:'rate_limited', detail:res.detail} : res.status ? {code:'http', status:res.status, detail:res.detail} : {code:'net', detail:res.detail});
+    if(!res.ok) throw (res.mine ? {code:'mine', usage:res.usage} : res.limit ? {code:'rate_limited', detail:res.detail} : res.status ? {code:'http', status:res.status, detail:res.detail} : {code:'net', detail:res.detail});
     const data = res.data;
     renderResult(said, data);
     const a = attempt;
     if(a && a.logged) a.logged.then(() => journalSetUp(a.id, said, data));
     if(a && a.logged) a.logged.then(() => sendLog({type:'upgrade', id:a.id, topic:'P'+part+' '+topic.name, answer:said, upgraded:data.upgraded||''}));
   }catch(e){
-    const msg = e && e.code==='rate_limited' ? LIMIT_MSG
+    const msg = e && e.code==='mine' ? myLimitMsg(e.usage)
+      : e && e.code==='rate_limited' ? LIMIT_MSG
       : e && e.code==='http' && e.status===502 ? 'The AI is not set up correctly right now – please tell your teacher. Your answer is still here, and you can look at the 💡 Sample answer.'
       : e && e.code==='http' && [500,503,504].includes(e.status) ? 'The AI is very busy right now. Wait 1 minute and press Upgrade again. Your answer is still here.'
       : 'Something went wrong. Press Upgrade again.';
     const detail = e && e.detail ? e.detail : (e && e.name==='TypeError' ? 'Could not reach the AI service (blocked or offline): '+e.message : String(e && (e.message||e.code)||e));
-    box.innerHTML = '<div><p class="praise">'+esc(msg)+'</p>'+(e && e.code==='rate_limited' ? '' : '<p class="note" style="margin-top:8px">Details for teacher: '+esc(detail)+'</p>')+'</div>';
+    box.innerHTML = '<div><p class="praise">'+esc(msg)+'</p>'+(e && (e.code==='rate_limited' || e.code==='mine') ? '' : '<p class="note" style="margin-top:8px">Details for teacher: '+esc(detail)+'</p>')+'</div>';
   }
-  $('upgrade').disabled = false;
+  $('upgrade').disabled = !!(aiUsage && aiUsage.left <= 0);
 }
 function renderResult(said, d){
   const saveBtn = (word) => { const on = !!findWord(word); return `<button class="save" type="button" data-w="${esc(word)}" aria-pressed="${on}">${on?'★ Saved':'+ Save'}</button>`; };
@@ -1475,7 +1504,7 @@ $('signinForm').onsubmit = async e => {
   if(r && r.acc && (r.ok || r.error === 'wrong password')){ ok = r.ok; isDefault = !!r.isDefault; }
   else { ok = h === acc.hash; isDefault = false; }   // password service not reachable: only the class password works (no prompt to change it)
   if(!ok) return bad('Wrong password. Please try again.');
-  student = {user: acc.user, name: acc.name, cls: acc.cls}; store.set('rs_student', JSON.stringify(student)); showWho(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow(); hwLoad();
+  student = {user: acc.user, name: acc.name, cls: acc.cls}; store.set('rs_student', JSON.stringify(student)); showWho(); aiUsage = null; if($('aiLeft')) $('aiLeft').hidden = true; loadAiLeft(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow(); hwLoad();
   if(isDefault && !store.get('rs_pwskip_'+acc.user)){ openPw(true); return; }   // first log-in: suggest choosing their own password
   $('signin').close();
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
@@ -1527,7 +1556,7 @@ $('pwForm').onsubmit = async e => {
   setTimeout(() => { closePw(); $('signin').close(); if(rollAfterSignin){ rollAfterSignin = false; roll(); } }, 1400);
 };
 $('stOut').onclick = () => {
-  student = null; store.set('rs_student', ''); showWho(); loadBank(); renderScoreBar(); journalCountShow(); hwRender();
+  student = null; store.set('rs_student', ''); showWho(); aiUsage = null; if($('aiLeft')) $('aiLeft').hidden = true; loadBank(); renderScoreBar(); journalCountShow(); hwRender();
   rollAfterSignin = false; openSignin(false);
 };
 $('stCancel').onclick = () => { rollAfterSignin = false; closePw(); $('signin').close(); };
@@ -1993,7 +2022,7 @@ function showPending(){
 async function aiUpgrade(x, onWait){
   const res = await aiPost('', {question:x.q, answer:x.a, level:$('level').value, secs:x.limit||PARTS[x.part||3].secs, part:x.part}, onWait);
   if(res.ok) return res.data;
-  if(res.limit){ const e = new Error('limit'); e.limit = true; throw e; }
+  if(res.limit){ const e = new Error('limit'); e.limit = true; e.mine = !!res.mine; throw e; }
   throw new Error(res.status ? 'HTTP '+res.status : 'busy');
 }
 async function upgradeEntry(id, onWait){
@@ -2032,7 +2061,7 @@ function renderJournal(){
     fillPron(li);
     const ub = li.querySelector('[data-a=up]'); if(ub) ub.onclick = async () => {
       ub.disabled = true; ub.textContent = 'Upgrading…';
-      try{ await upgradeEntry(x.id); renderJournal(); }catch(e){ ub.disabled = false; ub.textContent = e.limit ? 'AI limit used up – try tomorrow' : '✨ Try the upgrade again'; }
+      try{ await upgradeEntry(x.id); renderJournal(); }catch(e){ ub.disabled = false; ub.textContent = e.mine ? 'No AI uses left – new ones at '+resetTime(aiUsage||{}) : e.limit ? 'AI limit used up – try tomorrow' : '✨ Try the upgrade again'; }
     };
     li.querySelectorAll('.save').forEach(b => b.onclick = () => {
       const w = b.dataset.w;
@@ -2048,15 +2077,15 @@ $('journalBtn').onclick = () => openJournal();
 $('journal').addEventListener('click', async e => {
   if(e.target.id !== 'upAll') return;
   const btn = e.target, ids = [...$('journalBody').querySelectorAll('[data-a=up]')].map(b=>b.closest('.jitem').dataset.id);
-  btn.disabled = true; let done = 0, failed = 0, limitHit = false;
+  btn.disabled = true; let done = 0, failed = 0, limitHit = false, mineHit = false;
   for(const id of ids){
     $('upAllMsg').textContent = 'Upgrading '+(done+failed+1)+' of '+ids.length+'…';
     try{ await upgradeEntry(id, (kind, ms) => { $('upAllMsg').textContent = kind==='queue' ? 'Lots of students are using the AI – waiting about '+Math.round(ms/1000)+' s, then carrying on…' : 'The AI is busy – trying again…'; }); done++; }
-    catch(err){ failed++; if(err.limit){ limitHit = true; break; } }
+    catch(err){ failed++; if(err.limit){ limitHit = true; mineHit = err.mine; break; } }
     await new Promise(r=>setTimeout(r,5000));   // one upgrade every few seconds, so the class shares the free AI limit
   }
   renderJournal(); showPending();
-  if($('upAllMsg')) $('upAllMsg').textContent = limitHit ? LIMIT_MSG : failed ? failed+' could not be upgraded (the AI is busy). Try again in a minute.' : '';
+  if($('upAllMsg')) $('upAllMsg').textContent = mineHit ? myLimitMsg(aiUsage) : limitHit ? LIMIT_MSG : failed ? failed+' could not be upgraded (the AI is busy). Try again in a minute.' : '';
 });
 $('journalClose').onclick = () => { speechSynthesis && speechSynthesis.cancel(); $('journal').close(); showPending(); };
 $('jPart').onchange = renderJournal; $('jSearch').oninput = renderJournal;
@@ -2530,7 +2559,7 @@ async function getScore(){
   const d = res.ok ? res.data : null, status = res.ok ? 200 : res.status;
   const ok = d && d.fc && d.lr && d.gra;
   if(!ok){
-    body.innerHTML = status===429 ? '<p>'+esc(LIMIT_MSG_SCORE)+'</p>' : status===400
+    body.innerHTML = res.mine ? '<p>'+esc(myLimitMsg(res.usage, 'score'))+'</p>' : status===429 ? '<p>'+esc(LIMIT_MSG_SCORE)+'</p>' : status===400
       ? '<p>Teacher: please paste the newest <b>worker.js</b> into Cloudflare to turn on band scores.</p>'
       : status===502 ? '<p>The AI is not set up correctly right now – please tell your teacher.</p>'
       : '<p>Something went wrong. Please try again in a minute.</p>';

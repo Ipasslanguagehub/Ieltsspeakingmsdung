@@ -153,6 +153,22 @@ B. Another topic
 3. ...
 ```
 
+## Daily AI limit per student
+
+The free Gemini key gives the whole class **one shared daily quota** for Flash-Lite (about 500 requests a day on a free key – Google no longer prints the number, so check yours at aistudio.google.com/rate-limit). Without a limit, a few students could use it all up before the others start.
+
+The Worker now shares it out equally: **free daily requests ÷ number of students in accounts.js**. With 500 requests and 25 students, each student gets **20 AI uses a day**. "Upgrade my answer" and "See my band score" use the same allowance. Only answers that really come back count, so a busy or failed try is free. Students see "✨ AI uses left today: 17 of 20" under the buttons. The counts reset when Google's quota does: midnight Pacific time = **3 pm in Vietnam** (2 pm from March to early November).
+
+**Turn it on (one time, 3 minutes):**
+1. Paste the new **worker.js** into Cloudflare (your Worker → Edit code → paste → Deploy).
+2. Cloudflare → **Storage & Databases → KV → Create** → name it `rollandspeak-usage`.
+3. Your Worker → **Settings → Bindings → Add → KV namespace**. Variable name: `USAGE`, namespace: `rollandspeak-usage` → Deploy.
+4. Optional (Settings → Variables and Secrets, Text):
+   - `FREE_DAILY_REQUESTS` – if AI Studio shows a number other than 500 for your Flash-Lite model.
+   - `STUDENT_DAILY_LIMIT` – to choose the number yourself (e.g. a lower one, so you keep some for testing).
+
+When you add a new class to accounts.js, the limit goes down automatically (e.g. 50 students → 10 each). Without step 2–3 the limit still works, but only roughly (Cloudflare can't share the counts between its servers).
+
 ## If the upgrade doesn't work
 - "AI upgrade is not connected yet": `config.js` is still empty (step 3).
 - "Something went wrong": open the Worker link in a browser. If it says `Use POST`, the Worker is running, so check that `GEMINI_API_KEY` is set correctly.

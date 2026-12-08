@@ -10,6 +10,17 @@
 //   SHEET_URL       (Secret, optional)  – your Google Apps Script web app link (saves student work to Google Sheets)
 //   SHEET_SECRET    (Secret, optional)  – the same password you typed in the Apps Script (SECRET = "...")
 //   ACCOUNTS_URL    (Text, optional)    – where accounts.js is; defaults to the Roll & Speak website
+//
+// Daily AI limit per student (Upgrade my answer + See my band score share it):
+//   USAGE           (KV namespace binding, needed) – stores how many AI uses each student has had today.
+//                   Cloudflare → Storage & Databases → KV → Create "rollandspeak-usage", then
+//                   your Worker → Settings → Bindings → Add → KV namespace, Variable name: USAGE.
+//   FREE_DAILY_REQUESTS (Text, optional) – the free Flash-Lite requests per day shown in AI Studio
+//                   (aistudio.google.com/rate-limit). Default 500.
+//   STUDENT_DAILY_LIMIT (Text, optional) – set a number to choose the limit yourself. If empty, the
+//                   Worker shares the free quota equally: FREE_DAILY_REQUESTS ÷ number of students in accounts.js.
+// Google's daily quota resets at midnight Pacific time (3 pm in Vietnam in winter, 2 pm in summer),
+// so the students' counts reset at the same moment.
 
 export default {
   async fetch(request, env) {
@@ -156,6 +167,8 @@ export default {
         return `${i + 1}. QUESTION: ${String(x.question || "").slice(0, 600)}\n   ANSWER (${secs}s, ${words} words, about ${Math.round(words / secs * 60)} words per minute): ${String(x.answer || "").slice(0, 1600)}`;
       });
       if (items.length < 3) return json({ error: "Need more answers" }, 400, cors);
+      const gate = await checkUsage(env, request, body);
+      if (gate.blocked) return json(gate.blocked, 429, cors);
       const sp = [1, 2, 3].includes(+body.part) ? `IELTS Speaking Part ${+body.part}` : "IELTS Speaking";
       const scorePrompt = `You are an experienced, fair IELTS Speaking examiner. Estimate band scores for a Vietnamese student from ${items.length} ${sp} answers on the topic "${String(body.topic || "").slice(0, 60)}".
 The answers are speech-to-text transcripts: ignore punctuation and capital letters, and remember that filler sounds and short pauses are usually not shown. Use the length, speed (words per minute), development of ideas, linking, repetition and self-correction you can see as evidence for fluency.
@@ -177,7 +190,13 @@ Return ONLY JSON:
 "next":["3 short, specific things to do to reach the next band, with an example from their answers where possible"],
 "comment":"one warm, encouraging sentence"}
 Write in simple English (B1 level).`;
-      return askGemini(env, scorePrompt, cors);
+      return countUse(env, gate, await askGemini(env, scorePrompt, cors), cors);
+    }
+
+    // How many AI uses this student has left today (shown next to the Upgrade button).
+    if (new URL(request.url).pathname === "/usage") {
+      const u = await checkUsage(env, request, body);
+      return json(u.info, 200, cors);
     }
 
     const question = String(body.question || "").slice(0, 900);
@@ -186,6 +205,8 @@ Write in simple English (B1 level).`;
     const level = String(body.level || "IELTS Speaking, target band 6-6.5 (B2)").slice(0, 120);
     const secs = Math.min(Math.max(parseInt(body.secs) || 60, 15), 300);
     if (!question || !answer) return json({ error: "Missing question or answer" }, 400, cors);
+    const gate = await checkUsage(env, request, body);
+    if (gate.blocked) return json(gate.blocked, 429, cors);
 
     const partNote = part === 1 ? "\nThis is IELTS Speaking Part 1 (short interview about the student's own life)."
       : part === 2 ? "\nThis is IELTS Speaking Part 2 (long turn). The question is a cue card: the student had 1 minute to prepare and should speak for up to 2 minutes, covering every point on the card."
@@ -211,9 +232,58 @@ Return ONLY JSON with this shape:
 "tip":"one short speaking tip for next time"}
 Give 2-4 changes and 3-5 words. If the answer is off-topic or nearly empty, still be kind and write a simple model answer using any words they said.`;
 
-    return askGemini(env, prompt, cors);
+    return countUse(env, gate, await askGemini(env, prompt, cors), cors);
   },
 };
+
+// ---- Daily AI limit per student ----
+// Only answers that really come back count, so a busy or failed try does not use up a student's allowance.
+const memUsage = new Map();   // fallback when the USAGE KV namespace is not bound (not shared between servers)
+
+function pacificDay(d = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+function nextPacificMidnight() {
+  const today = pacificDay();
+  for (let h = 1; h <= 26; h++) {            // first whole hour (UTC) that is already the next Pacific day
+    const t = new Date(Math.ceil(Date.now() / 3600000) * 3600000 + (h - 1) * 3600000);
+    if (pacificDay(t) !== today) return t.toISOString();
+  }
+  return new Date(Date.now() + 86400000).toISOString();
+}
+
+async function studentLimit(env) {
+  const fixed = parseInt(env.STUDENT_DAILY_LIMIT);
+  if (fixed > 0) return fixed;
+  const free = parseInt(env.FREE_DAILY_REQUESTS) || 500;
+  let n = 25;
+  try { n = (await defaultAccounts(env)).length || n; } catch {}
+  return Math.max(1, Math.floor(free / n));
+}
+
+async function checkUsage(env, request, body) {
+  let who = String(body.user || "").toLowerCase().trim();
+  try { if (!who || !(await defaultAccounts(env)).some(a => a.user === who)) who = ""; } catch {}
+  if (!who) who = "ip:" + (request.headers.get("CF-Connecting-IP") || "unknown");
+  const key = "u:" + pacificDay() + ":" + who;
+  const limit = await studentLimit(env);
+  let used = 0;
+  try { used = parseInt(env.USAGE ? await env.USAGE.get(key) : memUsage.get(key)) || 0; } catch {}
+  const info = { used, limit, left: Math.max(0, limit - used), resetAt: nextPacificMidnight(), tracked: !!env.USAGE };
+  return { key, info, blocked: used >= limit ? { error: "Daily limit for this student", kind: "student", ...info } : null };
+}
+
+async function countUse(env, gate, res, cors) {
+  if (!res.ok) return res;
+  let data; try { data = await res.json(); } catch { return json({ error: "AI busy" }, 503, cors); }
+  const used = gate.info.used + 1;
+  try {
+    if (env.USAGE) await env.USAGE.put(gate.key, String(used), { expirationTtl: 60 * 60 * 50 });
+    else memUsage.set(gate.key, used);
+  } catch {}
+  data.usage = { ...gate.info, used, left: Math.max(0, gate.info.limit - used) };
+  return json(data, 200, cors);
+}
 
 // Google refuses Gemini requests from some Cloudflare data centers ("User location is not supported",
 // e.g. Hong Kong). When that happens, send the same request through the teacher's Google Apps Script
