@@ -4,12 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Roll and Speak – Teacher<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Roll and Speak – Teacher</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
@@ -107,6 +101,9 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
 .qpick input{width:20px;height:20px;min-height:0;flex:none;margin:2px 0 0}
 .qpick .num{color:var(--soft);min-width:22px}
 .linkbtn{appearance:none;border:0;background:none;color:var(--blue);font:700 15px Nunito,sans-serif;cursor:pointer;padding:0;text-decoration:underline}
+.pv-box{margin-top:14px;display:flex;justify-content:center;background:light-dark(#f3efe2,#1f1d38);border-radius:16px;padding:10px}
+.pv-box iframe{width:100%;height:80vh;min-height:520px;border:0;border-radius:12px;background:#fff}
+.pv-box.phone iframe{width:390px;max-width:100%;height:780px;max-height:85vh;box-shadow:0 0 0 8px #1d1b2e;border-radius:24px}
 </style>
 </head>
 <body>
@@ -129,6 +126,7 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
    <button class="tab" role="tab" id="tH" aria-selected="false" aria-controls="tabHomework" type="button">📚 Homework</button>
    <button class="tab" role="tab" id="tO" aria-selected="false" aria-controls="tabOverview" type="button">📖 Topic overview</button>
    <button class="tab" role="tab" id="tP" aria-selected="false" aria-controls="tabAccounts" type="button">🔑 Passwords</button>
+   <button class="tab" role="tab" id="tV" aria-selected="false" aria-controls="tabView" type="button">👀 Student view</button>
   </div>
   <div id="tabAnswers" role="tabpanel" aria-labelledby="tA">
   <section class="card">
@@ -180,6 +178,17 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
    <p class="msg" id="pMsg" role="status" hidden></p>
   </section>
   </div>
+  <div id="tabView" role="tabpanel" aria-labelledby="tV" hidden>
+  <section class="card">
+   <h2 style="margin:0 0 6px">👀 Student view</h2>
+   <p class="note" style="margin:0 0 12px">Roll &amp; Speak exactly as students see it. You can click and try everything, but <b>nothing is saved</b>: no answers, recordings, words or homework results go to your sheet, and the AI is not counted against the student. Pick a student to see their homework the way they see it.</p>
+   <div class="ov-bar">
+    <div><label for="vWho">See it as</label><select id="vWho"></select></div>
+    <div style="align-self:end;display:flex;gap:8px"><button class="btn ghost" id="vPhone" type="button" aria-pressed="false">📱 Phone size</button><button class="btn ghost" id="vReload" type="button">↻ Reload</button></div>
+   </div>
+   <div class="pv-box" id="vBox"><iframe id="vFrame" title="Student view" allow="microphone; autoplay; clipboard-write"></iframe></div>
+  </section>
+  </div>
   <div id="tabOverview" role="tabpanel" aria-labelledby="tO" hidden>
    <section class="card" id="ovControls">
     <h2>All questions and vocabulary, topic by topic</h2>
@@ -569,8 +578,9 @@ $('oPrint').onclick = () => window.print();
 $('oCsv').onclick = ovCsv;
 
 function showTab(w){
-  $('tA').setAttribute('aria-selected', w === 'A'); $('tH').setAttribute('aria-selected', w === 'H'); $('tO').setAttribute('aria-selected', w === 'O'); $('tP').setAttribute('aria-selected', w === 'P');
-  $('tabAnswers').hidden = w !== 'A'; $('tabHomework').hidden = w !== 'H'; $('tabOverview').hidden = w !== 'O'; $('tabAccounts').hidden = w !== 'P';
+  $('tA').setAttribute('aria-selected', w === 'A'); $('tH').setAttribute('aria-selected', w === 'H'); $('tO').setAttribute('aria-selected', w === 'O'); $('tP').setAttribute('aria-selected', w === 'P'); $('tV').setAttribute('aria-selected', w === 'V');
+  $('tabAnswers').hidden = w !== 'A'; $('tabHomework').hidden = w !== 'H'; $('tabOverview').hidden = w !== 'O'; $('tabAccounts').hidden = w !== 'P'; $('tabView').hidden = w !== 'V';
+  if(w === 'V') openView();
   if(w === 'H'){ if(!$('hTasks').children.length) topicsReady.then(resetForm); loadHw(); }
   if(w === 'A' && tpass) {} // answers already loaded
 }
@@ -578,6 +588,24 @@ $('tA').onclick = () => showTab('A');
 $('tH').onclick = () => showTab('H');
 $('tO').onclick = () => showTab('O');
 $('tP').onclick = () => showTab('P');
+$('tV').onclick = () => showTab('V');
+
+// ---- 👀 Student view: the student app inside this page, in preview mode (preview.js: nothing is saved) ----
+function openView(){
+  const acc = window.ROLL_SPEAK_ACCOUNTS || [], cls = [...new Set(acc.map(x => String(x.cls || '').trim()).filter(Boolean))].sort();
+  if(!$('vWho').options.length)
+    $('vWho').innerHTML = cls.map(c => `<optgroup label="${esc(c)}"><option value="@${esc(c)}">Any student of ${esc(c)} (no results)</option>${acc.filter(x => String(x.cls || '').trim() === c).map(x => `<option value="${esc(x.user)}">${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+  if(!$('vFrame').getAttribute('src')) loadView();
+}
+function loadView(){
+  const v = $('vWho').value, a = (window.ROLL_SPEAK_ACCOUNTS || []).find(x => x.user === v);
+  const w = a ? {user: a.user, name: a.name, cls: a.cls} : {user: 'teacher', name: 'Teacher (preview)', cls: v.slice(1)};
+  try{ sessionStorage.setItem('tpv_student', JSON.stringify(w)); }catch(e){}
+  $('vFrame').src = 'index.html?preview=' + Date.now().toString(36);
+}
+$('vWho').onchange = loadView;
+$('vReload').onclick = () => { try{ $('vFrame').contentWindow.location.reload(); }catch(e){ loadView(); } };
+$('vPhone').onclick = () => { const on = $('vBox').classList.toggle('phone'); $('vPhone').setAttribute('aria-pressed', on); $('vPhone').textContent = on ? '💻 Computer size' : '📱 Phone size'; };
 
 // ---- Passwords: reset a forgotten student password to the class password ----
 function fillPwStudents(){
@@ -611,585 +639,6 @@ $('pReset').onclick = async () => {
     : `${acc.name} is already using the class password.`;
 };
 fillPwClasses();
-function fillClassList(){
-  const cls = new Set([...(window.ROLL_SPEAK_ACCOUNTS || []).map(x => x.cls), ...[...$('fCls').options].map(o => o.value).filter(Boolean)]);
-  $('clsList').innerHTML = [...cls].map(c => `<option value="${esc(c)}">`).join('');
-}
-$('loginForm').onsubmit = async e => {
-  e.preventDefault();
-  tpass = $('tpass').value; $('loginMsg').hidden = true; $('loginBtn').disabled = true;
-  $('loginBox').hidden = true; $('main').hidden = false;
-  const ok = await load(true);
-  $('loginBtn').disabled = false;
-  if(ok) ss.set('rs_tpass', tpass);
-};
-function logout(){ tpass = ''; ss.set('rs_tpass', null); $('main').hidden = true; $('loginBox').hidden = false; $('tpass').value = ''; $('tpass').focus(); }
-$('logout').onclick = logout;
-$('reload').onclick = () => load();
-$('fCls').onchange = () => load();
-$('fDays').onchange = () => load();
-$('fName').oninput = render;
-$('fRec').onchange = render;
-if(tpass){ $('loginBox').hidden = true; $('main').hidden = false; load(true); }
-</script>
-</body>
-</html>
-</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
-<style>
-:root{color-scheme:light dark;
- --bg:light-dark(#ffc93c,#1b1a30);--card:light-dark(#fffdf6,#2a2848);--ink:light-dark(#1d1b2e,#f6f3ff);--soft:light-dark(#5a5670,#bdb8d8);
- --coral:#ff5a5f;--blue:light-dark(#2b59c3,#8fb0ff);--line:light-dark(#eadfc4,#3d3a63);--green:light-dark(#1f8a4c,#7fd8a4)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
-h1,h2,h3,.btn{font-family:Fredoka,Nunito,system-ui,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,14px)}
-h1{font-size:clamp(30px,4.5vw,44px);margin:0;line-height:1.1}
-.sub{margin:6px 0 22px;opacity:.85}
-.card{background:var(--card);border-radius:24px;padding:clamp(16px,2.6vw,26px);box-shadow:0 10px 0 rgba(0,0,0,.1)}
-.btn{appearance:none;border:0;border-radius:14px;min-height:44px;padding:8px 18px;font-size:17px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.btn.coral{background:var(--coral)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-.btn:disabled{opacity:.55;cursor:default}
-.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-input,select{font:17px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px}
-label{font-weight:700;font-size:15px;display:block;margin-bottom:4px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 18px;align-items:end}
-.filters select,.filters input[type=search]{width:100%}
-.btn{white-space:nowrap}
-.check{display:flex;gap:8px;align-items:center;font-weight:700;min-height:44px}
-.check input{width:22px;height:22px;min-height:0;flex:none;margin:0}
-.note{color:var(--soft);font-size:15px}
-.msg{font-weight:700;margin:12px 0 0}
-.msg.bad{color:var(--coral)}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
-.pill{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
-details.st{background:var(--card);border-radius:20px;margin-top:12px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
-details.st>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:14px 18px;min-height:56px}
-details.st>summary::-webkit-details-marker{display:none}
-.av{width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font:700 18px Fredoka,sans-serif;flex:none}
-.nm{font:600 19px Fredoka,sans-serif}
-.cnt{margin-left:auto;color:var(--soft);font-size:15px;font-weight:700;text-align:right}
-.ans{border-top:2px solid var(--line);padding:14px 18px;display:grid;gap:8px}
-.top{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;color:var(--soft);font-size:14px;font-weight:700}
-.tag{background:light-dark(#fff1c7,#3a3760);color:var(--ink);border-radius:8px;padding:1px 8px}
-.qq{font-weight:700;margin:0}
-.said{margin:0;white-space:pre-wrap}
-.said.none{color:var(--soft);font-style:italic}
-.player{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-audio{height:40px;max-width:100%}
-.up summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:15px}
-.up p{margin:6px 0 0;white-space:pre-wrap}
-[hidden]{display:none!important}
-.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
-.tab{appearance:none;border:0;border-radius:999px;min-height:44px;padding:8px 20px;font:600 18px Fredoka,sans-serif;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
-.tab[aria-selected=true]{background:var(--ink);color:var(--card)}
-.tab:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-h2{margin:0 0 12px;font-size:24px}
-.form{display:grid;gap:14px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.form input,.form select,.form textarea{width:100%}
-textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-height:70px;resize:vertical}
-.task{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr) 170px 44px;gap:10px;align-items:end}
-.task .x{min-height:44px;padding:0;width:44px}
-@media(max-width:900px){.task{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:12px;border-bottom:2px dashed var(--line)}.task>div:first-child,.task .tp,.task .tk{grid-column:1/-1}}
-.hwi{background:var(--card);border-radius:20px;padding:16px 18px;margin-top:12px;box-shadow:0 6px 0 rgba(0,0,0,.08);display:grid;gap:8px}
-.hwi h3{margin:0;font-size:20px}
-.hwi ul{margin:0;padding-left:20px}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.acts .btn{min-height:40px;padding:6px 14px;font-size:15px}
-.rep{overflow-x:auto}
-.rep table{border-collapse:collapse;width:100%;font-size:15px}
-.rep th,.rep td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-.rep th{font-family:Fredoka,sans-serif;font-weight:600}
-.ok{color:var(--green);font-weight:700}.no{color:var(--coral);font-weight:700}.part{color:#c77700;font-weight:700}
-.ov-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 18px;align-items:end}
-.ov-bar select,.ov-bar input[type=search]{width:100%}
-.ovt{background:var(--card);border-radius:20px;padding:18px 20px;margin-top:14px;box-shadow:0 6px 0 rgba(0,0,0,.08);break-inside:avoid-page}
-.ovt h3{margin:0 0 2px;font-size:22px}
-.ovt h4{margin:16px 0 6px;font:600 18px Fredoka,sans-serif}
-.ovt ol{margin:0;padding-left:26px;display:grid;gap:4px}
-.ovt ol ul{margin:2px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
-.ovt .exp{font-style:italic;color:var(--soft);white-space:normal}
-.ovt table{border-collapse:collapse;width:100%;font-size:15px}
-.ovt th,.ovt td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
-.ovt th{font-family:Fredoka,sans-serif;font-weight:600}
-.ovt td:first-child{font-weight:700;white-space:nowrap}
-.phr{columns:2 300px;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15px}
-.phr li{break-inside:avoid;padding:3px 0;border-bottom:1px dashed var(--line)}
-.phr .qn{color:var(--soft);font-size:13px}
-mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
-.p-part{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font:600 14px Fredoka,sans-serif;vertical-align:middle;margin-right:6px}
-@media print{body{background:#fff;color:#000;font-size:12pt}.wrap{max-width:none;padding:0}h1,.sub,.tabs,#ovControls,#tabAnswers,#tabHomework,.noprint{display:none!important}
- #tabOverview{display:block!important}.ovt{box-shadow:none;border:1px solid #ccc;border-radius:8px;padding:10px 12px;margin-top:10px}.ovt .exp,.phr .qn{color:#444}}
-.qpick{grid-column:1/-1;background:light-dark(#fff8e6,#24223f);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
-.qpick .qh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-weight:700;font-size:15px}
-.qpick ol{margin:0;padding-left:0;list-style:none;display:grid;gap:2px;max-height:320px;overflow:auto}
-.qpick li label{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;margin:0;padding:5px 4px;border-radius:8px;cursor:pointer}
-.qpick li label:hover{background:light-dark(#fff1c7,#33305a)}
-.qpick input{width:20px;height:20px;min-height:0;flex:none;margin:2px 0 0}
-.qpick .num{color:var(--soft);min-width:22px}
-.linkbtn{appearance:none;border:0;background:none;color:var(--blue);font:700 15px Nunito,sans-serif;cursor:pointer;padding:0;text-decoration:underline}
-</style>
-</head>
-<body>
-<div class="wrap">
- <h1>Roll &amp; Speak · Teacher</h1>
- <p class="sub">Students' answers, recordings and homework. <a href="./">Back to the app</a></p>
-
- <section class="card" id="loginBox">
-  <form id="loginForm" style="display:grid;gap:14px;max-width:420px">
-   <div><label for="tpass">Teacher password</label><input id="tpass" type="password" autocomplete="current-password" required style="width:100%"></div>
-   <div><button class="btn coral" id="loginBtn" type="submit">Open</button></div>
-   <p class="note" style="margin:0">The password is TEACHER_PASSWORD in your Google Sheet's Apps Script.</p>
-   <p class="msg bad" id="loginMsg" role="alert" hidden></p>
-  </form>
- </section>
-
- <div id="main" hidden>
-  <div class="tabs" role="tablist">
-   <button class="tab" role="tab" id="tA" aria-selected="true" aria-controls="tabAnswers" type="button">🎧 Answers</button>
-   <button class="tab" role="tab" id="tH" aria-selected="false" aria-controls="tabHomework" type="button">📚 Homework</button>
-   <button class="tab" role="tab" id="tO" aria-selected="false" aria-controls="tabOverview" type="button">📖 Topic overview</button>
-  </div>
-  <div id="tabAnswers" role="tabpanel" aria-labelledby="tA">
-  <section class="card">
-   <div class="filters">
-    <div><label for="fCls">Class</label><select id="fCls"><option value="">All classes</option></select></div>
-    <div><label for="fDays">Answers from</label><select id="fDays"><option value="1">Today</option><option value="7">Last 7 days</option><option value="14" selected>Last 14 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select></div>
-    <div><label for="fName">Student</label><input id="fName" type="search" placeholder="Type a name" autocomplete="off"></div>
-    <label class="check"><input id="fRec" type="checkbox"> Only with recordings</label>
-    <div style="display:flex;gap:10px"><button class="btn" id="reload" type="button">Refresh</button><button class="btn ghost" id="logout" type="button">Log out</button></div>
-   </div>
-   <p class="msg" id="loadMsg" role="status" hidden></p>
-  </section>
-  <div class="stats" id="stats"></div>
-  <div id="list"></div>
-  </div>
-  <div id="tabHomework" role="tabpanel" aria-labelledby="tH" hidden>
-   <section class="card">
-    <h2 id="hwFormTitle">New homework</h2>
-    <form class="form" id="hwForm">
-     <div class="two">
-      <div><label for="hTitle">Title</label><input id="hTitle" required maxlength="80" placeholder="e.g. Week 1 speaking"></div>
-      <div><label for="hCls">Class</label><input id="hCls" required maxlength="40" list="clsList" placeholder="e.g. msha2026"><datalist id="clsList"></datalist></div>
-     </div>
-     <div class="two">
-      <div><label for="hStart">Students see it from</label><input id="hStart" type="datetime-local" required></div>
-      <div><label for="hDue">Deadline</label><input id="hDue" type="datetime-local"></div>
-     </div>
-     <div>
-      <label>Tasks</label>
-      <div id="hTasks" style="display:grid;gap:10px"></div>
-      <button class="btn ghost" id="hAdd" type="button" style="margin-top:10px">+ Add a task</button>
-     </div>
-     <div><label for="hNote">Note for students (optional)</label><textarea id="hNote" maxlength="500" placeholder="e.g. Try to speak for the full time. Use 2 new words in each answer."></textarea></div>
-     <div class="acts"><button class="btn coral" id="hSave" type="submit">Give this homework</button><button class="btn ghost" id="hCancel" type="button" hidden>Cancel editing</button></div>
-     <p class="msg" id="hMsg" role="status" hidden></p>
-    </form>
-   </section>
-   <h2 style="margin-top:26px">Homework given</h2>
-   <p class="msg" id="hwListMsg" role="status" hidden></p>
-   <div id="hwList"></div>
-  </div>
-  <div id="tabOverview" role="tabpanel" aria-labelledby="tO" hidden>
-   <section class="card" id="ovControls">
-    <h2>All questions and vocabulary, topic by topic</h2>
-    <p class="note" style="margin:-4px 0 14px">Every built-in question, the topic words (Learn the words) and the key phrases from the Band 7 sample answers, for Parts 1, 2 and 3.</p>
-    <div class="ov-bar">
-     <div><label for="oPart">Part</label><select id="oPart"><option value="">All parts</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option></select></div>
-     <div><label for="oTopic">Topic</label><select id="oTopic"><option value="">All topics</option></select></div>
-     <div><label for="oShow">Show</label><select id="oShow"><option value="all">Questions + vocabulary</option><option value="q">Questions only</option><option value="v">Vocabulary only</option></select></div>
-     <div><label for="oFind">Search</label><input id="oFind" type="search" placeholder="A word or a question" autocomplete="off"></div>
-    </div>
-    <label class="check" style="margin-top:8px"><input id="oEx" type="checkbox" checked> Show example sentences for topic words</label>
-    <div class="acts" style="margin-top:10px"><button class="btn" id="oPrint" type="button">🖨️ Print / save as PDF</button><button class="btn ghost" id="oCsv" type="button">⬇️ Download for Excel (CSV)</button></div>
-    <div class="stats" id="oStats" style="margin:14px 0 0"></div>
-   </section>
-   <div id="ovList"></div>
-  </div>
- </div>
-</div>
-<script src="config.js"></script>
-<script src="accounts.js"></script>
-<script src="reviews.js"></script>
-<script src="samples.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-const AI_URL = ((window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl) || '').trim().replace(/\/+$/, '');
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ss = { get(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ v==null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k,v); }catch(e){} } };
-let tpass = ss.get('rs_tpass') || '', answers = [], audioCache = {};
-
-async function call(body){
-  if(!AI_URL) return {ok:false, error:'No Worker link in config.js'};
-  try{
-    const r = await fetch(AI_URL + '/teacher', {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({...body, tpass})});
-    return await r.json();
-  }catch(e){ return {ok:false, error:'Could not reach the Worker'}; }
-}
-function explain(err){
-  if(err === 'wrong teacher password') return 'Wrong teacher password.';
-  if(/bad type|Missing question|version 9|version 5/i.test(err || '')) return 'The teacher page is not switched on yet: paste the newest worker.js into Cloudflare and the newest sheet-script.gs into Apps Script (see README).';
-  return 'Something went wrong: ' + (err || 'no answer');
-}
-
-async function load(first){
-  const m = $('loadMsg'); m.className = 'msg'; m.textContent = 'Loading answers…'; m.hidden = false;
-  $('reload').disabled = true;
-  const r = await call({type:'rs_list', cls:$('fCls').value, days:$('fDays').value});
-  $('reload').disabled = false;
-  if(!r.ok){
-    if(r.error === 'wrong teacher password'){ logout(); $('loginMsg').textContent = explain(r.error); $('loginMsg').hidden = false; return false; }
-    m.className = 'msg bad'; m.textContent = explain(r.error); return false;
-  }
-  answers = r.answers || [];
-  const sel = $('fCls'), keep = sel.value;
-  // every class from the student accounts, plus any class that has answers in the sheet
-  const allCls = [...new Set([...(window.ROLL_SPEAK_ACCOUNTS || []).map(x => String(x.cls || '').trim()), ...Object.keys(r.classes || {}), keep].filter(Boolean))].sort();
-  sel.innerHTML = '<option value="">All classes</option>' + allCls.map(c => `<option value="${esc(c)}">${esc(c)}${r.classes && r.classes[c] ? '' : ' (no answers yet)'}</option>`).join('');
-  sel.value = keep; fillClassList();
-  m.hidden = !r.more; m.textContent = r.more ? 'Showing the newest 3,000 answers. Choose a class or fewer days to see the rest.' : '';
-  render();
-  return true;
-}
-
-function fmtTime(iso){
-  const d = new Date(iso);
-  return d.toLocaleDateString('en-GB', {day:'2-digit', month:'short'}) + ' · ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
-}
-function render(){
-  const q = $('fName').value.trim().toLowerCase(), onlyRec = $('fRec').checked;
-  const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
-  const shown = answers.filter(a => (!onlyRec || a.rec) && (!q || strip(a.name.toLowerCase()).includes(strip(q))));
-  const by = new Map();
-  shown.forEach(a => { const k = a.name + '|' + a.cls; if(!by.has(k)) by.set(k, []); by.get(k).push(a); });
-  const recs = shown.filter(a => a.rec).length;
-  $('stats').innerHTML = `<span class="pill">${by.size} student${by.size===1?'':'s'}</span><span class="pill">${shown.length} answer${shown.length===1?'':'s'}</span><span class="pill">🎧 ${recs} recording${recs===1?'':'s'}</span>`;
-  if(!shown.length){ $('list').innerHTML = '<p class="card note">No answers here yet. Try another class or more days.</p>'; return; }
-  const groups = [...by.values()].sort((a, b) => a[0].name.localeCompare(b[0].name, 'vi'));
-  $('list').innerHTML = groups.map(g => {
-    const s = g[0], nRec = g.filter(a => a.rec).length;
-    return `<details class="st"><summary><span class="av">${esc((s.name.trim().split(/\s+/).pop() || '?').charAt(0).toUpperCase())}</span>
-      <span><span class="nm">${esc(s.name)}</span><br><span class="note">${esc(s.cls)}</span></span>
-      <span class="cnt">${g.length} answer${g.length===1?'':'s'}<br>🎧 ${nRec}</span></summary>
-      ${g.map(a => `<div class="ans">
-        <div class="top"><span>${esc(fmtTime(a.t))}</span><span class="tag">${esc(a.topic)}</span>${a.group ? `<span>${esc(a.group)}</span>` : ''}
-          <span>${a.speak}s of ${a.limit}s · ${a.words} words</span>${/^Yes/.test(a.hint) ? '<span>used hint</span>' : ''}${/outline/i.test(a.hint) ? '<span>used outline</span>' : ''}</div>
-        <p class="qq">${esc(a.question)}</p>
-        <div class="player">${a.rec ? `<button class="btn" type="button" data-rec="${esc(a.rec)}">▶ Play recording</button>` : '<span class="note">No recording (phone, or before recordings started)</span>'}</div>
-        <p class="said${a.answer ? '' : ' none'}">${a.answer ? esc(a.answer) : 'No words were recognised.'}</p>
-        ${a.upgraded ? `<details class="up"><summary>Upgraded answer</summary><p>${esc(a.upgraded)}</p></details>` : ''}
-      </div>`).join('')}
-    </details>`;
-  }).join('');
-}
-
-document.addEventListener('click', async e => {
-  const b = e.target.closest('button[data-rec]'); if(!b) return;
-  const id = b.dataset.rec, box = b.parentElement;
-  b.disabled = true; b.textContent = 'Loading…';
-  let url = audioCache[id];
-  if(!url){
-    const r = await call({type:'rs_audio', file:id});
-    if(!r.ok){ b.disabled = false; b.textContent = '▶ Play recording'; box.insertAdjacentHTML('beforeend', `<span class="note">${esc(r.error === 'recording not found' ? 'This recording was deleted from Drive.' : explain(r.error))}</span>`); return; }
-    const bytes = Uint8Array.from(atob(r.data), c => c.charCodeAt(0));
-    url = audioCache[id] = URL.createObjectURL(new Blob([bytes], {type: r.mime || 'audio/webm'}));
-  }
-  const au = document.createElement('audio'); au.controls = true; au.src = url;
-  b.replaceWith(au); au.play().catch(() => {});
-});
-
-
-// ================= Homework =================
-// A task id: "rs:<part>:<topic id>:<how many answers>:<random>" – the app counts a student's answers for it.
-let TOPICS = {1:[], 2:[], 3:[]}, hwAll = [], editId = '';
-const topicsReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then(html => {
-  const block = (from, to) => { const a = html.indexOf(from), b = html.indexOf(to, a); return a < 0 ? '' : html.slice(a, b); };
-  const grab = t => [...t.matchAll(/\{id:'([\w-]+)',\s*name:'([^']+)'/g)].map(m => ({id:m[1], name:m[2]}));
-  TOPICS = {3: grab(block('const TOPICS = [', 'const P1_TOPICS')), 1: grab(block('const P1_TOPICS = [', 'const P2_TOPICS')), 2: grab(block('const P2_TOPICS = [', 'const PARTS'))};
-}).catch(() => {});
-// 📚 Vocabulary = all three activities (match, Word Rush, complete). It is saved as 3 items with the same ending (":k2x9").
-const KINDS = {speak:'🎲 Speaking (roll the dice)', q:'🎯 Speaking: questions I choose', vocab:'📚 Vocabulary (all 3 activities)', ideas:'💡 Explore the ideas'};
-const VOC = ['match', 'game', 'fill'];
-const vocGroup = id => { const t = parseItem(id); return t && VOC.includes(t.kind) ? t.part + ':' + t.topic + ':' + String(id).split(':')[4] : ''; };
-// a list of items → tasks as the teacher sees them: {ids:[...], t}
-function groupItems(items){
-  const out = [], seen = {};
-  items.forEach(id => { const t = parseItem(id); if(!t) return; const g = vocGroup(id);
-    if(!g){ out.push({ids:[id], t}); return; }
-    if(seen[g]) seen[g].ids.push(id); else { seen[g] = {ids:[id], t:{...t, kind:'vocab'}}; out.push(seen[g]); } });
-  out.forEach(x => { if(x.t.kind === 'vocab' && x.ids.length === 1) x.t = parseItem(x.ids[0]); });   // an older single activity
-  return out;
-}
-const SHORT = {match:'🧩 Match', game:'🎮 Word Rush', fill:'✍️ Complete', ideas:'💡 Ideas', vocab:'📚 Vocabulary (🧩 Match + 🎮 Word Rush + ✍️ Complete)'};
-// One chosen question: "rs:3:art:q-1x2y3z:k2x9" – q-<code of the question> (the app makes the same code with qCode).
-const parseItem = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
-  if(m[3].startsWith('q-')) return {part:+m[1], topic:m[2], need:1, kind:'q', qk:m[3].slice(2)};
-  return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };
-function qCode(text){   // must stay the same as qCode in index.html
-  const s = String(text || '').split('\n')[0].trim().replace(/^\d+[.)]\s*/, '').toLowerCase().replace(/\s+/g, ' ').replace(/[\s.?!:]+$/, '');
-  let h = 5381; for(let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
-  return h.toString(36);
-}
-const topicQs = (p, id) => { const t = (OV || []).find(x => x.part == p && x.id === id); return t ? t.qs : []; };
-const qText = t => { const qs = topicQs(t.part, t.topic), i = qs.findIndex(x => qCode(x.q) === t.qk); return i < 0 ? '' : {n:i+1, q:qs[i].q}; };
-const topicName = (p, id) => ((TOPICS[p] || []).find(t => t.id === id) || {name:id}).name;
-const itemLabel = id => { const t = parseItem(id); if(!t) return id;
-  const base = `Part ${t.part} · ${topicName(t.part, t.topic)}`;
-  if(t.kind === 'q'){ const x = qText(t); return x ? `${base} – 🎯 Q${x.n}: ${x.q}` : `${base} – 🎯 a chosen question (changed since)`; }
-  return t.kind === 'speak' ? `${base} – 🎲 ${t.need} ${t.part===2 ? 'cue card' : 'answer'}${t.need>1?'s':''}` : `${base} – ${SHORT[t.kind]}`; };
-const rid = () => Math.random().toString(36).slice(2, 6);
-const localInput = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*60000); return z.toISOString().slice(0, 16); };
-const fmtDate = iso => iso ? new Date(iso).toLocaleString('en-GB', {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '—';
-
-async function classCall(body){
-  if(!AI_URL) return {ok:false, error:'No Worker link in config.js'};
-  try{
-    const r = await fetch(AI_URL + '/class', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...body, tpass})});
-    return await r.json();
-  }catch(e){ return {ok:false, error:'Could not reach the Worker'}; }
-}
-function taskRow(t){
-  t = t || {part:3, topic:'', need:3, kind:'speak'};
-  const div = document.createElement('div'); div.className = 'task';
-  const n = document.querySelectorAll('.task').length + 1;
-  div.innerHTML = `<div><label for="tp${n}">Part</label><select id="tp${n}" class="p"><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option></select></div>
-    <div class="tp"><label for="tt${n}">Topic</label><select id="tt${n}" class="t"></select></div>
-    <div class="tk"><label for="tk${n}">Task</label><select id="tk${n}" class="k">${Object.entries(KINDS).map(([k,v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
-    <div><label for="tn${n}" class="nl">Questions to answer</label><input id="tn${n}" class="n" type="number" min="1" max="20" value="${t.need}" required></div>
-    <button class="btn ghost x" type="button" aria-label="Remove this task">✕</button>
-    <div class="qpick" hidden></div>`;
-  const p = div.querySelector('.p'), tt = div.querySelector('.t'), qp = div.querySelector('.qpick');
-  const fill = () => { tt.innerHTML = (TOPICS[p.value] || []).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(''); };
-  p.value = t.part; fill(); if(t.topic) tt.value = t.topic;
-  const k = div.querySelector('.k'), nBox = div.querySelector('.n').parentElement;
-  let chosen = new Set(t.qks || []);
-  const pick = () => {   // the list of questions to tick (only for "questions I choose")
-    qp.hidden = k.value !== 'q'; if(qp.hidden) return;
-    const qs = topicQs(p.value, tt.value), what = p.value === '2' ? 'cue cards' : 'questions';
-    if(!OV){ qp.innerHTML = '<p class="note" style="margin:0">Loading the questions…</p>'; ovReady.then(pick); return; }
-    qp.innerHTML = `<div class="qh"><span>Tick the ${what} students must answer</span><button class="linkbtn" type="button" data-all="1">Tick all</button><button class="linkbtn" type="button" data-all="0">Untick all</button><span class="note cnt" style="margin-left:auto"></span></div>
-      <ol>${qs.map((x, i) => { const key = qCode(x.q), id = 'q' + n + '_' + i;
-        return `<li><label for="${id}"><input type="checkbox" id="${id}" value="${key}"${chosen.has(key) ? ' checked' : ''}><span class="num">${i + 1}.</span><span>${esc(x.q)}</span></label></li>`; }).join('')}</ol>`;
-    const count = () => { const c = qp.querySelectorAll('input:checked').length; qp.querySelector('.cnt').textContent = c + ' of ' + qs.length + ' chosen'; };
-    qp.onchange = e => { if(e.target.type === 'checkbox'){ e.target.checked ? chosen.add(e.target.value) : chosen.delete(e.target.value); count(); } };
-    qp.onclick = e => { const b = e.target.closest('[data-all]'); if(!b) return;
-      qp.querySelectorAll('input[type=checkbox]').forEach(c => { c.checked = b.dataset.all === '1'; c.checked ? chosen.add(c.value) : chosen.delete(c.value); }); count(); };
-    count();
-  };
-  const lab = () => { div.querySelector('.nl').textContent = p.value === '2' ? 'Cue cards to answer' : 'Questions to answer';
-    nBox.style.visibility = k.value === 'speak' ? 'visible' : 'hidden'; pick(); };
-  k.value = t.kind || 'speak';
-  lab(); p.onchange = () => { fill(); chosen = new Set(); lab(); }; k.onchange = lab; tt.onchange = () => { chosen = new Set(); pick(); };
-  div.querySelector('.x').onclick = () => { div.remove(); if(!document.querySelector('.task')) $('hTasks').appendChild(taskRow()); };
-  return div;
-}
-function resetForm(){
-  editId = ''; $('hwForm').reset(); $('hwFormTitle').textContent = 'New homework'; $('hSave').textContent = 'Give this homework'; $('hCancel').hidden = true;
-  const now = new Date(), due = new Date(now.getTime() + 7*86400000); due.setHours(21, 0, 0, 0);
-  $('hStart').value = localInput(now); $('hDue').value = localInput(due);
-  if($('fCls').value) $('hCls').value = $('fCls').value;
-  $('hTasks').innerHTML = ''; $('hTasks').appendChild(taskRow());
-}
-$('hAdd').onclick = () => $('hTasks').appendChild(taskRow());
-$('hCancel').onclick = () => { resetForm(); $('hMsg').hidden = true; };
-$('hwForm').onsubmit = async e => {
-  e.preventDefault();
-  const m = $('hMsg'); m.hidden = false; m.className = 'msg';
-  let noQ = false;
-  const items = [...document.querySelectorAll('.task')].flatMap(d => {
-    const p = d.querySelector('.p').value, t = d.querySelector('.t').value, k = d.querySelector('.k').value, n = Math.max(1, Math.min(20, +d.querySelector('.n').value || 1));
-    if(!t) return [];
-    if(k === 'q'){ const ks = [...d.querySelectorAll('.qpick input:checked')].map(c => c.value); if(!ks.length) noQ = true;
-      return ks.map(key => `rs:${p}:${t}:q-${key}:${rid()}`); }
-    if(k === 'vocab'){ const r = rid(); return VOC.map(v => `rs:${p}:${t}:${v}:${r}`); }
-    return [`rs:${p}:${t}:${k === 'speak' ? n : k}:${rid()}`];
-  });
-  if(noQ){ m.className = 'msg bad'; m.textContent = 'Tick at least one question for each "questions I choose" task.'; return; }
-  if(!items.length){ m.className = 'msg bad'; m.textContent = 'Add at least one task.'; return; }
-  if($('hDue').value && $('hDue').value <= $('hStart').value){ m.className = 'msg bad'; m.textContent = 'The deadline must be after the start.'; return; }
-  // when editing, keep the ids of unchanged tasks so students keep their progress
-  const old = editId ? (hwAll.find(a => a.id === editId) || {items:[]}).items : [];
-  const used = new Set();
-  const kept = items.map(id => { const t = parseItem(id); const same = old.find(o => { const x = parseItem(o); return !used.has(o) && x && x.part === t.part && x.topic === t.topic && x.need === t.need && x.kind === t.kind && x.qk === t.qk; });
-    if(same) used.add(same); return same || id; });
-  m.textContent = 'Saving…'; $('hSave').disabled = true;
-  const r = await classCall({type:'asg_save', assignment:{id: editId || undefined, title:$('hTitle').value.trim(), cls:$('hCls').value.trim(),
-    items:[...new Set(kept)], start:new Date($('hStart').value).toISOString(), due:$('hDue').value ? new Date($('hDue').value).toISOString() : '', note:$('hNote').value.trim()}});
-  $('hSave').disabled = false;
-  if(!r.ok){ m.className = 'msg bad'; m.textContent = explain(r.error); return; }
-  m.textContent = editId ? '✅ Homework updated.' : '✅ Homework given. Students see it the next time they open the app.';
-  resetForm(); loadHw();
-};
-async function loadHw(){
-  const m = $('hwListMsg'); m.hidden = false; m.className = 'msg'; m.textContent = 'Loading…';
-  await topicsReady; await ovReady;
-  const r = await classCall({type:'asg_all'});
-  if(!r.ok){ m.className = 'msg bad'; m.textContent = explain(r.error); return; }
-  hwAll = (r.assignments || []).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
-  m.hidden = !!hwAll.length; m.textContent = 'No homework yet.';
-  const now = Date.now();
-  $('hwList').innerHTML = hwAll.map(a => `<article class="hwi" data-id="${esc(a.id)}">
-    <h3>${esc(a.title)} <span class="note">· ${esc(a.cls)}</span></h3>
-    <div class="note">From ${esc(fmtDate(a.start))} · Deadline ${esc(fmtDate(a.due))}${a.due && Date.parse(a.due) < now ? ' (finished)' : new Date(a.start) > now ? ' (not started yet)' : ''}</div>
-    <ul>${groupItems(a.items).map(x => `<li>${esc(x.t.kind === 'vocab' ? `Part ${x.t.part} · ${topicName(x.t.part, x.t.topic)} – ${SHORT.vocab}` : itemLabel(x.ids[0]))}</li>`).join('')}</ul>
-    ${a.note ? `<div class="note" style="white-space:pre-wrap">${esc(a.note)}</div>` : ''}
-    <div class="acts"><button class="btn" type="button" data-act="report">Who has done it?</button><button class="btn ghost" type="button" data-act="edit">Edit</button><button class="btn ghost" type="button" data-act="delete">Delete</button></div>
-    <div class="rep" hidden></div>
-  </article>`).join('');
-}
-$('hwList').addEventListener('click', async e => {
-  const b = e.target.closest('button[data-act]'), lb = e.target.closest('button[data-name]');
-  if(lb){ $('fName').value = lb.dataset.name; showTab('A'); render(); return; }
-  if(!b) return;
-  const card = b.closest('.hwi'), a = hwAll.find(x => x.id === card.dataset.id); if(!a) return;
-  if(b.dataset.act === 'delete'){
-    if(!confirm('Delete "' + a.title + '"? Students will no longer see it. Their answers stay in the sheet.')) return;
-    b.disabled = true; const r = await classCall({type:'asg_delete', id:a.id});
-    if(!r.ok){ b.disabled = false; alert(explain(r.error)); return; } loadHw(); return;
-  }
-  if(b.dataset.act === 'edit'){
-    editId = a.id; $('hwFormTitle').textContent = 'Edit homework'; $('hSave').textContent = 'Save changes'; $('hCancel').hidden = false;
-    $('hTitle').value = a.title; $('hCls').value = a.cls; $('hNote').value = a.note || '';
-    $('hStart').value = a.start ? localInput(new Date(a.start)) : ''; $('hDue').value = a.due ? localInput(new Date(a.due)) : '';
-    $('hTasks').innerHTML = '';
-    const rowsT = [];   // chosen questions of the same topic go back into one task
-    groupItems(a.items).map(x => VOC.includes(x.t.kind) ? {...x.t, kind:'vocab'} : x.t).forEach(t => {   // an older single activity becomes 📚 Vocabulary
-      if(t.kind !== 'q'){ rowsT.push(t); return; }
-      const g = rowsT.find(x => x.kind === 'q' && x.part === t.part && x.topic === t.topic);
-      g ? g.qks.push(t.qk) : rowsT.push({...t, qks:[t.qk]});
-    });
-    rowsT.forEach(t => $('hTasks').appendChild(taskRow(t)));
-    $('hTitle').focus(); window.scrollTo({top:0, behavior:'smooth'}); return;
-  }
-  // report
-  const box = card.querySelector('.rep');
-  if(!box.hidden){ box.hidden = true; return; }
-  box.hidden = false; box.innerHTML = '<p class="note">Loading…</p>';
-  const r = await classCall({type:'asg_report', id:a.id});
-  if(!r.ok){ box.innerHTML = `<p class="msg bad">${esc(explain(r.error))}</p>`; return; }
-  const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
-  const roster = (window.ROLL_SPEAK_ACCOUNTS || []).filter(x => norm(x.cls) === norm(a.cls)).map(x => x.name);
-  const names = [...new Set([...roster, ...(r.students || []), ...(r.results || []).map(x => x.name)])].sort((x, y) => x.split(' ').pop().localeCompare(y.split(' ').pop(), 'vi') || x.localeCompare(y, 'vi'));
-  const tasks = groupItems(a.items);   // 📚 Vocabulary = one column for its 3 activities
-  const count = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id).length;
-  const best = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id)
-    .reduce((b, x) => !b || (x.total && x.score/x.total > b.score/b.total) ? x : b, null);
-  const ICON = {match:'🧩', game:'🎮', fill:'✍️'};
-  const taskDone = (n, {ids, t}) => t.kind === 'vocab' ? ids.every(id => count(n, id)) : count(n, ids[0]) >= t.need;
-  let finished = 0;
-  const rowsHtml = names.map(n => {
-    const cells = tasks.map(({ids, t}) => {
-      if(t.kind === 'vocab'){
-        const done = ids.filter(id => count(n, id)).length;
-        const detail = ids.map(id => { const k = parseItem(id).kind, b = best(n, id); return ICON[k] + ' ' + (b ? (b.total ? b.score + '/' + b.total : '✅') : '—'); }).join('  ');
-        return `<td class="${done === ids.length ? 'ok' : done ? 'part' : 'no'}" title="${esc(detail)}">${done === ids.length ? '✅ ' : ''}${done}/${ids.length}<br><small class="note">${esc(detail)}</small></td>`;
-      }
-      const id = ids[0], c = count(n, id);
-      if(t.kind !== 'speak'){ const b = best(n, id);
-        return `<td class="${c ? 'ok' : 'no'}">${c ? '✅' + (t.kind !== 'ideas' && t.kind !== 'q' && b && b.total ? ' ' + b.score + '/' + b.total : '') : '—'}</td>`; }
-      return `<td class="${c >= t.need ? 'ok' : c ? 'part' : 'no'}">${Math.min(c, t.need)}/${t.need}</td>`; });
-    const all = tasks.every(x => taskDone(n, x)); if(all) finished++;
-    const any = tasks.some(({ids}) => ids.some(id => count(n, id)));
-    return `<tr><td><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button></td>${cells.join('')}<td class="${all ? 'ok' : any ? 'part' : 'no'}">${all ? '✅ Done' : any ? 'Started' : 'Not started'}</td></tr>`;
-  }).join('');
-  const head = ({ids, t}) => { const l = (t.kind === 'vocab' ? `Part ${t.part} · ${topicName(t.part, t.topic)} – 📚 Vocabulary` : itemLabel(ids[0])).replace(/^Part (\d) · /, 'P$1 ').replace(' – ', ' · ');
-    return `<th${t.kind === 'q' ? ` title="${esc(itemLabel(ids[0]))}"` : ''}>${esc(t.kind === 'q' && l.length > 60 ? l.slice(0, 58) + '…' : l)}</th>`; };
-  box.innerHTML = `<p class="note" style="margin:4px 0 8px"><b>${finished} of ${names.length}</b> students finished. 📚 Vocabulary is done when all 3 activities are done (🧩 match · 🎮 Word Rush · ✍️ complete: right the first time / total). Click a name to read and listen to their spoken answers.</p>
-    <table><thead><tr><th>Student</th>${tasks.map(head).join('')}<th>Status</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>`;
-});
-// ================= Topic overview =================
-// Questions come from the topic lists in index.html; topic words from reviews.js; key phrases from samples.js.
-let OV = null;
-const ovReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then(html => {
-  const arr = name => { const i = html.indexOf('const ' + name + ' = ['); if(i < 0) return [];
-    let d = 0, j = html.indexOf('[', i);
-    for(let k = j; k < html.length; k++){ const c = html[k]; if(c === '[') d++; else if(c === ']' && !--d) return new Function('return ' + html.slice(j, k + 1))(); }
-    return []; };
-  const lines = t => String(t || '').split('\n').map(x => x.trim());
-  const qsOf = (part, t) => {
-    if(part === 2){   // cue cards: "Describe…" then "- bullet" lines and "and explain…"
-      const cards = []; let cur = null;
-      for(const l of lines(t.text)){
-        if(!l){ cur = null; continue; }
-        const s = l.replace(/^\d+[.)]\s*/, '');
-        if(/^(describe|talk)\b/i.test(s)){ cur = {q:s, bullets:[]}; cards.push(cur); }
-        else if(cur) cur.bullets.push(s.replace(/^[-•]\s*/, ''));
-      }
-      return cards;
-    }
-    return lines(t.text).filter(Boolean).filter(l => !(/^[A-Z][.)]\s+/.test(l) && !/\?\s*$/.test(l))).map(l => ({q:l.replace(/^\d+[.)]\s*/, ''), bullets:[]}));
-  };
-  const S = window.SAMPLES || {}, R = window.REVIEWS || {};
-  OV = [];
-  for(const [part, name] of [[1,'P1_TOPICS'], [2,'P2_TOPICS'], [3,'TOPICS']]){
-    for(const t of arr(name)){
-      const qs = qsOf(part, t), seen = new Set(), phrases = [];
-      qs.forEach((x, i) => { const sm = S[x.q.trim().toLowerCase()]; if(!sm) return;
-        for(const [ph, vi] of sm.v){ const k = ph.toLowerCase(); if(seen.has(k)) continue; seen.add(k); phrases.push({ph, vi, n:i+1}); } });
-      const rv = R[part + ':' + t.id] || {};
-      const words = (rv.vocab || []).map(v => ({w:v[0], vi:v[1], syn:v[2] || '', ex:v[3] || '', rare:!!v[4]}));
-      OV.push({part, id:t.id, name:t.name, qs, words, phrases});
-    }
-  }
-  fillOvTopics(); renderOv();
-}).catch(e => { $('ovList').innerHTML = '<p class="msg bad">Could not load the topics: ' + esc(e.message) + '</p>'; });
-function fillOvTopics(){
-  const p = $('oPart').value, keep = $('oTopic').value;
-  $('oTopic').innerHTML = '<option value="">All topics</option>' + (OV || []).filter(t => !p || t.part == p)
-    .map(t => `<option value="${t.part}:${esc(t.id)}">${p ? '' : 'P' + t.part + ' · '}${esc(t.name)}</option>`).join('');
-  if([...$('oTopic').options].some(o => o.value === keep)) $('oTopic').value = keep;
-}
-function ovFiltered(){
-  const p = $('oPart').value, tk = $('oTopic').value, f = $('oFind').value.trim().toLowerCase();
-  const has = s => !f || String(s).toLowerCase().includes(f);
-  return (OV || []).filter(t => (!p || t.part == p) && (!tk || tk === t.part + ':' + t.id)).map(t => f ? {...t,
-    qs: t.qs.filter(x => has(x.q) || x.bullets.some(has)),
-    words: t.words.filter(w => has(w.w) || has(w.vi) || has(w.syn) || has(w.ex)),
-    phrases: t.phrases.filter(x => has(x.ph) || has(x.vi))} : t).filter(t => t.qs.length || t.words.length || t.phrases.length);
-}
-function renderOv(){
-  if(!OV) return;
-  const list = ovFiltered(), show = $('oShow').value, ex = $('oEx').checked, f = $('oFind').value.trim();
-  const hi = s => { const e = esc(s); if(!f) return e; const re = new RegExp('(' + esc(f).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'); return e.replace(re, '<mark>$1</mark>'); };
-  const nQ = list.reduce((a, t) => a + t.qs.length, 0), nW = list.reduce((a, t) => a + t.words.length, 0), nP = list.reduce((a, t) => a + t.phrases.length, 0);
-  $('oStats').innerHTML = `<span class="pill">${list.length} topics</span><span class="pill">${nQ} questions</span><span class="pill">${nW} topic words</span><span class="pill">${nP} sample-answer phrases</span>`;
-  $('ovList').innerHTML = list.map(t => {
-    const qHtml = show === 'v' ? '' : `<h4>${t.part === 2 ? 'Cue cards' : 'Questions'} (${t.qs.length})</h4><ol>${t.qs.map(x => `<li>${hi(x.q)}${x.bullets.length ? '<ul>' + x.bullets.map(b => '<li>' + hi(b) + '</li>').join('') + '</ul>' : ''}</li>`).join('')}</ol>`;
-    const wHtml = show === 'q' || !t.words.length ? '' : `<h4>Topic words (${t.words.length})</h4><table><thead><tr><th>Word</th><th>Vietnamese</th><th>Synonyms</th>${ex ? '<th>Example (Band 7)</th>' : ''}</tr></thead><tbody>${
-      t.words.map(w => `<tr><td>${hi(w.w)}${w.rare ? ' <span title="less common – good for a higher band">*</span>' : ''}</td><td>${hi(w.vi)}</td><td>${hi(w.syn.replace(/\*/g, ''))}</td>${ex ? `<td class="exp">${hi(w.ex)}</td>` : ''}</tr>`).join('')}</tbody></table>`;
-    const pHtml = show === 'q' || !t.phrases.length ? '' : `<h4>Key phrases from the sample answers (${t.phrases.length})</h4><ul class="phr">${
-      t.phrases.map(x => `<li><b>${hi(x.ph)}</b> – ${hi(x.vi)} <span class="qn">(${t.part === 2 ? 'card' : 'Q'}${x.n})</span></li>`).join('')}</ul>`;
-    return `<article class="ovt"><h3><span class="p-part">Part ${t.part}</span>${esc(t.name)}</h3>${qHtml}${wHtml}${pHtml}</article>`;
-  }).join('') || '<p class="note">Nothing matches your search.</p>';
-}
-function ovCsv(){
-  const list = ovFiltered(), rows = [['Part', 'Topic', 'Type', 'No.', 'Question / word / phrase', 'Vietnamese', 'Synonyms', 'Example / cue card points']];
-  for(const t of list){
-    t.qs.forEach((x, i) => rows.push([t.part, t.name, t.part === 2 ? 'Cue card' : 'Question', i + 1, x.q, '', '', x.bullets.join(' | ')]));
-    t.words.forEach((w, i) => rows.push([t.part, t.name, 'Topic word', i + 1, w.w + (w.rare ? ' *' : ''), w.vi, w.syn.replace(/\*/g, ''), w.ex]));
-    t.phrases.forEach((x, i) => rows.push([t.part, t.name, 'Sample-answer phrase', i + 1, x.ph, x.vi, '', (t.part === 2 ? 'Card ' : 'Q') + x.n]));
-  }
-  const csv = '﻿' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
-  a.download = 'roll-and-speak-topics.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-}
-$('oPart').onchange = () => { fillOvTopics(); renderOv(); };
-$('oTopic').onchange = renderOv; $('oShow').onchange = renderOv; $('oEx').onchange = renderOv; $('oFind').oninput = renderOv;
-$('oPrint').onclick = () => window.print();
-$('oCsv').onclick = ovCsv;
-
-function showTab(w){
-  $('tA').setAttribute('aria-selected', w === 'A'); $('tH').setAttribute('aria-selected', w === 'H'); $('tO').setAttribute('aria-selected', w === 'O');
-  $('tabAnswers').hidden = w !== 'A'; $('tabHomework').hidden = w !== 'H'; $('tabOverview').hidden = w !== 'O';
-  if(w === 'H'){ if(!$('hTasks').children.length) topicsReady.then(resetForm); loadHw(); }
-  if(w === 'A' && tpass) {} // answers already loaded
-}
-$('tA').onclick = () => showTab('A');
-$('tH').onclick = () => showTab('H');
-$('tO').onclick = () => showTab('O');
 function fillClassList(){
   const cls = new Set([...(window.ROLL_SPEAK_ACCOUNTS || []).map(x => x.cls), ...[...$('fCls').options].map(o => o.value).filter(Boolean)]);
   $('clsList').innerHTML = [...cls].map(c => `<option value="${esc(c)}">`).join('');
