@@ -259,6 +259,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const shuffle = a => a.slice().sort(() => Math.random() - .5);
+const BAND_MIN = 10;   // fewest answers for a band score (the Worker's SCORE_MIN)
 const AI_URL = (window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl || '').replace(/\/+$/,'');
 
 // ----- student (the same log-in as the home page) -----
@@ -447,7 +448,7 @@ function finishTest(timeUp){
     <div class="row" style="justify-content:center"><button class="btn ghost" id="newTest" type="button">🔁 Take a new test</button></div></div>`;
   $('newTest').onclick = () => { startTest(); };
   const got = T.answers.filter(x => x.a).length;
-  $('testEnd').hidden = false; $('bandBtn').disabled = got < 3; $('bandNote').textContent = got >= 3 ? '' : 'Answer at least 3 questions to get a band score.';
+  $('testEnd').hidden = false; $('bandBtn').disabled = got < BAND_MIN; $('bandNote').textContent = got >= BAND_MIN ? '' : 'Answer at least ' + BAND_MIN + ' questions to get a band score.';
 }
 $('startTest').onclick = startTest;
 $('bandBtn').onclick = getBand;
@@ -457,7 +458,7 @@ $('bandClose').onclick = () => $('bandDlg').close();
 async function getBand(){
   const answers = T ? T.answers.filter(x => x.a) : [];
   const body = $('bandBody'); $('bandDlg').showModal();
-  if(answers.length < 3){ body.innerHTML = '<p>Please answer at least 3 questions in the test first.</p>'; return; }
+  if(answers.length < BAND_MIN){ body.innerHTML = '<p>Please answer at least ' + BAND_MIN + ' questions in the test first.</p>'; return; }
   body.innerHTML = '<p class="rs-status">🧑‍⚖️ The examiner is reading your ' + answers.length + ' answers…</p>';
   const list = answers.map(x => ({question: x.q, answer: x.a, secs: x.secs}));
   let d = null, status = 0;
