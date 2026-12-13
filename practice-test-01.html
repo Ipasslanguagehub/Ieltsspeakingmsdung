@@ -229,7 +229,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
       <div id="lFullBox" hidden><h3>📄 Model answer (complete)</h3><div class="sel" id="lFull"></div><h3>⭐ Useful words and phrases</h3><ul class="words" id="lWords"></ul></div>
     </div>
     <div id="pt-test" hidden>
-    <p class="how"><b>Part 1:</b> 6 questions from 3 topics – roll the dice, listen, then answer (1 minute each). <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 5 times – 40 seconds to answer each question.</p>
+    <p class="how"><b>Part 1:</b> 6 questions from 3 topics – roll the dice, listen, then answer (30 seconds each). The 2 questions of the same topic come one after another. <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 5 times – 50 seconds to answer each question.</p>
     <div class="stagebar">
       <span class="clock" id="gClock">15:00</span>
       <span class="note" id="gStage">Not started</span>
@@ -278,7 +278,7 @@ const P1_TOPICS = ["Computers / Tablets","Collecting things","Being polite","Sho
 const CUE = {title:"Describe a place you often go to but don't like", points:["Where it is","How often you go there","Why you go there","And explain why you don't like it."]};
 const P3 = ["Why do some people get bored easily?","What kinds of places do young people enjoy visiting?","Do people have different ideas of what is interesting?","How can tourist attractions become more appealing?","Is it important to try new experiences?","Do people today have less patience than in the past?"];
 
-const P1_SECS = 60, PREP_SECS = 60, P2_SECS = 120, P3_SECS = 40, TEST_SECS = 15 * 60;
+const P1_SECS = 30, PREP_SECS = 60, P2_SECS = 120, P3_SECS = 50, TEST_SECS = 15 * 60;
 const PIPS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 function drawDie(n){ const d = $('die'); if(!d) return; d.innerHTML = Array.from({length:9},(_,i)=>`<i class="${(PIPS[n]||[]).includes(i)?'on':''}"></i>`).join(''); d.setAttribute('aria-label', n ? 'Dice: '+n : 'Dice'); }
 const fmt = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
@@ -307,7 +307,8 @@ let T = null, gTimer = null, runId = 0, ansTimer = null, prepTimer = null, rec =
 const testRunning = () => !!(T && T.running);
 function buildStages(){
   const topics = shuffle(P1_TOPICS).slice(0,3);
-  const p1 = shuffle(topics.flatMap(t => shuffle(P1.filter(x => x.t===t)).slice(0,2)));
+  // the 2 questions of each topic come one after another
+  const p1 = topics.flatMap(t => shuffle(P1.filter(x => x.t===t)).slice(0,2));
   const p3 = shuffle(P3).slice(0,5);
   return [...p1.map(x => ({kind:'p1', q:x.q})), {kind:'p2', cue:CUE}, ...p3.map(q => ({kind:'p3', q}))];
 }
