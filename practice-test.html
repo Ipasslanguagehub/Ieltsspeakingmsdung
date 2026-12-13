@@ -213,7 +213,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
     </div>
     <div id="pt-samples" hidden>
       <h2>Sample answers</h2>
-      <p class="how">Read the question, then press <b>Show sample answer</b>. The highlighted phrases are useful for your own speaking.</p>
+      <p class="how">Read the question, then press <b>Show sample answer</b>. Press <b>+ Save</b> to keep a word in <b>My words</b> on the home page.</p>
       <div id="samples"></div>
     </div>
     <div id="pt-listen" hidden>
@@ -226,7 +226,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
       <ul class="bank" id="lBank"></ul>
       <div class="model" id="lModel"></div>
       <div class="row"><button class="btn" id="lCheck" type="button">✔ Check my answers</button><span class="score" id="lScore"></span></div>
-      <div id="lFullBox" hidden><h3>📄 Model answer (complete)</h3><div class="sel" id="lFull"></div></div>
+      <div id="lFullBox" hidden><h3>📄 Model answer (complete)</h3><div class="sel" id="lFull"></div><h3>⭐ Useful words and phrases</h3><ul class="words" id="lWords"></ul></div>
     </div>
     <div id="pt-test" hidden>
     <p class="how"><b>Part 1:</b> 6 questions from 3 topics – roll the dice, listen, then answer (1 minute each). <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 5 times – 40 seconds to answer each question.</p>
@@ -252,6 +252,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
 </dialog>
 
 <script src="config.js"></script>
+<script src="wordsync.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -582,6 +583,30 @@ const P3S_RAW = [
 const P3S = P3S_RAW.map(([q, v, a]) => ({q, a, v: v.split(/;\s*/).map(p => { const i = p.indexOf('='); return [p.slice(0,i).trim(), p.slice(i+1).trim()]; })}));
 
 
+
+// ----- My words (same store as the Roll & Speak home page) -----
+const ptBankKey = () => 'rs_vocab_' + (student.name+'|'+(student.cls||'')).toLowerCase();
+function ptBank(){ try{ return JSON.parse(store.get(ptBankKey())||'[]'); }catch(e){ return []; } }
+function sentWith(text, w){
+  const sents = String(text).replace(/\s+/g,' ').match(/[^.!?]+[.!?]+["”]?/g) || [];
+  return (sents.find(x => norm(x).includes(norm(w))) || '').trim();
+}
+function ptSave(word, vi, example){
+  if(!student) return false;
+  word = String(word).trim().replace(/^[^\w$]+|[^\w$]+$/g,'');
+  if(!word) return false;
+  const b = ptBank();
+  if(b.some(x => norm(x.word)===norm(word))) return 'exists';
+  b.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), word, vi:vi||'', note:'', example:example||'', topic:'Practice test', added:Date.now(), box:1, due:Date.now(), right:0, wrong:0});
+  if(window.WordSync) WordSync.commit(student, b); else store.set(ptBankKey(), JSON.stringify(b));
+  return true;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-w]'); if(!b) return;
+  if(!student){ alert('Please log in on the home page first, then save words.'); return; }
+  const r = ptSave(b.dataset.w, b.dataset.vi, b.dataset.ex);
+  if(r) b.textContent = '✓ Saved';
+});
 // ----- learning tabs -----
 const norm = s => String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9:.,'$ ]+/g,' ').replace(/\s+/g,' ').trim();
 const lHl = (text, phrases) => { const ps = phrases.slice().sort((a,b)=>b.length-a.length).map(p => p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); return ps.length ? esc(text).replace(new RegExp('(' + ps.map(p=>esc(p)).join('|') + ')','gi'), '<span class="hl">$1</span>') : esc(text); };
@@ -607,11 +632,11 @@ $('vCheck').onclick = () => {
 };
 // 2 · Sample answers
 $('samples').innerHTML = LTOPICS.map((tn,t) => `<h3 class="grp">${esc(tn)}</h3>` + LP1.filter(x => x.t===t).map(x => `<div class="qcard"><p class="qq">${esc(x.q)}</p>`
-  + `<ul class="words">${x.v.map(([w,vi]) => `<li><span><b>${esc(w)}</b> <span class="vi">– ${esc(vi)}</span></span></li>`).join('')}</ul>`
+  + `<ul class="words">${x.v.map(([w,vi]) => `<li><span><b>${esc(w)}</b> <span class="vi">– ${esc(vi)}</span></span><button class="btn sm" type="button" data-w="${esc(w)}" data-vi="${esc(vi)}" data-ex="${esc(sentWith(x.a.join(" "), w))}">+ Save</button></li>`).join('')}</ul>`
   + `<button class="btn ghost sm samp" type="button">📄 Show sample answer</button>`
   + `<div class="sample" hidden>${x.a.map(a => { const lab = /^(Yes|No|Positive|Negative): /.exec(a); const txt = lab ? a.slice(lab[0].length) : a; return `<p>${lab ? '<b>'+lab[1]+':</b> ' : ''}<span class="sel">${lHl(txt, x.v.map(p=>p[0]))}</span></p>`; }).join('')}</div></div>`).join('')).join('')
   + '<h3 class="grp">Part 3 · Discussion</h3>' + P3S.map(x => `<div class="qcard"><p class="qq">${esc(x.q)}</p>`
-  + `<ul class="words">${x.v.map(([w,vi]) => `<li><span><b>${esc(w)}</b> <span class="vi">– ${esc(vi)}</span></span></li>`).join('')}</ul>`
+  + `<ul class="words">${x.v.map(([w,vi]) => `<li><span><b>${esc(w)}</b> <span class="vi">– ${esc(vi)}</span></span><button class="btn sm" type="button" data-w="${esc(w)}" data-vi="${esc(vi)}" data-ex="${esc(sentWith(x.a, w))}">+ Save</button></li>`).join('')}</ul>`
   + `<button class="btn ghost sm samp" type="button">📄 Show sample answer</button>`
   + `<div class="sample" hidden><p><span class="sel">${lHl(x.a, x.v.map(p=>p[0]))}</span></p></div></div>`).join('');
 $('samples').onclick = e => { const b = e.target.closest('.samp'); if(!b) return; const box = b.nextElementSibling; box.hidden = !box.hidden; b.textContent = box.hidden ? '📄 Show sample answer' : '🙈 Hide sample answer'; };
@@ -640,6 +665,7 @@ $('lCheck').onclick = () => {
   $('lScore').textContent = n + ' / ' + BLANK.length + (n===BLANK.length ? ' 🎉' : lTries >= 2 ? ' – answers shown' : ' – listen again and fix the red ones');
   $('lCheck').textContent = lTries >= 1 ? '✔ Check again' : '✔ Check my answers';
   if(n === BLANK.length){ $('lFullBox').hidden = false; $('lFull').innerHTML = MODEL_FULL.map(p => `<p>${lHl(p, KEY_PHRASES)}</p>`).join(''); }
+  if(n === BLANK.length){ $('lWords').innerHTML = KEY_PHRASES.map(w => `<li><span><b>${esc(w)}</b></span><button class="btn sm" type="button" data-w="${esc(w)}" data-vi="" data-ex="${esc(sentWith(MODEL_FULL.join(' '), w))}">+ Save</button></li>`).join(''); }
 };
 showPt('words');
 
