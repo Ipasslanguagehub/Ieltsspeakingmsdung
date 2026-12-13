@@ -161,7 +161,7 @@ export default {
 
     // Estimated band score from several answers in one topic.
     if (new URL(request.url).pathname === "/score") {
-      const items = (Array.isArray(body.answers) ? body.answers : []).slice(0, 8).map((x, i) => {
+      const items = (Array.isArray(body.answers) ? body.answers : []).slice(0, 12).map((x, i) => {
         const words = String(x.answer || "").trim().split(/\s+/).filter(Boolean).length;
         const secs = Math.max(1, parseInt(x.secs) || 0);
         return `${i + 1}. QUESTION: ${String(x.question || "").slice(0, 600)}\n   ANSWER (${secs}s, ${words} words, about ${Math.round(words / secs * 60)} words per minute): ${String(x.answer || "").slice(0, 1600)}`;

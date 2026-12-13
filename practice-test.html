@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice test – Roll and Speak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffc93c,#1b1a30);--card:light-dark(#fffdf6,#2a2848);--ink:light-dark(#1d1b2e,#f6f3ff);--soft:light-dark(#5a5670,#bdb8d8);
+ --coral:#ff5a5f;--blue:light-dark(#2b59c3,#8fb0ff);--green:light-dark(#1f8a4c,#6fdc9a);--line:light-dark(#eadfc4,#3d3a63);
+ --tint:light-dark(#e6edff,#26305a);--warm:light-dark(#fff1e6,#3a2a20)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3,.btn,.tab{font-family:Fredoka,Nunito,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 60px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.back{color:var(--ink);font-weight:700;text-decoration:none;opacity:.8}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:10px 0 4px}
+.sub{margin:0 0 18px;opacity:.85}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 14px;background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.badge{background:var(--blue);color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
+.tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.tab{border:0;border-radius:16px 16px 0 0;padding:12px 18px;background:light-dark(#ffe08a,#24223f);color:var(--ink);font-size:18px;font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{background:var(--card)}
+.panel{background:var(--card);border-radius:0 22px 22px 22px;padding:clamp(16px,3vw,30px);box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.panel[hidden]{display:none}
+h2{font-size:26px;margin:0 0 6px}
+h3{font-size:20px;margin:24px 0 8px}
+.how{color:var(--soft);margin:0 0 14px}
+.passage{background:var(--warm);border-radius:16px;padding:16px 20px}
+.passage h3{margin-top:0}
+.passage p{margin:0 0 12px}
+.passage .pn{display:inline-block;min-width:26px;font:700 13px Fredoka,sans-serif;color:var(--soft)}
+.passage .pn::before{content:attr(data-n)}
+.qs{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:q}
+.qs li{counter-increment:q;border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.qs li>label{display:block;font-weight:700;margin-bottom:6px}
+.qs li>label::before{content:counter(q) ". ";color:var(--blue)}
+.qs input{width:100%;font:inherit;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:light-dark(#fff,#1f1d38);color:var(--ink)}
+.qs li.ok{border-color:var(--green)}.qs li.no{border-color:var(--coral)}
+.fb{margin:6px 0 0;font-size:15px}
+.fb .y{color:var(--green);font-weight:700}.fb .n{color:var(--coral);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:11px 18px;font-size:17px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.coral{background:var(--coral)}
+.btn.sm{padding:4px 10px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+.score{font:600 20px Fredoka,sans-serif}
+.player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--tint);border-radius:16px;padding:14px 16px}
+.player label{display:inline-flex;gap:6px;align-items:center}
+#voice{max-width:min(320px,60vw)}
+.player select{font:inherit;padding:6px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.note{font-size:14px;color:var(--soft)}
+.words{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.words li{display:flex;gap:12px;align-items:center;justify-content:flex-start;border-bottom:1px dashed var(--line);padding:6px 0}
+.words b{font-family:Fredoka,sans-serif;font-size:22px}
+.words .note{font-size:16px;font-style:italic;display:block;margin-top:2px}
+.words .vi{color:var(--soft);font-size:15px}
+.transcript{background:var(--warm);border-radius:16px;padding:16px 20px}
+.transcript p{margin:0 0 10px}
+.hl{background:light-dark(#ffe08a,#5a4a10);border-radius:4px;padding:0 2px}
+.sel{-webkit-user-select:text;user-select:text}
+#pickPop{position:absolute;z-index:20;display:none;background:var(--ink);color:var(--card);border-radius:12px;padding:6px;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#pickPop button{border:0;border-radius:9px;padding:7px 12px;font:700 15px Nunito,sans-serif;cursor:pointer;background:var(--card);color:var(--ink)}
+.speak{display:grid;gap:14px}
+.speak ol{margin:0;padding-left:22px}
+.bigbtn{display:inline-block;text-decoration:none;font-size:20px;padding:14px 24px}
+.rs{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:640px){.rs{grid-template-columns:minmax(0,1fr)}}
+.rs-dice{display:grid;gap:12px;justify-items:center;text-align:center}
+#voice3{max-width:170px;font:inherit;font-size:14px;padding:4px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.die{width:120px;height:120px;border-radius:24px;background:light-dark(#fff,#f4f1ff);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 8px 18px rgba(0,0,0,.15);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;gap:4px}
+.die i{width:20px;height:20px;border-radius:50%;background:#1d1b2e;place-self:center;visibility:hidden}
+.die i.on{visibility:visible}
+.die.spin{animation:spin .7s ease-out}
+@keyframes spin{0%{transform:rotate(0) scale(.9)}50%{transform:rotate(200deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots span{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);font:700 12px/18px Fredoka,sans-serif;color:var(--soft)}
+.dots span.done{background:var(--green);border-color:var(--green);color:#fff}
+.rs-card{border:2px solid var(--line);border-radius:18px;padding:16px 18px;min-height:200px}
+.rs-status{font:600 19px/1.4 Fredoka,sans-serif;margin:0 0 10px}
+.qtext{font:600 20px/1.4 Fredoka,sans-serif;background:var(--tint);border-radius:12px;padding:10px 14px;margin:12px 0 0}
+.timebar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.timebar span{display:block;height:100%;width:100%;background:var(--coral);transition:width 1s linear}
+#ans{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:2px dashed var(--line);background:light-dark(#fff,#1f1d38);color:var(--ink);resize:vertical}
+.yours{background:var(--warm);border-radius:12px;padding:10px 14px;margin-top:12px}
+.tag2{display:block;font:700 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin-bottom:3px}
+.panel2{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.panel2 h3{margin:0 0 8px}
+.better{background:light-dark(#e3f6ea,#1d3a2a);border-radius:12px;padding:10px 14px;margin:8px 0}
+.changes{margin:6px 0;padding-left:20px}
+.changes .from{text-decoration:line-through;opacity:.7}.changes .to{font-weight:700;color:var(--green)}
+.changes .why{display:block;font-size:14px;color:var(--soft)}
+.live{color:var(--coral)}
+.live::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+#review{max-width:820px;width:94vw;max-height:90vh;padding:0;overflow:auto}
+.rv-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;background:var(--card);border-bottom:2px solid var(--line)}
+.rv-head h2{margin:0;font-size:clamp(20px,5vw,26px)}
+.rv{padding:6px 20px 24px}
+.rv h3{margin:22px 0 10px}
+.rv .lead{margin:10px 0 0}
+.rv .idea{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:8px;margin-bottom:10px}
+.rv .idea b{font:600 18px/1.3 Fredoka,sans-serif}
+.rv .ipts{margin:0;padding-left:20px;display:grid;gap:4px;line-height:1.5}
+.rv .say{margin:0;padding:8px 12px;border-radius:12px;background:var(--tint);font-style:italic;line-height:1.5}
+.rv .say .tag{display:block;font:700 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin-bottom:3px;font-style:normal}
+.rv .facts{margin:0;padding-left:20px;display:grid;gap:6px}
+.rv .facts a{color:var(--blue)}
+.rv .vw{list-style:none;border-bottom:1px dashed var(--line);padding:10px 0;display:grid;gap:3px}
+.rv .vw-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.rv .vw-top b{font:600 19px Fredoka,sans-serif;cursor:pointer}
+.rv .vw-top b:hover{color:var(--blue)}
+.rv .ipa{font-family:"Lucida Sans Unicode","Segoe UI",sans-serif;color:var(--soft);font-size:15px;margin-left:6px}
+.rv .lowf{color:var(--coral);font-weight:700}
+.rv .vw-vi{color:var(--soft);font-size:15px}
+.rv .vw-syn{font-size:15px}
+.rv .vw-ex{font-style:italic;font-size:15px}
+.rv .lbl2{font-weight:700;color:var(--soft)}
+.rv .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rv .st{background:var(--warm);border-radius:14px;padding:10px 14px}
+.rv .st h4{margin:0 0 6px;font:600 16px Fredoka,sans-serif}
+.rv .st p{margin:0 0 8px}
+.rv .st i{display:block;color:var(--soft)}
+.rv .links{margin:0;padding-left:20px}
+.rv .links a{color:var(--blue);font-weight:700}
+/* Reading: text on one side, exercise on the other */
+.wrap:has(#p1:not([hidden])),.wrap:has(#p2:not([hidden])){max-width:1280px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.split-text{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border-radius:16px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split-text{position:static;max-height:none;overflow:visible}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+dialog{border:0;border-radius:22px;padding:24px;background:var(--card);color:var(--ink);max-width:420px;width:92vw}
+dialog::backdrop{background:rgba(20,18,40,.55)}
+dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);margin:4px 0 12px;background:light-dark(#fff,#1f1d38);color:var(--ink)}
+.err{color:var(--coral);font-weight:700;min-height:1.4em;margin:0}
+/* Estimated band score (Activity 3) */
+.bandbar{display:grid;gap:6px;justify-items:center;text-align:center;font-size:14px;max-width:240px}
+.bandbar .note{margin:0}
+#bandDlg{max-width:640px;width:94vw;max-height:90vh;overflow:auto}
+.bd-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.bd-head h2{margin:0}
+.band-big{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.band-big .n{font:700 56px/1 Fredoka,sans-serif;background:var(--blue);color:#fff;border-radius:22px;padding:12px 20px}
+.crit{display:grid;gap:10px;margin:0 0 14px;padding:0;list-style:none}
+.crit li{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.crit .b{font:700 28px/1 Fredoka,sans-serif;color:var(--blue);grid-row:span 2}
+.crit h4{margin:0;font-size:17px}.crit p{margin:0;font-size:15px}
+#bandBody h3{margin:12px 0 6px}#bandBody ul{margin:0}
+[hidden]{display:none !important}
+.clock{font:700 22px Fredoka,sans-serif;background:var(--tint);border-radius:14px;padding:6px 14px}
+.clock.low{background:var(--coral);color:#fff}
+.stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.prep{font:700 54px/1 Fredoka,sans-serif;color:var(--coral);text-align:center;margin:10px 0}
+.cue{background:var(--tint);border-radius:18px;padding:16px 20px}
+.cue h3{margin:0 0 6px}.cue ul{margin:6px 0 0;padding-left:22px}
+.hint{color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">🏠 Home</a>
+    <div class="pills"><span class="pill" id="who">👤 Not logged in</span></div>
+  </div>
+  <h1>🎯 Practice test</h1>
+  <p class="sub">A 15-minute speaking test: Part 1 (6 questions from 3 topics), Part 2 (cue card) and Part 3 (5 questions). Your band score appears when you finish.</p>
+
+  <section class="panel" id="gate" hidden>
+    <h2>Log in first</h2>
+    <p>Please log in on the <a href="./">home page</a>, then come back to start the test.</p>
+  </section>
+
+  <section class="panel" id="main" hidden>
+    <p class="how"><b>Part 1:</b> 6 questions from 3 topics – roll the dice, listen, then answer (1 minute each). <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 5 times – 40 seconds to answer each question.</p>
+    <div class="stagebar">
+      <span class="clock" id="gClock">15:00</span>
+      <span class="note" id="gStage">Not started</span>
+    </div>
+    <div id="testStage">
+      <div class="rs-card" style="text-align:center">
+        <p class="rs-status">Ready when you are. Use a quiet place and allow the microphone.</p>
+        <div class="row" style="justify-content:center"><button class="btn coral bigbtn" id="startTest" type="button">▶ Start the test</button></div>
+        <label class="note" style="display:flex;gap:6px;align-items:center;justify-content:center;margin-top:12px">Voice <select class="voiceSel" aria-label="Question voice"></select></label>
+      </div>
+    </div>
+    <div class="row" id="testEnd" hidden><button class="btn coral" id="bandBtn" type="button">📊 See my band score</button><span class="note" id="bandNote"></span></div>
+  </section>
+</div>
+
+<dialog id="bandDlg" aria-labelledby="bandTitle">
+  <div class="bd-head"><h2 id="bandTitle">📊 My estimated band score</h2><button class="btn ghost" type="button" id="bandClose">Close</button></div>
+  <div id="bandBody"></div>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const shuffle = a => a.slice().sort(() => Math.random() - .5);
+const AI_URL = (window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl || '').replace(/\/+$/,'');
+
+// ----- student (the same log-in as the home page) -----
+let student = null;
+try{ const s = JSON.parse(store.get('rs_student')||'null'); if(s && s.name) student = s; }catch(e){}
+if(student){ $('who').textContent = '👤 ' + student.name; $('main').hidden = false; } else { $('gate').hidden = false; }
+
+// ----- questions (from the lesson practice test) -----
+const P1 = [
+ ["Computers / Tablets","How often do you use a computer?"],["Computers / Tablets","In what situations would you use a computer?"],["Computers / Tablets","When was the first time you used a computer?"],["Computers / Tablets","In what situations would it be difficult for you to use a computer?"],["Computers / Tablets","Do you prefer using a computer or a tablet?"],
+ ["Collecting things","Do you collect things?"],["Collecting things","Are there any things you have kept from your childhood?"],["Collecting things","Where do you usually keep the things you need?"],["Collecting things","What did you like to collect when you were a child?"],["Collecting things","Do you know anyone who likes collecting things?"],
+ ["Being polite","Do you consider yourself a polite person?"],["Being polite","How did you learn to be polite as a child?"],["Being polite","Who taught you to be polite when you were young?"],["Being polite","Do you think being polite is very important?"],["Being polite","Are people in your country generally polite?"],
+ ["Shoes","Do you like buying shoes? How often?"],["Shoes","What is your favourite type of shoes?"],["Shoes","Have you ever bought shoes online?"],["Shoes","Do you know anyone who likes to buy a lot of shoes?"],["Shoes","Do you prefer comfortable shoes or fashionable shoes?"]
+].map(([t,q]) => ({t, q}));
+const P1_TOPICS = ["Computers / Tablets","Collecting things","Being polite","Shoes"];
+const CUE = {title:"Describe a place you often go to but don't like", points:["Where it is","How often you go there","Why you go there","And explain why you don't like it."]};
+const P3 = ["Why do some people get bored easily?","What kinds of places do young people enjoy visiting?","Do people have different ideas of what is interesting?","How can tourist attractions become more appealing?","Is it important to try new experiences?","Do people today have less patience than in the past?"];
+
+const P1_SECS = 60, PREP_SECS = 60, P2_SECS = 120, P3_SECS = 40, TEST_SECS = 15 * 60;
+const PIPS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function drawDie(n){ const d = $('die'); if(!d) return; d.innerHTML = Array.from({length:9},(_,i)=>`<i class="${(PIPS[n]||[]).includes(i)?'on':''}"></i>`).join(''); d.setAttribute('aria-label', n ? 'Dice: '+n : 'Dice'); }
+const fmt = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+
+// ----- voices and speech -----
+let voices = [];
+const quality = v => (/natural|neural/i.test(v.name) ? 10 : /online|enhanced|premium/i.test(v.name) ? 7 : /google/i.test(v.name) ? 5 : 0) + (/en[-_](gb|us)/i.test(v.lang) ? 1 : 0);
+function loadVoices(){
+  voices = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^en[-_]/i.test(v.lang)).sort((a,b) => quality(b)-quality(a) || a.name.localeCompare(b.name));
+  const saved = store.get('rs_test_voice'), chosen = voices.find(v => v.name===saved) || voices[0];
+  const html = !voices.length ? '<option value="">(no English voice found)</option>' : voices.map(v => `<option value="${esc(v.name)}"${v===chosen?' selected':''}>${esc(v.name.replace(/^(Microsoft|Google|Apple)\s+/i,''))}</option>`).join('');
+  document.querySelectorAll('.voiceSel').forEach(s => s.innerHTML = html);
+}
+document.querySelectorAll('.voiceSel').forEach(s => s.onchange = e => { store.set('rs_test_voice', e.target.value); });
+if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = loadVoices; } loadVoices();
+function speak(text, rate){
+  if(!window.speechSynthesis) return false;
+  const n = document.querySelector('.voiceSel') && document.querySelector('.voiceSel').value;
+  const u = new SpeechSynthesisUtterance(text), v = voices.find(x => x.name===n) || voices[0];
+  if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+  u.rate = rate || 1; speechSynthesis.speak(u); return true;
+}
+
+// ----- test state -----
+let T = null, gTimer = null, runId = 0, ansTimer = null, prepTimer = null, rec = null, recOn = false;
+const testRunning = () => !!(T && T.running);
+function buildStages(){
+  const topics = shuffle(P1_TOPICS).slice(0,3);
+  const p1 = shuffle(topics.flatMap(t => shuffle(P1.filter(x => x.t===t)).slice(0,2)));
+  const p3 = shuffle(P3).slice(0,5);
+  return [...p1.map(x => ({kind:'p1', q:x.q})), {kind:'p2', cue:CUE}, ...p3.map(q => ({kind:'p3', q}))];
+}
+function renderClock(){
+  if(!T) return;
+  const left = Math.max(0, TEST_SECS - Math.round((Date.now() - T.t0)/1000));
+  $('gClock').textContent = fmt(left); $('gClock').classList.toggle('low', left <= 60);
+  if(left <= 0 && T.running) finishTest(true);
+}
+function clearAll(){ runId++; clearInterval(ansTimer); ansTimer = null; clearInterval(prepTimer); prepTimer = null; stopRec(); if(window.speechSynthesis) speechSynthesis.cancel(); }
+function startTest(){
+  clearAll();
+  T = {stages: buildStages(), i: 0, answers: [], t0: Date.now(), running: true};
+  clearInterval(gTimer); gTimer = setInterval(renderClock, 1000); renderClock();
+  $('testEnd').hidden = true;
+  stage();
+}
+function stage(){
+  if(!T || !T.running) return;
+  const st = T.stages[T.i];
+  if(!st) return finishTest(false);
+  const p1n = T.stages.slice(0, T.i + 1).filter(s => s.kind==='p1').length, p3n = T.stages.slice(0, T.i + 1).filter(s => s.kind==='p3').length;
+  $('gStage').textContent = st.kind==='p1' ? `Part 1 · question ${p1n} of 6` : st.kind==='p2' ? 'Part 2 · cue card' : `Part 3 · question ${p3n} of 5`;
+  if(st.kind === 'p1' || st.kind === 'p3') stageRoll(st);
+  else stageP2(st);
+}
+const recUI = `<div id="rsRec" hidden>
+  <div class="timebar"><span id="timeFill"></span></div>
+  <p class="rs-status" id="micStatus"></p>
+  <textarea id="ans" readonly rows="4" placeholder="Your words will appear here while you speak…"></textarea>
+  <div class="row"><button class="btn" id="stopAns" type="button">⏹ I've finished</button><span class="score" id="timeLeft"></span></div>
+</div>`;
+function stageRoll(st){
+  const part = st.kind === 'p1' ? 1 : 3, secs = st.kind === 'p1' ? P1_SECS : P3_SECS;
+  const label = st.kind === 'p1' ? 'Part 1 question' : 'Part 3 question';
+  const n = T.stages.slice(0, T.i + 1).filter(s => s.kind===st.kind).length;
+  $('testStage').innerHTML = `<div class="rs-card">
+    <p class="rs-status" id="rsStatus">${label} ${n}. Roll the dice to hear the question.</p>
+    <div class="rs-dice"><div class="die" id="die" aria-live="polite"></div>
+      <button class="btn bigbtn" id="rollBtn" type="button">🎲 Roll the dice</button></div>
+    <div id="rsQ" hidden>
+      <div class="row"><button class="btn ghost" id="again" type="button">🔁 Listen again</button>
+        <button class="btn ghost" id="showQ" type="button" disabled title="Listen two times first">💡 Show the question</button>
+        <span class="note" id="listenCount"></span></div>
+      <p class="qtext" id="qText" hidden></p>
+      <div class="row"><button class="btn coral bigbtn" id="startAns" type="button">🎤 Start answering</button></div>
+    </div>
+    ${recUI}
+  </div>`;
+  drawDie(5);
+  let listens = 0, rolled = false;
+  const say = () => { if(!speak(st.q, 0.95)){ $('rsStatus').textContent = 'This browser cannot read the question aloud. Please use Chrome or Edge.'; return; } listens++; $('listenCount').textContent = 'Listened ' + listens + (listens===1?' time':' times'); $('showQ').disabled = listens < 2; };
+  $('rollBtn').onclick = () => {
+    if(rolled) return; rolled = true; $('rollBtn').disabled = true;
+    const die = $('die'); die.classList.remove('spin'); void die.offsetWidth; die.classList.add('spin');
+    let k = 0; const shuffleT = setInterval(() => drawDie(1 + (k++ % 6)), 90); const my = runId;
+    setTimeout(() => { clearInterval(shuffleT); if(my !== runId) return; drawDie(1 + Math.floor(Math.random()*6));
+      $('rollBtn').hidden = true; $('rsQ').hidden = false; $('qText').hidden = true; $('qText').textContent = st.q;
+      $('rsStatus').textContent = '🎧 Listen to the question…'; say(); }, 700);
+  };
+  $('again').onclick = say;
+  $('showQ').onclick = () => { $('qText').hidden = false; };
+  $('startAns').onclick = () => { $('rsQ').hidden = true; $('rsRec').hidden = false; $('qText').hidden = true; startRecording(secs, st); };
+}
+function stageP2(st){
+  $('testStage').innerHTML = `<div class="rs-card">
+    <p class="rs-status" id="rsStatus">Part 2 · cue card</p>
+    <div class="cue"><h3>${esc(st.cue.title)}</h3><p style="margin:0">You should say:</p><ul>${st.cue.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
+    <div id="prepBox">
+      <p class="note">You have 1 minute to prepare. You can make notes on paper.</p>
+      <div class="prep" id="prepLeft">1:00</div>
+      <div class="row"><button class="btn" id="skipPrep" type="button">Skip preparation → speak now</button></div>
+    </div>
+    ${recUI}
+  </div>`;
+  const my = runId; let left = PREP_SECS; $('prepLeft').textContent = fmt(left);
+  const goSpeak = () => { clearInterval(prepTimer); prepTimer = null; if(my !== runId) return; $('prepBox').hidden = true; $('rsStatus').textContent = '🎤 Speak now for up to 2 minutes.'; $('rsRec').hidden = false; startRecording(P2_SECS, st); };
+  prepTimer = setInterval(() => { left--; $('prepLeft').textContent = fmt(Math.max(0,left)); if(left <= 0) goSpeak(); }, 1000);
+  $('skipPrep').onclick = goSpeak;
+}
+// ----- speech to text -----
+function micMsg(t){ const m = $('micStatus'); if(m) m.textContent = t; }
+function startRec(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ micMsg('Speech-to-text does not work in this browser. Please open the page in Google Chrome or Microsoft Edge.'); return false; }
+  let base = '', fails = 0;
+  try{
+    rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+    rec.onresult = ev => { let fin = '', part = ''; for(let i=ev.resultIndex;i<ev.results.length;i++){ const r = ev.results[i]; r.isFinal ? fin += r[0].transcript+' ' : part += r[0].transcript; }
+      if(fin) base = (base+' '+fin).replace(/\s+/g,' ').trim(); if($('ans')) $('ans').value = (base+' '+part).trim(); };
+    rec.onerror = ev => { const c = ev && ev.error || '';
+      if(c==='not-allowed') micMsg('The microphone is blocked. Allow the microphone in the address bar, then try again.');
+      else if(c==='audio-capture') micMsg('No microphone found. Check it is plugged in.');
+      else if(c==='service-not-allowed' || ((c==='network' || c==='language-not-supported') && ++fails >= 2)) micMsg('Speech-to-text does not work in this browser. Please use Google Chrome or Microsoft Edge.'); };
+    rec.onend = () => { if(recOn && rec){ setTimeout(() => { if(recOn && rec){ try{ rec.start(); }catch(e){} } }, 250); } };
+    rec.start(); recOn = true; micMsg('Listening… speak now');
+    return true;
+  }catch(e){ micMsg('Could not start the microphone. Please use Chrome or Edge.'); return false; }
+}
+function stopRec(){ recOn = false; if(rec){ const r = rec; rec = null; try{ r.stop(); }catch(e){} } }
+function startRecording(secs, st){
+  const my = runId; startRec();
+  const fill = $('timeFill'); let left = secs, t0 = Date.now();
+  if(fill){ fill.style.transition = 'none'; fill.style.width = '100%'; void fill.offsetWidth; fill.style.transition = ''; }
+  $('timeLeft').textContent = left + 's';
+  clearInterval(ansTimer);
+  ansTimer = setInterval(() => {
+    if(my !== runId) return clearInterval(ansTimer);
+    left--; $('timeLeft').textContent = Math.max(0,left) + 's'; if(fill) fill.style.width = Math.max(0, left/secs*100) + '%';
+    if(left <= 0) endAnswer(st, t0, secs);
+  }, 1000);
+  $('stopAns').onclick = () => endAnswer(st, t0, secs);
+}
+function endAnswer(st, t0, secs){
+  if(!ansTimer) return; clearInterval(ansTimer); ansTimer = null;
+  const my = runId;
+  setTimeout(() => {
+    if(my !== runId) return;
+    stopRec();
+    const said = ($('ans') ? $('ans').value : '').trim();
+    const speakSecs = Math.min(secs, Math.max(1, Math.round((Date.now()-t0)/1000)));
+    const q = st.q || st.cue.title;
+    T.answers.push({q, a: said, secs: speakSecs, part: st.kind});
+    try{ sendLog({type:'attempt', id:'pt-'+Date.now().toString(36), name:student.name, cls:student.cls || '', topic:'Practice test', group:'Practice test',
+      question: q, listens:0, hint:false, thinkSecs:0, speakSecs, limitSecs:secs, words:said.split(/\s+/).filter(Boolean).length, answer: said || '(no answer)'}); }catch(e){}
+    T.i++;
+    stage();
+  }, 600);
+}
+function sendLog(data){ if(!AI_URL) return Promise.resolve(); return fetch(AI_URL+'/log', {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(data), keepalive:true}).catch(()=>{}); }
+function finishTest(timeUp){
+  if(!T) return;
+  T.running = false; clearInterval(gTimer); clearAll();
+  $('gStage').textContent = timeUp ? 'Time is up' : 'Test finished';
+  if(timeUp) $('gClock').textContent = '0:00';
+  $('testStage').innerHTML = `<div class="rs-card" style="text-align:center">
+    <p class="rs-status">${timeUp ? '⏰ Time is up. ' : '🎉 Well done! '}You answered ${T.answers.length} of ${T.stages.length} questions.</p>
+    <div class="row" style="justify-content:center"><button class="btn ghost" id="newTest" type="button">🔁 Take a new test</button></div></div>`;
+  $('newTest').onclick = () => { startTest(); };
+  const got = T.answers.filter(x => x.a).length;
+  $('testEnd').hidden = false; $('bandBtn').disabled = got < 3; $('bandNote').textContent = got >= 3 ? '' : 'Answer at least 3 questions to get a band score.';
+}
+$('startTest').onclick = startTest;
+$('bandBtn').onclick = getBand;
+$('bandClose').onclick = () => $('bandDlg').close();
+
+// ----- band score (AI examiner) -----
+async function getBand(){
+  const answers = T ? T.answers.filter(x => x.a) : [];
+  const body = $('bandBody'); $('bandDlg').showModal();
+  if(answers.length < 3){ body.innerHTML = '<p>Please answer at least 3 questions in the test first.</p>'; return; }
+  body.innerHTML = '<p class="rs-status">🧑‍⚖️ The examiner is reading your ' + answers.length + ' answers…</p>';
+  const list = answers.map(x => ({question: x.q, answer: x.a, secs: x.secs}));
+  let d = null, status = 0;
+  for(const wait of [0, 5000]){
+    if(wait){ body.innerHTML = '<p class="rs-status">The AI is busy. Trying again…</p>'; await new Promise(r => setTimeout(r, wait)); }
+    try{
+      const r = await fetch(AI_URL + '/score', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({part: 0, topic: 'Practice test', answers: list})});
+      status = r.status; if(r.ok){ d = await r.json(); break; } if(![503,504].includes(r.status)) break;
+    }catch(e){ status = 0; }
+  }
+  if(!(d && d.fc && d.lr && d.gra)){
+    body.innerHTML = '<p>' + (status===429 ? 'The free AI limit is used up. Please try again tomorrow.' : status===400 ? 'Teacher: please paste the newest <b>worker.js</b> into the Cloudflare Worker to turn on band scores.' : 'Something went wrong. Please try again in a minute.') + '</p>';
+    return;
+  }
+  const b = c => Math.min(9, Math.max(1, Math.round(+c.band || 0)));
+  const fc = b(d.fc), lr = b(d.lr), gra = b(d.gra), overall = (Math.round((fc+lr+gra)/3*2)/2).toFixed(1);
+  const li = (name, band, why) => `<li><span class="b">${band}</span><h4>${name}</h4><p>${esc(why||'')}</p></li>`;
+  body.innerHTML = `<div class="band-big"><span class="n">${overall}</span>
+      <div><p style="margin:0;font-weight:700;font-size:19px">Practice test</p>
+      <p class="note" style="margin:4px 0 0">Estimated from your ${list.length} answers.</p>
+      ${d.comment ? `<p style="margin:8px 0 0">${esc(d.comment)}</p>` : ''}</div></div>
+    <ul class="crit">${li('Fluency and Coherence', fc, d.fc.why)}${li('Lexical Resource (vocabulary)', lr, d.lr.why)}${li('Grammatical Range and Accuracy', gra, d.gra.why)}</ul>
+    ${(d.strengths||[]).length ? `<h3>👍 What you do well</h3><ul>${d.strengths.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>` : ''}
+    ${(d.next||[]).length ? `<h3>🎯 How to reach the next band</h3><ul>${d.next.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>` : ''}
+    <p class="note" style="margin-top:14px">This is an AI estimate from the written text of your answers, using the IELTS Speaking band descriptors. Pronunciation is not included.</p>`;
+  sendLog({type:'attempt', id:'band-'+Date.now().toString(36), name:student.name, cls:student.cls || '', topic:'Practice test', group:'BAND SCORE ESTIMATE',
+    question:'Estimated band from ' + list.length + ' answers', listens:0, hint:false, thinkSecs:0, speakSecs:0, limitSecs:0, words:0,
+    answer:'Overall ' + overall + ' · Fluency ' + fc + ' · Vocabulary ' + lr + ' · Grammar ' + gra});
+}
+}
+</script>
+</body>
+</html>
