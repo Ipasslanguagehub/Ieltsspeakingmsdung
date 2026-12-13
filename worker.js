@@ -10,6 +10,8 @@
 //   SHEET_URL       (Secret, optional)  – your Google Apps Script web app link (saves student work to Google Sheets)
 //   SHEET_SECRET    (Secret, optional)  – the same password you typed in the Apps Script (SECRET = "...")
 //   ACCOUNTS_URL    (Text, optional)    – where accounts.js is; defaults to the Roll & Speak website
+//   SCORE_MIN       (Text, optional)    – fewest answers for a band score; default 3
+//   SCORE_MAX       (Text, optional)    – most answers read for a band score; default 20 (up to 40)
 //
 // Daily AI limit per student (Upgrade my answer + See my band score share it):
 //   USAGE           (KV namespace binding, needed) – stores how many AI uses each student has had today.
@@ -161,12 +163,15 @@ export default {
 
     // Estimated band score from several answers in one topic.
     if (new URL(request.url).pathname === "/score") {
-      const items = (Array.isArray(body.answers) ? body.answers : []).slice(0, 12).map((x, i) => {
+      // Minimum and maximum number of answers for a band score. Set them in Cloudflare (Settings → Variables), no code change needed.
+      const scoreMin = Math.max(1, parseInt(env.SCORE_MIN) || 3);
+      const scoreMax = Math.min(40, Math.max(scoreMin, parseInt(env.SCORE_MAX) || 20));
+      const items = (Array.isArray(body.answers) ? body.answers : []).slice(0, scoreMax).map((x, i) => {
         const words = String(x.answer || "").trim().split(/\s+/).filter(Boolean).length;
         const secs = Math.max(1, parseInt(x.secs) || 0);
         return `${i + 1}. QUESTION: ${String(x.question || "").slice(0, 600)}\n   ANSWER (${secs}s, ${words} words, about ${Math.round(words / secs * 60)} words per minute): ${String(x.answer || "").slice(0, 1600)}`;
       });
-      if (items.length < 3) return json({ error: "Need more answers" }, 400, cors);
+      if (items.length < scoreMin) return json({ error: "Need more answers", min: scoreMin, max: scoreMax }, 400, cors);
       const gate = await checkUsage(env, request, body);
       if (gate.blocked) return json(gate.blocked, 429, cors);
       const sp = [1, 2, 3].includes(+body.part) ? `IELTS Speaking Part ${+body.part}` : "IELTS Speaking";
