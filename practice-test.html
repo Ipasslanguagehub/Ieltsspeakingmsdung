@@ -161,6 +161,28 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
 .cue h3{margin:0 0 6px}.cue ul{margin:6px 0 0;padding-left:22px}
 .hint{color:var(--soft)}
 </style>
+<style>
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.ptab{border:0;border-radius:14px;padding:10px 16px;background:light-dark(#ffe08a,#24223f);color:var(--ink);font:600 17px Fredoka,sans-serif;cursor:pointer}
+.ptab[aria-selected=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--blue)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 16px}
+.vrow{display:grid;gap:4px}.vrow label{font-weight:700}.vrow .vt{color:var(--soft);font-size:15px}
+.vrow input{width:100%;font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:light-dark(#fff,#1f1d38);color:var(--ink)}
+.vrow.ok input{border-color:var(--green)} .vrow.no input{border-color:var(--coral)}
+.grp{font:600 18px Fredoka,sans-serif;margin:18px 0 8px;color:var(--blue)}
+.qcard{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.qcard .qq{font:600 18px/1.4 Fredoka,sans-serif;margin:0 0 8px}
+.sample{margin-top:10px;background:var(--warm);border-radius:14px;padding:12px 14px}
+.sample p{margin:0 0 8px}
+.blank{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.blank .bn{font:700 13px Fredoka,sans-serif;color:var(--blue)}
+.blank input{width:8.5em;font:inherit;padding:3px 8px;border-radius:9px;border:2px solid var(--line);background:light-dark(#fff,#1f1d38);color:var(--ink)}
+.blank.ok input{border-color:var(--green)} .blank.no input{border-color:var(--coral)}
+.model p{margin:0 0 14px;line-height:1.9}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.bank li{background:var(--tint);border-radius:999px;padding:5px 12px;font-weight:700}
+.hl{background:light-dark(#ffe08a,#5a4a10);border-radius:4px;padding:0 2px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -177,6 +199,36 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
   </section>
 
   <section class="panel" id="main" hidden>
+    <div class="ptabs" role="tablist">
+      <button class="ptab" role="tab" data-p="words" aria-selected="true">1 · Words</button>
+      <button class="ptab" role="tab" data-p="samples" aria-selected="false">2 · Sample answers</button>
+      <button class="ptab" role="tab" data-p="listen" aria-selected="false">3 · Listen and fill</button>
+      <button class="ptab" role="tab" data-p="test" aria-selected="false">4 · Test</button>
+    </div>
+    <div id="pt-words">
+      <h2>Vocabulary test</h2>
+      <p class="how">Write the English words or phrases that match the Vietnamese meanings.</p>
+      <div id="vgrid" class="vgrid"></div>
+      <div class="row"><button class="btn" id="vCheck" type="button">✔ Check my answers</button><span class="score" id="vScore"></span></div>
+    </div>
+    <div id="pt-samples" hidden>
+      <h2>Sample answers</h2>
+      <p class="how">Read the question, then press <b>Show sample answer</b>. The highlighted phrases are useful for your own speaking.</p>
+      <div id="samples"></div>
+    </div>
+    <div id="pt-listen" hidden>
+      <h2>Listen and fill in the blanks</h2>
+      <p class="how">Read the cue card, press <b>▶ Listen</b> and write the missing words. Use the word bank. Each word is used once.</p>
+      <div class="cue" style="margin:0 0 12px"><h3 style="margin:0 0 6px">Describe a place you often go to but don't like.</h3><p style="margin:0">You should say: where it is · how often you go there · why you go there · and explain why you don't like it.</p></div>
+      <div class="row" style="margin:0 0 12px"><button class="btn" id="lPlay" type="button">▶ Listen</button>
+        <label class="note">Speed <select id="lRate"><option value="0.85">Slower</option><option value="1" selected>Normal</option></select></label></div>
+      <h3>Word bank</h3>
+      <ul class="bank" id="lBank"></ul>
+      <div class="model" id="lModel"></div>
+      <div class="row"><button class="btn" id="lCheck" type="button">✔ Check my answers</button><span class="score" id="lScore"></span></div>
+      <div id="lFullBox" hidden><h3>📄 Model answer (complete)</h3><div class="sel" id="lFull"></div></div>
+    </div>
+    <div id="pt-test" hidden>
     <p class="how"><b>Part 1:</b> 6 questions from 3 topics – roll the dice, listen, then answer (1 minute each). <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 5 times – 40 seconds to answer each question.</p>
     <div class="stagebar">
       <span class="clock" id="gClock">15:00</span>
@@ -190,6 +242,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
       </div>
     </div>
     <div class="row" id="testEnd" hidden><button class="btn coral" id="bandBtn" type="button">📊 See my band score</button><span class="note" id="bandNote"></span></div>
+    </div>
   </section>
 </div>
 
@@ -433,6 +486,163 @@ async function getBand(){
     question:'Estimated band from ' + list.length + ' answers', listens:0, hint:false, thinkSecs:0, speakSecs:0, limitSecs:0, words:0,
     answer:'Overall ' + overall + ' · Fluency ' + fc + ' · Vocabulary ' + lr + ' · Grammar ' + gra});
 }
+// ===== Learn section (from Lesson 5) =====
+const LTOPICS = ["Topic 3 · Computers / Tablets","Topic 4 · Collecting things","Topic 7 · Being polite","Topic 8 · Shoes"];
+const LP1 = [
+ {t:0, q:"How often do you use a computer?", v:"on a daily basis=hằng ngày; complete assignments=hoàn thành bài tập; scroll through social media=lướt mạng xã hội; limit screen time=hạn chế thời gian sử dụng thiết bị; eye strain=tình trạng mỏi mắt",
+  a:["I use a computer on a daily basis, mainly to complete assignments and scroll through social media platforms such as YouTube and Threads. However, I try to limit my screen time because spending too much time in front of a screen can cause eye strain."]},
+ {t:0, q:"In what situations would you use a computer?", v:"look up information=tra cứu thông tin; do research=tìm kiếm, nghiên cứu thông tin; prepare presentations=chuẩn bị bài thuyết trình; access online resources=truy cập tài liệu trực tuyến; for entertainment purposes=nhằm mục đích giải trí; unwind=thư giãn",
+  a:["I normally use a computer when I need to do research, look up information or prepare presentations for school. It's also useful for accessing online resources. Apart from studying, I use it for entertainment purposes, such as playing games or listening to music to unwind after a long day at school."]},
+ {t:0, q:"When was the first time you used a computer?", v:"at an early age=khi còn nhỏ; primary school=trường tiểu học; be fascinated by=bị cuốn hút bởi; basic computer skills=kỹ năng máy tính cơ bản",
+  a:["I first used a computer at quite an early age, when I was in primary school. I was probably seven at the time. I was fascinated by computer games, and my father taught me some basic computer skills."]},
+ {t:0, q:"In what situations would it be difficult for you to use a computer?", v:"unstable Internet connection=kết nối mạng không ổn định; technical problems=sự cố kỹ thuật; power cut=mất điện; break down=bị hỏng",
+  a:["I'd find it difficult to use a computer if there was an unstable Internet connection or a power cut. Also, when my computer breaks down, I usually have to ask someone for help because I'm not very good at dealing with technical problems."]},
+ {t:0, q:"Do you prefer using a computer or a tablet?", v:"portable=dễ mang theo; user-friendly=dễ sử dụng; larger screen=màn hình lớn hơn; physical keyboard=bàn phím vật lý; multitasking=làm nhiều việc cùng lúc",
+  a:["Although tablets are more portable and user-friendly, I prefer using a computer. It has a larger screen and a physical keyboard, which makes it more suitable for studying and multitasking."]},
+ {t:1, q:"Do you collect things?", v:"have a collection of=có một bộ sưu tập; souvenirs=đồ lưu niệm; be fond of=yêu thích; a rewarding hobby=một sở thích bổ ích; take up space=chiếm không gian; spend money on=tiêu tiền vào; unnecessary items=những đồ vật không cần thiết",
+  a:["Yes: Yes, I do. I have a collection of souvenirs from different places I've visited. I'm particularly fond of collecting fridge magnets because each one reminds me of a memorable trip. I find it quite a rewarding hobby.","No: Not really. I think collecting things can be quite expensive, and the items can take up a lot of space in my room. I'd rather spend money on travelling or other meaningful experiences than on unnecessary items."]},
+ {t:1, q:"Are there any things you have kept from your childhood?", v:"childhood memories=kỷ niệm tuổi thơ; sentimental value=giá trị tinh thần; remind somebody of=gợi ai nhớ về; hold on to=giữ lại, không muốn bỏ đi",
+  a:["Yes, I still have a teddy bear that my mother gave me on my fifth birthday. It has great sentimental value because it reminds me of my childhood. It brings back a lot of happy childhood memories, so I'll probably hold on to it for many years."]},
+ {t:1, q:"Where do you usually keep the things you need?", v:"essential items=đồ dùng thiết yếu; keep things organised=sắp xếp đồ đạc gọn gàng; within easy reach=trong tầm tay; drawer=ngăn kéo",
+  a:["I usually keep my essential items in a drawer next to my study desk so that they're within easy reach. I prefer to keep things organised because it saves me a lot of time when I'm looking for something."]},
+ {t:1, q:"What did you like to collect when you were a child?", v:"trading cards=thẻ sưu tầm; exchange something with somebody=trao đổi thứ gì với ai; a sense of achievement=cảm giác đạt được thành tựu; have little interest in=ít hứng thú với; outdoor activities=các hoạt động ngoài trời; appealing=hấp dẫn",
+  a:["Positive: When I was younger, I was really into collecting stickers and trading cards. I often exchanged them with my classmates, and completing a whole set gave me a sense of achievement.","Negative: To be honest, I didn't collect anything in particular when I was a child. I had little interest in collecting things and preferred spending my time on outdoor activities. Playing football with my friends was much more appealing to me."]},
+ {t:1, q:"Do you know anyone who likes collecting things?", v:"a passionate collector=người đam mê sưu tầm; be keen on=yêu thích; rare items=đồ vật quý hiếm; build up a collection=dần xây dựng bộ sưu tập",
+  a:["Yes, one of my classmates is a passionate collector of comic books. He's particularly keen on finding rare items. Over the past few years, he's managed to build up quite an impressive collection."]},
+ {t:2, q:"Do you consider yourself a polite person?", v:"well-mannered=lễ phép; respectful=biết tôn trọng; considerate=biết quan tâm đến người khác; interrupt somebody=ngắt lời ai đó",
+  a:["Yes, I'd say I'm fairly well-mannered. I always try to be respectful and considerate towards others. For example, I avoid interrupting people when they're speaking, even if I disagree with them."]},
+ {t:2, q:"How did you learn to be polite as a child?", v:"learn by example=học qua tấm gương; good manners=cách cư xử tốt; behave properly=cư xử đúng mực; form good habits=hình thành thói quen tốt",
+  a:["I mainly learned by example. My parents always demonstrated good manners and encouraged me to behave properly in public. They also taught me to say please and thank you, which helped me form good habits from an early age."]},
+ {t:2, q:"Who taught you to be polite when you were young?", v:"upbringing=sự giáo dục từ nhỏ; role model=tấm gương; look up to=kính trọng, ngưỡng mộ; set a good example=làm gương tốt",
+  a:["I'd say my mother played the biggest role in my upbringing. She's always been a wonderful role model and someone I really look up to. Rather than simply telling me what to do, she always set a good example."]},
+ {t:2, q:"Do you think being polite is very important?", v:"show respect=thể hiện sự tôn trọng; make a good impression=tạo ấn tượng tốt; maintain good relationships=duy trì các mối quan hệ tốt; get along with=hòa thuận với",
+  a:["Absolutely. Being polite is a simple way to show respect and make a good impression on others. It also helps us get along with different kinds of people and maintain good relationships in our daily lives."]},
+ {t:2, q:"Are people in your country generally polite?", v:"social norms=chuẩn mực xã hội; cultural values=giá trị văn hóa; respect the elderly=kính trọng người lớn tuổi; friendly and welcoming=thân thiện và hiếu khách",
+  a:["Generally speaking, yes. Vietnamese people tend to be friendly and welcoming, especially towards visitors. We're also taught to respect the elderly from a young age. This is an important social norm that reflects our traditional cultural values."]},
+ {t:3, q:"Do you like buying shoes? How often?", v:"shop for shoes=mua giày; once in a while=thỉnh thoảng; wear out=bị mòn, hỏng do sử dụng; reasonably priced=có giá cả hợp lý",
+  a:["Not particularly. I only shop for shoes once in a while, perhaps two or three times a year. I usually buy a new pair when my old ones wear out, and I tend to choose something that's reasonably priced."]},
+ {t:3, q:"What is your favourite type of shoes?", v:"trainers=giày thể thao; lightweight=nhẹ; durable=bền; versatile=đa năng, dễ kết hợp; suitable for=phù hợp với",
+  a:["I'd definitely go for trainers because they're comfortable, lightweight and fairly durable. They're also incredibly versatile, so they're suitable for both school and outdoor activities."]},
+ {t:3, q:"Have you ever bought shoes online?", v:"place an order=đặt hàng; try on=thử giày, quần áo; customer reviews=đánh giá của khách hàng; get the wrong size=mua nhầm kích cỡ",
+  a:["Yes, a couple of times. I usually read the customer reviews carefully before placing an order. However, the main disadvantage is that you can't try on the shoes beforehand, so there's always a risk of getting the wrong size."]},
+ {t:3, q:"Do you know anyone who likes to buy a lot of shoes?", v:"fashion-conscious=quan tâm đến thời trang; follow fashion trends=theo xu hướng thời trang; have a weakness for=đặc biệt yêu thích; branded shoes=giày có thương hiệu; excessive=quá mức",
+  a:["Yes, my older sister is quite fashion-conscious and loves to follow the latest fashion trends. She has a weakness for branded shoes and probably owns more than twenty pairs, which I think is a bit excessive."]},
+ {t:3, q:"Do you prefer comfortable shoes or fashionable shoes?", v:"prioritise comfort over style=ưu tiên sự thoải mái hơn kiểu dáng; practical=thiết thực; stylish=hợp thời trang; go well with=kết hợp hài hòa với; everyday wear=việc sử dụng hằng ngày",
+  a:["I definitely prioritise comfort over style, especially because I spend a lot of time walking. Although stylish shoes may go well with my outfits, I think comfortable shoes are much more practical for everyday wear."]}
+].map(x => ({...x, v: x.v.split(/;\s*/).map(p => { const i = p.indexOf('='); return [p.slice(0,i).trim(), p.slice(i+1).trim()]; })}));
+const VOC = [
+ ["lướt mạng xã hội",["scroll through social media","browse social media","scroll through social networking sites"]],
+ ["tra cứu thông tin",["look up information","search for information","find information","look for information"]],
+ ["nhằm mục đích giải trí",["for entertainment purposes","for entertainment","for recreational purposes","for fun"]],
+ ["kết nối mạng không ổn định",["unstable Internet connection","unreliable Internet connection","inconsistent Internet connection"]],
+ ["dễ sử dụng",["user-friendly","easy to use","simple to use","easy to operate"]],
+ ["giá trị tinh thần",["sentimental value","emotional value"]],
+ ["chiếm không gian",["take up space","occupy space","use up space"]],
+ ["cảm giác đạt được thành tựu",["a sense of achievement","a sense of accomplishment"]],
+ ["trong tầm tay",["within easy reach","within reach","close at hand","within arm's reach"]],
+ ["dần xây dựng bộ sưu tập",["build up a collection","build a collection","develop a collection","gradually expand a collection"]],
+ ["tạo ấn tượng tốt",["make a good impression","create a good impression","leave a good impression","make a positive impression"]],
+ ["kính trọng, ngưỡng mộ",["look up to","admire","respect","have great respect for"]],
+ ["biết quan tâm đến người khác",["considerate","thoughtful","caring","mindful of others"]],
+ ["duy trì các mối quan hệ tốt",["maintain good relationships","maintain positive relationships","keep good relationships"]],
+ ["chuẩn mực xã hội",["social norms","societal norms","social conventions","social standards"]],
+ ["có giá cả hợp lý",["reasonably priced","affordable","inexpensive","fairly priced","not too expensive"]],
+ ["bị mòn, hỏng do sử dụng",["wear out","become worn out","get worn out","become worn through use"]],
+ ["quan tâm đến thời trang",["fashion-conscious","fashion-minded","interested in fashion","keen on fashion"]],
+ ["thử giày, quần áo",["try on","try something on","try on clothes/shoes"]],
+ ["ưu tiên sự thoải mái hơn kiểu dáng",["prioritise comfort over style","prioritize comfort over style","put comfort before style","value comfort more than style","prefer comfort to style"]]
+];
+const MODEL = [
+ "Well, the place I'd like to talk about is an English language centre where I've been taking an IELTS {1}. It's located in the town centre, about a fifteen-minute drive from my house.",
+ "I normally go there twice a week, and each lesson lasts around two hours. I've been attending this class for nearly a year to prepare for the IELTS exam that I'm taking today.",
+ "Although I'm {2} the benefits of learning English, I don't particularly enjoy going there for several reasons.",
+ "First of all, I have a pretty {3} at school. By the time I finish my regular lessons, I'm already {4}. However, instead of going home to relax, I have to attend another two-hour class. Sometimes, I find it difficult to {5} the {6} of the lessons, especially when we practise Reading and Listening.",
+ "Another reason is the {7}. Our teacher usually gives us several practice tests and vocabulary exercises, so I often have to {8} late to complete my homework. As a result, I {9} have any time for my hobbies or friends.",
+ "{10}, I know that all this hard work has been {11}. My teacher has been incredibly {12}, and my English has improved {13} since I joined the class.",
+ "There have been several occasions when I felt like {14}, but I kept reminding myself of my goal. Now that I'm actually taking the IELTS exam, I really hope that all the time and effort I've {15} will be worth it."
+];
+const BLANK = ["preparation course","fully aware of","hectic schedule","exhausted","keep up with","pace","heavy workload","stay up","hardly","Having said that","worthwhile","supportive","considerably","giving up","invested"];
+const MODEL_FULL = MODEL.map(p => p.replace(/\{(\d+)\}/g, (m,n) => BLANK[n-1]));
+const KEY_PHRASES = ["preparation course","fully aware of","hectic schedule","keep up with the pace","heavy workload","stay up","having said that","worthwhile","supportive","considerably","giving up","invested"];
+// Part 3 sample answers (written for this lesson): "phrase=meaning; ..."
+const P3S_RAW = [
+ ["Why do some people get bored easily?", "lack of stimulation=thiếu sự kích thích; short attention span=khả năng tập trung ngắn; seek new experiences=tìm kiếm trải nghiệm mới; lose interest=mất hứng thú",
+  "I think it's mainly because some people have a short attention span, so they lose interest quickly when something feels repetitive. They often seek new experiences because they need constant stimulation. In my opinion, people who are always connected to their phones are more likely to get bored, since they're used to fast-changing content."],
+ ["What kinds of places do young people enjoy visiting?", "trendy cafés=quán cà phê thời thượng; shopping malls=trung tâm thương mại; hang out with friends=đi chơi với bạn bè; Instagram-worthy=đẹp để chụp ảnh đăng mạng",
+  "Young people usually enjoy visiting trendy cafés and shopping malls, where they can hang out with friends. Many of them also like places that are Instagram-worthy, because they want to share photos online. In Vietnam, places like night markets and outdoor parks are popular too, especially at weekends."],
+ ["Do people have different ideas of what is interesting?", "personal taste=sở thích cá nhân; cultural background=nền tảng văn hóa; come from different backgrounds=xuất thân từ hoàn cảnh khác nhau; a matter of opinion=vấn đề quan điểm",
+  "Yes, definitely. What is interesting depends on personal taste and cultural background. For example, some people find history fascinating, while others would rather watch sports or play games. I think it's largely a matter of opinion, and people from different backgrounds often see the same thing in different ways."],
+ ["How can tourist attractions become more appealing?", "interactive exhibits=triển lãm tương tác; improve the infrastructure=cải thiện cơ sở hạ tầng; promote=quảng bá; local experiences=trải nghiệm địa phương",
+  "I think tourist attractions could become more appealing by adding interactive exhibits, so visitors can take part rather than just look. Improving the infrastructure, such as toilets and signs, would also help a lot. In addition, governments could promote local experiences, like cooking classes, which make visitors feel more connected to the place."],
+ ["Is it important to try new experiences?", "step out of your comfort zone=bước ra khỏi vùng an toàn; personal growth=phát triển bản thân; broaden your horizons=mở rộng tầm nhìn; memorable=đáng nhớ",
+  "Yes, I believe it's very important. Trying new experiences helps you step out of your comfort zone and discover things about yourself. For instance, a short trip to a new city can broaden your horizons and create memories that last for years. Of course, you don't need to take big risks, but small new experiences matter too."],
+ ["Do people today have less patience than in the past?", "instant gratification=sự thỏa mãn tức thì; fast-paced lifestyle=lối sống nhanh; wait in a queue=xếp hàng chờ; get frustrated=cảm thấy bực bội",
+  "I think people today do seem less patient, mainly because of the fast-paced lifestyle and the culture of instant gratification. Many people get frustrated if a video takes too long to load or they have to wait in a queue. However, I don't think people have changed their character. Technology has simply trained us to expect quick results."]
+];
+const P3S = P3S_RAW.map(([q, v, a]) => ({q, a, v: v.split(/;\s*/).map(p => { const i = p.indexOf('='); return [p.slice(0,i).trim(), p.slice(i+1).trim()]; })}));
+
+
+// ----- learning tabs -----
+const norm = s => String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9:.,'$ ]+/g,' ').replace(/\s+/g,' ').trim();
+const lHl = (text, phrases) => { const ps = phrases.slice().sort((a,b)=>b.length-a.length).map(p => p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); return ps.length ? esc(text).replace(new RegExp('(' + ps.map(p=>esc(p)).join('|') + ')','gi'), '<span class="hl">$1</span>') : esc(text); };
+function showPt(p){
+  document.querySelectorAll('.ptab').forEach(b => b.setAttribute('aria-selected', b.dataset.p===p));
+  ['words','samples','listen','test'].forEach(x => $('pt-'+x).hidden = x!==p);
+  if(p!=='listen') lStop();
+}
+document.querySelectorAll('.ptab').forEach(b => b.onclick = () => showPt(b.dataset.p));
+// 1 · Vocabulary test
+$('vgrid').innerHTML = VOC.map(([vi],i) => `<div class="vrow" id="vr${i}"><label for="vi${i}">${i+1}. <span class="vt">${esc(vi)}</span></label><input id="vi${i}" autocomplete="off"></div>`).join('');
+let vTries = 0;
+$('vCheck').onclick = () => {
+  vTries++; let n = 0;
+  VOC.forEach(([vi, ok], i) => {
+    const v = norm($('vi'+i).value), good = !!v && ok.some(k => norm(k) === v);
+    if(good) n++;
+    $('vr'+i).className = 'vrow ' + (good ? 'ok' : 'no');
+    if(!good && vTries >= 2) $('vi'+i).value = ok[0];
+  });
+  $('vScore').textContent = n + ' / ' + VOC.length + (n===VOC.length ? ' 🎉' : vTries >= 2 ? ' – answers shown' : ' – fix the red ones and check again');
+  $('vCheck').textContent = vTries >= 1 ? '✔ Check again' : '✔ Check my answers';
+};
+// 2 · Sample answers
+$('samples').innerHTML = LTOPICS.map((tn,t) => `<h3 class="grp">${esc(tn)}</h3>` + LP1.filter(x => x.t===t).map(x => `<div class="qcard"><p class="qq">${esc(x.q)}</p>`
+  + `<ul class="words">${x.v.map(([w,vi]) => `<li><span><b>${esc(w)}</b> <span class="vi">– ${esc(vi)}</span></span></li>`).join('')}</ul>`
+  + `<button class="btn ghost sm samp" type="button">📄 Show sample answer</button>`
+  + `<div class="sample" hidden>${x.a.map(a => { const lab = /^(Yes|No|Positive|Negative): /.exec(a); const txt = lab ? a.slice(lab[0].length) : a; return `<p>${lab ? '<b>'+lab[1]+':</b> ' : ''}<span class="sel">${lHl(txt, x.v.map(p=>p[0]))}</span></p>`; }).join('')}</div></div>`).join('')).join('')
+  + '<h3 class="grp">Part 3 · Discussion</h3>' + P3S.map(x => `<div class="qcard"><p class="qq">${esc(x.q)}</p>`
+  + `<ul class="words">${x.v.map(([w,vi]) => `<li><span><b>${esc(w)}</b> <span class="vi">– ${esc(vi)}</span></span></li>`).join('')}</ul>`
+  + `<button class="btn ghost sm samp" type="button">📄 Show sample answer</button>`
+  + `<div class="sample" hidden><p><span class="sel">${lHl(x.a, x.v.map(p=>p[0]))}</span></p></div></div>`).join('');
+$('samples').onclick = e => { const b = e.target.closest('.samp'); if(!b) return; const box = b.nextElementSibling; box.hidden = !box.hidden; b.textContent = box.hidden ? '📄 Show sample answer' : '🙈 Hide sample answer'; };
+// 3 · Listen and fill
+$('lBank').innerHTML = BLANK.slice().sort((a,b)=>a.localeCompare(b)).map(w => `<li>${esc(w)}</li>`).join('');
+$('lModel').innerHTML = MODEL.map(p => '<p>' + esc(p).replace(/\{(\d+)\}/g, (m,n) => `<span class="blank"><span class="bn">${n}</span><input data-i="${n-1}" autocomplete="off" aria-label="Blank ${n}"></span>`) + '</p>').join('');
+let lTalking = false, lTries = 0;
+function lStop(){ lTalking = false; if(window.speechSynthesis) speechSynthesis.cancel(); $('lPlay').textContent = '▶ Listen'; }
+$('lPlay').onclick = () => {
+  if(!window.speechSynthesis){ alert('Please open this page in Chrome or Edge to listen.'); return; }
+  if(lTalking){ lStop(); return; }
+  speechSynthesis.cancel(); lTalking = true; $('lPlay').textContent = '⏹ Stop';
+  const n = document.querySelector('.voiceSel') && document.querySelector('.voiceSel').value;
+  const v = voices.find(x => x.name===n) || voices[0];
+  MODEL_FULL.forEach((t,i) => { const u = new SpeechSynthesisUtterance(t); if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+    u.rate = +$('lRate').value; if(i === MODEL_FULL.length-1) u.onend = () => { if(lTalking) lStop(); }; speechSynthesis.speak(u); });
+};
+$('lCheck').onclick = () => {
+  lTries++; let n = 0;
+  document.querySelectorAll('#lModel input').forEach(inp => {
+    const i = +inp.dataset.i, good = norm(inp.value) === norm(BLANK[i]), box = inp.parentElement;
+    if(good) n++;
+    box.className = 'blank ' + (good ? 'ok' : 'no');
+    if(!good && lTries >= 2) inp.value = BLANK[i];
+  });
+  $('lScore').textContent = n + ' / ' + BLANK.length + (n===BLANK.length ? ' 🎉' : lTries >= 2 ? ' – answers shown' : ' – listen again and fix the red ones');
+  $('lCheck').textContent = lTries >= 1 ? '✔ Check again' : '✔ Check my answers';
+  if(n === BLANK.length){ $('lFullBox').hidden = false; $('lFull').innerHTML = MODEL_FULL.map(p => `<p>${lHl(p, KEY_PHRASES)}</p>`).join(''); }
+};
+showPt('words');
+
 }
 </script>
 </body>
