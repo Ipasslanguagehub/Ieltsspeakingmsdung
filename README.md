@@ -128,8 +128,10 @@ The **My answers** button (top right) shows every answer the student has given: 
 ## Estimated band score
 After a student answers 5 different questions in one topic (Part 1, 2 or 3), the **📊 See my band score** button unlocks above the dice. The AI acts as an IELTS examiner and uses the IELTS Speaking band descriptors to estimate Fluency and Coherence, Lexical Resource and Grammatical Range and Accuracy (whole bands), plus an overall band, with reasons, strengths and next steps. Pronunciation is not scored because the AI only sees the text. The estimate is also saved in the topic's tab in Google Sheets (Question group: BAND SCORE ESTIMATE). Needs the latest `worker.js` in Cloudflare.
 
-## Practice test (practice-test.html)
-A 15-minute speaking test linked from the home page (🎯 Practice test). Part 1: 6 questions from 3 random topics (Computers / Tablets, Collecting things, Being polite, Shoes), rolled on the dice, 1 minute each. Part 2: the cue card "Describe a place you often go to but don't like", 1 minute to prepare and up to 2 minutes to speak. Part 3: 5 questions rolled on the dice from 6, 40 seconds each. Students must be logged in. The band score is estimated after the test and needs the latest `worker.js`. The Worker takes at least `SCORE_MIN` answers (default 10) and reads at most `SCORE_MAX` (default 16); set these as Text variables in Cloudflare to change them, no code change needed.
+## Practice tests (practice-test.html, practice-test-01.html …)
+The 🎯 Practice test button (next to My homework) opens a list of tests from `practice-test.html`. Each test is its own page, for example `practice-test-01.html`. To add one, copy a test page, rename it, and add one line to the `TESTS` list in `practice-test.html`.
+
+Test 01: a 15-minute speaking test. Part 1: 6 questions from 3 random topics (Computers / Tablets, Collecting things, Being polite, Shoes), rolled on the dice, 1 minute each. Part 2: the cue card "Describe a place you often go to but don't like", 1 minute to prepare and up to 2 minutes to speak. Part 3: 5 questions rolled on the dice from 6, 40 seconds each. Students must be logged in. The band score is estimated after the test and needs the latest `worker.js`. The Worker takes at least `SCORE_MIN` answers (default 10) and reads at most `SCORE_MAX` (default 16); set these as Text variables in Cloudflare to change them, no code change needed.
 
 ## My words (vocabulary bank)
 After an upgrade, students press **+ Save** next to any new word or better phrase. The **My words** button (top right) opens their bank:
