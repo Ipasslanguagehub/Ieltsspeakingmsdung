@@ -303,6 +303,7 @@ function speak(text, rate){
 }
 
 // ----- test state -----
+const HW_ITEM = new URLSearchParams(location.search).get('hw') || '';   // set when opened from homework
 let T = null, gTimer = null, runId = 0, ansTimer = null, prepTimer = null, rec = null, recOn = false;
 const testRunning = () => !!(T && T.running);
 function buildStages(){
@@ -448,6 +449,7 @@ function finishTest(timeUp){
     <p class="rs-status">${timeUp ? '⏰ Time is up. ' : '🎉 Well done! '}You answered ${T.answers.length} of ${T.stages.length} questions.</p>
     <div class="row" style="justify-content:center"><button class="btn ghost" id="newTest" type="button">🔁 Take a new test</button></div></div>`;
   $('newTest').onclick = () => { startTest(); };
+  if(HW_ITEM && student && AI_URL){ fetch(AI_URL + '/class', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({type:'res_add', name:student.name, cls:student.cls, item:HW_ITEM, label:'Practice test 01', score:1, total:1})}).catch(()=>{}); }
   const got = T.answers.filter(x => x.a).length;
   $('testEnd').hidden = false; $('bandBtn').disabled = got < BAND_MIN; $('bandNote').textContent = got >= BAND_MIN ? '' : 'Answer at least ' + BAND_MIN + ' questions to get a band score.';
 }

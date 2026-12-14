@@ -1603,7 +1603,7 @@ let hw = {assignments:[], results:[], who:''}, hwLoaded = false, hwError = '';
 try{ hw = JSON.parse(store.get(HW_CACHE)||'null') || hw; }catch(e){}
 const HW_KINDS = {match:'🧩 Match the meanings', game:'🎮 Play Word Rush', fill:'✍️ Complete sample answers', ideas:'💡 Explore the ideas'};
 // One specific question: "rs:3:art:q-1x2y3z:k2x9" – q-<code made from the question's words> (see qCode; the same code is made on the teacher page).
-const hwParse = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
+const hwParse = id => { const m = String(id).match(/^rs:([1234]):([\w-]+):(\d+|match|game|fill|ideas|test|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
   if(m[3].startsWith('q-')) return {part:+m[1], topic:m[2], need:1, kind:'q', qk:m[3].slice(2)};
   return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };
 // A short code for a question: its first line, lower case, without numbers in front or spaces/punctuation at the end.
@@ -1619,7 +1619,7 @@ function hwQText(t){
   return '';
 }
 const hwTopic = t => (PARTS[t.part] && PARTS[t.part].topics.find(x => x.id === t.topic)) || null;
-const hwLabel = id => { const t = hwParse(id); if(!t) return id; const tp = hwTopic(t); return 'Part '+t.part+' · '+(tp ? tp.name : t.topic); };
+const hwLabel = id => { const t = hwParse(id); if(!t) return id; if(t.kind === 'test') return 'Practice test ' + t.topic; const tp = hwTopic(t); return 'Part '+t.part+' · '+(tp ? tp.name : t.topic); };
 const hwDone = id => hw.results.filter(r => r.item === id).length;
 const hwWho = () => student ? (student.name+'|'+student.cls) : '';
 async function classCall(body){
@@ -1675,7 +1675,7 @@ function hwRender(){
       if(seen[g]) seen[g].parts.push(x); else { seen[g] = {id:x.id, t:{...x.t, kind:'vocab'}, parts:[x]}; out.push(seen[g]); } });
     out.forEach(x => { if(x.parts && x.parts.length === 1){ x.t = x.parts[0].t; delete x.parts; } });
     return out; };
-  const topicOf = t => { const tp = hwTopic(t); return tp ? tp.name : t.topic; };
+  const topicOf = t => { if(t.kind === 'test') return 'Practice test ' + t.topic; const tp = hwTopic(t); return tp ? tp.name : t.topic; };
   const isDone = ({id, t, parts}) => parts ? parts.every(x => hwDone(x.id)) : hwDone(id) >= t.need;
   // one short task line (inside the open part)
   const taskHtml = ({id, t, parts}) => {
@@ -1685,7 +1685,8 @@ function hwRender(){
       what = '📚 Vocabulary ' + parts.map(x => hwDone(x.id) ? '✅' : VOC_ICON[x.t.kind].split(' ')[0]).join(' ');
     } else {
       need = t.need; n = Math.min(hwDone(id), need);
-      what = t.kind === 'speak' ? '🎲 ' + need + ' ' + (t.part === 2 ? 'cue card' : 'question') + (need > 1 ? 's' : '')
+      what = t.kind === 'test' ? '🎯 15-minute speaking test with an estimated band score'
+        : t.kind === 'speak' ? '🎲 ' + need + ' ' + (t.part === 2 ? 'cue card' : 'question') + (need > 1 ? 's' : '')
         : t.kind === 'q' ? '🎯 “' + (hwQText(t) || 'a question your teacher chose') + '”'
         : HW_KINDS[t.kind];
     }
@@ -1695,13 +1696,13 @@ function hwRender(){
   };
   // Each card: title, deadline and one small button per part. A click on a part shows only that part's tasks.
   list.innerHTML = items.map(({a, tasks, done, late}) => {
-    const all = grouped(tasks), parts = [1, 2, 3].map(p => ({p, list: all.filter(x => x.t.part === p)})).filter(x => x.list.length);
+    const all = grouped(tasks), parts = [1, 2, 3, 4].map(p => ({p, list: all.filter(x => x.t.part === p)})).filter(x => x.list.length);
     const open = parts.find(x => x.p === hwOpen[a.id]);
     return `<article class="hwc${done ? ' done' : late ? ' late' : ''}">
     <div class="hw-top"><h3>${esc(a.title || 'Homework')}</h3><div class="hw-due">${esc(hwDueText(a, done))}</div></div>
     ${a.note ? `<p class="hw-note" title="${esc(a.note)}">${esc(a.note)}</p>` : ''}
     <div class="hw-pbtns">${parts.map(({p, list}) => { const d = list.filter(isDone).length, ok = d === list.length;
-      return `<button class="hw-pbtn${ok ? ' ok' : ''}" type="button" data-hwpart="${esc(a.id)}|${p}" aria-expanded="${open && open.p === p}">Part ${p}<small>${ok ? '✅ Done' : d + '/' + list.length + ' tasks'}</small><span class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*d/list.length)}%"></i></span></button>`; }).join('')}</div>
+      return `<button class="hw-pbtn${ok ? ' ok' : ''}" type="button" data-hwpart="${esc(a.id)}|${p}" aria-expanded="${open && open.p === p}">${p === 4 ? 'Practice test' : 'Part ' + p}<small>${ok ? '✅ Done' : d + '/' + list.length + ' tasks'}</small><span class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*d/list.length)}%"></i></span></button>`; }).join('')}</div>
     ${open ? `<ul class="hw-tasks">${open.list.map(taskHtml).join('')}</ul>` : ''}
   </article>`; }).join('');
 }
@@ -1715,6 +1716,7 @@ $('hwList').addEventListener('click', e => {
 $('hwList').addEventListener('click', e => {
   const b = e.target.closest('button[data-hw]'); if(!b) return;
   const t = hwParse(b.dataset.hw); if(!t || tick || rolling) return;
+  if(t.kind === 'test'){ location.href = 'practice-test-' + t.topic + '.html?hw=' + encodeURIComponent(b.dataset.hw); return; }
   choosePart(t.part, t.topic);
   if(t.kind === 'q'){
     showCol('dice');
