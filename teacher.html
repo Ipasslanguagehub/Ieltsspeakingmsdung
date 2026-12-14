@@ -63,6 +63,8 @@ h2{margin:0 0 12px;font-size:24px}
 textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-height:70px;resize:vertical}
 .task{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr) 170px 44px;gap:10px;align-items:end}
 .task .x{min-height:44px;padding:0;width:44px}
+.gnote{grid-column:1/-1;margin:-4px 0 0;font-size:14px;color:var(--green)}
+.gtag{display:inline-block;border-radius:999px;padding:0 7px;margin-left:6px;font:700 12px/1.6 Nunito,sans-serif;background:light-dark(#dcf5e6,#1e3d2c);color:var(--green);white-space:nowrap;vertical-align:middle}
 @media(max-width:900px){.task{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:12px;border-bottom:2px dashed var(--line)}.task>div:first-child,.task .tp,.task .tk{grid-column:1/-1}}
 .hwi{background:var(--card);border-radius:20px;padding:16px 18px;margin-top:12px;box-shadow:0 6px 0 rgba(0,0,0,.08);display:grid;gap:8px}
 .hwi h3{margin:0;font-size:20px}
@@ -358,9 +360,15 @@ function taskRow(t){
     <div class="tk"><label for="tk${n}">Task</label><select id="tk${n}" class="k">${Object.entries(KINDS).map(([k,v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
     <div><label for="tn${n}" class="nl">Questions to answer</label><input id="tn${n}" class="n" type="number" min="1" max="20" value="${t.need}" required></div>
     <button class="btn ghost x" type="button" aria-label="Remove this task">✕</button>
+    <p class="gnote" hidden></p>
     <div class="qpick" hidden></div>`;
   const p = div.querySelector('.p'), tt = div.querySelector('.t'), qp = div.querySelector('.qpick');
-  const fill = () => { tt.innerHTML = (TOPICS[p.value] || []).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(''); };
+  const fill = () => { const v = tt.value; tt.innerHTML = (TOPICS[p.value] || []).map(x => { const g = givenOf(p.value, x.id);
+    return `<option value="${esc(x.id)}">${g.length ? '✓ ' : ''}${esc(x.name)}${g.length ? ' (given ' + gDay(g[0].a) + ')' : ''}</option>`; }).join(''); if(v) tt.value = v; };
+  const gnote = div.querySelector('.gnote');
+  const showGiven = () => { const g = givenOf(p.value, tt.value); gnote.hidden = !g.length;
+    gnote.innerHTML = g.length ? '✓ Already given: ' + g.map(x => `<b>${esc(x.a.title)}</b> (${esc(x.a.cls)}, ${esc(gDay(x.a))}) – ${esc([...x.kinds].map(k => SHORT[k] || KINDS[k] || k).join(', '))}`).join(' · ') + '. You can still give it again.' : ''; };
+  div._given = () => { fill(); showGiven(); pick(); };
   p.value = t.part; fill(); if(t.topic) tt.value = t.topic;
   const k = div.querySelector('.k'), nBox = div.querySelector('.n').parentElement;
   let chosen = new Set(t.qks || []);
@@ -370,7 +378,8 @@ function taskRow(t){
     if(!OV){ qp.innerHTML = '<p class="note" style="margin:0">Loading the questions…</p>'; ovReady.then(pick); return; }
     qp.innerHTML = `<div class="qh"><span>Tick the ${what} students must answer</span><button class="linkbtn" type="button" data-all="1">Tick all</button><button class="linkbtn" type="button" data-all="0">Untick all</button><span class="note cnt" style="margin-left:auto"></span></div>
       <ol>${qs.map((x, i) => { const key = qCode(x.q), id = 'q' + n + '_' + i;
-        return `<li><label for="${id}"><input type="checkbox" id="${id}" value="${key}"${chosen.has(key) ? ' checked' : ''}><span class="num">${i + 1}.</span><span>${esc(x.q)}</span></label></li>`; }).join('')}</ol>`;
+        const gq = givenOf(p.value, tt.value).filter(g => g.qks.has(key));
+        return `<li><label for="${id}"><input type="checkbox" id="${id}" value="${key}"${chosen.has(key) ? ' checked' : ''}><span class="num">${i + 1}.</span><span>${esc(x.q)}${gq.length ? `<span class="gtag" title="${esc('Already given: ' + gq.map(g => g.a.title + ' (' + g.a.cls + ', ' + gDay(g.a) + ')').join('; '))}">✓ ${esc(gDay(gq[0].a))}</span>` : ''}</span></label></li>`; }).join('')}</ol>`;
     const count = () => { const c = qp.querySelectorAll('input:checked').length; qp.querySelector('.cnt').textContent = c + ' of ' + qs.length + ' chosen'; };
     qp.onchange = e => { if(e.target.type === 'checkbox'){ e.target.checked ? chosen.add(e.target.value) : chosen.delete(e.target.value); count(); } };
     qp.onclick = e => { const b = e.target.closest('[data-all]'); if(!b) return;
@@ -380,9 +389,21 @@ function taskRow(t){
   const lab = () => { div.querySelector('.nl').textContent = p.value === '2' ? 'Cue cards to answer' : 'Questions to answer';
     nBox.style.visibility = k.value === 'speak' ? 'visible' : 'hidden'; pick(); };
   k.value = t.kind || 'speak';
-  lab(); p.onchange = () => { fill(); chosen = new Set(); lab(); }; k.onchange = lab; tt.onchange = () => { chosen = new Set(); pick(); };
+  lab(); showGiven(); p.onchange = () => { fill(); chosen = new Set(); lab(); showGiven(); }; k.onchange = lab; tt.onchange = () => { chosen = new Set(); pick(); showGiven(); };
   div.querySelector('.x').onclick = () => { div.remove(); if(!document.querySelector('.task')) $('hTasks').appendChild(taskRow()); };
   return div;
+}
+// homework already given (any class), except the one being edited: which topics, tasks and questions, newest first
+function givenOf(part, topic){
+  return hwAll.filter(a => a.id !== editId).map(a => { const ts = (a.items || []).map(parseItem).filter(t => t && t.part === +part && t.topic === topic);
+    return ts.length ? {a, kinds: new Set(ts.map(t => VOC.includes(t.kind) ? 'vocab' : t.kind)), qks: new Set(ts.filter(t => t.kind === 'q').map(t => t.qk))} : null; })
+    .filter(Boolean).sort((x, y) => (y.a.start || '').localeCompare(x.a.start || ''));
+}
+const gDay = a => { const d = a.start || a.created; return d ? new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'short'}) : ''; };
+function refreshGiven(){
+  document.querySelectorAll('.task').forEach(d => d._given && d._given());
+  document.querySelectorAll('.htest').forEach(c => { const g = givenOf(4, c.value), l = c.parentElement; l.querySelector('.gtag')?.remove();
+    if(g.length) l.insertAdjacentHTML('beforeend', `<span class="gtag" title="${esc('Already given: ' + g.map(x => x.a.title + ' (' + x.a.cls + ', ' + gDay(x.a) + ')').join('; '))}">✓ ${esc(gDay(g[0].a))}</span>`); });
 }
 function resetForm(){
   editId = ''; $('hwForm').reset(); $('hwFormTitle').textContent = 'New homework'; $('hSave').textContent = 'Give this homework'; $('hCancel').hidden = true;
@@ -390,7 +411,7 @@ function resetForm(){
   $('hStart').value = localInput(now); $('hDue').value = localInput(due);
   if($('fCls').value) $('hCls').value = $('fCls').value;
   $('hTasks').innerHTML = ''; $('hTasks').appendChild(taskRow());
-  document.querySelectorAll('.htest').forEach(c => c.checked = false);
+  document.querySelectorAll('.htest').forEach(c => c.checked = false); refreshGiven();
 }
 $('hAdd').onclick = () => $('hTasks').appendChild(taskRow());
 // Practice tests that students can be given as homework (the page is practice-test-<id>.html)
@@ -432,7 +453,7 @@ async function loadHw(){
   const r = await classCall({type:'asg_all'});
   if(!r.ok){ m.className = 'msg bad'; m.textContent = explain(r.error); return; }
   hwAll = (r.assignments || []).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
-  m.hidden = !!hwAll.length; m.textContent = 'No homework yet.';
+  m.hidden = !!hwAll.length; m.textContent = 'No homework yet.'; refreshGiven();
   const now = Date.now();
   $('hwList').innerHTML = hwAll.map(a => `<article class="hwi" data-id="${esc(a.id)}">
     <h3>${esc(a.title)} <span class="note">· ${esc(a.cls)}</span></h3>
@@ -465,7 +486,7 @@ $('hwList').addEventListener('click', async e => {
       g ? g.qks.push(t.qk) : rowsT.push({...t, qks:[t.qk]});
     });
     rowsT.forEach(t => $('hTasks').appendChild(taskRow(t)));
-    document.querySelectorAll('.htest').forEach(c => c.checked = a.items.some(id => { const t = parseItem(id); return !!t && t.kind === 'test' && t.topic === c.value; }));
+    document.querySelectorAll('.htest').forEach(c => c.checked = a.items.some(id => { const t = parseItem(id); return !!t && t.kind === 'test' && t.topic === c.value; })); refreshGiven();
     $('hTitle').focus(); window.scrollTo({top:0, behavior:'smooth'}); return;
   }
   // report
