@@ -229,7 +229,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
       <div id="lFullBox" hidden><h3>📄 Model answer (complete)</h3><div class="sel" id="lFull"></div><h3>⭐ Useful words and phrases</h3><ul class="words" id="lWords"></ul></div>
     </div>
     <div id="pt-test" hidden>
-    <p class="how"><b>Part 1:</b> 6 questions from 3 topics – roll the dice, listen, then answer (30 seconds each). The 2 questions of the same topic come one after another. <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 5 times – 50 seconds to answer each question.</p>
+    <p class="how"><b>Part 1:</b> 6 questions from 3 topics – roll the dice, listen, then answer (30 seconds each). The 2 questions of the same topic come one after another. <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 5 times – 60 seconds to answer each question.</p>
     <div class="stagebar">
       <span class="clock" id="gClock">15:00</span>
       <span class="note" id="gStage">Not started</span>
@@ -278,7 +278,7 @@ const P1_TOPICS = ["Computers / Tablets","Collecting things","Being polite","Sho
 const CUE = {title:"Describe a place you often go to but don't like", points:["Where it is","How often you go there","Why you go there","And explain why you don't like it."]};
 const P3 = ["Why do some people get bored easily?","What kinds of places do young people enjoy visiting?","Do people have different ideas of what is interesting?","How can tourist attractions become more appealing?","Is it important to try new experiences?","Do people today have less patience than in the past?"];
 
-const P1_SECS = 30, PREP_SECS = 60, P2_SECS = 120, P3_SECS = 50, TEST_SECS = 15 * 60;
+const P1_SECS = 30, PREP_SECS = 60, P2_SECS = 120, P3_SECS = 60, TEST_SECS = 15 * 60;
 const PIPS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 function drawDie(n){ const d = $('die'); if(!d) return; d.innerHTML = Array.from({length:9},(_,i)=>`<i class="${(PIPS[n]||[]).includes(i)?'on':''}"></i>`).join(''); d.setAttribute('aria-label', n ? 'Dice: '+n : 'Dice'); }
 const fmt = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
@@ -305,6 +305,7 @@ function speak(text, rate){
 // ----- test state -----
 const HW_ITEM = new URLSearchParams(location.search).get('hw') || '';   // set when opened from homework
 let T = null, gTimer = null, runId = 0, ansTimer = null, prepTimer = null, rec = null, recOn = false;
+let scored = [], upRun = 0;   // answers in the last band score; upRun cancels an upgrade still running
 const testRunning = () => !!(T && T.running);
 function buildStages(){
   const topics = shuffle(P1_TOPICS).slice(0,3);
@@ -431,9 +432,9 @@ function endAnswer(st, t0, secs){
     stopRec();
     const said = ($('ans') ? $('ans').value : '').trim();
     const speakSecs = Math.min(secs, Math.max(1, Math.round((Date.now()-t0)/1000)));
-    const q = st.q || st.cue.title;
-    T.answers.push({q, a: said, secs: speakSecs, part: st.kind});
-    try{ sendLog({type:'attempt', id:'pt-'+Date.now().toString(36), name:student.name, cls:student.cls || '', topic:'Practice test', group:'Practice test',
+    const q = st.q || st.cue.title, id = 'pt-' + Date.now().toString(36);
+    T.answers.push({q, a: said, secs: speakSecs, part: st.kind, id, limit: secs});
+    try{ sendLog({type:'attempt', id, name:student.name, cls:student.cls || '', topic:'Practice test', group:'Practice test',
       question: q, listens:0, hint:false, thinkSecs:0, speakSecs, limitSecs:secs, words:said.split(/\s+/).filter(Boolean).length, answer: said || '(no answer)'}); }catch(e){}
     T.i++;
     stage();
@@ -460,6 +461,7 @@ $('bandClose').onclick = () => $('bandDlg').close();
 // ----- band score (AI examiner) -----
 async function getBand(){
   const answers = T ? T.answers.filter(x => x.a) : [];
+  upRun++; scored = answers;   // a new band score cancels any upgrade still running
   const body = $('bandBody'); $('bandDlg').showModal();
   if(answers.length < BAND_MIN){ body.innerHTML = '<p>Please answer at least ' + BAND_MIN + ' questions in the test first.</p>'; return; }
   body.innerHTML = '<p class="rs-status">🧑‍⚖️ The examiner is reading your ' + answers.length + ' answers…</p>';
@@ -487,10 +489,64 @@ async function getBand(){
     ${(d.strengths||[]).length ? `<h3>👍 What you do well</h3><ul>${d.strengths.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>` : ''}
     ${(d.next||[]).length ? `<h3>🎯 How to reach the next band</h3><ul>${d.next.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>` : ''}
     <p class="note" style="margin-top:14px">This is an AI estimate from the written text of your answers, using the IELTS Speaking band descriptors. Pronunciation is not included.</p>`;
+  body.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:18px"><button class="btn coral" id="upAllBtn" type="button" ${AI_URL ? '' : 'disabled'}>✨ Upgrade my answers</button><button class="btn ghost" id="retakeBtn" type="button">🔁 Take the test again</button></div><div id="upBox"></div><p class="note" id="upMsg" style="margin-top:10px"></p>`);
+  $('upAllBtn').onclick = upgradeAll;
+  $('retakeBtn').onclick = retake;
   sendLog({type:'attempt', id:'band-'+Date.now().toString(36), name:student.name, cls:student.cls || '', topic:'Practice test', group:'BAND SCORE ESTIMATE',
     question:'Estimated band from ' + list.length + ' answers', listens:0, hint:false, thinkSecs:0, speakSecs:0, limitSecs:0, words:0,
     answer:'Overall ' + overall + ' · Fluency ' + fc + ' · Vocabulary ' + lr + ' · Grammar ' + gra});
 }
+// ----- upgrade every answer after the band score (one AI use per answer) -----
+const PART_NO = {p1:1, p2:2, p3:3};
+async function upgradeOne(x){
+  const payload = {question: x.q, answer: x.a, part: PART_NO[x.part] || 0, secs: x.limit || 60, user: student ? student.user : ''};
+  for(let tries = 0; tries < 3; tries++){
+    let r;
+    try{ r = await fetch(AI_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)}); }
+    catch(e){ return {error: 'net'}; }
+    if(r.ok){ let d = null; try{ d = await r.json(); }catch(e){} return d && d.upgraded ? {d} : {error: 'bad'}; }
+    let j = null; try{ j = await r.json(); }catch(e){}
+    if(r.status===429 && j && j.kind==='student') return {limit: true, mine: true};
+    if(r.status===429 && j && j.kind==='minute' || r.status===503 || r.status===504){ await new Promise(res => setTimeout(res, 8000)); continue; }
+    if(r.status===429) return {limit: true};
+    return {error: 'http'};
+  }
+  return {error: 'busy'};
+}
+async function upgradeAll(){
+  const list = scored.filter(x => !x.up); if(!list.length) return;
+  const my = ++upRun, btn = $('upAllBtn'), box = $('upBox'), msgEl = $('upMsg');
+  btn.disabled = true; btn.textContent = '✨ Upgrading…'; msgEl.textContent = '';
+  let limitHit = '', failed = 0, lastUsage = null;
+  for(let i = 0; i < scored.length; i++){
+    const x = scored[i];
+    if(x.up) continue;
+    let slot = $('up' + i);   // reuse the card when "Upgrade the rest" runs again
+    if(!slot){ slot = document.createElement('div'); slot.id = 'up' + i; box.appendChild(slot); }
+    slot.className = 'qcard';
+    slot.innerHTML = `<span class="tag2">Question ${i+1} of ${scored.length}</span><p class="qq">${esc(x.q)}</p><p class="note" style="margin:0">✨ Upgrading your answer…</p>`;
+    btn.textContent = `✨ Upgrading ${i+1} of ${scored.length}…`;
+    const res = await upgradeOne(x);
+    if(my !== upRun) return;   // a new band score or a new test started
+    if(res.d){
+      const d = res.d; x.up = d; lastUsage = d.usage || lastUsage;
+      const ch = (d.changes||[]).slice(0,4).map(c => `<li><span class="from">${esc(c.from||'')}</span> → <span class="to">${esc(c.to||'')}</span><span class="why">${esc(c.why||'')}</span></li>`).join('');
+      slot.innerHTML = `<span class="tag2">Question ${i+1} · your answer</span><p class="qq">${esc(x.q)}</p><p class="yours" style="margin:0 0 8px">${esc(x.a)}</p><span class="tag2">Upgraded</span><p class="better" style="margin:0">${esc(d.upgraded||'')}</p>${ch ? `<ul class="changes">${ch}</ul>` : ''}`;
+      sendLog({type:'upgrade', id: x.id, topic:'Practice test', answer: x.a, upgraded: d.upgraded||''});
+    } else {
+      slot.querySelector('.note').textContent = res.limit ? (res.mine ? 'You have used all your AI uses for today. Try again tomorrow.' : 'The free AI limit is used up. Please try again tomorrow.') : 'The AI is busy. Press Upgrade the rest to try this one again.';
+      if(res.limit){ limitHit = res.mine ? 'You have used all your AI uses for today.' : 'The free AI limit is used up.'; break; }
+      failed++;
+    }
+  }
+  const left = scored.filter(x => !x.up).length;
+  btn.textContent = left ? '✨ Upgrade the rest' : '✅ All answers upgraded';
+  btn.disabled = !!limitHit || !left || !AI_URL;
+  const msg = limitHit ? limitHit + ' Please try again tomorrow.' : failed ? failed + ' could not be upgraded. Press Upgrade the rest to try again.' : '';
+  msgEl.textContent = msg + (lastUsage && lastUsage.left != null ? (msg ? ' ' : '') + 'AI uses left today: ' + lastUsage.left + '.' : '');
+}
+function retake(){ upRun++; $('bandDlg').close(); startTest(); }
+
 // ===== Learn section (from Lesson 5) =====
 const LTOPICS = ["Topic 3 · Computers / Tablets","Topic 4 · Collecting things","Topic 7 · Being polite","Topic 8 · Shoes"];
 const LP1 = [
