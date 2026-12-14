@@ -289,6 +289,13 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .hwc .hw-tasks b{font-size:15px}
 .hwc .hw-tasks small{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hwc .hw-go{min-height:36px;padding:4px 12px;font-size:15px}
+.hw-older{margin-top:14px}
+.hw-older>summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:9px 16px;font:600 17px Fredoka,Nunito,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.1);list-style:none}
+.hw-older>summary::-webkit-details-marker{display:none}
+.hw-older>summary::after{content:'▸';transition:transform .2s}
+.hw-older[open]>summary::after{transform:rotate(90deg)}
+.hw-older>.hw-list{margin-top:12px}
+.hw-older .hwc{opacity:.92}
 .hw-empty{background:var(--card);border-radius:20px;padding:16px 20px;margin:0;color:var(--soft);font-weight:600}
 /* phones: one column; computers and iPads: one row of cards that scrolls sideways */
 @media (min-width:700px) and (min-height:560px){
@@ -445,6 +452,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
  <section class="hw" id="hw" hidden aria-labelledby="hwTitle">
   <div class="hw-head"><h2 id="hwTitle">📚 My homework</h2><a class="pt-big" href="practice-test.html"><span aria-hidden="true">🎯</span> Practice test</a><span class="note" id="hwInfo"></span></div>
   <div class="hw-list" id="hwList"></div>
+  <details class="hw-older" id="hwOlder" hidden><summary id="hwOlderSum">📂 My older homework</summary><div class="hw-list" id="hwOlderList"></div></details>
  </section>
  <nav class="parts" id="parts" aria-label="Choose a speaking part"></nav>
  <nav class="topics" id="topics" aria-label="Choose a topic"><h2>Choose a topic</h2></nav>
@@ -1652,6 +1660,7 @@ function hwDueText(a, done){
 }
 function hwRender(){
   const sec = $('hw'), list = $('hwList');
+  $('hwOlder').hidden = true; $('hwOlderList').innerHTML = '';
   if(!student){ sec.hidden = true; $('hwCount').textContent = '0'; return; }
   sec.hidden = false;
   const items = hw.assignments.map(a => {
@@ -1694,8 +1703,12 @@ function hwRender(){
     return `<li class="${ok ? 'ok' : ''}"><div><b>${ok ? '✅ ' : ''}${esc(topicOf(t))}${need > 1 ? ` <span class="note">· ${n}/${need}</span>` : ''}</b><small title="${esc(what)}">${esc(what)}</small></div>
       <button class="btn ${ok ? 'ghost' : ''} hw-go" type="button" data-hw="${esc(go)}">${ok ? 'Practise' : n ? 'Continue' : 'Start'}</button></li>`;
   };
+  // Only the newest homework is shown; the others go to "📂 My older homework".
+  const given = x => Date.parse(x.a.start || x.a.created || '') || 0;
+  const byNew = items.slice().sort((x, y) => given(y) - given(x));
+  const latest = byNew[0], older = byNew.slice(1).sort((x,y) => (x.done - y.done) || (given(y) - given(x)));
   // Each card: title, deadline and one small button per part. A click on a part shows only that part's tasks.
-  list.innerHTML = items.map(({a, tasks, done, late}) => {
+  const card = ({a, tasks, done, late}) => {
     const all = grouped(tasks), parts = [1, 2, 3, 4].map(p => ({p, list: all.filter(x => x.t.part === p)})).filter(x => x.list.length);
     const open = parts.find(x => x.p === hwOpen[a.id]);
     return `<article class="hwc${done ? ' done' : late ? ' late' : ''}">
@@ -1704,16 +1717,23 @@ function hwRender(){
     <div class="hw-pbtns">${parts.map(({p, list}) => { const d = list.filter(isDone).length, ok = d === list.length;
       return `<button class="hw-pbtn${ok ? ' ok' : ''}" type="button" data-hwpart="${esc(a.id)}|${p}" aria-expanded="${open && open.p === p}">${p === 4 ? 'Practice test' : 'Part ' + p}<small>${ok ? '✅ Done' : d + '/' + list.length + ' tasks'}</small><span class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*d/list.length)}%"></i></span></button>`; }).join('')}</div>
     ${open ? `<ul class="hw-tasks">${open.list.map(taskHtml).join('')}</ul>` : ''}
-  </article>`; }).join('');
+  </article>`; };
+  list.innerHTML = card(latest);
+  if(older.length){
+    const todo = older.filter(x => !x.done).length;
+    $('hwOlderSum').textContent = '📂 My older homework (' + older.length + (todo ? ' · ' + todo + ' not finished' : '') + ')';
+    $('hwOlderList').innerHTML = older.map(card).join('');
+    $('hwOlder').hidden = false;
+  }
 }
 var hwOpen = {};   // homework id → the part that is open (kept when the list is drawn again)
-$('hwList').addEventListener('click', e => {
+$('hw').addEventListener('click', e => {
   const pb = e.target.closest('button[data-hwpart]'); if(!pb) return;
   const [aid, p] = pb.dataset.hwpart.split('|');
   hwOpen[aid] = hwOpen[aid] === +p ? 0 : +p; hwRender();
   const again = document.querySelector(`button[data-hwpart="${CSS.escape(pb.dataset.hwpart)}"]`); if(again) again.focus();
 });
-$('hwList').addEventListener('click', e => {
+$('hw').addEventListener('click', e => {
   const b = e.target.closest('button[data-hw]'); if(!b) return;
   const t = hwParse(b.dataset.hw); if(!t || tick || rolling) return;
   if(t.kind === 'test'){ location.href = 'practice-test-' + t.topic + '.html?hw=' + encodeURIComponent(b.dataset.hw); return; }
