@@ -75,6 +75,24 @@ textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark
 .rep table{border-collapse:collapse;width:100%;font-size:15px}
 .rep th,.rep td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .rep th{font-family:Fredoka,sans-serif;font-weight:600}
+/* report: compact headings, status next to the name, coloured cells */
+.rep table{font-size:14px}
+.rep thead th{vertical-align:bottom;text-align:center;padding:6px 8px;line-height:1.2;background:var(--card);position:sticky;top:0;z-index:1}
+.rep thead th small{display:block;font:700 12px Nunito,sans-serif;color:var(--soft)}
+.rep thead th.stu{text-align:left;left:0;z-index:2}
+.rep td{text-align:center;padding:6px 8px}
+.rep td.stu{text-align:left;position:sticky;left:0;background:var(--card);z-index:1;box-shadow:2px 0 0 var(--line)}
+.rep td.stu .linkbtn{font-size:15px;margin-right:6px}
+.rep tbody tr:hover td{background:var(--tint)}
+.rep td.ok{background:light-dark(#e3f6ea,#1d3a2a)} .rep td.part{background:light-dark(#fff1d6,#3a2f14)} .rep td.no{background:transparent;color:var(--soft);font-weight:600}
+.rep td small{font-size:12px;font-weight:600}
+.spill{display:inline-block;border-radius:999px;padding:1px 9px;font:700 12px/1.6 Nunito,sans-serif;white-space:nowrap;vertical-align:middle}
+.spill.ok{background:var(--green);color:#fff}.spill.part{background:#e8a317;color:#1d1b2e}.spill.no{background:light-dark(#ffe3e3,#4a2228);color:light-dark(#c53030,#ff9a9a)}
+.rchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.rchip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:700 14px Nunito,sans-serif;cursor:pointer}
+.rchip[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.rkey{margin:10px 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}
+.rkey b{font-family:Fredoka,sans-serif;font-weight:600}
 .ok{color:var(--green);font-weight:700}.no{color:var(--coral);font-weight:700}.part{color:#c77700;font-weight:700}
 .ov-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 18px;align-items:end}
 .ov-bar select,.ov-bar input[type=search]{width:100%}
@@ -504,13 +522,14 @@ $('hwList').addEventListener('click', async e => {
     .reduce((b, x) => !b || (x.total && x.score/x.total > b.score/b.total) ? x : b, null);
   const ICON = {match:'🧩', game:'🎮', fill:'✍️'};
   const taskDone = (n, {ids, t}) => t.kind === 'vocab' ? ids.every(id => count(n, id)) : count(n, ids[0]) >= t.need;
-  let finished = 0;
+  let finished = 0, started = 0, notStarted = 0;
   const rowsHtml = names.map(n => {
     const cells = tasks.map(({ids, t}) => {
       if(t.kind === 'vocab'){
         const done = ids.filter(id => count(n, id)).length;
         const detail = ids.map(id => { const k = parseItem(id).kind, b = best(n, id); return ICON[k] + ' ' + (b ? (b.total ? b.score + '/' + b.total : '✅') : '—'); }).join('  ');
-        return `<td class="${done === ids.length ? 'ok' : done ? 'part' : 'no'}" title="${esc(detail)}">${done === ids.length ? '✅ ' : ''}${done}/${ids.length}<br><small class="note">${esc(detail)}</small></td>`;
+        if(!done) return `<td class="no">—</td>`;
+        return `<td class="${done === ids.length ? 'ok' : 'part'}" title="${esc(detail)}">${done === ids.length ? '✅ ' : ''}${done}/${ids.length} <small class="note">${esc(detail)}</small></td>`;
       }
       const id = ids[0], c = count(n, id);
       if(t.kind !== 'speak'){ const b = best(n, id);
@@ -518,12 +537,35 @@ $('hwList').addEventListener('click', async e => {
       return `<td class="${c >= t.need ? 'ok' : c ? 'part' : 'no'}">${Math.min(c, t.need)}/${t.need}</td>`; });
     const all = tasks.every(x => taskDone(n, x)); if(all) finished++;
     const any = tasks.some(({ids}) => ids.some(id => count(n, id)));
-    return `<tr><td><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button></td>${cells.join('')}<td class="${all ? 'ok' : any ? 'part' : 'no'}">${all ? '✅ Done' : any ? 'Started' : 'Not started'}</td></tr>`;
+    const doneN = tasks.filter(x => taskDone(n, x)).length, st = all ? 'ok' : any ? 'part' : 'no';
+    if(st === 'part') started++; else if(st === 'no') notStarted++;
+    const badge = all ? '✅ Done' : any ? '⏳ ' + doneN + '/' + tasks.length + ' done' : '⭕ Not started';
+    return `<tr data-st="${st}"><td class="stu"><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button><span class="spill ${st}">${badge}</span></td>${cells.join('')}</tr>`;
   }).join('');
-  const head = ({ids, t}) => { const l = (t.kind === 'vocab' ? `Part ${t.part} · ${topicName(t.part, t.topic)} – 📚 Vocabulary` : itemLabel(ids[0])).replace(/^Part (\d) · /, 'P$1 ').replace(' – ', ' · ');
-    return `<th${t.kind === 'q' ? ` title="${esc(itemLabel(ids[0]))}"` : ''}>${esc(t.kind === 'q' && l.length > 60 ? l.slice(0, 58) + '…' : l)}</th>`; };
-  box.innerHTML = `<p class="note" style="margin:4px 0 8px"><b>${finished} of ${names.length}</b> students finished. 📚 Vocabulary is done when all 3 activities are done (🧩 match · 🎮 Word Rush · ✍️ complete: right the first time / total). Click a name to read and listen to their spoken answers.</p>
-    <table><thead><tr><th>Student</th>${tasks.map(head).join('')}<th>Status</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>`;
+  // Short two-line headings; the full chosen questions are listed under the table.
+  const keyQs = [];
+  const head = ({ids, t}) => {
+    let top, sub;
+    if(t.kind === 'test'){ top = 'Practice test'; sub = '🎯 ' + t.topic; }
+    else {
+      top = 'P' + t.part + ' · ' + topicName(t.part, t.topic);
+      if(t.kind === 'q'){ const x = qText(t); sub = '🎯 Q' + (x ? x.n : '?'); keyQs.push({top, sub, q: x ? x.q : 'a chosen question (changed since)'}); }
+      else if(t.kind === 'vocab') sub = '📚 Vocabulary';
+      else if(t.kind === 'speak') sub = '🎲 ' + t.need + ' ' + (t.part === 2 ? 'cue card' : 'answer') + (t.need > 1 ? 's' : '');
+      else sub = SHORT[t.kind] || t.kind;
+    }
+    if(top.length > 22) top = top.slice(0, 20) + '…';
+    return `<th title="${esc(t.kind === 'vocab' ? SHORT.vocab : itemLabel(ids[0]))}">${esc(top)}<small>${esc(sub)}</small></th>`; };
+  const heads = tasks.map(head).join('');
+  const chip = (f, label) => `<button class="rchip" type="button" data-f="${f}" aria-pressed="${f === 'all'}">${label}</button>`;
+  box.innerHTML = `<div class="rchips">${chip('all', '👥 All ' + names.length)}${chip('ok', '✅ Done ' + finished)}${chip('part', '⏳ Started ' + started)}${chip('no', '⭕ Not started ' + notStarted)}</div>
+    <table><thead><tr><th class="stu">Student · status</th>${heads}</tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>
+    ${keyQs.length ? `<ul class="rkey">${keyQs.map(k => `<li><b>${esc(k.top)} ${esc(k.sub)}</b> – ${esc(k.q)}</li>`).join('')}</ul>` : ''}
+    <p class="note" style="margin:8px 0 0">Click a name to read and listen to their spoken answers. 📚 Vocabulary = 🧩 match + 🎮 Word Rush + ✍️ complete (score = right the first time / total).</p>`;
+  box.querySelectorAll('.rchip').forEach(c => c.onclick = () => {
+    box.querySelectorAll('.rchip').forEach(x => x.setAttribute('aria-pressed', x === c));
+    box.querySelectorAll('tbody tr[data-st]').forEach(tr => tr.hidden = c.dataset.f !== 'all' && tr.dataset.st !== c.dataset.f);
+  });
 });
 // ================= Topic overview =================
 // Questions come from the topic lists in index.html; topic words from reviews.js; key phrases from samples.js.
