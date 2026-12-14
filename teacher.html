@@ -157,6 +157,7 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
      <div>
       <label>Tasks</label>
       <div id="hTasks" style="display:grid;gap:10px"></div>
+      <div style="margin-top:14px"><b>🎯 Practice tests</b><div id="hTests" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"></div></div>
       <button class="btn ghost" id="hAdd" type="button" style="margin-top:10px">+ Add a task</button>
      </div>
      <div><label for="hNote">Note for students (optional)</label><textarea id="hNote" maxlength="500" placeholder="e.g. Try to speak for the full time. Use 2 new words in each answer."></textarea></div>
@@ -321,7 +322,7 @@ function groupItems(items){
 }
 const SHORT = {match:'🧩 Match', game:'🎮 Word Rush', fill:'✍️ Complete', ideas:'💡 Ideas', vocab:'📚 Vocabulary (🧩 Match + 🎮 Word Rush + ✍️ Complete)'};
 // One chosen question: "rs:3:art:q-1x2y3z:k2x9" – q-<code of the question> (the app makes the same code with qCode).
-const parseItem = id => { const m = String(id).match(/^rs:([123]):([\w-]+):(\d+|match|game|fill|ideas|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
+const parseItem = id => { const m = String(id).match(/^rs:([1234]):([\w-]+):(\d+|match|game|fill|ideas|test|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
   if(m[3].startsWith('q-')) return {part:+m[1], topic:m[2], need:1, kind:'q', qk:m[3].slice(2)};
   return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };
 function qCode(text){   // must stay the same as qCode in index.html
@@ -333,6 +334,7 @@ const topicQs = (p, id) => { const t = (OV || []).find(x => x.part == p && x.id 
 const qText = t => { const qs = topicQs(t.part, t.topic), i = qs.findIndex(x => qCode(x.q) === t.qk); return i < 0 ? '' : {n:i+1, q:qs[i].q}; };
 const topicName = (p, id) => ((TOPICS[p] || []).find(t => t.id === id) || {name:id}).name;
 const itemLabel = id => { const t = parseItem(id); if(!t) return id;
+  if(t.kind === 'test') return 'Practice test ' + t.topic;
   const base = `Part ${t.part} · ${topicName(t.part, t.topic)}`;
   if(t.kind === 'q'){ const x = qText(t); return x ? `${base} – 🎯 Q${x.n}: ${x.q}` : `${base} – 🎯 a chosen question (changed since)`; }
   return t.kind === 'speak' ? `${base} – 🎲 ${t.need} ${t.part===2 ? 'cue card' : 'answer'}${t.need>1?'s':''}` : `${base} – ${SHORT[t.kind]}`; };
@@ -388,8 +390,12 @@ function resetForm(){
   $('hStart').value = localInput(now); $('hDue').value = localInput(due);
   if($('fCls').value) $('hCls').value = $('fCls').value;
   $('hTasks').innerHTML = ''; $('hTasks').appendChild(taskRow());
+  document.querySelectorAll('.htest').forEach(c => c.checked = false);
 }
 $('hAdd').onclick = () => $('hTasks').appendChild(taskRow());
+// Practice tests that students can be given as homework (the page is practice-test-<id>.html)
+const PRACTICE_TESTS = [{id:'01', name:'Practice test 01'}];
+$('hTests').innerHTML = PRACTICE_TESTS.map(t => `<label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" class="htest" value="${esc(t.id)}"> ${esc(t.name)}</label>`).join('');
 $('hCancel').onclick = () => { resetForm(); $('hMsg').hidden = true; };
 $('hwForm').onsubmit = async e => {
   e.preventDefault();
@@ -403,6 +409,7 @@ $('hwForm').onsubmit = async e => {
     if(k === 'vocab'){ const r = rid(); return VOC.map(v => `rs:${p}:${t}:${v}:${r}`); }
     return [`rs:${p}:${t}:${k === 'speak' ? n : k}:${rid()}`];
   });
+  items.push(...[...document.querySelectorAll('.htest:checked')].map(c => `rs:4:${c.value}:test:${rid()}`));
   if(noQ){ m.className = 'msg bad'; m.textContent = 'Tick at least one question for each "questions I choose" task.'; return; }
   if(!items.length){ m.className = 'msg bad'; m.textContent = 'Add at least one task.'; return; }
   if($('hDue').value && $('hDue').value <= $('hStart').value){ m.className = 'msg bad'; m.textContent = 'The deadline must be after the start.'; return; }
@@ -458,6 +465,7 @@ $('hwList').addEventListener('click', async e => {
       g ? g.qks.push(t.qk) : rowsT.push({...t, qks:[t.qk]});
     });
     rowsT.forEach(t => $('hTasks').appendChild(taskRow(t)));
+    document.querySelectorAll('.htest').forEach(c => c.checked = a.items.some(id => { const t = parseItem(id); return !!t && t.kind === 'test' && t.topic === c.value; }));
     $('hTitle').focus(); window.scrollTo({top:0, behavior:'smooth'}); return;
   }
   // report
