@@ -214,7 +214,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
     </div>
     <div id="pt-samples" hidden>
       <h2>Sample answers</h2>
-      <p class="how">Read the question, then press <b>Show sample answer</b>. Press <b>+ Save</b> to keep a word in <b>My words</b> on the home page.</p>
+      <p class="how">Read the question, then press <b>Show sample answer</b>. Press <b>+ Save</b> to keep a word in <b>My words</b> on the home page. You can also tap any word in a sample answer (or tap two words for a phrase) to save it – the Vietnamese meaning is added for you.</p>
       <div id="samples"></div>
     </div>
     <div id="pt-listen" hidden>
@@ -227,7 +227,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
       <ul class="bank" id="lBank"></ul>
       <div class="model" id="lModel"></div>
       <div class="row"><button class="btn" id="lCheck" type="button">✔ Check my answers</button><span class="score" id="lScore"></span></div>
-      <div id="lFullBox" hidden><h3>📄 Model answer (complete)</h3><div class="sel" id="lFull"></div><h3>⭐ Useful words and phrases</h3><ul class="words" id="lWords"></ul></div>
+      <div id="lFullBox" hidden><h3>📄 Model answer (complete)</h3><p class="note">👆 Tap any word (or two words for a phrase) to save it to My words.</p><div class="sel" id="lFull"></div><h3>⭐ Useful words and phrases</h3><ul class="words" id="lWords"></ul></div>
     </div>
     <div id="pt-test" hidden>
     <p class="how"><b>Part 1:</b> 6 questions from 3 topics – roll the dice, listen, then answer (30 seconds each). The 2 questions of the same topic come one after another. <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 5 times – 60 seconds to answer each question.</p>
@@ -246,7 +246,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
     </div>
     <div id="pt-past" hidden>
       <h2>My past tests</h2>
-      <p class="how">Every time you take this test, your answers, your band score and your upgraded answers are saved here. They are saved on this device and browser only.</p>
+      <p class="how">Every time you take this test, your answers, your band score and your upgraded answers are saved here. They are saved on this device and browser only. Tap any word in an upgraded answer to save it to My words.</p>
       <div id="pastList"></div>
     </div>
   </section>
@@ -259,6 +259,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
 
 <script src="config.js"></script>
 <script src="wordsync.js"></script>
+<script src="wordpick.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -498,7 +499,7 @@ async function getBand(){
     ${(d.strengths||[]).length ? `<h3>👍 What you do well</h3><ul>${d.strengths.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>` : ''}
     ${(d.next||[]).length ? `<h3>🎯 How to reach the next band</h3><ul>${d.next.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>` : ''}
     <p class="note" style="margin-top:14px">This is an AI estimate from the written text of your answers, using the IELTS Speaking band descriptors. Pronunciation is not included.</p>`;
-  body.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:18px"><button class="btn coral" id="upAllBtn" type="button" ${AI_URL ? '' : 'disabled'}>✨ Upgrade my answers</button><button class="btn ghost" id="retakeBtn" type="button">🔁 Take the test again</button></div><div id="upBox"></div><p class="note" id="upMsg" style="margin-top:10px"></p>`);
+  body.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:18px"><button class="btn coral" id="upAllBtn" type="button" ${AI_URL ? '' : 'disabled'}>✨ Upgrade my answers</button><button class="btn ghost" id="retakeBtn" type="button">🔁 Take the test again</button></div><p class="note" id="upHint" hidden>👆 Tap any word in an upgraded answer (or tap two words for a phrase) to save it to My words.</p><div id="upBox"></div><p class="note" id="upMsg" style="margin-top:10px"></p>`);
   $('upAllBtn').onclick = upgradeAll;
   $('retakeBtn').onclick = retake;
   sendLog({type:'attempt', id:'band-'+Date.now().toString(36), name:student.name, cls:student.cls || '', topic:'Practice test', group:'BAND SCORE ESTIMATE',
@@ -525,7 +526,7 @@ async function upgradeOne(x){
 async function upgradeAll(){
   const list = scored.filter(x => !x.up); if(!list.length) return;
   const my = ++upRun, btn = $('upAllBtn'), box = $('upBox'), msgEl = $('upMsg');
-  btn.disabled = true; btn.textContent = '✨ Upgrading…'; msgEl.textContent = '';
+  btn.disabled = true; btn.textContent = '✨ Upgrading…'; msgEl.textContent = ''; $('upHint').hidden = false;
   let limitHit = '', failed = 0, lastUsage = null;
   for(let i = 0; i < scored.length; i++){
     const x = scored[i];
@@ -541,6 +542,7 @@ async function upgradeAll(){
       const d = res.d; x.up = d; lastUsage = d.usage || lastUsage;
       const ch = (d.changes||[]).slice(0,4).map(c => `<li><span class="from">${esc(c.from||'')}</span> → <span class="to">${esc(c.to||'')}</span><span class="why">${esc(c.why||'')}</span></li>`).join('');
       slot.innerHTML = `<span class="tag2">Question ${i+1} · your answer</span><p class="qq">${esc(x.q)}</p><p class="yours" style="margin:0 0 8px">${esc(x.a)}</p><span class="tag2">Upgraded</span><p class="better" style="margin:0">${esc(d.upgraded||'')}</p>${ch ? `<ul class="changes">${ch}</ul>` : ''}`;
+      WordPick.attach(slot.querySelector('.better'), {topic:'Practice test 01 · My upgraded answer'});
       sendLog({type:'upgrade', id: x.id, topic:'Practice test', answer: x.a, upgraded: d.upgraded||''});
       if(T) saveRun(T);
     } else {
@@ -590,6 +592,7 @@ function renderPast(){
       ${bd}<h3>My answers</h3>${items}
       <div class="row"><button class="btn ghost sm" type="button" data-del="${esc(r.id)}">🗑 Delete this test</button></div></details>`;
   }).join('');
+  el.querySelectorAll('.better').forEach(b => WordPick.attach(b, {topic:'Practice test 01 · My upgraded answer'}));
   el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     if(!confirm('Delete this test from My past tests?')) return;
     store.set(pastKey(), JSON.stringify(loadPast().filter(r => r.id !== b.dataset.del))); renderPast();
@@ -749,6 +752,7 @@ $('samples').innerHTML = LTOPICS.map((tn,t) => `<h3 class="grp">${esc(tn)}</h3>`
   + `<ul class="words">${x.v.map(([w,vi]) => `<li><span><b>${esc(w)}</b> <span class="vi">– ${esc(vi)}</span></span><button class="btn sm" type="button" data-w="${esc(w)}" data-vi="${esc(vi)}" data-ex="${esc(sentWith(x.a, w))}">+ Save</button></li>`).join('')}</ul>`
   + `<button class="btn ghost sm samp" type="button">📄 Show sample answer</button>`
   + `<div class="sample" hidden><p><span class="sel">${lHl(x.a, x.v.map(p=>p[0]))}</span></p></div></div>`).join('');
+document.querySelectorAll('#samples .sample').forEach(el => WordPick.attach(el, {topic:'Practice test 01 · Sample answer'}));
 $('samples').onclick = e => { const b = e.target.closest('.samp'); if(!b) return; const box = b.nextElementSibling; box.hidden = !box.hidden; b.textContent = box.hidden ? '📄 Show sample answer' : '🙈 Hide sample answer'; };
 // 3 · Listen and fill
 $('lBank').innerHTML = BLANK.slice().sort((a,b)=>a.localeCompare(b)).map(w => `<li>${esc(w)}</li>`).join('');
@@ -774,7 +778,7 @@ $('lCheck').onclick = () => {
   });
   $('lScore').textContent = n + ' / ' + BLANK.length + (n===BLANK.length ? ' 🎉' : lTries >= 2 ? ' – answers shown' : ' – listen again and fix the red ones');
   $('lCheck').textContent = lTries >= 1 ? '✔ Check again' : '✔ Check my answers';
-  if(n === BLANK.length){ $('lFullBox').hidden = false; $('lFull').innerHTML = MODEL_FULL.map(p => `<p>${lHl(p, KEY_PHRASES)}</p>`).join(''); }
+  if(n === BLANK.length){ $('lFullBox').hidden = false; $('lFull').innerHTML = MODEL_FULL.map(p => `<p>${lHl(p, KEY_PHRASES)}</p>`).join(''); WordPick.attach($('lFull'), {topic:'Practice test 01 · Model answer'}); }
   if(n === BLANK.length){ $('lWords').innerHTML = KEY_PHRASES.map(w => `<li><span><b>${esc(w)}</b></span><button class="btn sm" type="button" data-w="${esc(w)}" data-vi="" data-ex="${esc(sentWith(MODEL_FULL.join(' '), w))}">+ Save</button></li>`).join(''); }
 };
 showPt('words');
