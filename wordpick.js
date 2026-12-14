@@ -4,7 +4,8 @@
 // Load wordsync.js first (it finds the meaning and keeps My words the same on every device).
 //
 //   WordPick.attach(element, {topic: 'Practice test 01 · Sample answer'});
-//   Optional: onSave(o) → true | 'exists' | false   (use the page's own addWord instead of the default),
+//   Optional: onSave(o) → true | 'exists' | false | 'handled'   (use the page's own save instead of the default;
+//             'handled' = the page already showed its own message),
 //             has(word) → true if the word is already saved.
 // Call attach again after the text inside the element is redrawn.
 (function(){
@@ -115,6 +116,7 @@
     const save = () => {
       const o = {word: ph, vi: input.value.trim(), example: findExample(P.el.textContent, ph), topic: P.opts.topic || ''};
       const r = (P.opts.onSave || saveDefault)(o);
+      if (r === 'handled') { close(); return; }   // the page showed its own message
       if (r === false) { toast('Log in on the home page to save words.'); return; }
       toast(r === 'exists' ? '★ Already in My words' : '★ Saved: ' + ph);
       close();
