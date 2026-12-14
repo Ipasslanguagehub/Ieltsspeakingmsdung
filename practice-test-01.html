@@ -204,6 +204,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
       <button class="ptab" role="tab" data-p="samples" aria-selected="false">2 · Sample answers</button>
       <button class="ptab" role="tab" data-p="listen" aria-selected="false">3 · Listen and fill</button>
       <button class="ptab" role="tab" data-p="test" aria-selected="false">4 · Test</button>
+      <button class="ptab" role="tab" data-p="past" aria-selected="false">📚 My past tests</button>
     </div>
     <div id="pt-words">
       <h2>Vocabulary test</h2>
@@ -242,6 +243,11 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
       </div>
     </div>
     <div class="row" id="testEnd" hidden><button class="btn coral" id="bandBtn" type="button">📊 See my band score</button><span class="note" id="bandNote"></span></div>
+    </div>
+    <div id="pt-past" hidden>
+      <h2>My past tests</h2>
+      <p class="how">Every time you take this test, your answers, your band score and your upgraded answers are saved here. They are saved on this device and browser only.</p>
+      <div id="pastList"></div>
     </div>
   </section>
 </div>
@@ -323,7 +329,7 @@ function renderClock(){
 function clearAll(){ runId++; clearInterval(ansTimer); ansTimer = null; clearInterval(prepTimer); prepTimer = null; stopRec(); if(window.speechSynthesis) speechSynthesis.cancel(); }
 function startTest(){
   clearAll();
-  T = {stages: buildStages(), i: 0, answers: [], t0: Date.now(), running: true};
+  T = {stages: buildStages(), i: 0, answers: [], t0: Date.now(), running: true, id: 'run-' + Date.now().toString(36)};
   clearInterval(gTimer); gTimer = setInterval(renderClock, 1000); renderClock();
   $('testEnd').hidden = true;
   stage();
@@ -434,6 +440,7 @@ function endAnswer(st, t0, secs){
     const speakSecs = Math.min(secs, Math.max(1, Math.round((Date.now()-t0)/1000)));
     const q = st.q || st.cue.title, id = 'pt-' + Date.now().toString(36);
     T.answers.push({q, a: said, secs: speakSecs, part: st.kind, id, limit: secs});
+    saveRun(T);   // saved after every answer, so nothing is lost if the page is closed
     try{ sendLog({type:'attempt', id, name:student.name, cls:student.cls || '', topic:'Practice test', group:'Practice test',
       question: q, listens:0, hint:false, thinkSecs:0, speakSecs, limitSecs:secs, words:said.split(/\s+/).filter(Boolean).length, answer: said || '(no answer)'}); }catch(e){}
     T.i++;
@@ -448,6 +455,7 @@ function finishTest(timeUp){
   if(timeUp) $('gClock').textContent = '0:00';
   $('testStage').innerHTML = `<div class="rs-card" style="text-align:center">
     <p class="rs-status">${timeUp ? '⏰ Time is up. ' : '🎉 Well done! '}You answered ${T.answers.length} of ${T.stages.length} questions.</p>
+    <p class="note">Your answers are saved in <b>📚 My past tests</b>.</p>
     <div class="row" style="justify-content:center"><button class="btn ghost" id="newTest" type="button">🔁 Take a new test</button></div></div>`;
   $('newTest').onclick = () => { startTest(); };
   if(HW_ITEM && student && AI_URL){ fetch(AI_URL + '/class', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({type:'res_add', name:student.name, cls:student.cls, item:HW_ITEM, label:'Practice test 01', score:1, total:1})}).catch(()=>{}); }
@@ -480,6 +488,7 @@ async function getBand(){
   }
   const b = c => Math.min(9, Math.max(1, Math.round(+c.band || 0)));
   const fc = b(d.fc), lr = b(d.lr), gra = b(d.gra), overall = (Math.round((fc+lr+gra)/3*2)/2).toFixed(1);
+  if(T){ T.band = {overall, fc, lr, gra, comment: d.comment || '', next: (d.next||[]).slice(0,3)}; saveRun(T); }
   const li = (name, band, why) => `<li><span class="b">${band}</span><h4>${name}</h4><p>${esc(why||'')}</p></li>`;
   body.innerHTML = `<div class="band-big"><span class="n">${overall}</span>
       <div><p style="margin:0;font-weight:700;font-size:19px">Practice test</p>
@@ -533,6 +542,7 @@ async function upgradeAll(){
       const ch = (d.changes||[]).slice(0,4).map(c => `<li><span class="from">${esc(c.from||'')}</span> → <span class="to">${esc(c.to||'')}</span><span class="why">${esc(c.why||'')}</span></li>`).join('');
       slot.innerHTML = `<span class="tag2">Question ${i+1} · your answer</span><p class="qq">${esc(x.q)}</p><p class="yours" style="margin:0 0 8px">${esc(x.a)}</p><span class="tag2">Upgraded</span><p class="better" style="margin:0">${esc(d.upgraded||'')}</p>${ch ? `<ul class="changes">${ch}</ul>` : ''}`;
       sendLog({type:'upgrade', id: x.id, topic:'Practice test', answer: x.a, upgraded: d.upgraded||''});
+      if(T) saveRun(T);
     } else {
       slot.querySelector('.note').textContent = res.limit ? (res.mine ? 'You have used all your AI uses for today. Try again tomorrow.' : 'The free AI limit is used up. Please try again tomorrow.') : 'The AI is busy. Press Upgrade the rest to try this one again.';
       if(res.limit){ limitHit = res.mine ? 'You have used all your AI uses for today.' : 'The free AI limit is used up.'; break; }
@@ -546,6 +556,45 @@ async function upgradeAll(){
   msgEl.textContent = msg + (lastUsage && lastUsage.left != null ? (msg ? ' ' : '') + 'AI uses left today: ' + lastUsage.left + '.' : '');
 }
 function retake(){ upRun++; $('bandDlg').close(); startTest(); }
+
+// ----- My past tests: every attempt with answers, band score and upgraded answers (saved on this device) -----
+const PAST_MAX = 30;
+const pastKey = () => 'rs_ptest01_' + (student ? (student.name + '|' + (student.cls||'')).toLowerCase() : 'guest');
+function loadPast(){ try{ const a = JSON.parse(store.get(pastKey()) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function saveRun(t){
+  if(!t || !t.answers.some(x => x.a)) return;
+  const run = {id: t.id, date: t.t0, band: t.band || null,
+    answers: t.answers.map(x => ({q: x.q, a: x.a, part: x.part, secs: x.secs,
+      up: x.up ? {upgraded: x.up.upgraded || '', changes: (x.up.changes||[]).slice(0,4)} : null}))};
+  const all = loadPast().filter(r => r.id !== run.id);
+  all.unshift(run);
+  store.set(pastKey(), JSON.stringify(all.slice(0, PAST_MAX)));
+}
+const PART_LABEL = {p1:'Part 1', p2:'Part 2', p3:'Part 3'};
+function renderPast(){
+  const all = loadPast(), el = $('pastList');
+  if(!all.length){ el.innerHTML = '<p>No tests yet. Take the test in <b>4 · Test</b> and your answers will be saved here.</p>'; return; }
+  el.innerHTML = all.map((r, k) => {
+    const d = new Date(r.date), when = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'}) + ' · ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+    const got = r.answers.filter(x => x.a), ups = got.filter(x => x.up).length;
+    const band = r.band ? `<span class="badge" style="font-size:15px;padding:2px 10px">Band ${esc(r.band.overall)}</span>` : '<span class="note">No band score</span>';
+    const items = r.answers.map((x, i) => {
+      const ch = x.up && (x.up.changes||[]).length ? `<ul class="changes">${x.up.changes.map(c => `<li><span class="from">${esc(c.from||'')}</span> → <span class="to">${esc(c.to||'')}</span><span class="why">${esc(c.why||'')}</span></li>`).join('')}</ul>` : '';
+      return `<div class="qcard"><span class="tag2">${i+1} · ${PART_LABEL[x.part] || ''}${x.secs ? ' · ' + x.secs + ' s' : ''}</span><p class="qq">${esc(x.q)}</p>
+        <span class="tag2">Your answer</span><p class="yours" style="margin:0 0 8px">${x.a ? esc(x.a) : '<i>(no answer)</i>'}</p>
+        ${x.up ? `<span class="tag2">Upgraded</span><p class="better" style="margin:0">${esc(x.up.upgraded)}</p>${ch}` : ''}</div>`;
+    }).join('');
+    const bd = r.band ? `<ul class="crit" style="margin-top:10px"><li><span class="b">${esc(r.band.fc)}</span><h4>Fluency and Coherence</h4><p></p></li><li><span class="b">${esc(r.band.lr)}</span><h4>Lexical Resource (vocabulary)</h4><p></p></li><li><span class="b">${esc(r.band.gra)}</span><h4>Grammatical Range and Accuracy</h4><p></p></li></ul>
+      ${(r.band.next||[]).length ? `<h3>🎯 How to reach the next band</h3><ul>${r.band.next.map(s => '<li>'+esc(s)+'</li>').join('')}</ul>` : ''}` : '';
+    return `<details class="qcard"${k===0 ? ' open' : ''}><summary style="cursor:pointer;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><b style="font:600 18px Fredoka,sans-serif">${esc(when)}</b>${band}<span class="note">${got.length} answers · ${ups} upgraded</span></summary>
+      ${bd}<h3>My answers</h3>${items}
+      <div class="row"><button class="btn ghost sm" type="button" data-del="${esc(r.id)}">🗑 Delete this test</button></div></details>`;
+  }).join('');
+  el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    if(!confirm('Delete this test from My past tests?')) return;
+    store.set(pastKey(), JSON.stringify(loadPast().filter(r => r.id !== b.dataset.del))); renderPast();
+  });
+}
 
 // ===== Learn section (from Lesson 5) =====
 const LTOPICS = ["Topic 3 · Computers / Tablets","Topic 4 · Collecting things","Topic 7 · Being polite","Topic 8 · Shoes"];
@@ -672,7 +721,8 @@ const norm = s => String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0
 const lHl = (text, phrases) => { const ps = phrases.slice().sort((a,b)=>b.length-a.length).map(p => p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); return ps.length ? esc(text).replace(new RegExp('(' + ps.map(p=>esc(p)).join('|') + ')','gi'), '<span class="hl">$1</span>') : esc(text); };
 function showPt(p){
   document.querySelectorAll('.ptab').forEach(b => b.setAttribute('aria-selected', b.dataset.p===p));
-  ['words','samples','listen','test'].forEach(x => $('pt-'+x).hidden = x!==p);
+  ['words','samples','listen','test','past'].forEach(x => $('pt-'+x).hidden = x!==p);
+  if(p==='past') renderPast();
   if(p!=='listen') lStop();
 }
 document.querySelectorAll('.ptab').forEach(b => b.onclick = () => showPt(b.dataset.p));
