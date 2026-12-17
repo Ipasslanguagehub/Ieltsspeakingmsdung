@@ -69,6 +69,11 @@ textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark
 .hwi{background:var(--card);border-radius:20px;padding:16px 18px;margin-top:12px;box-shadow:0 6px 0 rgba(0,0,0,.08);display:grid;gap:8px}
 .hwi h3{margin:0;font-size:20px}
 .hwi ul{margin:0;padding-left:20px}
+.hw-older{margin-top:14px;background:light-dark(#fff8e6,#2a2418);border:2px dashed light-dark(#e0b84a,#7a6630);border-radius:20px;padding:0 14px}
+.hw-older>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:14px 0;font:600 19px Fredoka,sans-serif}
+.hw-older>summary::-webkit-details-marker{display:none}
+.hw-older-hint{margin-left:auto;font:400 15px Nunito,sans-serif;color:var(--soft)}
+.hw-older[open]{padding-bottom:14px}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .acts .btn{min-height:40px;padding:6px 14px;font-size:15px}
 .rep{overflow-x:auto}
@@ -473,15 +478,23 @@ async function loadHw(){
   hwAll = (r.assignments || []).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
   m.hidden = !!hwAll.length; m.textContent = 'No homework yet.'; refreshGiven();
   const now = Date.now();
-  $('hwList').innerHTML = hwAll.map(a => `<article class="hwi" data-id="${esc(a.id)}">
+  // newest homework on top: for each class the one that started last (plus any not started yet); all the others go in a 📁 folder, newest first
+  const st = a => new Date(a.start || a.created || 0).getTime(), top = new Set(), seen = new Set();
+  hwAll.filter(a => st(a) > now).forEach(a => top.add(a));
+  hwAll.filter(a => !(st(a) > now)).sort((a, b) => st(b) - st(a) || (b.created || '').localeCompare(a.created || '')).forEach(a => { if(!seen.has(a.cls)){ seen.add(a.cls); top.add(a); } });
+  const latest = hwAll.filter(a => top.has(a)).sort((a, b) => st(b) - st(a)), older = hwAll.filter(a => !top.has(a)).sort((a, b) => st(b) - st(a));
+  const card = a => `<article class="hwi" data-id="${esc(a.id)}">
     <h3>${esc(a.title)} <span class="note">· ${esc(a.cls)}</span></h3>
     <div class="note">From ${esc(fmtDate(a.start))} · Deadline ${esc(fmtDate(a.due))}${a.due && Date.parse(a.due) < now ? ' (finished)' : new Date(a.start) > now ? ' (not started yet)' : ''}</div>
     <ul>${groupItems(a.items).map(x => `<li>${esc(x.t.kind === 'vocab' ? `Part ${x.t.part} · ${topicName(x.t.part, x.t.topic)} – ${SHORT.vocab}` : itemLabel(x.ids[0]))}</li>`).join('')}</ul>
     ${a.note ? `<div class="note" style="white-space:pre-wrap">${esc(a.note)}</div>` : ''}
     <div class="acts"><button class="btn" type="button" data-act="report">Who has done it?</button><button class="btn ghost" type="button" data-act="edit">Edit</button><button class="btn ghost" type="button" data-act="delete">Delete</button></div>
     <div class="rep" hidden></div>
-  </article>`).join('');
+  </article>`;
+  $('hwList').innerHTML = latest.map(card).join('') + (older.length ? `<details class="hw-older" id="hwOlder"${hwOlderOpen ? ' open' : ''}><summary>📁 Older homework (${older.length})<span class="hw-older-hint">${hwOlderOpen ? 'Click to close' : 'Click to see them all'}</span></summary>${older.map(card).join('')}</details>` : '');
 }
+var hwOlderOpen = false;
+$('hwList').addEventListener('toggle', e => { const d = e.target; if(d.id !== 'hwOlder') return; hwOlderOpen = d.open; d.querySelector('.hw-older-hint').textContent = d.open ? 'Click to close' : 'Click to see them all'; }, true);
 $('hwList').addEventListener('click', async e => {
   const b = e.target.closest('button[data-act]'), lb = e.target.closest('button[data-name]');
   if(lb){ $('fName').value = lb.dataset.name; showTab('A'); render(); return; }
