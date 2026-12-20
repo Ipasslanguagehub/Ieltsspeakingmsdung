@@ -79,6 +79,21 @@ input.gap:focus,textarea.why:focus{outline:none;border-color:var(--blue)}
 .abc label:has(input:checked) b{color:#fff}
 .abc label:has(input:focus-visible){outline:3px solid var(--coral)}
 .mrows{margin:8px 0}
+.mtable{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:start;margin:8px 0}
+.mbox{position:sticky;top:10px;border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.mhead{font:700 15px Fredoka,sans-serif;color:var(--blue);margin-bottom:4px}
+.mopt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:8px;font-size:15px}
+.mopt b{font-family:Fredoka,sans-serif;color:var(--blue);min-width:14px}
+.mopt .mused{margin-left:auto;font-style:normal;font-weight:700;color:var(--blue);white-space:nowrap}
+.mopt.used{background:var(--tint)}
+.mopt.used .mused::after{content:'\2713 used'}
+.mopt.dup{color:var(--coral)}
+.mopt.dup .mused::after{content:'\2713 used twice'}
+select.mpick{font:700 16px Fredoka,sans-serif;color:var(--blue);border:2px solid var(--line);border-radius:10px;padding:4px 8px;min-width:68px;background:transparent}
+select.mpick.right{border-color:#2e9e5b}
+select.mpick.wrong{border-color:var(--coral)}
+.mqs .qh{align-items:center}
+@media (max-width:600px){.mtable{grid-template-columns:1fr}.mbox{position:static}}
 .chip{display:inline-block;font:700 14px Fredoka,sans-serif;color:var(--blue);background:var(--tint);border-radius:8px;padding:0 8px;margin:0 4px}
 .mark{font-weight:700;margin-left:auto}
 .gw .mark{margin-left:2px;font-size:14px}
@@ -198,12 +213,14 @@ function read(){
   document.querySelectorAll('#sheet input.gap').forEach(g => { a[g.dataset.q] = {ans: g.value}; });
   document.querySelectorAll('#sheet .abc:not(.multi)').forEach(box => { const r = box.querySelector('input:checked'), n = box.querySelector('input').name.slice(1); a[n] = {ans: r ? r.value : ''}; });
   document.querySelectorAll('#sheet .abc.multi').forEach(box => { a[box.dataset.nums.split(',')[0]] = {ans: [...box.querySelectorAll('input:checked')].map(c => c.value).join(',')}; });
+  document.querySelectorAll('#sheet select.mpick').forEach(s => { a[s.dataset.q] = {ans: s.value}; });
   document.querySelectorAll('#sheet textarea.why').forEach(w => { (a[w.dataset.w] = a[w.dataset.w] || {ans: ''}).why = w.value; });
   return a;
 }
 function fill(d){
   for(const [n, v] of Object.entries(d)){
     const g = document.querySelector(`#sheet input.gap[data-q="${n}"]`); if(g) g.value = v.ans || '';
+    const s = document.querySelector(`#sheet select.mpick[data-q="${n}"]`); if(s) s.value = v.ans || '';
     document.querySelectorAll(`#sheet input[name="q${n}"]`).forEach(r => r.checked = r.value === v.ans);
     const picks = String(v.ans || '').split(','); document.querySelectorAll(`#sheet input[name="m${n}"]`).forEach(c => c.checked = picks.includes(c.value));
     const w = document.querySelector(`#sheet textarea[data-w="${n}"]`); if(w) w.value = v.why || '';
@@ -212,6 +229,38 @@ function fill(d){
 const save = () => { if(T) store.set(draftKey(T.id), JSON.stringify(read())); };
 function chips(){
   document.querySelectorAll('#sheet .chip').forEach(c => { const r = document.querySelector(`#sheet input[name="q${c.dataset.chip}"]:checked`); c.textContent = c.dataset.chip + ': ' + (r ? r.value : '___'); });
+}
+
+// Matching tasks: the letter box in one column, the questions in the other, one dropdown per question.
+// The box shows which letters are already used, so you can see them without scrolling.
+function layoutMatching(){
+  document.querySelectorAll('#sheet .mrows').forEach(rows => {
+    const opts = []; let p = rows.previousElementSibling;
+    while(p && p.tagName === 'P' && /^\s*[A-H](\s|$)/.test(p.textContent.replace(/\u00a0/g, ' '))){ opts.unshift(p); p = p.previousElementSibling; }
+    if(!opts.length) return;
+    const letters = opts.map(el => { const m = el.textContent.replace(/\u00a0/g, ' ').trim().match(/^([A-H])\s*([\s\S]*)$/); return {L: m[1], text: m[2].trim()}; });
+    const wrap = document.createElement('div'); wrap.className = 'mtable';
+    const box = document.createElement('div'); box.className = 'mbox';
+    box.innerHTML = '<div class="mhead">Box of letters</div>' + letters.map(x => `<div class="mopt" data-opt="${x.L}"><b>${x.L}</b><span>${esc(x.text)}</span><i class="mused" aria-hidden="true"></i></div>`).join('');
+    opts.forEach(el => el.remove());
+    rows.parentNode.insertBefore(wrap, rows);
+    wrap.append(box, rows); rows.classList.add('mqs');
+    rows.querySelectorAll(':scope > .q').forEach(q => {
+      const row = q.querySelector('.abc.row'), qh = q.querySelector('.qh'); if(!row || !qh) return;
+      const n = q.querySelector('.qn').textContent.trim();
+      const sel = document.createElement('select'); sel.className = 'mpick'; sel.dataset.q = n; sel.name = 'q' + n;
+      sel.setAttribute('aria-label', 'Question ' + n + ': choose a letter');
+      sel.innerHTML = '<option value="">—</option>' + letters.map(x => `<option value="${x.L}">${x.L}</option>`).join('');
+      row.remove(); qh.insertBefore(sel, q.querySelector('.mark'));
+    });
+  });
+}
+function refreshUsed(){
+  document.querySelectorAll('#sheet .mtable').forEach(t => {
+    const count = {};
+    t.querySelectorAll('select.mpick').forEach(s => { if(s.value) count[s.value] = (count[s.value] || 0) + 1; });
+    t.querySelectorAll('.mopt').forEach(o => { const c = count[o.dataset.opt] || 0; o.classList.toggle('used', c > 0); o.classList.toggle('dup', c > 1); });
+  });
 }
 
 async function open(id){
@@ -234,7 +283,9 @@ async function open(id){
     </div><div class="qwrap"><div class="qbox">${p.html}</div><div class="qrail" aria-hidden="true"><div class="qthumb"></div></div></div></div>
     <div class="scriptbox" data-part="${i}"></div></section>`).join('');
   document.querySelectorAll('#sheet img').forEach(im => { im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; });
+  layoutMatching();
   try{ fill(JSON.parse(store.get(draftKey(id)) || '{}')); }catch(e){}
+  refreshUsed();
   chips(); scripts(!!res);
   $('sendCard').hidden = false; $('msg').textContent = '';
   $('src').innerHTML = `Recordings and questions: <a href="${esc(T.src)}" target="_blank" rel="noopener">ieltstrainingonline.com</a>`;
@@ -310,6 +361,7 @@ function showMarks(marks, score){
     const m = document.querySelector(`#sheet [data-m="${no}"]`);
     if(m){ m.textContent = ok ? '✓' : '✗ ' + (k.t === 'gap' ? k.show : k.show); m.className = 'mark ' + (ok ? 'ok' : 'no'); }
     const g = document.querySelector(`#sheet input.gap[data-q="${no}"]`); if(g){ g.classList.remove('right', 'wrong'); g.classList.add(ok ? 'right' : 'wrong'); g.title = 'Answer: ' + k.show; }
+    const s = document.querySelector(`#sheet select.mpick[data-q="${no}"]`); if(s){ s.classList.remove('right', 'wrong'); s.classList.add(ok ? 'right' : 'wrong'); }
     const x = document.querySelector(`#sheet [data-x="${no}"]`); if(x) x.innerHTML = `<b>${no}. ${esc(k.show)}</b>`;
     const q = document.querySelector(`#sheet [data-qbox="${no}"]`); if(q) q.classList.add('reviewed');
   }
@@ -333,6 +385,7 @@ $('sheet').addEventListener('change', e => {
   const multi = e.target.closest('.abc.multi');
   if(multi && e.target.checked){ const on = [...multi.querySelectorAll('input:checked')], k = +multi.dataset.pick; if(on.length > k){ e.target.checked = false; toast('Choose only ' + (k === 2 ? 'TWO' : 'THREE') + ' letters. Untick one first.'); } }
   const q = e.target.closest('.q'); if(q) q.querySelectorAll('.miss').forEach(x => x.classList.remove('miss'));
+  if(e.target.matches('select.mpick')) refreshUsed();
   chips(); save();
 });
 $('sheet').addEventListener('click', e => {
@@ -350,6 +403,11 @@ $('send').addEventListener('click', async () => {
   let first = null, missing = 0;
   const flag = el => { if(el){ el.classList.add('miss'); first = first || el; } };
   document.querySelectorAll('#sheet input.gap').forEach(g => { if(!g.value.trim()){ missing++; flag(g); } });
+  document.querySelectorAll('#sheet select.mpick').forEach(s => {
+    const w = s.closest('.q') && s.closest('.q').querySelector('textarea.why');
+    if(!s.value){ missing++; flag(s); }
+    if(w && !w.value.trim()){ missing++; flag(w); }
+  });
   document.querySelectorAll('#sheet .abc').forEach(box => {
     const need = box.classList.contains('multi') ? +box.dataset.pick : 1, got = box.querySelectorAll('input:checked').length;
     const w = box.closest('.q') && box.closest('.q').querySelector('textarea.why');
