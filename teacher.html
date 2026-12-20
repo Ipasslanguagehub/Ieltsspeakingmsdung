@@ -147,6 +147,8 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
 .hwtest-body h4{margin:12px 0 4px}
 .hwtest-body p{margin:4px 0}
 .tqans{color:#1f7a4d;font-weight:700;margin-left:6px}
+.hwtest-body ol{margin:6px 0 0;padding-left:22px}
+.hwtest-body li.inc{font-weight:700;color:#1f1d38}
 .hwtest-body .gw .gn{margin-right:2px}
 </style>
 </head>
@@ -402,12 +404,33 @@ function renderTestQs(T){
     return `<h4>Part ${i + 1} · ${esc(p.qs)}</h4>` + d.innerHTML;
   }).join('');
 }
+// speaking homework: every question of each topic in the task, the chosen ones ticked
+const speakDetails = a => {
+  const groups = new Map();
+  (a.items || []).map(parseItem).filter(t => t && t.part >= 1 && t.part <= 3 && t.kind !== 'test' && t.kind !== 'listen' && t.kind !== 'vocab').forEach(t => {
+    const key = t.part + ':' + t.topic, g = groups.get(key) || {part:t.part, topic:t.topic, qks:[], n:0};
+    if(t.kind === 'q') g.qks.push(t.qk); else if(t.kind === 'speak') g.n = Math.max(g.n, t.need);
+    groups.set(key, g); });
+  return [...groups.values()].map(g => {
+    const info = g.qks.length ? g.qks.length + ' chosen' : g.n ? 'random ' + g.n : 'whole topic';
+    return `<details class="hwtest" data-kind="speak" data-part="${g.part}" data-topic="${esc(g.topic)}" data-qks="${esc(g.qks.join(','))}"><summary>🗣 Part ${g.part} · ${esc(topicName(g.part, g.topic))} – all questions (${esc(info)})</summary><div class="hwtest-body note">Open to see every question in this topic.</div></details>`;
+  }).join('');
+};
 $('hwList').addEventListener('toggle', async e => {
   const d = e.target;
   if(!d.classList || !d.classList.contains('hwtest') || !d.open || d.dataset.loaded) return;
   d.dataset.loaded = '1'; const body = d.querySelector('.hwtest-body'); body.textContent = 'Loading…';
-  try{ const r = await fetch('listening/' + d.dataset.test + '.json'); if(!r.ok) throw new Error('HTTP ' + r.status); body.innerHTML = renderTestQs(await r.json()); }
-  catch(err){ d.dataset.loaded = ''; body.textContent = 'Could not load this test: ' + err.message; }
+  try{
+    if(d.dataset.kind === 'speak'){
+      await ovReady; if(!OV) throw new Error('the questions could not be loaded');
+      const qks = (d.dataset.qks || '').split(',').filter(Boolean), qs = topicQs(+d.dataset.part, d.dataset.topic);
+      body.innerHTML = qs.length ? '<ol>' + qs.map(x => { const inc = qks.includes(qCode(x.q));
+        return `<li class="${inc ? 'inc' : ''}">${esc(x.q)}${inc ? ' <span class="tqans">✔ in this homework</span>' : ''}</li>`; }).join('') + '</ol>' : 'No questions found for this topic.';
+      return;
+    }
+    const r = await fetch('listening/' + d.dataset.test + '.json'); if(!r.ok) throw new Error('HTTP ' + r.status); body.innerHTML = renderTestQs(await r.json());
+  }
+  catch(err){ d.dataset.loaded = ''; body.textContent = 'Could not load this: ' + err.message; }
 }, true);
 const itemLabel = id => { const t = parseItem(id); if(!t) return id;
   if(t.kind === 'test') return 'Practice test ' + t.topic;
@@ -545,7 +568,7 @@ async function loadHw(){
     <h3>${esc(a.title)} <span class="note">· ${esc(a.cls)}</span></h3>
     <div class="note">From ${esc(fmtDate(a.start))} · Deadline ${esc(fmtDate(a.due))}${a.due && Date.parse(a.due) < now ? ' (finished)' : new Date(a.start) > now ? ' (not started yet)' : ''}</div>
     <ul>${groupItems(a.items).map(x => `<li>${esc(x.t.kind === 'vocab' ? `Part ${x.t.part} · ${topicName(x.t.part, x.t.topic)} – ${SHORT.vocab}` : itemLabel(x.ids[0]))}</li>`).join('')}</ul>
-    ${listenDetails(a)}
+    ${listenDetails(a)}${speakDetails(a)}
     ${a.note ? `<div class="note" style="white-space:pre-wrap">${esc(a.note)}</div>` : ''}
     <div class="acts"><button class="btn" type="button" data-act="report">Who has done it?</button><button class="btn ghost" type="button" data-act="edit">Edit</button><button class="btn ghost" type="button" data-act="delete">Delete</button></div>
     <div class="rep" hidden></div>
