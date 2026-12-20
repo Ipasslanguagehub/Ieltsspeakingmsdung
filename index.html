@@ -1807,11 +1807,11 @@ function hwActivityDone(kind, score, total){
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && student) hwLoad(); });
 
 // ---- Record the spoken answer (for the teacher page) ----
-// Voice-to-text and recording share the microphone. That works in Chrome/Edge on computers;
-// on phones and tablets the two can fight over the microphone, so phones only do voice-to-text.
+// Voice-to-text and recording share the microphone. Recording is now tried on every device
+// (computers, phones and tablets). If the browser refuses the second microphone user, startRec()
+// quietly gives up and the text answer is still saved, so voice-to-text is never blocked by it.
 let rec = null, recChunks = [], recStream = null, recDoneFn = null;
-const canRecord = () => !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
-  && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+const canRecord = () => !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 async function startRec(){
   rec = null; recChunks = [];
   if(!canRecord() || !AI_URL) return;
