@@ -418,8 +418,37 @@ function startRec(){
   }catch(e){ micMsg('Could not start the microphone. Please use Chrome or Edge.'); return false; }
 }
 function stopRec(){ recOn = false; if(rec){ const r = rec; rec = null; try{ r.stop(); }catch(e){} } }
+// ----- audio recording for the teacher page (same as the main app) -----
+let aRec = null, aChunks = [], aStream = null;
+function startAudio(){
+  aRec = null; aChunks = [];
+  if(!AI_URL || !(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, channelCount:1}}).then(stream => {
+    aStream = stream;
+    const type = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+    aRec = new MediaRecorder(stream, type ? {mimeType:type, audioBitsPerSecond:16000} : {audioBitsPerSecond:16000});
+    aRec.ondataavailable = e => { if(e.data && e.data.size) aChunks.push(e.data); };
+    aRec.start(1000);
+  }).catch(() => { aRec = null; });
+}
+function stopAudio(){
+  const r = aRec, stream = aStream, chunks = aChunks; aRec = null; aStream = null;
+  const free = () => { if(stream) stream.getTracks().forEach(t => t.stop()); };
+  if(!r){ free(); return Promise.resolve(null); }
+  return new Promise(done => {
+    r.onstop = () => { free(); const blob = chunks.length ? new Blob(chunks, {type: r.mimeType || 'audio/webm'}) : null; done(blob && blob.size > 2000 ? blob : null); };
+    try{ r.stop(); }catch(e){ free(); done(null); }
+  });
+}
+function sendAudioClip(info, blob){
+  if(!AI_URL || !blob || blob.size > 3000000) return;
+  const fr = new FileReader();
+  fr.onload = () => { const data = String(fr.result).split(',')[1] || '';
+    fetch(AI_URL + '/audio', {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({...info, mime: blob.type, data})}).catch(()=>{}); };
+  fr.readAsDataURL(blob);
+}
 function startRecording(secs, st){
-  const my = runId; startRec();
+  const my = runId; startRec(); startAudio();
   const fill = $('timeFill'); let left = secs, t0 = Date.now();
   if(fill){ fill.style.transition = 'none'; fill.style.width = '100%'; void fill.offsetWidth; fill.style.transition = ''; }
   $('timeLeft').textContent = left + 's';
@@ -437,6 +466,7 @@ function endAnswer(st, t0, secs){
   setTimeout(() => {
     if(my !== runId) return;
     stopRec();
+    const audio = stopAudio();
     const said = ($('ans') ? $('ans').value : '').trim();
     const speakSecs = Math.min(secs, Math.max(1, Math.round((Date.now()-t0)/1000)));
     const q = st.q || st.cue.title, id = 'pt-' + Date.now().toString(36);
@@ -444,6 +474,8 @@ function endAnswer(st, t0, secs){
     saveRun(T);   // saved after every answer, so nothing is lost if the page is closed
     try{ sendLog({type:'attempt', id, name:student.name, cls:student.cls || '', topic:'Practice test', group:'Practice test',
       question: q, listens:0, hint:false, thinkSecs:0, speakSecs, limitSecs:secs, words:said.split(/\s+/).filter(Boolean).length, answer: said || '(no answer)'}); }catch(e){}
+    // send the recording after the answer row is in the sheet, so the teacher can listen to it
+    audio.then(blob => { if(blob) setTimeout(() => sendAudioClip({id, name:student.name, cls:student.cls || '', topic:'Practice test', question: q}, blob), 1500); });
     T.i++;
     stage();
   }, 600);
