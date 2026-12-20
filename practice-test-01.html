@@ -331,6 +331,7 @@ function clearAll(){ runId++; clearInterval(ansTimer); ansTimer = null; clearInt
 function startTest(){
   clearAll();
   T = {stages: buildStages(), i: 0, answers: [], t0: Date.now(), running: true, id: 'run-' + Date.now().toString(36)};
+  pendingTx = [];
   clearInterval(gTimer); gTimer = setInterval(renderClock, 1000); renderClock();
   $('testEnd').hidden = true;
   stage();
@@ -441,12 +442,18 @@ function stopAudio(){
   });
 }
 function sendAudioClip(info, blob){
-  if(!AI_URL || !blob || blob.size > 3000000) return;
-  const fr = new FileReader();
-  fr.onload = () => { const data = String(fr.result).split(',')[1] || '';
-    fetch(AI_URL + '/audio', {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({...info, mime: blob.type, data})}).catch(()=>{}); };
-  fr.readAsDataURL(blob);
+  if(!AI_URL || !blob || blob.size > 3000000) return Promise.resolve('');
+  return new Promise(done => {
+    const fr = new FileReader();
+    fr.onload = () => { const data = String(fr.result).split(',')[1] || '';
+      fetch(AI_URL + '/audio', {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({...info, mime: blob.type, data})})
+        .then(r => r.json()).then(j => done(j && j.transcript ? String(j.transcript) : '')).catch(() => done('')); };
+    fr.onerror = () => done('');
+    fr.readAsDataURL(blob);
+  });
 }
+// recordings still being written down (the band score waits for them)
+let pendingTx = [];
 function startRecording(secs, st){
   const my = runId; startRec(); startAudio();
   const fill = $('timeFill'); let left = secs, t0 = Date.now();
@@ -470,13 +477,17 @@ function endAnswer(st, t0, secs){
     const said = ($('ans') ? $('ans').value : '').trim();
     const speakSecs = Math.min(secs, Math.max(1, Math.round((Date.now()-t0)/1000)));
     const q = st.q || st.cue.title, id = 'pt-' + Date.now().toString(36);
-    T.answers.push({q, a: said, secs: speakSecs, part: st.kind, id, limit: secs});
+    const entry = {q, a: said, secs: speakSecs, part: st.kind, id, limit: secs}, run = T;
+    T.answers.push(entry);
     saveRun(T);   // saved after every answer, so nothing is lost if the page is closed
     try{ sendLog({type:'attempt', id, name:student.name, cls:student.cls || '', topic:'Practice test', group:'Practice test',
       question: q, listens:0, hint:false, thinkSecs:0, speakSecs, limitSecs:secs, words:said.split(/\s+/).filter(Boolean).length, answer: said}); }catch(e){}
     // send the recording after the answer row is in the sheet, so the teacher can listen to it.
     // If the browser gave no text, the Worker transcribes the recording (transcribe: true).
-    audio.then(blob => { if(blob) setTimeout(() => sendAudioClip({id, name:student.name, cls:student.cls || '', topic:'Practice test', question: q, transcribe: !said}, blob), 1500); });
+    // If the browser gave no text, the Worker writes down the recording and sends the words back.
+    pendingTx.push(audio.then(blob => blob ? new Promise(r => setTimeout(r, 1500)).then(() =>
+      sendAudioClip({id, name:student.name, cls:student.cls || '', topic:'Practice test', question: q, transcribe: !said}, blob)) : '')
+      .then(tx => { if(!said && tx){ entry.a = tx; saveRun(run); } }));
     T.i++;
     stage();
   }, 600);
@@ -493,19 +504,37 @@ function finishTest(timeUp){
     <div class="row" style="justify-content:center"><button class="btn ghost" id="newTest" type="button">🔁 Take a new test</button></div></div>`;
   $('newTest').onclick = () => { startTest(); };
   if(HW_ITEM && student && AI_URL){ fetch(AI_URL + '/class', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({type:'res_add', name:student.name, cls:student.cls, item:HW_ITEM, label:'Practice test 01', score:1, total:1})}).catch(()=>{}); }
-  const got = T.answers.filter(x => x.a).length;
-  $('testEnd').hidden = false; $('bandBtn').disabled = got < BAND_MIN; $('bandNote').textContent = got >= BAND_MIN ? '' : 'Answer at least ' + BAND_MIN + ' questions to get a band score.';
+  // The band score is not optional: it is worked out and sent to the teacher as soon as the test ends.
+  $('testEnd').hidden = false; autoBand();
+}
+async function autoBand(){
+  const run = T;
+  $('bandBtn').disabled = true; $('bandBtn').textContent = '📊 See my band score';
+  $('bandNote').textContent = '⏳ Getting your band score… please wait.';
+  // wait (up to 30 s) for recordings that are still being written down
+  await Promise.race([Promise.all(pendingTx), new Promise(r => setTimeout(r, 30000))]);
+  if(run !== T) return;
+  $('bandBtn').disabled = false; $('bandNote').textContent = '';
+  await getBand();
+  $('bandBtn').textContent = '📊 See my band score again';
 }
 $('startTest').onclick = startTest;
 $('bandBtn').onclick = getBand;
 $('bandClose').onclick = () => $('bandDlg').close();
 
 // ----- band score (AI examiner) -----
+// Every result (a score, not enough answers, or an error) goes to the teacher's sheet.
+function bandLog(text, n){
+  if(!student) return;
+  sendLog({type:'attempt', id:'band-'+Date.now().toString(36), name:student.name, cls:student.cls || '', topic:'Practice test', group:'BAND SCORE ESTIMATE',
+    question:'Estimated band from ' + n + ' answers', listens:0, hint:false, thinkSecs:0, speakSecs:0, limitSecs:0, words:0, answer: text});
+}
 async function getBand(){
   const answers = T ? T.answers.filter(x => x.a) : [];
   upRun++; scored = answers;   // a new band score cancels any upgrade still running
   const body = $('bandBody'); $('bandDlg').showModal();
-  if(answers.length < BAND_MIN){ body.innerHTML = '<p>Please answer at least ' + BAND_MIN + ' questions in the test first.</p>'; return; }
+  if(answers.length < BAND_MIN){ body.innerHTML = '<p>You answered ' + answers.length + ' questions. You need at least ' + BAND_MIN + ' answers for a band score, so your teacher has been told that there is no score this time. Take the test again and answer every question.</p>';
+    bandLog('No band score: only ' + answers.length + ' answers (needs ' + BAND_MIN + ')', answers.length); return; }
   body.innerHTML = '<p class="rs-status">🧑‍⚖️ The examiner is reading your ' + answers.length + ' answers…</p>';
   const list = answers.map(x => ({question: x.q, answer: x.a, secs: x.secs}));
   let d = null, status = 0;
@@ -518,6 +547,7 @@ async function getBand(){
   }
   if(!(d && d.fc && d.lr && d.gra)){
     body.innerHTML = '<p>' + (status===429 ? 'The free AI limit is used up. Please try again tomorrow.' : status===400 ? 'Teacher: please paste the newest <b>worker.js</b> into the Cloudflare Worker to turn on band scores.' : 'Something went wrong. Please try again in a minute.') + '</p>';
+    bandLog('Band score failed (' + (status===429 ? 'AI limit used up' : 'error ' + status) + ') – the student should press See my band score again', answers.length);
     return;
   }
   const b = c => Math.min(9, Math.max(1, Math.round(+c.band || 0)));
@@ -535,9 +565,7 @@ async function getBand(){
   body.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:18px"><button class="btn coral" id="upAllBtn" type="button" ${AI_URL ? '' : 'disabled'}>✨ Upgrade my answers</button><button class="btn ghost" id="retakeBtn" type="button">🔁 Take the test again</button></div><p class="note" id="upHint" hidden>👆 Tap any word in an upgraded answer (or tap two words for a phrase) to save it to My words.</p><div id="upBox"></div><p class="note" id="upMsg" style="margin-top:10px"></p>`);
   $('upAllBtn').onclick = upgradeAll;
   $('retakeBtn').onclick = retake;
-  sendLog({type:'attempt', id:'band-'+Date.now().toString(36), name:student.name, cls:student.cls || '', topic:'Practice test', group:'BAND SCORE ESTIMATE',
-    question:'Estimated band from ' + list.length + ' answers', listens:0, hint:false, thinkSecs:0, speakSecs:0, limitSecs:0, words:0,
-    answer:'Overall ' + overall + ' · Fluency ' + fc + ' · Vocabulary ' + lr + ' · Grammar ' + gra});
+  bandLog('Overall ' + overall + ' · Fluency ' + fc + ' · Vocabulary ' + lr + ' · Grammar ' + gra, list.length);
 }
 // ----- upgrade every answer after the band score (one AI use per answer) -----
 const PART_NO = {p1:1, p2:2, p3:3};
