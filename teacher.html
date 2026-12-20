@@ -404,6 +404,28 @@ function renderTestQs(T){
     return `<h4>Part ${i + 1} · ${esc(p.qs)}</h4>` + d.innerHTML;
   }).join('');
 }
+// practice-test homework: the whole question bank of the test page (the student gets a random pick from it)
+const practiceDetails = a => [...new Set((a.items || []).map(parseItem).filter(t => t && t.kind === 'test').map(t => t.topic))]
+  .map(id => `<details class="hwtest" data-kind="practice" data-test="${esc(id)}"><summary>🎯 Practice test ${esc(id)} – all questions (random pick)</summary><div class="hwtest-body note">Open to see every question in this test.</div></details>`).join('');
+// reads one "const NAME = [...]" (or {...}) literal out of a page's source
+function litOf(src, name){
+  const head = 'const ' + name + ' = ', i = src.indexOf(head); if(i < 0) return null;
+  const j = i + head.length, open = src[j], close = open === '[' ? ']' : '}';
+  let d = 0, q = null;
+  for(let k = j; k < src.length; k++){ const c = src[k];
+    if(q){ if(c === '\\') k++; else if(c === q) q = null; continue; }
+    if(c === '"' || c === "'" || c === '`'){ q = c; continue; }
+    if(c === open) d++; else if(c === close && !--d) return new Function('return ' + src.slice(j, k + 1))(); }
+  return null;
+}
+function renderPracticeQs(src){
+  const P1 = litOf(src, 'P1') || [], TOP = litOf(src, 'P1_TOPICS') || [], CUE = litOf(src, 'CUE'), P3 = litOf(src, 'P3') || [];
+  let h = '<h4>Part 1 · 2 questions from 3 topics (random)</h4>';
+  TOP.forEach(t => { const qs = P1.filter(x => x[0] === t); if(qs.length) h += `<p><b>${esc(t)}</b></p><ol>${qs.map(x => `<li>${esc(x[1])}</li>`).join('')}</ol>`; });
+  if(CUE) h += `<h4>Part 2 · cue card (random)</h4><p><b>${esc(CUE.title)}</b></p><ul>${CUE.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  h += `<h4>Part 3 · discussion (5 random)</h4><ol>${P3.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  return h;
+}
 // speaking homework: every question of each topic in the task, the chosen ones ticked
 const speakDetails = a => {
   const groups = new Map();
@@ -421,6 +443,10 @@ $('hwList').addEventListener('toggle', async e => {
   if(!d.classList || !d.classList.contains('hwtest') || !d.open || d.dataset.loaded) return;
   d.dataset.loaded = '1'; const body = d.querySelector('.hwtest-body'); body.textContent = 'Loading…';
   try{
+    if(d.dataset.kind === 'practice'){
+      const r = await fetch('practice-test-' + d.dataset.test + '.html'); if(!r.ok) throw new Error('HTTP ' + r.status);
+      body.innerHTML = renderPracticeQs(await r.text()); return;
+    }
     if(d.dataset.kind === 'speak'){
       await ovReady; if(!OV) throw new Error('the questions could not be loaded');
       const qks = (d.dataset.qks || '').split(',').filter(Boolean), qs = topicQs(+d.dataset.part, d.dataset.topic);
@@ -568,7 +594,7 @@ async function loadHw(){
     <h3>${esc(a.title)} <span class="note">· ${esc(a.cls)}</span></h3>
     <div class="note">From ${esc(fmtDate(a.start))} · Deadline ${esc(fmtDate(a.due))}${a.due && Date.parse(a.due) < now ? ' (finished)' : new Date(a.start) > now ? ' (not started yet)' : ''}</div>
     <ul>${groupItems(a.items).map(x => `<li>${esc(x.t.kind === 'vocab' ? `Part ${x.t.part} · ${topicName(x.t.part, x.t.topic)} – ${SHORT.vocab}` : itemLabel(x.ids[0]))}</li>`).join('')}</ul>
-    ${listenDetails(a)}${speakDetails(a)}
+    ${listenDetails(a)}${speakDetails(a)}${practiceDetails(a)}
     ${a.note ? `<div class="note" style="white-space:pre-wrap">${esc(a.note)}</div>` : ''}
     <div class="acts"><button class="btn" type="button" data-act="report">Who has done it?</button><button class="btn ghost" type="button" data-act="edit">Edit</button><button class="btn ghost" type="button" data-act="delete">Delete</button></div>
     <div class="rep" hidden></div>
