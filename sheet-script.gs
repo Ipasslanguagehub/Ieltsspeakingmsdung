@@ -136,7 +136,17 @@ function audio(d) {
       if (!sh.getRange(1, COL_REC).getValue()) sh.getRange(1, COL_REC).setValue('Recording').setFontWeight('bold').setBackground('#ffe08a');
       const last = sh.getLastRow(), from = Math.max(2, last - 499);
       const ids = sh.getRange(from, COL_ID, last - from + 1, 1).getValues();
-      for (let i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === String(d.id)) { sh.getRange(from + i, COL_REC).setValue(url); break; }
+      for (let i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === String(d.id)) {
+        const row = from + i;
+        sh.getRange(row, COL_REC).setValue(url);
+        // No text came from the browser: fill in the words written down from the recording (only if the answer is still empty).
+        const transcript = String(d.transcript || '').trim();
+        if (transcript && !String(sh.getRange(row, COL_ANSWER).getValue()).trim()) {
+          sh.getRange(row, COL_ANSWER).setValue(safe(transcript));
+          sh.getRange(row, 11).setValue(transcript.split(/\s+/).filter(Boolean).length);   // column 11 = Words
+        }
+        break;
+      }
     }
     return out({ ok: true });
   } finally { lock.releaseLock(); }

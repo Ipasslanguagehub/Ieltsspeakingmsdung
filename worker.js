@@ -114,8 +114,12 @@ export default {
       const data = String(body.data || "");
       if (!data || data.length > 4200000 || !/^[A-Za-z0-9+/=]+$/.test(data)) return json({ ok: false, error: "bad recording" }, 200, cors);
       const mime = /^audio\/[a-z0-9.+-]+(;\s*codecs=[a-z0-9.,-]+)?$/i.test(String(body.mime || "")) ? String(body.mime) : "audio/webm";
+      // The browser's speech-to-text often gets nothing while the recording runs (both use the microphone).
+      // In that case, ask Gemini to write down what is said in the recording, so the answer is still in the sheet.
+      const transcript = body.transcribe === true ? await transcribeAudio(env, mime, data) : "";
       const msg = { secret: String(env.SHEET_SECRET).trim(), type: "audio", id: clip(body.id, 40), name: clip(body.name, 60),
-        cls: clip(body.cls, 40), topic: clip(body.topic, 60), question: clip(body.question, 400), mime, data };
+        cls: clip(body.cls, 40), topic: clip(body.topic, 60), question: clip(body.question, 400), mime, data,
+        transcript: clip(transcript, 5000) };
       return forwardToSheet(env, msg, cors);
     }
 
@@ -318,6 +322,23 @@ async function callGemini(env, model, reqBody) {
     return new Response(JSON.stringify({ error: "Gemini does not accept requests from Cloudflare's location, and the Google Sheet relay failed: " + why + ". Fix: " + fix, relayStatus: relay.status }), { status: 400 });
   }
   return new Response(j.text || "", { status: j.status });
+}
+
+// Writes down the words in a student's recording (used only when the browser gave no text). Returns "" on any problem.
+async function transcribeAudio(env, mime, data) {
+  const reqBody = JSON.stringify({
+    contents: [{ role: "user", parts: [
+      { inline_data: { mime_type: String(mime).split(";")[0], data } },
+      { text: "Write down exactly the English words spoken in this recording. Output only the words, with no notes, labels or quotation marks. If there is no speech, output nothing." },
+    ] }],
+    generationConfig: { temperature: 0 },
+  });
+  try {
+    const r = await callGemini(env, (env.MODEL || "gemini-flash-lite-latest").trim(), reqBody);
+    if (!r.ok) return "";
+    const j = await r.json();
+    return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+  } catch { return ""; }
 }
 
 async function askGemini(env, prompt, cors) {

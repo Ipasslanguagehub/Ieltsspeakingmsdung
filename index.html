@@ -1194,6 +1194,7 @@ function finish(){
     // wait a moment so the last spoken words reach the box
     a.logged = new Promise(res => setTimeout(() => {
       const said = $('ans').value.trim();
+      a.noText = !said;   // no text from the browser: the Worker transcribes the recording instead
       recordAnswer(current.q, said, a.speakSecs, secs);
       hwCount({part, topic:topic.id, question:current.q || current.title || '', answer:said});
       journalAdd({id:a.id, part, topic:topic.name, group:current.topic||'', q:current.q, a:said, secs:a.speakSecs, limit:secs, t:Date.now()});
@@ -1203,7 +1204,7 @@ function finish(){
         words: said ? said.split(/\s+/).length : 0, answer:said}).then(res);
     }, 1500));
     // after the answer row is in the sheet, send the recording so the teacher can listen to it
-    a.logged.then(() => recDone).then(blob => { if(blob) sendAudio(recInfo, blob); });
+    a.logged.then(() => recDone).then(blob => { if(blob) sendAudio({...recInfo, transcribe: !!a.noText}, blob); });
   }
   left = Math.max(left,0); setRing();
   $('stop').hidden = true;

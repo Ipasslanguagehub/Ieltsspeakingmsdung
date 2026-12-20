@@ -473,9 +473,10 @@ function endAnswer(st, t0, secs){
     T.answers.push({q, a: said, secs: speakSecs, part: st.kind, id, limit: secs});
     saveRun(T);   // saved after every answer, so nothing is lost if the page is closed
     try{ sendLog({type:'attempt', id, name:student.name, cls:student.cls || '', topic:'Practice test', group:'Practice test',
-      question: q, listens:0, hint:false, thinkSecs:0, speakSecs, limitSecs:secs, words:said.split(/\s+/).filter(Boolean).length, answer: said || '(no answer)'}); }catch(e){}
-    // send the recording after the answer row is in the sheet, so the teacher can listen to it
-    audio.then(blob => { if(blob) setTimeout(() => sendAudioClip({id, name:student.name, cls:student.cls || '', topic:'Practice test', question: q}, blob), 1500); });
+      question: q, listens:0, hint:false, thinkSecs:0, speakSecs, limitSecs:secs, words:said.split(/\s+/).filter(Boolean).length, answer: said}); }catch(e){}
+    // send the recording after the answer row is in the sheet, so the teacher can listen to it.
+    // If the browser gave no text, the Worker transcribes the recording (transcribe: true).
+    audio.then(blob => { if(blob) setTimeout(() => sendAudioClip({id, name:student.name, cls:student.cls || '', topic:'Practice test', question: q, transcribe: !said}, blob), 1500); });
     T.i++;
     stage();
   }, 600);
