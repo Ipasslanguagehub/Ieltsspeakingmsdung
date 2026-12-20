@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="preview.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening – Roll and Speak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffc93c,#1b1a30);--card:light-dark(#fffdf6,#2a2848);--ink:light-dark(#1d1b2e,#f6f3ff);--soft:light-dark(#5a5670,#bdb8d8);
+ --coral:#ff5a5f;--blue:light-dark(#2b59c3,#8fb0ff);--green:light-dark(#1f8a4c,#6fdc9a);--line:light-dark(#eadfc4,#3d3a63);
+ --tint:light-dark(#e6edff,#26305a);--warm:light-dark(#fff1e6,#3a2a20)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3,.btn,.pill{font-family:Fredoka,Nunito,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,4vw,40px) max(3vw,12px) 60px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.back{color:var(--ink);font-weight:700;text-decoration:none;opacity:.8}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:10px 0 4px}
+.sub{margin:0 0 18px;opacity:.85}
+.pill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 14px;background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.pill.sm{padding:5px 10px;font-size:14px;box-shadow:none;border:2px solid var(--line)}
+.card{background:var(--card);border-radius:22px;padding:clamp(14px,2.4vw,24px);box-shadow:0 6px 0 rgba(0,0,0,.08);margin-bottom:16px}
+.card h2{font:600 22px Fredoka,sans-serif;margin:0 0 8px;color:var(--blue)}
+.card ol{margin:0;padding-left:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:11px 18px;background:var(--blue);color:#fff;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn:disabled{opacity:.5;cursor:default}
+.note{font-size:14px;color:var(--soft)}
+/* test picker */
+.books{display:grid;gap:8px}
+.book{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.book>b{font:600 18px Fredoka,sans-serif;min-width:140px}
+.book button{border:2px solid var(--blue);background:transparent;color:var(--blue);border-radius:12px;padding:6px 14px;font:600 16px Fredoka,sans-serif;cursor:pointer}
+.book button.on{background:var(--blue);color:#fff}
+.book button small{font:700 12px Nunito,sans-serif;margin-left:4px}
+.hwbar{background:light-dark(#fff3c4,#3b3413);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-weight:700}
+/* parts */
+.part h2 small{font:600 15px Nunito,sans-serif;color:var(--soft);margin-left:6px}
+.pgrid{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:18px;align-items:start}
+.pleft{position:sticky;top:10px;background:var(--tint);border-radius:16px;padding:12px 14px}
+.player{display:block;width:100%;margin:4px 0 8px}
+.pbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.spd{font-size:14px;color:var(--soft)}.spd select{font:inherit;border-radius:8px}
+.tip{font-size:14px;color:var(--soft);margin:8px 0 0}
+.qwrap{position:relative}
+.qbox{max-height:calc(100vh - 110px);min-height:300px;overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--line);border-radius:14px;padding:6px 36px 10px 16px;scrollbar-width:none}
+.qbox::-webkit-scrollbar{display:none}
+.qrail{position:absolute;top:8px;bottom:8px;right:6px;width:16px;border-radius:10px;background:var(--tint);cursor:pointer;touch-action:none}
+.qthumb{position:absolute;left:2px;right:2px;top:0;min-height:40px;border-radius:8px;background:var(--blue);cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.qrail.drag .qthumb{cursor:grabbing;background:#1d3f91}
+/* question content copied from the test */
+.qbox h2,.qbox h3,.qbox h4{font:600 19px Fredoka,sans-serif;color:var(--ink);margin:14px 0 6px}
+.qbox p{margin:6px 0}
+.qbox table{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}
+.qbox td,.qbox th{border:1.5px solid var(--line);padding:6px 8px;vertical-align:top}
+.qbox td p{margin:3px 0}
+.qbox td input.gap{width:115px}
+.qbox img{max-width:100%;height:auto;border-radius:10px;background:#fff}
+.gw{display:inline-flex;align-items:center;gap:4px;margin:2px 4px;white-space:nowrap}
+.gn{font:700 14px Fredoka,sans-serif;color:var(--blue)}
+input.gap{font:16px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:10px;padding:3px 8px;width:150px}
+textarea.why{display:block;width:100%;margin-top:8px;min-height:46px;resize:vertical;font:15px Nunito,sans-serif;color:var(--ink);background:light-dark(#fffbea,#1f1d38);border:2px dashed light-dark(#e3c56a,#5a5130);border-radius:12px;padding:7px 11px}
+input.gap:focus,textarea.why:focus{outline:none;border-color:var(--blue)}
+.q{border-top:1.5px solid var(--line);padding:12px 0}
+.qh{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.qn{font:700 18px Fredoka,sans-serif;min-width:30px;color:var(--blue)}
+.stem{font-weight:700;margin:0 !important;flex:1}
+.abc{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.abc.row{flex-direction:row;flex-wrap:wrap}
+.abc label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:6px 12px;cursor:pointer}
+.abc.row label{min-width:44px;justify-content:center}
+.abc label b{font-family:Fredoka,sans-serif;color:var(--blue);min-width:14px}
+.abc input{position:absolute;opacity:0;pointer-events:none}
+.abc label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.abc label:has(input:checked) b{color:#fff}
+.abc label:has(input:focus-visible){outline:3px solid var(--coral)}
+.mrows{margin:8px 0}
+.chip{display:inline-block;font:700 14px Fredoka,sans-serif;color:var(--blue);background:var(--tint);border-radius:8px;padding:0 8px;margin:0 4px}
+.mark{font-weight:700;margin-left:auto}
+.gw .mark{margin-left:2px;font-size:14px}
+.mark.ok{color:var(--green)}.mark.no{color:var(--coral)}
+.miss{border-color:var(--coral) !important}
+.right{border-color:var(--green) !important}.wrong{border-color:var(--coral) !important}
+.explain{display:none;margin-top:8px;padding:6px 12px;border-radius:10px;background:var(--tint);font-size:15px}
+.reviewed .explain{display:block}
+details.script{margin-top:12px;border-top:1.5px solid var(--line);padding-top:10px}
+details.script summary{cursor:pointer;font:600 17px Fredoka,sans-serif;color:var(--blue)}
+details.script p{margin:6px 0}
+.locked{color:var(--soft);font-size:14px;margin-top:10px}
+.submit{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#msg{font-weight:700}
+.band{font:600 20px Fredoka,sans-serif;color:var(--green)}
+#gate{max-width:560px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:12px;transition:transform .25s;z-index:9}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media (max-width:980px){
+  .pgrid{grid-template-columns:1fr}
+  .pleft{top:0;z-index:5;box-shadow:0 8px 10px -8px rgba(0,0,0,.25)}
+  .pleft .tip{display:none}
+  .qbox{max-height:none;min-height:0;overflow:visible;border:0;padding:0}
+  .qrail{display:none}
+  .qbox table{font-size:14px;display:block;overflow-x:auto;max-width:100%}
+  input.gap{width:118px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">🏠 Home</a>
+    <span class="pill" id="who"></span>
+  </div>
+  <h1>🎧 Listening</h1>
+  <p class="sub">IELTS Listening practice tests: Cambridge 15 to 21 (28 full tests, 40 questions each).</p>
+
+  <section class="card" id="gate" hidden>
+    <h2>Log in first</h2>
+    <p>Please log in on the <a href="./">home page</a>, then come back to do a listening test.</p>
+  </section>
+
+  <div id="main" hidden>
+  <section class="card">
+    <h2>How to do the test</h2>
+    <ol>
+      <li>Choose a test below. Each test has 4 parts. The recording is on the left, the questions are on the right.</li>
+      <li>Play the recording and answer the questions. You can pause, go back 5 seconds or slow it down.</li>
+      <li>For every question with letters (A, B, C…), write the <b>key information</b> you heard that shows why you chose that answer. Gap fills have no key information box: the words you write are the key information.</li>
+      <li>Press <b>Submit</b>. Then you see your score, your estimated band, the right answers and the audioscript.</li>
+    </ol>
+    <p class="note" style="margin:10px 0 0">Your answers are kept on this device while you work, so you can stop and come back later.</p>
+  </section>
+
+  <section class="card">
+    <h2>Choose your test</h2>
+    <div class="books" id="books"></div>
+  </section>
+
+  <div id="hwbar" class="hwbar" hidden></div>
+  <div id="sheet"></div>
+
+  <section class="card" id="sendCard" hidden>
+    <div class="submit">
+      <button class="btn" id="send" type="button">Submit my answers</button>
+      <button class="btn ghost" id="clear" type="button">Start again</button>
+      <span id="msg" role="status"></span>
+    </div>
+    <p class="note" id="src" style="margin:10px 0 0"></p>
+  </section>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const AI_URL = (window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl || '').replace(/\/+$/, '');
+let toastT; const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); };
+// Tests: Cambridge 15–21, Tests 1–4 (data in listening/c<book>t<test>.json)
+const BOOKS = [15, 16, 17, 18, 19, 20, 21];
+const ALL = BOOKS.flatMap(b => [1, 2, 3, 4].map(t => 'c' + b + 't' + t));
+const nameOf = id => { const m = /^c(\d+)t(\d)$/.exec(id); return m ? 'Cambridge ' + m[1] + ' · Test ' + m[2] : id; };
+// IELTS Listening raw score → band
+const bandOf = s => s >= 39 ? 9 : s >= 37 ? 8.5 : s >= 35 ? 8 : s >= 32 ? 7.5 : s >= 30 ? 7 : s >= 26 ? 6.5 : s >= 23 ? 6 : s >= 18 ? 5.5 : s >= 16 ? 5 : s >= 13 ? 4.5 : s >= 10 ? 4 : s >= 8 ? 3.5 : s >= 6 ? 3 : s >= 4 ? 2.5 : 2;
+// answers: lower case, no punctuation, £/$ and commas in numbers ignored
+const nrm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[‘’“”"'.,!?;:£$€()]/g, '').replace(/[-–]/g, ' ').replace(/\s+/g, ' ').trim();
+
+let student = null;
+try{ const s = JSON.parse(store.get('rs_student') || 'null'); if(s && s.name) student = s; }catch(e){}
+if(!student){ $('gate').hidden = false; }
+else {
+$('main').hidden = false; $('who').textContent = '👤 ' + student.name;
+const me = (student.name + '|' + (student.cls || '')).toLowerCase();
+const draftKey = id => 'rs_listen_' + me + '_' + id;
+const resKey = id => 'rs_listen_res_' + me + '_' + id;   // after Submit: {marks:{no:true|false}, score}
+const params = new URLSearchParams(location.search);
+const HW_ITEM = params.get('hw') || '';
+const fromHash = () => (location.hash.match(/c\d+t\d/) || [])[0];
+let cur = fromHash() || (HW_ITEM.match(/^rs:5:(c\d+t\d):/) || [])[1] || '';
+let T = null;   // the open test's data
+const cache = {};
+const getTest = id => cache[id] || (cache[id] = fetch('listening/' + id + '.json').then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }));
+const result = id => { try{ return JSON.parse(store.get(resKey(id)) || 'null'); }catch(e){ return null; } };
+
+function drawBooks(){
+  $('books').innerHTML = BOOKS.map(b => `<div class="book"><b>Cambridge ${b}</b>${[1, 2, 3, 4].map(t => { const id = 'c' + b + 't' + t, r = result(id);
+    return `<button type="button" data-t="${id}" class="${id === cur ? 'on' : ''}">Test ${t}${r ? ` <small>✓ ${r.score}/40</small>` : ''}</button>`; }).join('')}</div>`).join('');
+}
+const allNos = () => Object.keys(T.key).map(Number).sort((a, b) => a - b);
+const groupOf = no => { const k = T.key[no]; return k && k.t === 'multi' ? k.with : null; };
+function read(){
+  const a = {};
+  document.querySelectorAll('#sheet input.gap').forEach(g => { a[g.dataset.q] = {ans: g.value}; });
+  document.querySelectorAll('#sheet .abc:not(.multi)').forEach(box => { const r = box.querySelector('input:checked'), n = box.querySelector('input').name.slice(1); a[n] = {ans: r ? r.value : ''}; });
+  document.querySelectorAll('#sheet .abc.multi').forEach(box => { a[box.dataset.nums.split(',')[0]] = {ans: [...box.querySelectorAll('input:checked')].map(c => c.value).join(',')}; });
+  document.querySelectorAll('#sheet textarea.why').forEach(w => { (a[w.dataset.w] = a[w.dataset.w] || {ans: ''}).why = w.value; });
+  return a;
+}
+function fill(d){
+  for(const [n, v] of Object.entries(d)){
+    const g = document.querySelector(`#sheet input.gap[data-q="${n}"]`); if(g) g.value = v.ans || '';
+    document.querySelectorAll(`#sheet input[name="q${n}"]`).forEach(r => r.checked = r.value === v.ans);
+    const picks = String(v.ans || '').split(','); document.querySelectorAll(`#sheet input[name="m${n}"]`).forEach(c => c.checked = picks.includes(c.value));
+    const w = document.querySelector(`#sheet textarea[data-w="${n}"]`); if(w) w.value = v.why || '';
+  }
+}
+const save = () => { if(T) store.set(draftKey(T.id), JSON.stringify(read())); };
+function chips(){
+  document.querySelectorAll('#sheet .chip').forEach(c => { const r = document.querySelector(`#sheet input[name="q${c.dataset.chip}"]:checked`); c.textContent = c.dataset.chip + ': ' + (r ? r.value : '___'); });
+}
+
+async function open(id){
+  if(T) save();
+  cur = id; drawBooks();
+  if(location.hash !== '#' + id) history.replaceState(null, '', location.pathname + location.search + '#' + id);
+  $('sheet').innerHTML = '<section class="card"><p class="note">Loading the test…</p></section>'; $('sendCard').hidden = true;
+  try{ T = await getTest(id); }catch(e){ T = null; $('sheet').innerHTML = `<section class="card"><p>Could not load this test (${esc(e.message)}). Check your internet and try again.</p></section>`; return; }
+  if(cur !== id) return;
+  const res = result(id);
+  $('hwbar').hidden = !HW_ITEM || !HW_ITEM.includes(':' + id + ':');
+  $('hwbar').textContent = '📚 This test is your homework. Press Submit when you finish, and your teacher gets your score.';
+  $('sheet').innerHTML = T.parts.map((p, i) => `<section class="card part" id="part${i + 1}">
+    <h2>Part ${i + 1} <small>${esc(p.qs)}</small></h2>
+    <div class="pgrid"><div class="pleft">
+      <audio class="player" controls preload="none" src="${esc(p.audio)}"></audio>
+      <div class="pbtns"><button type="button" class="pill sm" data-skip="-5">⏪ 5 s</button><button type="button" class="pill sm" data-skip="5">5 s ⏩</button>
+        <label class="spd">Speed <select data-rate><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option></select></label></div>
+      <p class="tip">Pause ⏸ at any question, go back 5 seconds and listen again.</p>
+    </div><div class="qwrap"><div class="qbox">${p.html}</div><div class="qrail" aria-hidden="true"><div class="qthumb"></div></div></div></div>
+    <div class="scriptbox" data-part="${i}"></div></section>`).join('');
+  document.querySelectorAll('#sheet img').forEach(im => { im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; });
+  try{ fill(JSON.parse(store.get(draftKey(id)) || '{}')); }catch(e){}
+  chips(); scripts(!!res);
+  $('sendCard').hidden = false; $('msg').textContent = '';
+  $('src').innerHTML = `Recordings and questions: <a href="${esc(T.src)}" target="_blank" rel="noopener">ieltstrainingonline.com</a>`;
+  if(res) showMarks(res.marks, res.score);
+  setupBoxes();
+}
+function scripts(show){
+  document.querySelectorAll('#sheet .scriptbox').forEach(box => {
+    const i = +box.dataset.part, p = T.parts[i];
+    const html = T.fullScript ? (i === 3 ? T.parts[0].script : '') : p.script;
+    const title = T.fullScript ? 'Audioscript – all 4 parts' : 'Audioscript – Part ' + (i + 1);
+    if(!html){ box.innerHTML = ''; return; }
+    box.innerHTML = show ? `<details class="script"><summary>📜 ${title}</summary>${html}</details>` : `<p class="locked">🔒 The answers and the audioscript open after you submit.</p>`;
+  });
+}
+// right-hand question boxes: their own scroll bar (always visible – some browsers hide the normal one)
+const wide = () => window.innerWidth > 980;
+function setupBoxes(){
+  document.querySelectorAll('#sheet .qwrap').forEach(w => {
+    const box = w.querySelector('.qbox'), rail = w.querySelector('.qrail'), thumb = rail.querySelector('.qthumb');
+    const bar = () => {
+      const max = box.scrollHeight - box.clientHeight, H = rail.clientHeight;
+      rail.hidden = !wide() || max <= 1; if(rail.hidden) return;
+      const h = Math.max(40, H * box.clientHeight / box.scrollHeight);
+      thumb.style.height = h + 'px'; thumb.style.top = (H - h) * box.scrollTop / max + 'px';
+    };
+    box.addEventListener('scroll', bar, {passive: true});
+    rail.addEventListener('pointerdown', e => {
+      e.preventDefault(); const H = rail.clientHeight, h = thumb.offsetHeight, max = box.scrollHeight - box.clientHeight;
+      const r = rail.getBoundingClientRect(), onThumb = e.target === thumb, grab = onThumb ? e.clientY - thumb.getBoundingClientRect().top : h / 2;
+      const to = y => { box.scrollTop = (y - r.top - grab) / Math.max(1, H - h) * max; };
+      if(!onThumb) to(e.clientY);
+      rail.classList.add('drag'); rail.setPointerCapture && rail.setPointerCapture(e.pointerId);
+      const mv = ev => to(ev.clientY), up = () => { rail.classList.remove('drag'); rail.removeEventListener('pointermove', mv); rail.removeEventListener('pointerup', up); rail.removeEventListener('pointercancel', up); };
+      rail.addEventListener('pointermove', mv); rail.addEventListener('pointerup', up); rail.addEventListener('pointercancel', up);
+    });
+    w._bar = bar; bar();
+    if(window.ResizeObserver) new ResizeObserver(bar).observe(box);
+    box.querySelectorAll('img').forEach(im => im.addEventListener('load', bar));
+  });
+}
+window.addEventListener('resize', () => document.querySelectorAll('.qwrap').forEach(w => w._bar && w._bar()));
+
+// marking
+function markAll(a){
+  const marks = {}; let score = 0;
+  for(const no of allNos()){
+    const k = T.key[no];
+    if(k.t === 'multi'){
+      const first = k.with[0], picks = String((a[first] || {}).ans || '').split(',').filter(Boolean);
+      const right = picks.filter(p => k.set.includes(p)).length, idx = k.with.indexOf(no);
+      marks[no] = idx < right;
+    } else {
+      const v = (a[no] || {}).ans || '';
+      marks[no] = k.t === 'gap' ? k.a.some(x => nrm(x) === nrm(v)) : String(v).trim().toUpperCase() === String(k.show).trim().toUpperCase();
+    }
+    if(marks[no]) score++;
+  }
+  return {marks, score};
+}
+function showMarks(marks, score){
+  document.querySelectorAll('#sheet .mark').forEach(m => { m.textContent = ''; m.className = 'mark'; });
+  for(const no of allNos()){
+    const k = T.key[no], ok = marks[no];
+    if(k.t === 'multi'){
+      if(no !== k.with[0]) continue;
+      const n = k.with.filter(x => marks[x]).length, m = document.querySelector(`#sheet [data-m="${no}"]`);
+      if(m){ m.textContent = n === k.with.length ? '✓ ' + n + '/' + k.with.length : '✗ ' + n + '/' + k.with.length; m.className = 'mark ' + (n === k.with.length ? 'ok' : 'no'); }
+      const x = document.querySelector(`#sheet [data-x="${no}"]`); if(x) x.innerHTML = `<b>${k.with.join(' & ')}: ${esc(k.set.join(', '))}</b> (in any order)`;
+      const q = document.querySelector(`#sheet [data-qbox="${no}"]`); if(q) q.classList.add('reviewed');
+      continue;
+    }
+    const m = document.querySelector(`#sheet [data-m="${no}"]`);
+    if(m){ m.textContent = ok ? '✓' : '✗ ' + (k.t === 'gap' ? k.show : k.show); m.className = 'mark ' + (ok ? 'ok' : 'no'); }
+    const g = document.querySelector(`#sheet input.gap[data-q="${no}"]`); if(g){ g.classList.remove('right', 'wrong'); g.classList.add(ok ? 'right' : 'wrong'); g.title = 'Answer: ' + k.show; }
+    const x = document.querySelector(`#sheet [data-x="${no}"]`); if(x) x.innerHTML = `<b>${no}. ${esc(k.show)}</b>`;
+    const q = document.querySelector(`#sheet [data-qbox="${no}"]`); if(q) q.classList.add('reviewed');
+  }
+  scripts(true);
+  if(score != null) $('msg').innerHTML = `Your score: ${score} / 40 · <span class="band">estimated band ${bandOf(score)}</span>`;
+}
+
+// homework items for this test (from the homework list the home page keeps on this device), plus the link's own item
+function hwItems(id){
+  const out = new Set(); if(HW_ITEM && HW_ITEM.includes(':' + id + ':')) out.add(HW_ITEM);
+  try{ const hw = JSON.parse(store.get('rs_hw_cache') || 'null'); (hw && hw.assignments || []).forEach(a => (a.items || []).forEach(x => { if(String(x).startsWith('rs:5:' + id + ':listen')) out.add(x); })); }catch(e){}
+  if(!out.size) out.add('rs:5:' + id + ':listen');
+  return [...out];
+}
+
+$('books').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if(b) open(b.dataset.t).then(() => window.scrollTo({top: $('sheet').offsetTop - 10, behavior: 'smooth'})); });
+window.addEventListener('hashchange', () => { const h = fromHash(); if(h && h !== cur) open(h); });
+$('sheet').addEventListener('input', e => { e.target.classList.remove('miss'); const q = e.target.closest('.q'); if(q) q.querySelectorAll('.miss').forEach(x => x.classList.remove('miss')); save(); });
+$('sheet').addEventListener('change', e => {
+  if(e.target.matches('[data-rate]')){ e.target.closest('.pleft').querySelector('audio').playbackRate = +e.target.value; return; }
+  const multi = e.target.closest('.abc.multi');
+  if(multi && e.target.checked){ const on = [...multi.querySelectorAll('input:checked')], k = +multi.dataset.pick; if(on.length > k){ e.target.checked = false; toast('Choose only ' + (k === 2 ? 'TWO' : 'THREE') + ' letters. Untick one first.'); } }
+  const q = e.target.closest('.q'); if(q) q.querySelectorAll('.miss').forEach(x => x.classList.remove('miss'));
+  chips(); save();
+});
+$('sheet').addEventListener('click', e => {
+  const b = e.target.closest('[data-skip]'); if(!b) return;
+  const a = b.closest('.pleft').querySelector('audio'); a.currentTime = Math.max(0, Math.min(a.duration || 1e9, a.currentTime + +b.dataset.skip));
+});
+// one recording at a time
+$('sheet').addEventListener('play', e => document.querySelectorAll('#sheet audio').forEach(a => { if(a !== e.target) a.pause(); }), true);
+$('clear').addEventListener('click', () => { if(!T || !confirm('Clear all your answers for ' + nameOf(T.id) + '?')) return; store.del(draftKey(T.id)); store.del(resKey(T.id)); const id = T.id; T = null; open(id); });
+
+$('send').addEventListener('click', async () => {
+  if(!T) return;
+  const a = read();
+  document.querySelectorAll('#sheet .miss').forEach(x => x.classList.remove('miss'));
+  let first = null, missing = 0;
+  const flag = el => { if(el){ el.classList.add('miss'); first = first || el; } };
+  document.querySelectorAll('#sheet input.gap').forEach(g => { if(!g.value.trim()){ missing++; flag(g); } });
+  document.querySelectorAll('#sheet .abc').forEach(box => {
+    const need = box.classList.contains('multi') ? +box.dataset.pick : 1, got = box.querySelectorAll('input:checked').length;
+    const w = box.closest('.q') && box.closest('.q').querySelector('textarea.why');
+    const noAns = got < need, noWhy = w && !w.value.trim();
+    if(noAns || noWhy) missing++;
+    if(noAns) box.querySelectorAll('label').forEach(l => flag(l));
+    if(noWhy) flag(w);
+  });
+  if(missing){
+    $('msg').textContent = `${missing} question${missing > 1 ? 's need' : ' needs'} an answer (and the key information, except in gap fills).`;
+    if(first) first.scrollIntoView({behavior: 'smooth', block: 'center'});
+    return;
+  }
+  const {marks, score} = markAll(a);
+  const answers = allNos().map(no => {
+    const k = T.key[no], grp = k.t === 'multi' ? k.with : null, v = a[grp ? grp[0] : no] || {};
+    const part = no <= 10 ? 1 : no <= 20 ? 2 : no <= 30 ? 3 : 4;
+    return {q: 'Q' + no + ' (Part ' + part + ')', s: (v.ans || '') + (marks[no] ? ' ✓' : ' ✗ (' + k.show + ')'), a: k.t === 'gap' ? '' : 'Key information: ' + (v.why || ''), ok: marks[no], c: k.show};
+  });
+  store.set(resKey(T.id), JSON.stringify({marks, score, at: Date.now()}));
+  drawBooks(); showMarks(marks, score);
+  if(window.TEACHER_PREVIEW){ $('msg').innerHTML += ' <span class="note">(preview: not sent)</span>'; return; }
+  if(!AI_URL){ $('msg').innerHTML += ' <span class="note">(not sent: no Worker link in config.js)</span>'; return; }
+  $('send').disabled = true;
+  const label = 'Listening ' + nameOf(T.id).replace(' · ', ' ');
+  try{
+    for(const item of hwItems(T.id)){
+      const r = await fetch(AI_URL + '/class', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({type: 'res_add', name: student.name, cls: student.cls || '', item, label, score, total: 40, answers})});
+      const j = await r.json().catch(() => ({}));
+      if(!r.ok || j.ok === false) throw new Error(j.error || 'HTTP ' + r.status);
+    }
+    toast('Answers sent to your teacher ✓');
+    $('msg').innerHTML = `Sent ✓ Your score: ${score} / 40 · <span class="band">estimated band ${bandOf(score)}</span>. Check the answers and the audioscript under each part.`;
+  }catch(e){
+    $('msg').innerHTML += ` <span class="note">Could not send to your teacher (${esc(e.message)}). Press Submit again to retry.</span>`;
+  }finally{ $('send').disabled = false; }
+});
+
+drawBooks();
+if(cur && ALL.includes(cur)) open(cur).then(() => { if(T) $('sheet').scrollIntoView({behavior: 'smooth'}); });
+}
+}
+</script>
+</body>
+</html>
