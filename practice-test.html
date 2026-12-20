@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practice tests – Roll and Speak</title>
+<title>Speaking practice tests – Roll and Speak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
 <style>
@@ -166,14 +166,15 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
   <div class="top">
     <a class="back" href="./">🏠 Home</a>
   </div>
-  <h1>🎯 Practice tests</h1>
+  <h1>🎯 Speaking practice tests</h1>
   <p class="sub">Choose a test. Each one is a 15-minute speaking test with vocabulary, sample answers and an estimated band score.</p>
   <ul class="tlist" id="tests"></ul>
 </div>
 <script>
-// Add each new practice test here: {n: '02', title: 'Practice test 02', href: 'practice-test-02.html', what: 'Topics…'}
+// Add each new practice test here: {n: '03', title: 'Speaking practice test 03', href: 'practice-test-02.html', what: 'Topics…'}
 const TESTS = [
-  {n:'01', title:'Practice test 01', href:'practice-test-01.html', what:'Computers · Collecting things · Being polite · Shoes · Describe a place'}
+  {n:'01', title:'Speaking practice test 01', href:'practice-test-01.html', what:'Computers · Collecting things · Being polite · Shoes · Describe a place'},
+  {n:'02', title:'Speaking practice test 02', href:'practice-test-02.html', what:'Hometown · Watches · Art · Websites · Describe good service in a shop'}
 ];
 document.getElementById('tests').innerHTML = TESTS.map(t => `<li><a href="${t.href}"><span class="n">${t.n}</span><span><b>${t.title}</b><br><span class="what">${t.what}</span></span><span class="go">›</span></a></li>`).join('');
 </script>

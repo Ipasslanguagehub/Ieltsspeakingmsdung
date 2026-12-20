@@ -204,7 +204,7 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
      <div>
       <label>Tasks</label>
       <div id="hTasks" style="display:grid;gap:10px"></div>
-      <div style="margin-top:14px"><b>🎯 Practice tests</b><div id="hTests" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"></div></div>
+      <div style="margin-top:14px"><b>🎯 Speaking practice tests</b><div id="hTests" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"></div></div>
       <div style="margin-top:14px"><b>🎧 Listening tests</b> <span class="note">(Cambridge 15–21 · 40 questions each)</span><div id="hListen" style="display:grid;gap:6px;margin-top:6px"></div></div>
       <button class="btn ghost" id="hAdd" type="button" style="margin-top:10px">+ Add a task</button>
      </div>
@@ -406,7 +406,7 @@ function renderTestQs(T){
 }
 // practice-test homework: the whole question bank of the test page (the student gets a random pick from it)
 const practiceDetails = a => [...new Set((a.items || []).map(parseItem).filter(t => t && t.kind === 'test').map(t => t.topic))]
-  .map(id => `<details class="hwtest" data-kind="practice" data-test="${esc(id)}"><summary>🎯 Practice test ${esc(id)} – all questions (random pick)</summary><div class="hwtest-body note">Open to see every question in this test.</div></details>`).join('');
+  .map(id => `<details class="hwtest" data-kind="practice" data-test="${esc(id)}"><summary>🎯 Speaking practice test ${esc(id)} – all questions (random pick)</summary><div class="hwtest-body note">Open to see every question in this test.</div></details>`).join('');
 // reads one "const NAME = [...]" (or {...}) literal out of a page's source
 function litOf(src, name){
   const head = 'const ' + name + ' = ', i = src.indexOf(head); if(i < 0) return null;
@@ -420,10 +420,12 @@ function litOf(src, name){
 }
 function renderPracticeQs(src){
   const P1 = litOf(src, 'P1') || [], TOP = litOf(src, 'P1_TOPICS') || [], CUE = litOf(src, 'CUE'), P3 = litOf(src, 'P3') || [];
-  let h = '<h4>Part 1 · 2 questions from 3 topics (random)</h4>';
+  const n1 = +((src.match(/P1_PICK\s*=\s*(\d+)/) || [])[1] || 3), n3 = +((src.match(/P3_PICK\s*=\s*(\d+)/) || [])[1] || 5);
+  const tot = +((src.match(/P1_TOTAL\s*=\s*(\d+)/) || [])[1] || n1 * 2);
+  let h = `<h4>Part 1 · ${tot} questions from ${n1} topics (random)</h4>`;
   TOP.forEach(t => { const qs = P1.filter(x => x[0] === t); if(qs.length) h += `<p><b>${esc(t)}</b></p><ol>${qs.map(x => `<li>${esc(x[1])}</li>`).join('')}</ol>`; });
   if(CUE) h += `<h4>Part 2 · cue card (random)</h4><p><b>${esc(CUE.title)}</b></p><ul>${CUE.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  h += `<h4>Part 3 · discussion (5 random)</h4><ol>${P3.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  h += `<h4>Part 3 · discussion (${n3} random)</h4><ol>${P3.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
   return h;
 }
 // speaking homework: every question of each topic in the task, the chosen ones ticked
@@ -459,7 +461,7 @@ $('hwList').addEventListener('toggle', async e => {
   catch(err){ d.dataset.loaded = ''; body.textContent = 'Could not load this: ' + err.message; }
 }, true);
 const itemLabel = id => { const t = parseItem(id); if(!t) return id;
-  if(t.kind === 'test') return 'Practice test ' + t.topic;
+  if(t.kind === 'test') return 'Speaking practice test ' + t.topic;
   if(t.kind === 'listen') return '🎧 Listening ' + camName(t.topic);
   const base = `Part ${t.part} · ${topicName(t.part, t.topic)}`;
   if(t.kind === 'q'){ const x = qText(t); return x ? `${base} – 🎯 Q${x.n}: ${x.q}` : `${base} – 🎯 a chosen question (changed since)`; }
@@ -541,7 +543,7 @@ function resetForm(){
 }
 $('hAdd').onclick = () => $('hTasks').appendChild(taskRow());
 // Practice tests that students can be given as homework (the page is practice-test-<id>.html)
-const PRACTICE_TESTS = [{id:'01', name:'Practice test 01'}];
+const PRACTICE_TESTS = [{id:'01', name:'Speaking practice test 01'}, {id:'02', name:'Speaking practice test 02'}];
 // Listening tests (listening.html, data in listening/c<book>t<test>.json) – homework item "rs:5:c15t1:listen:<random>"
 const CAM_BOOKS = [15, 16, 17, 18, 19, 20, 21], CAM_IDS = CAM_BOOKS.flatMap(b => [1, 2, 3, 4].map(t => 'c' + b + 't' + t));
 $('hListen').innerHTML = CAM_BOOKS.map(b => `<div class="lrow"><b>Cambridge ${b}</b>${[1, 2, 3, 4].map(t => `<label><input type="checkbox" class="hlisten" value="c${b}t${t}"> Test ${t}</label>`).join('')}</div>`).join('');
@@ -670,7 +672,7 @@ $('hwList').addEventListener('click', async e => {
   const keyQs = [];
   const head = ({ids, t}) => {
     let top, sub;
-    if(t.kind === 'test'){ top = 'Practice test'; sub = '🎯 ' + t.topic; }
+    if(t.kind === 'test'){ top = 'Speaking practice test'; sub = '🎯 ' + t.topic; }
     else if(t.kind === 'listen'){ top = 'Listening'; sub = '🎧 ' + camName(t.topic).replace('Cambridge ', 'Cam '); }
     else {
       top = 'P' + t.part + ' · ' + topicName(t.part, t.topic);

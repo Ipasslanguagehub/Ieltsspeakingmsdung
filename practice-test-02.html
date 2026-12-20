@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking practice test 02 – Roll and Speak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffc93c,#1b1a30);--card:light-dark(#fffdf6,#2a2848);--ink:light-dark(#1d1b2e,#f6f3ff);--soft:light-dark(#5a5670,#bdb8d8);
+ --coral:#ff5a5f;--blue:light-dark(#2b59c3,#8fb0ff);--green:light-dark(#1f8a4c,#6fdc9a);--line:light-dark(#eadfc4,#3d3a63);
+ --tint:light-dark(#e6edff,#26305a);--warm:light-dark(#fff1e6,#3a2a20)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3,.btn,.tab{font-family:Fredoka,Nunito,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 60px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.back{color:var(--ink);font-weight:700;text-decoration:none;opacity:.8}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:10px 0 4px}
+.sub{margin:0 0 18px;opacity:.85}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 14px;background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.badge{background:var(--blue);color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
+.tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.tab{border:0;border-radius:16px 16px 0 0;padding:12px 18px;background:light-dark(#ffe08a,#24223f);color:var(--ink);font-size:18px;font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{background:var(--card)}
+.panel{background:var(--card);border-radius:0 22px 22px 22px;padding:clamp(16px,3vw,30px);box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.panel[hidden]{display:none}
+h2{font-size:26px;margin:0 0 6px}
+h3{font-size:20px;margin:24px 0 8px}
+.how{color:var(--soft);margin:0 0 14px}
+.passage{background:var(--warm);border-radius:16px;padding:16px 20px}
+.passage h3{margin-top:0}
+.passage p{margin:0 0 12px}
+.passage .pn{display:inline-block;min-width:26px;font:700 13px Fredoka,sans-serif;color:var(--soft)}
+.passage .pn::before{content:attr(data-n)}
+.qs{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:q}
+.qs li{counter-increment:q;border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.qs li>label{display:block;font-weight:700;margin-bottom:6px}
+.qs li>label::before{content:counter(q) ". ";color:var(--blue)}
+.qs input{width:100%;font:inherit;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:light-dark(#fff,#1f1d38);color:var(--ink)}
+.qs li.ok{border-color:var(--green)}.qs li.no{border-color:var(--coral)}
+.fb{margin:6px 0 0;font-size:15px}
+.fb .y{color:var(--green);font-weight:700}.fb .n{color:var(--coral);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:11px 18px;font-size:17px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.coral{background:var(--coral)}
+.btn.sm{padding:4px 10px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+.score{font:600 20px Fredoka,sans-serif}
+.player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--tint);border-radius:16px;padding:14px 16px}
+.player label{display:inline-flex;gap:6px;align-items:center}
+#voice{max-width:min(320px,60vw)}
+.player select{font:inherit;padding:6px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.note{font-size:14px;color:var(--soft)}
+.words{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.words li{display:flex;gap:12px;align-items:center;justify-content:flex-start;border-bottom:1px dashed var(--line);padding:6px 0}
+.words b{font-family:Fredoka,sans-serif;font-size:22px}
+.words .note{font-size:16px;font-style:italic;display:block;margin-top:2px}
+.words .vi{color:var(--soft);font-size:15px}
+.transcript{background:var(--warm);border-radius:16px;padding:16px 20px}
+.transcript p{margin:0 0 10px}
+.hl{background:light-dark(#ffe08a,#5a4a10);border-radius:4px;padding:0 2px}
+.sel{-webkit-user-select:text;user-select:text}
+#pickPop{position:absolute;z-index:20;display:none;background:var(--ink);color:var(--card);border-radius:12px;padding:6px;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#pickPop button{border:0;border-radius:9px;padding:7px 12px;font:700 15px Nunito,sans-serif;cursor:pointer;background:var(--card);color:var(--ink)}
+.speak{display:grid;gap:14px}
+.speak ol{margin:0;padding-left:22px}
+.bigbtn{display:inline-block;text-decoration:none;font-size:20px;padding:14px 24px}
+.rs{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:640px){.rs{grid-template-columns:minmax(0,1fr)}}
+.rs-dice{display:grid;gap:12px;justify-items:center;text-align:center}
+#voice3{max-width:170px;font:inherit;font-size:14px;padding:4px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.die{width:120px;height:120px;border-radius:24px;background:light-dark(#fff,#f4f1ff);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 8px 18px rgba(0,0,0,.15);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;gap:4px}
+.die i{width:20px;height:20px;border-radius:50%;background:#1d1b2e;place-self:center;visibility:hidden}
+.die i.on{visibility:visible}
+.die.spin{animation:spin .7s ease-out}
+@keyframes spin{0%{transform:rotate(0) scale(.9)}50%{transform:rotate(200deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots span{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);font:700 12px/18px Fredoka,sans-serif;color:var(--soft)}
+.dots span.done{background:var(--green);border-color:var(--green);color:#fff}
+.rs-card{border:2px solid var(--line);border-radius:18px;padding:16px 18px;min-height:200px}
+.rs-status{font:600 19px/1.4 Fredoka,sans-serif;margin:0 0 10px}
+.qtext{font:600 20px/1.4 Fredoka,sans-serif;background:var(--tint);border-radius:12px;padding:10px 14px;margin:12px 0 0}
+.timebar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.timebar span{display:block;height:100%;width:100%;background:var(--coral);transition:width 1s linear}
+#ans{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:2px dashed var(--line);background:light-dark(#fff,#1f1d38);color:var(--ink);resize:vertical}
+.yours{background:var(--warm);border-radius:12px;padding:10px 14px;margin-top:12px}
+.tag2{display:block;font:700 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin-bottom:3px}
+.panel2{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.panel2 h3{margin:0 0 8px}
+.better{background:light-dark(#e3f6ea,#1d3a2a);border-radius:12px;padding:10px 14px;margin:8px 0}
+.changes{margin:6px 0;padding-left:20px}
+.changes .from{text-decoration:line-through;opacity:.7}.changes .to{font-weight:700;color:var(--green)}
+.changes .why{display:block;font-size:14px;color:var(--soft)}
+.live{color:var(--coral)}
+.live::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+#review{max-width:820px;width:94vw;max-height:90vh;padding:0;overflow:auto}
+.rv-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;background:var(--card);border-bottom:2px solid var(--line)}
+.rv-head h2{margin:0;font-size:clamp(20px,5vw,26px)}
+.rv{padding:6px 20px 24px}
+.rv h3{margin:22px 0 10px}
+.rv .lead{margin:10px 0 0}
+.rv .idea{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:8px;margin-bottom:10px}
+.rv .idea b{font:600 18px/1.3 Fredoka,sans-serif}
+.rv .ipts{margin:0;padding-left:20px;display:grid;gap:4px;line-height:1.5}
+.rv .say{margin:0;padding:8px 12px;border-radius:12px;background:var(--tint);font-style:italic;line-height:1.5}
+.rv .say .tag{display:block;font:700 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin-bottom:3px;font-style:normal}
+.rv .facts{margin:0;padding-left:20px;display:grid;gap:6px}
+.rv .facts a{color:var(--blue)}
+.rv .vw{list-style:none;border-bottom:1px dashed var(--line);padding:10px 0;display:grid;gap:3px}
+.rv .vw-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.rv .vw-top b{font:600 19px Fredoka,sans-serif;cursor:pointer}
+.rv .vw-top b:hover{color:var(--blue)}
+.rv .ipa{font-family:"Lucida Sans Unicode","Segoe UI",sans-serif;color:var(--soft);font-size:15px;margin-left:6px}
+.rv .lowf{color:var(--coral);font-weight:700}
+.rv .vw-vi{color:var(--soft);font-size:15px}
+.rv .vw-syn{font-size:15px}
+.rv .vw-ex{font-style:italic;font-size:15px}
+.rv .lbl2{font-weight:700;color:var(--soft)}
+.rv .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rv .st{background:var(--warm);border-radius:14px;padding:10px 14px}
+.rv .st h4{margin:0 0 6px;font:600 16px Fredoka,sans-serif}
+.rv .st p{margin:0 0 8px}
+.rv .st i{display:block;color:var(--soft)}
+.rv .links{margin:0;padding-left:20px}
+.rv .links a{color:var(--blue);font-weight:700}
+/* Reading: text on one side, exercise on the other */
+.wrap:has(#p1:not([hidden])),.wrap:has(#p2:not([hidden])){max-width:1280px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.split-text{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border-radius:16px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split-text{position:static;max-height:none;overflow:visible}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+dialog{border:0;border-radius:22px;padding:24px;background:var(--card);color:var(--ink);max-width:420px;width:92vw}
+dialog::backdrop{background:rgba(20,18,40,.55)}
+dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);margin:4px 0 12px;background:light-dark(#fff,#1f1d38);color:var(--ink)}
+.err{color:var(--coral);font-weight:700;min-height:1.4em;margin:0}
+/* Estimated band score (Activity 3) */
+.bandbar{display:grid;gap:6px;justify-items:center;text-align:center;font-size:14px;max-width:240px}
+.bandbar .note{margin:0}
+#bandDlg{max-width:640px;width:94vw;max-height:90vh;overflow:auto}
+.bd-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.bd-head h2{margin:0}
+.band-big{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.band-big .n{font:700 56px/1 Fredoka,sans-serif;background:var(--blue);color:#fff;border-radius:22px;padding:12px 20px}
+.crit{display:grid;gap:10px;margin:0 0 14px;padding:0;list-style:none}
+.crit li{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.crit .b{font:700 28px/1 Fredoka,sans-serif;color:var(--blue);grid-row:span 2}
+.crit h4{margin:0;font-size:17px}.crit p{margin:0;font-size:15px}
+#bandBody h3{margin:12px 0 6px}#bandBody ul{margin:0}
+[hidden]{display:none !important}
+.clock{font:700 22px Fredoka,sans-serif;background:var(--tint);border-radius:14px;padding:6px 14px}
+.clock.low{background:var(--coral);color:#fff}
+.stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.prep{font:700 54px/1 Fredoka,sans-serif;color:var(--coral);text-align:center;margin:10px 0}
+.cue{background:var(--tint);border-radius:18px;padding:16px 20px}
+.cue h3{margin:0 0 6px}.cue ul{margin:6px 0 0;padding-left:22px}
+.hint{color:var(--soft)}
+</style>
+<style>
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.ptab{border:0;border-radius:14px;padding:10px 16px;background:light-dark(#ffe08a,#24223f);color:var(--ink);font:600 17px Fredoka,sans-serif;cursor:pointer}
+.ptab[aria-selected=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--blue)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 16px}
+.vrow{display:grid;gap:4px}.vrow label{font-weight:700}.vrow .vt{color:var(--soft);font-size:15px}
+.vrow input{width:100%;font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:light-dark(#fff,#1f1d38);color:var(--ink)}
+.vrow.ok input{border-color:var(--green)} .vrow.no input{border-color:var(--coral)}
+.grp{font:600 18px Fredoka,sans-serif;margin:18px 0 8px;color:var(--blue)}
+.qcard{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.qcard .qq{font:600 18px/1.4 Fredoka,sans-serif;margin:0 0 8px}
+.sample{margin-top:10px;background:var(--warm);border-radius:14px;padding:12px 14px}
+.sample p{margin:0 0 8px}
+.blank{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.blank .bn{font:700 13px Fredoka,sans-serif;color:var(--blue)}
+.blank input{width:8.5em;font:inherit;padding:3px 8px;border-radius:9px;border:2px solid var(--line);background:light-dark(#fff,#1f1d38);color:var(--ink)}
+.blank.ok input{border-color:var(--green)} .blank.no input{border-color:var(--coral)}
+.model p{margin:0 0 14px;line-height:1.9}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.bank li{background:var(--tint);border-radius:999px;padding:5px 12px;font-weight:700}
+.hl{background:light-dark(#ffe08a,#5a4a10);border-radius:4px;padding:0 2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">🏠 Home</a>
+    <div class="pills"><span class="pill" id="who">👤 Not logged in</span></div>
+  </div>
+  <h1>🎯 Speaking practice test 02</h1>
+  <p class="sub">A 15-minute speaking test: Part 1 (6 questions from 3 topics), Part 2 (cue card) and Part 3 (5 questions). Your band score appears when you finish.</p>
+
+  <section class="panel" id="gate" hidden>
+    <h2>Log in first</h2>
+    <p>Please log in on the <a href="./">home page</a>, then come back to start the test.</p>
+  </section>
+
+  <section class="panel" id="main" hidden>
+    <div class="ptabs" role="tablist">
+      <button class="ptab" role="tab" data-p="words" aria-selected="true">1 · Words</button>
+      <button class="ptab" role="tab" data-p="samples" aria-selected="false">2 · Sample answers</button>
+      <button class="ptab" role="tab" data-p="listen" aria-selected="false">3 · Listen and fill</button>
+      <button class="ptab" role="tab" data-p="test" aria-selected="false">4 · Test</button>
+      <button class="ptab" role="tab" data-p="past" aria-selected="false">📚 My past tests</button>
+    </div>
+    <div id="pt-words">
+      <h2>Vocabulary test</h2>
+      <p class="how">Write the English words or phrases that match the Vietnamese meanings.</p>
+      <div id="vgrid" class="vgrid"></div>
+      <div class="row"><button class="btn" id="vCheck" type="button">✔ Check my answers</button><span class="score" id="vScore"></span></div>
+    </div>
+    <div id="pt-samples" hidden>
+      <h2>Sample answers</h2>
+      <p class="how">Read the question, then press <b>Show sample answer</b>. Press <b>+ Save</b> to keep a word in <b>My words</b> on the home page. You can also tap any word in a sample answer (or tap two words for a phrase) to save it – the Vietnamese meaning is added for you.</p>
+      <div id="samples"></div>
+    </div>
+    <div id="pt-listen" hidden>
+      <h2>Listen and fill in the blanks</h2>
+      <p class="how">Read the cue card, press <b>▶ Listen</b> and write the missing words. Use the word bank. There are 12 words but only 8 blanks, so 4 words are not used.</p>
+      <div class="cue" style="margin:0 0 12px"><h3 style="margin:0 0 6px">Describe a time when you received good service in a shop/store.</h3><p style="margin:0">You should say: where the shop is · when you went to the shop · what service you received from the staff · and explain how you felt about the service.</p></div>
+      <div class="row" style="margin:0 0 12px"><button class="btn" id="lPlay" type="button">▶ Listen</button>
+        <label class="note">Speed <select id="lRate"><option value="0.85">Slower</option><option value="1" selected>Normal</option></select></label></div>
+      <h3>Word bank</h3>
+      <ul class="bank" id="lBank"></ul>
+      <div class="model" id="lModel"></div>
+      <div class="row"><button class="btn" id="lCheck" type="button">✔ Check my answers</button><span class="score" id="lScore"></span></div>
+      <div id="lFullBox" hidden><h3>📄 Model answer (complete)</h3><p class="note">👆 Tap any word (or two words for a phrase) to save it to My words.</p><div class="sel" id="lFull"></div><h3>⭐ Useful words and phrases</h3><ul class="words" id="lWords"></ul></div>
+    </div>
+    <div id="pt-test" hidden>
+    <p class="how"><b>Part 1:</b> 8 questions from 3 topics – roll the dice, listen, then answer (30 seconds each). The questions of the same topic come one after another. <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 3 times – 60 seconds to answer each question.</p>
+    <div class="stagebar">
+      <span class="clock" id="gClock">15:00</span>
+      <span class="note" id="gStage">Not started</span>
+    </div>
+    <div id="testStage">
+      <div class="rs-card" style="text-align:center">
+        <p class="rs-status">Ready when you are. Use a quiet place and allow the microphone.</p>
+        <div class="row" style="justify-content:center"><button class="btn coral bigbtn" id="startTest" type="button">▶ Start the test</button></div>
+        <label class="note" style="display:flex;gap:6px;align-items:center;justify-content:center;margin-top:12px">Voice <select class="voiceSel" aria-label="Question voice"></select></label>
+      </div>
+    </div>
+    <div class="row" id="testEnd" hidden><button class="btn coral" id="bandBtn" type="button">📊 See my band score</button><span class="note" id="bandNote"></span></div>
+    </div>
+    <div id="pt-past" hidden>
+      <h2>My past tests</h2>
+      <p class="how">Every time you take this test, your answers, your band score and your upgraded answers are saved here. They are saved on this device and browser only. Tap any word in an upgraded answer to save it to My words.</p>
+      <div id="pastList"></div>
+    </div>
+  </section>
+</div>
+
+<dialog id="bandDlg" aria-labelledby="bandTitle">
+  <div class="bd-head"><h2 id="bandTitle">📊 My estimated band score</h2><button class="btn ghost" type="button" id="bandClose">Close</button></div>
+  <div id="bandBody"></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="wordsync.js"></script>
+<script src="wordpick.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const shuffle = a => a.slice().sort(() => Math.random() - .5);
+const BAND_MIN = 10;   // fewest answers for a band score (the Worker's SCORE_MIN)
+const AI_URL = (window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl || '').replace(/\/+$/,'');
+
+// ----- student (the same log-in as the home page) -----
+let student = null;
+try{ const s = JSON.parse(store.get('rs_student')||'null'); if(s && s.name) student = s; }catch(e){}
+if(student){ $('who').textContent = '👤 ' + student.name; $('main').hidden = false; } else { $('gate').hidden = false; }
+
+// ----- questions (from the lesson practice test) -----
+const P1 = [
+ ["Hometown", "Do you like living there?"],
+ ["Hometown", "Do you think you will continue living there for a long time?"],
+ ["Hometown", "What's your hometown famous for?"],
+ ["Hometown", "Did you learn about the history of your hometown at school?"],
+ ["Hometown", "Are there many young people in your hometown?"],
+ ["Hometown", "Is your hometown a good place for young people to pursue their careers?"],
+ ["Watches", "How often do you wear a watch?"],
+ ["Watches", "What was your first watch like?"],
+ ["Watches", "What kind of watches do you like to wear?"],
+ ["Watches", "Do people still wear watches in your country?"],
+ ["Watches", "Did you receive any watch as a gift when you were a child?"],
+ ["Art", "Do you like art?"],
+ ["Art", "Have you ever visited an art gallery?"],
+ ["Art", "Is there any art work on the wall in your room?"],
+ ["Websites", "What kinds of websites do you usually use?"],
+ ["Websites", "What changes compared to the past?"]
+].map(([t,q]) => ({t, q}));
+const P1_TOPICS = ["Hometown", "Watches", "Art", "Websites"];
+const CUE = {title:"Describe a time when you received good service in a shop/store", points:["Where the shop is","When you went to the shop","What service you received from the staff","And explain how you felt about the service."]};
+const P3 = ["What are the differences between the service in large shops and small stores?", "What do people do when they get bad service?", "What are the qualities of being a good restaurant?"];
+// Part 1 = P1_TOTAL questions from P1_PICK random topics (up to 3 per topic); Part 3 = P3_PICK questions
+const P1_PICK = 3, P1_TOTAL = 8, P3_PICK = 3;
+
+const P1_SECS = 30, PREP_SECS = 60, P2_SECS = 120, P3_SECS = 60, TEST_SECS = 15 * 60;
+const PIPS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function drawDie(n){ const d = $('die'); if(!d) return; d.innerHTML = Array.from({length:9},(_,i)=>`<i class="${(PIPS[n]||[]).includes(i)?'on':''}"></i>`).join(''); d.setAttribute('aria-label', n ? 'Dice: '+n : 'Dice'); }
+const fmt = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+
+// ----- voices and speech -----
+let voices = [];
+const quality = v => (/natural|neural/i.test(v.name) ? 10 : /online|enhanced|premium/i.test(v.name) ? 7 : /google/i.test(v.name) ? 5 : 0) + (/en[-_](gb|us)/i.test(v.lang) ? 1 : 0);
+function loadVoices(){
+  voices = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^en[-_]/i.test(v.lang)).sort((a,b) => quality(b)-quality(a) || a.name.localeCompare(b.name));
+  const saved = store.get('rs_test_voice'), chosen = voices.find(v => v.name===saved) || voices[0];
+  const html = !voices.length ? '<option value="">(no English voice found)</option>' : voices.map(v => `<option value="${esc(v.name)}"${v===chosen?' selected':''}>${esc(v.name.replace(/^(Microsoft|Google|Apple)\s+/i,''))}</option>`).join('');
+  document.querySelectorAll('.voiceSel').forEach(s => s.innerHTML = html);
+}
+document.querySelectorAll('.voiceSel').forEach(s => s.onchange = e => { store.set('rs_test_voice', e.target.value); });
+if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = loadVoices; } loadVoices();
+function speak(text, rate){
+  if(!window.speechSynthesis) return false;
+  const n = document.querySelector('.voiceSel') && document.querySelector('.voiceSel').value;
+  const u = new SpeechSynthesisUtterance(text), v = voices.find(x => x.name===n) || voices[0];
+  if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+  u.rate = rate || 1; speechSynthesis.speak(u); return true;
+}
+
+// ----- test state -----
+const HW_ITEM = new URLSearchParams(location.search).get('hw') || '';   // set when opened from homework
+let T = null, gTimer = null, runId = 0, ansTimer = null, prepTimer = null, rec = null, recOn = false;
+let scored = [], upRun = 0;   // answers in the last band score; upRun cancels an upgrade still running
+const testRunning = () => !!(T && T.running);
+function buildStages(){
+  const topics = shuffle(P1_TOPICS).slice(0,P1_PICK);
+  // the 2 questions of each topic come one after another
+  // up to 3 questions per topic, then trim to P1_TOTAL (one topic gets 2); each topic's questions stay together
+  const groups = topics.map(t => shuffle(P1.filter(x => x.t===t)).slice(0,3));
+  let extra = groups.reduce((n,g) => n + g.length, 0) - P1_TOTAL;
+  for(const g of shuffle(groups)){ if(extra <= 0) break; if(g.length > 2){ g.pop(); extra--; } }
+  const p1 = groups.flat();
+  const p3 = shuffle(P3).slice(0,P3_PICK);
+  return [...p1.map(x => ({kind:'p1', q:x.q})), {kind:'p2', cue:CUE}, ...p3.map(q => ({kind:'p3', q}))];
+}
+function renderClock(){
+  if(!T) return;
+  const left = Math.max(0, TEST_SECS - Math.round((Date.now() - T.t0)/1000));
+  $('gClock').textContent = fmt(left); $('gClock').classList.toggle('low', left <= 60);
+  if(left <= 0 && T.running) finishTest(true);
+}
+function clearAll(){ runId++; clearInterval(ansTimer); ansTimer = null; clearInterval(prepTimer); prepTimer = null; stopRec(); if(window.speechSynthesis) speechSynthesis.cancel(); }
+function startTest(){
+  clearAll();
+  T = {stages: buildStages(), i: 0, answers: [], t0: Date.now(), running: true, id: 'run-' + Date.now().toString(36)};
+  clearInterval(gTimer); gTimer = setInterval(renderClock, 1000); renderClock();
+  $('testEnd').hidden = true;
+  stage();
+}
+function stage(){
+  if(!T || !T.running) return;
+  const st = T.stages[T.i];
+  if(!st) return finishTest(false);
+  const p1n = T.stages.slice(0, T.i + 1).filter(s => s.kind==='p1').length, p3n = T.stages.slice(0, T.i + 1).filter(s => s.kind==='p3').length;
+  $('gStage').textContent = st.kind==='p1' ? `Part 1 · question ${p1n} of ${T.stages.filter(s => s.kind==='p1').length}` : st.kind==='p2' ? 'Part 2 · cue card' : `Part 3 · question ${p3n} of ${P3_PICK}`;
+  if(st.kind === 'p1' || st.kind === 'p3') stageRoll(st);
+  else stageP2(st);
+}
+const recUI = `<div id="rsRec" hidden>
+  <div class="timebar"><span id="timeFill"></span></div>
+  <p class="rs-status" id="micStatus"></p>
+  <textarea id="ans" readonly rows="4" placeholder="Your words will appear here while you speak…"></textarea>
+  <div class="row"><button class="btn" id="stopAns" type="button">⏹ I've finished</button><span class="score" id="timeLeft"></span></div>
+</div>`;
+function stageRoll(st){
+  const part = st.kind === 'p1' ? 1 : 3, secs = st.kind === 'p1' ? P1_SECS : P3_SECS;
+  const label = st.kind === 'p1' ? 'Part 1 question' : 'Part 3 question';
+  const n = T.stages.slice(0, T.i + 1).filter(s => s.kind===st.kind).length;
+  $('testStage').innerHTML = `<div class="rs-card">
+    <p class="rs-status" id="rsStatus">${label} ${n}. Roll the dice to hear the question.</p>
+    <div class="rs-dice"><div class="die" id="die" aria-live="polite"></div>
+      <button class="btn bigbtn" id="rollBtn" type="button">🎲 Roll the dice</button></div>
+    <div id="rsQ" hidden>
+      <div class="row"><button class="btn ghost" id="again" type="button">🔁 Listen again</button>
+        <button class="btn ghost" id="showQ" type="button" disabled title="Listen two times first">💡 Show the question</button>
+        <span class="note" id="listenCount"></span></div>
+      <p class="qtext" id="qText" hidden></p>
+      <div class="row"><button class="btn coral bigbtn" id="startAns" type="button">🎤 Start answering</button></div>
+    </div>
+    ${recUI}
+  </div>`;
+  drawDie(5);
+  let listens = 0, rolled = false;
+  const say = () => { if(!speak(st.q, 0.95)){ $('rsStatus').textContent = 'This browser cannot read the question aloud. Please use Chrome or Edge.'; return; } listens++; $('listenCount').textContent = 'Listened ' + listens + (listens===1?' time':' times'); $('showQ').disabled = listens < 2; };
+  $('rollBtn').onclick = () => {
+    if(rolled) return; rolled = true; $('rollBtn').disabled = true;
+    const die = $('die'); die.classList.remove('spin'); void die.offsetWidth; die.classList.add('spin');
+    let k = 0; const shuffleT = setInterval(() => drawDie(1 + (k++ % 6)), 90); const my = runId;
+    setTimeout(() => { clearInterval(shuffleT); if(my !== runId) return; drawDie(1 + Math.floor(Math.random()*6));
+      $('rollBtn').hidden = true; $('rsQ').hidden = false; $('qText').hidden = true; $('qText').textContent = st.q;
+      $('rsStatus').textContent = '🎧 Listen to the question…'; say(); }, 700);
+  };
+  $('again').onclick = say;
+  $('showQ').onclick = () => { $('qText').hidden = false; };
+  $('startAns').onclick = () => { $('rsQ').hidden = true; $('rsRec').hidden = false; $('qText').hidden = true; startRecording(secs, st); };
+}
+function stageP2(st){
+  $('testStage').innerHTML = `<div class="rs-card">
+    <p class="rs-status" id="rsStatus">Part 2 · cue card</p>
+    <div class="cue"><h3>${esc(st.cue.title)}</h3><p style="margin:0">You should say:</p><ul>${st.cue.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
+    <div id="prepBox">
+      <p class="note">You have 1 minute to prepare. You can make notes on paper.</p>
+      <div class="prep" id="prepLeft">1:00</div>
+      <div class="row"><button class="btn" id="skipPrep" type="button">Skip preparation → speak now</button></div>
+    </div>
+    ${recUI}
+  </div>`;
+  const my = runId; let left = PREP_SECS; $('prepLeft').textContent = fmt(left);
+  const goSpeak = () => { clearInterval(prepTimer); prepTimer = null; if(my !== runId) return; $('prepBox').hidden = true; $('rsStatus').textContent = '🎤 Speak now for up to 2 minutes.'; $('rsRec').hidden = false; startRecording(P2_SECS, st); };
+  prepTimer = setInterval(() => { left--; $('prepLeft').textContent = fmt(Math.max(0,left)); if(left <= 0) goSpeak(); }, 1000);
+  $('skipPrep').onclick = goSpeak;
+}
+// ----- speech to text -----
+function micMsg(t){ const m = $('micStatus'); if(m) m.textContent = t; }
+function startRec(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ micMsg('Speech-to-text does not work in this browser. Please open the page in Google Chrome or Microsoft Edge.'); return false; }
+  let base = '', fails = 0;
+  try{
+    rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+    rec.onresult = ev => { let fin = '', part = ''; for(let i=ev.resultIndex;i<ev.results.length;i++){ const r = ev.results[i]; r.isFinal ? fin += r[0].transcript+' ' : part += r[0].transcript; }
+      if(fin) base = (base+' '+fin).replace(/\s+/g,' ').trim(); if($('ans')) $('ans').value = (base+' '+part).trim(); };
+    rec.onerror = ev => { const c = ev && ev.error || '';
+      if(c==='not-allowed') micMsg('The microphone is blocked. Allow the microphone in the address bar, then try again.');
+      else if(c==='audio-capture') micMsg('No microphone found. Check it is plugged in.');
+      else if(c==='service-not-allowed' || ((c==='network' || c==='language-not-supported') && ++fails >= 2)) micMsg('Speech-to-text does not work in this browser. Please use Google Chrome or Microsoft Edge.'); };
+    rec.onend = () => { if(recOn && rec){ setTimeout(() => { if(recOn && rec){ try{ rec.start(); }catch(e){} } }, 250); } };
+    rec.start(); recOn = true; micMsg('Listening… speak now');
+    return true;
+  }catch(e){ micMsg('Could not start the microphone. Please use Chrome or Edge.'); return false; }
+}
+function stopRec(){ recOn = false; if(rec){ const r = rec; rec = null; try{ r.stop(); }catch(e){} } }
+// ----- audio recording for the teacher page (same as the main app) -----
+let aRec = null, aChunks = [], aStream = null;
+function startAudio(){
+  aRec = null; aChunks = [];
+  if(!AI_URL || !(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, channelCount:1}}).then(stream => {
+    aStream = stream;
+    const type = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+    aRec = new MediaRecorder(stream, type ? {mimeType:type, audioBitsPerSecond:16000} : {audioBitsPerSecond:16000});
+    aRec.ondataavailable = e => { if(e.data && e.data.size) aChunks.push(e.data); };
+    aRec.start(1000);
+  }).catch(() => { aRec = null; });
+}
+function stopAudio(){
+  const r = aRec, stream = aStream, chunks = aChunks; aRec = null; aStream = null;
+  const free = () => { if(stream) stream.getTracks().forEach(t => t.stop()); };
+  if(!r){ free(); return Promise.resolve(null); }
+  return new Promise(done => {
+    r.onstop = () => { free(); const blob = chunks.length ? new Blob(chunks, {type: r.mimeType || 'audio/webm'}) : null; done(blob && blob.size > 2000 ? blob : null); };
+    try{ r.stop(); }catch(e){ free(); done(null); }
+  });
+}
+function sendAudioClip(info, blob){
+  if(!AI_URL || !blob || blob.size > 3000000) return;
+  const fr = new FileReader();
+  fr.onload = () => { const data = String(fr.result).split(',')[1] || '';
+    fetch(AI_URL + '/audio', {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({...info, mime: blob.type, data})}).catch(()=>{}); };
+  fr.readAsDataURL(blob);
+}
+function startRecording(secs, st){
+  const my = runId; startRec(); startAudio();
+  const fill = $('timeFill'); let left = secs, t0 = Date.now();
+  if(fill){ fill.style.transition = 'none'; fill.style.width = '100%'; void fill.offsetWidth; fill.style.transition = ''; }
+  $('timeLeft').textContent = left + 's';
+  clearInterval(ansTimer);
+  ansTimer = setInterval(() => {
+    if(my !== runId) return clearInterval(ansTimer);
+    left--; $('timeLeft').textContent = Math.max(0,left) + 's'; if(fill) fill.style.width = Math.max(0, left/secs*100) + '%';
+    if(left <= 0) endAnswer(st, t0, secs);
+  }, 1000);
+  $('stopAns').onclick = () => endAnswer(st, t0, secs);
+}
+function endAnswer(st, t0, secs){
+  if(!ansTimer) return; clearInterval(ansTimer); ansTimer = null;
+  const my = runId;
+  setTimeout(() => {
+    if(my !== runId) return;
+    stopRec();
+    const audio = stopAudio();
+    const said = ($('ans') ? $('ans').value : '').trim();
+    const speakSecs = Math.min(secs, Math.max(1, Math.round((Date.now()-t0)/1000)));
+    const q = st.q || st.cue.title, id = 'pt-' + Date.now().toString(36);
+    T.answers.push({q, a: said, secs: speakSecs, part: st.kind, id, limit: secs});
+    saveRun(T);   // saved after every answer, so nothing is lost if the page is closed
+    try{ sendLog({type:'attempt', id, name:student.name, cls:student.cls || '', topic:'Practice test', group:'Practice test',
+      question: q, listens:0, hint:false, thinkSecs:0, speakSecs, limitSecs:secs, words:said.split(/\s+/).filter(Boolean).length, answer: said}); }catch(e){}
+    // send the recording after the answer row is in the sheet, so the teacher can listen to it.
+    // If the browser gave no text, the Worker transcribes the recording (transcribe: true).
+    audio.then(blob => { if(blob) setTimeout(() => sendAudioClip({id, name:student.name, cls:student.cls || '', topic:'Practice test', question: q, transcribe: !said}, blob), 1500); });
+    T.i++;
+    stage();
+  }, 600);
+}
+function sendLog(data){ if(!AI_URL) return Promise.resolve(); return fetch(AI_URL+'/log', {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(data), keepalive:true}).catch(()=>{}); }
+function finishTest(timeUp){
+  if(!T) return;
+  T.running = false; clearInterval(gTimer); clearAll();
+  $('gStage').textContent = timeUp ? 'Time is up' : 'Test finished';
+  if(timeUp) $('gClock').textContent = '0:00';
+  $('testStage').innerHTML = `<div class="rs-card" style="text-align:center">
+    <p class="rs-status">${timeUp ? '⏰ Time is up. ' : '🎉 Well done! '}You answered ${T.answers.length} of ${T.stages.length} questions.</p>
+    <p class="note">Your answers are saved in <b>📚 My past tests</b>.</p>
+    <div class="row" style="justify-content:center"><button class="btn ghost" id="newTest" type="button">🔁 Take a new test</button></div></div>`;
+  $('newTest').onclick = () => { startTest(); };
+  if(HW_ITEM && student && AI_URL){ fetch(AI_URL + '/class', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({type:'res_add', name:student.name, cls:student.cls, item:HW_ITEM, label:'Speaking practice test 02', score:1, total:1})}).catch(()=>{}); }
+  const got = T.answers.filter(x => x.a).length;
+  $('testEnd').hidden = false; $('bandBtn').disabled = got < BAND_MIN; $('bandNote').textContent = got >= BAND_MIN ? '' : 'Answer at least ' + BAND_MIN + ' questions to get a band score.';
+}
+$('startTest').onclick = startTest;
+$('bandBtn').onclick = getBand;
+$('bandClose').onclick = () => $('bandDlg').close();
+
+// ----- band score (AI examiner) -----
+async function getBand(){
+  const answers = T ? T.answers.filter(x => x.a) : [];
+  upRun++; scored = answers;   // a new band score cancels any upgrade still running
+  const body = $('bandBody'); $('bandDlg').showModal();
+  if(answers.length < BAND_MIN){ body.innerHTML = '<p>Please answer at least ' + BAND_MIN + ' questions in the test first.</p>'; return; }
+  body.innerHTML = '<p class="rs-status">🧑‍⚖️ The examiner is reading your ' + answers.length + ' answers…</p>';
+  const list = answers.map(x => ({question: x.q, answer: x.a, secs: x.secs}));
+  let d = null, status = 0;
+  for(const wait of [0, 5000]){
+    if(wait){ body.innerHTML = '<p class="rs-status">The AI is busy. Trying again…</p>'; await new Promise(r => setTimeout(r, wait)); }
+    try{
+      const r = await fetch(AI_URL + '/score', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({part: 0, topic: 'Practice test', answers: list})});
+      status = r.status; if(r.ok){ d = await r.json(); break; } if(![503,504].includes(r.status)) break;
+    }catch(e){ status = 0; }
+  }
+  if(!(d && d.fc && d.lr && d.gra)){
+    body.innerHTML = '<p>' + (status===429 ? 'The free AI limit is used up. Please try again tomorrow.' : status===400 ? 'Teacher: please paste the newest <b>worker.js</b> into the Cloudflare Worker to turn on band scores.' : 'Something went wrong. Please try again in a minute.') + '</p>';
+    return;
+  }
+  const b = c => Math.min(9, Math.max(1, Math.round(+c.band || 0)));
+  const fc = b(d.fc), lr = b(d.lr), gra = b(d.gra), overall = (Math.round((fc+lr+gra)/3*2)/2).toFixed(1);
+  if(T){ T.band = {overall, fc, lr, gra, comment: d.comment || '', next: (d.next||[]).slice(0,3)}; saveRun(T); }
+  const li = (name, band, why) => `<li><span class="b">${band}</span><h4>${name}</h4><p>${esc(why||'')}</p></li>`;
+  body.innerHTML = `<div class="band-big"><span class="n">${overall}</span>
+      <div><p style="margin:0;font-weight:700;font-size:19px">Practice test</p>
+      <p class="note" style="margin:4px 0 0">Estimated from your ${list.length} answers.</p>
+      ${d.comment ? `<p style="margin:8px 0 0">${esc(d.comment)}</p>` : ''}</div></div>
+    <ul class="crit">${li('Fluency and Coherence', fc, d.fc.why)}${li('Lexical Resource (vocabulary)', lr, d.lr.why)}${li('Grammatical Range and Accuracy', gra, d.gra.why)}</ul>
+    ${(d.strengths||[]).length ? `<h3>👍 What you do well</h3><ul>${d.strengths.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>` : ''}
+    ${(d.next||[]).length ? `<h3>🎯 How to reach the next band</h3><ul>${d.next.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>` : ''}
+    <p class="note" style="margin-top:14px">This is an AI estimate from the written text of your answers, using the IELTS Speaking band descriptors. Pronunciation is not included.</p>`;
+  body.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:18px"><button class="btn coral" id="upAllBtn" type="button" ${AI_URL ? '' : 'disabled'}>✨ Upgrade my answers</button><button class="btn ghost" id="retakeBtn" type="button">🔁 Take the test again</button></div><p class="note" id="upHint" hidden>👆 Tap any word in an upgraded answer (or tap two words for a phrase) to save it to My words.</p><div id="upBox"></div><p class="note" id="upMsg" style="margin-top:10px"></p>`);
+  $('upAllBtn').onclick = upgradeAll;
+  $('retakeBtn').onclick = retake;
+  sendLog({type:'attempt', id:'band-'+Date.now().toString(36), name:student.name, cls:student.cls || '', topic:'Practice test', group:'BAND SCORE ESTIMATE',
+    question:'Estimated band from ' + list.length + ' answers', listens:0, hint:false, thinkSecs:0, speakSecs:0, limitSecs:0, words:0,
+    answer:'Overall ' + overall + ' · Fluency ' + fc + ' · Vocabulary ' + lr + ' · Grammar ' + gra});
+}
+// ----- upgrade every answer after the band score (one AI use per answer) -----
+const PART_NO = {p1:1, p2:2, p3:3};
+async function upgradeOne(x){
+  const payload = {question: x.q, answer: x.a, part: PART_NO[x.part] || 0, secs: x.limit || 60, user: student ? student.user : ''};
+  for(let tries = 0; tries < 3; tries++){
+    let r;
+    try{ r = await fetch(AI_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)}); }
+    catch(e){ return {error: 'net'}; }
+    if(r.ok){ let d = null; try{ d = await r.json(); }catch(e){} return d && d.upgraded ? {d} : {error: 'bad'}; }
+    let j = null; try{ j = await r.json(); }catch(e){}
+    if(r.status===429 && j && j.kind==='student') return {limit: true, mine: true};
+    if(r.status===429 && j && j.kind==='minute' || r.status===503 || r.status===504){ await new Promise(res => setTimeout(res, 8000)); continue; }
+    if(r.status===429) return {limit: true};
+    return {error: 'http'};
+  }
+  return {error: 'busy'};
+}
+async function upgradeAll(){
+  const list = scored.filter(x => !x.up); if(!list.length) return;
+  const my = ++upRun, btn = $('upAllBtn'), box = $('upBox'), msgEl = $('upMsg');
+  btn.disabled = true; btn.textContent = '✨ Upgrading…'; msgEl.textContent = ''; $('upHint').hidden = false;
+  let limitHit = '', failed = 0, lastUsage = null;
+  for(let i = 0; i < scored.length; i++){
+    const x = scored[i];
+    if(x.up) continue;
+    let slot = $('up' + i);   // reuse the card when "Upgrade the rest" runs again
+    if(!slot){ slot = document.createElement('div'); slot.id = 'up' + i; box.appendChild(slot); }
+    slot.className = 'qcard';
+    slot.innerHTML = `<span class="tag2">Question ${i+1} of ${scored.length}</span><p class="qq">${esc(x.q)}</p><p class="note" style="margin:0">✨ Upgrading your answer…</p>`;
+    btn.textContent = `✨ Upgrading ${i+1} of ${scored.length}…`;
+    const res = await upgradeOne(x);
+    if(my !== upRun) return;   // a new band score or a new test started
+    if(res.d){
+      const d = res.d; x.up = d; lastUsage = d.usage || lastUsage;
+      const ch = (d.changes||[]).slice(0,4).map(c => `<li><span class="from">${esc(c.from||'')}</span> → <span class="to">${esc(c.to||'')}</span><span class="why">${esc(c.why||'')}</span></li>`).join('');
+      slot.innerHTML = `<span class="tag2">Question ${i+1} · your answer</span><p class="qq">${esc(x.q)}</p><p class="yours" style="margin:0 0 8px">${esc(x.a)}</p><span class="tag2">Upgraded</span><p class="better" style="margin:0">${esc(d.upgraded||'')}</p>${ch ? `<ul class="changes">${ch}</ul>` : ''}`;
+      WordPick.attach(slot.querySelector('.better'), {topic:'Speaking practice test 02 · My upgraded answer'});
+      sendLog({type:'upgrade', id: x.id, topic:'Practice test', answer: x.a, upgraded: d.upgraded||''});
+      if(T) saveRun(T);
+    } else {
+      slot.querySelector('.note').textContent = res.limit ? (res.mine ? 'You have used all your AI uses for today. Try again tomorrow.' : 'The free AI limit is used up. Please try again tomorrow.') : 'The AI is busy. Press Upgrade the rest to try this one again.';
+      if(res.limit){ limitHit = res.mine ? 'You have used all your AI uses for today.' : 'The free AI limit is used up.'; break; }
+      failed++;
+    }
+  }
+  const left = scored.filter(x => !x.up).length;
+  btn.textContent = left ? '✨ Upgrade the rest' : '✅ All answers upgraded';
+  btn.disabled = !!limitHit || !left || !AI_URL;
+  const msg = limitHit ? limitHit + ' Please try again tomorrow.' : failed ? failed + ' could not be upgraded. Press Upgrade the rest to try again.' : '';
+  msgEl.textContent = msg + (lastUsage && lastUsage.left != null ? (msg ? ' ' : '') + 'AI uses left today: ' + lastUsage.left + '.' : '');
+}
+function retake(){ upRun++; $('bandDlg').close(); startTest(); }
+
+// ----- My past tests: every attempt with answers, band score and upgraded answers (saved on this device) -----
+const PAST_MAX = 30;
+const pastKey = () => 'rs_ptest02_' + (student ? (student.name + '|' + (student.cls||'')).toLowerCase() : 'guest');
+function loadPast(){ try{ const a = JSON.parse(store.get(pastKey()) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function saveRun(t){
+  if(!t || !t.answers.some(x => x.a)) return;
+  const run = {id: t.id, date: t.t0, band: t.band || null,
+    answers: t.answers.map(x => ({q: x.q, a: x.a, part: x.part, secs: x.secs,
+      up: x.up ? {upgraded: x.up.upgraded || '', changes: (x.up.changes||[]).slice(0,4)} : null}))};
+  const all = loadPast().filter(r => r.id !== run.id);
+  all.unshift(run);
+  store.set(pastKey(), JSON.stringify(all.slice(0, PAST_MAX)));
+}
+const PART_LABEL = {p1:'Part 1', p2:'Part 2', p3:'Part 3'};
+function renderPast(){
+  const all = loadPast(), el = $('pastList');
+  if(!all.length){ el.innerHTML = '<p>No tests yet. Take the test in <b>4 · Test</b> and your answers will be saved here.</p>'; return; }
+  el.innerHTML = all.map((r, k) => {
+    const d = new Date(r.date), when = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'}) + ' · ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+    const got = r.answers.filter(x => x.a), ups = got.filter(x => x.up).length;
+    const band = r.band ? `<span class="badge" style="font-size:15px;padding:2px 10px">Band ${esc(r.band.overall)}</span>` : '<span class="note">No band score</span>';
+    const items = r.answers.map((x, i) => {
+      const ch = x.up && (x.up.changes||[]).length ? `<ul class="changes">${x.up.changes.map(c => `<li><span class="from">${esc(c.from||'')}</span> → <span class="to">${esc(c.to||'')}</span><span class="why">${esc(c.why||'')}</span></li>`).join('')}</ul>` : '';
+      return `<div class="qcard"><span class="tag2">${i+1} · ${PART_LABEL[x.part] || ''}${x.secs ? ' · ' + x.secs + ' s' : ''}</span><p class="qq">${esc(x.q)}</p>
+        <span class="tag2">Your answer</span><p class="yours" style="margin:0 0 8px">${x.a ? esc(x.a) : '<i>(no answer)</i>'}</p>
+        ${x.up ? `<span class="tag2">Upgraded</span><p class="better" style="margin:0">${esc(x.up.upgraded)}</p>${ch}` : ''}</div>`;
+    }).join('');
+    const bd = r.band ? `<ul class="crit" style="margin-top:10px"><li><span class="b">${esc(r.band.fc)}</span><h4>Fluency and Coherence</h4><p></p></li><li><span class="b">${esc(r.band.lr)}</span><h4>Lexical Resource (vocabulary)</h4><p></p></li><li><span class="b">${esc(r.band.gra)}</span><h4>Grammatical Range and Accuracy</h4><p></p></li></ul>
+      ${(r.band.next||[]).length ? `<h3>🎯 How to reach the next band</h3><ul>${r.band.next.map(s => '<li>'+esc(s)+'</li>').join('')}</ul>` : ''}` : '';
+    return `<details class="qcard"${k===0 ? ' open' : ''}><summary style="cursor:pointer;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><b style="font:600 18px Fredoka,sans-serif">${esc(when)}</b>${band}<span class="note">${got.length} answers · ${ups} upgraded</span></summary>
+      ${bd}<h3>My answers</h3>${items}
+      <div class="row"><button class="btn ghost sm" type="button" data-del="${esc(r.id)}">🗑 Delete this test</button></div></details>`;
+  }).join('');
+  el.querySelectorAll('.better').forEach(b => WordPick.attach(b, {topic:'Speaking practice test 02 · My upgraded answer'}));
+  el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    if(!confirm('Delete this test from My past tests?')) return;
+    store.set(pastKey(), JSON.stringify(loadPast().filter(r => r.id !== b.dataset.del))); renderPast();
+  });
+}
+
+// ===== Learn section (from Lesson 5) =====
+const LTOPICS = ["Topic 20 · Hometown","Topic 12 · Watches","Topic 17 · Art","Topic 13 · Websites"];
+const LP1 = [
+ {t:0, q:"Do you like living there?", v:"laid-back=thoải mái, nhịp sống chậm; feel at home=cảm thấy thân thuộc; be attached to=gắn bó với; a tight-knit community=cộng đồng gắn bó",
+  a:["Yeah, I really do. It's a fairly small, laid-back town, so I always feel at home there. People know each other quite well, and I think that's why I'm so attached to the place. It's a really tight-knit community."]},
+ {t:0, q:"Do you think you will continue living there for a long time?", v:"career prospects=triển vọng nghề nghiệp; move to a big city=chuyển lên thành phố lớn; settle down=ổn định cuộc sống; later on=sau này",
+  a:["Probably not, to be honest. I'm planning to move to a big city for university, mainly because the career prospects are much better there. But who knows, I might come back and settle down later on, once I've got some work experience."]},
+ {t:0, q:"What's your hometown famous for?", v:"be well known for=nổi tiếng với; a local specialty=đặc sản địa phương; draw crowds=thu hút đông người; off the beaten track=ít người biết đến",
+  a:["It's not exactly a big tourist destination, but it's well known for its local specialties, especially a kind of rice noodle soup. There's also a small temple that draws crowds during Tết. Other than that, it's quite off the beaten track."]},
+ {t:0, q:"Did you learn about the history of your hometown at school?", v:"touch on=đề cập sơ qua; local history=lịch sử địa phương; pick up=học được (một cách tự nhiên); take pride in=tự hào về",
+  a:["Only a little. Our history lessons mostly focused on national events, so they only touched on local history briefly. Most of what I know I actually picked up from my grandparents, and it's made me take more pride in where I come from."]},
+ {t:0, q:"Are there many young people in your hometown?", v:"move away=chuyển đi nơi khác; job opportunities=cơ hội việc làm; an ageing population=dân số già hóa; liven up=trở nên sôi động",
+  a:["Not really. A lot of young people move away to study or look for better job opportunities, so the town has quite an ageing population. It only really livens up during the holidays, when everyone comes back home."]},
+ {t:0, q:"Is your hometown a good place for young people to pursue their careers?", v:"limited opportunities=cơ hội hạn chế; run a small business=kinh doanh nhỏ; work remotely=làm việc từ xa; pursue a career=theo đuổi sự nghiệp",
+  a:["Not really, I'm afraid. Unless you want to go into farming or run a small business, the opportunities are quite limited. That said, more people are working remotely these days, so it might become a better place to pursue a career in the future."]},
+ {t:1, q:"How often do you wear a watch?", v:"hardly ever=hầu như không; check the time on my phone=xem giờ trên điện thoại; dress up=ăn mặc chỉnh tề; a finishing touch=điểm nhấn hoàn thiện",
+  a:["Hardly ever, to be honest. Like most people my age, I just check the time on my phone. I only wear one when I dress up for a wedding or a party, because I think a nice watch adds a finishing touch to an outfit."]},
+ {t:1, q:"What was your first watch like?", v:"a digital watch=đồng hồ điện tử; a plastic strap=dây đeo bằng nhựa; light up=phát sáng; be obsessed with=mê mẩn",
+  a:["It was a cheap digital watch with a bright blue plastic strap. The best part was that the screen lit up when you pressed a button, and I was obsessed with that feature. I must have been about seven at the time."]},
+ {t:1, q:"What kind of watches do you like to wear?", v:"be into=thích; minimalist=tối giản; go with=hợp với; flashy=hào nhoáng, phô trương",
+  a:["I'm more into minimalist watches, something with a plain face and a leather strap. They go with pretty much everything I wear. I'm not a big fan of flashy watches, because they look a bit over the top to me."]},
+ {t:1, q:"Do people still wear watches in your country?", v:"a smartwatch=đồng hồ thông minh; track your fitness=theo dõi việc luyện tập, sức khỏe; the older generation=thế hệ lớn tuổi; a status symbol=biểu tượng địa vị",
+  a:["Yes, but it's changed a lot. Younger people tend to wear smartwatches, mainly to track their fitness or check messages. Among the older generation, though, traditional watches are still quite popular, and an expensive one is often seen as a status symbol."]},
+ {t:1, q:"Did you receive any watch as a gift when you were a child?", v:"be punctual=đúng giờ; it's time somebody did something=đã đến lúc ai đó làm gì; a keepsake=kỷ vật; remind somebody of=gợi ai nhớ đến",
+  a:["Yes, my grandfather gave me one on my tenth birthday. He joked that it was time I learnt to be punctual. It doesn't work anymore, but I've kept it as a keepsake because it reminds me of him."]},
+ {t:2, q:"Do you like art?", v:"not much of an artist=không có năng khiếu nghệ thuật lắm; appreciate=trân trọng, thưởng thức; a different story=lại là chuyện khác; get the point of=hiểu được ý nghĩa của",
+  a:["I do, although I'm not much of an artist myself. I really appreciate paintings, especially landscapes. Abstract art is a different story, though. I often can't get the point of it, to be honest."]},
+ {t:2, q:"Have you ever visited an art gallery?", v:"on a school trip=trong chuyến tham quan của trường; be blown away by=vô cùng ấn tượng bởi; lacquer painting=tranh sơn mài; take in=ngắm nhìn, cảm nhận hết",
+  a:["Yes, a couple of times. The most memorable was the Vietnam Fine Arts Museum in Hà Nội, which I visited on a school trip. I was blown away by the lacquer paintings. There was so much to take in that I'd love to go back one day."]},
+ {t:2, q:"Is there any art work on the wall in your room?", v:"put up=dán, treo lên; a print=bản in (của một bức tranh); brighten up=làm sáng sủa, sinh động hơn; keep something simple=giữ cho đơn giản",
+  a:["Not real artwork, but I've put up a couple of posters above my desk, including a print of a Van Gogh painting. It brightens up the room a bit. Apart from that, I like to keep my walls fairly simple."]},
+ {t:3, q:"What kinds of websites do you usually use?", v:"educational websites=trang web giáo dục; go-to=lựa chọn hàng đầu; search engine=công cụ tìm kiếm; skim through=lướt đọc",
+  a:["Mostly educational websites, to be honest. I use a few to practise English, and Google is obviously my go-to search engine for schoolwork. I also skim through the news in the morning so I know what's going on."]},
+ {t:3, q:"What changes compared to the past?", v:"user-friendly=dễ sử dụng; slow to load=tải chậm; on the go=khi đang di chuyển; be flooded with ads=tràn ngập quảng cáo",
+  a:["Websites are a lot more user-friendly now. In the past, they were slow to load and hard to use on a phone, whereas now most of them are designed for people on the go. The downside is that many sites are flooded with ads, which can be really annoying."]}
+].map(x => ({...x, v: x.v.split(/;\s*/).map(p => { const i = p.indexOf('='); return [p.slice(0,i).trim(), p.slice(i+1).trim()]; })}));
+const VOC = [
+ ["gắn bó với", ["be attached to", "attached to", "be attached", "feel attached to"]],
+ ["triển vọng nghề nghiệp", ["career prospects", "career prospect", "job prospects"]],
+ ["dân số già hóa", ["an ageing population", "ageing population", "an aging population", "aging population"]],
+ ["ít người biết đến, hẻo lánh", ["off the beaten track", "off the beaten path", "remote"]],
+ ["làm việc từ xa", ["work remotely", "working remotely", "work from home"]],
+ ["hầu như không", ["hardly ever", "hardly", "rarely", "almost never", "barely"]],
+ ["điểm nhấn hoàn thiện (cho trang phục)", ["a finishing touch", "finishing touch", "the finishing touch"]],
+ ["tối giản", ["minimalist", "minimal"]],
+ ["theo dõi việc luyện tập, sức khỏe", ["track your fitness", "track fitness", "track my fitness", "track their fitness", "monitor your fitness"]],
+ ["kỷ vật", ["a keepsake", "keepsake", "a memento", "memento"]],
+ ["vô cùng ấn tượng bởi", ["be blown away by", "blown away by", "be very impressed by", "be deeply impressed by"]],
+ ["hiểu được ý nghĩa của", ["get the point of", "understand the point of", "understand the meaning of"]],
+ ["trong chuyến tham quan của trường", ["on a school trip", "during a school trip", "on a school field trip"]],
+ ["làm (căn phòng) sáng sủa, sinh động hơn", ["brighten up", "brighten", "liven up"]],
+ ["dán, treo lên", ["put up", "hang up", "stick up"]],
+ ["lựa chọn hàng đầu", ["go-to", "first choice", "top choice"]],
+ ["lướt đọc", ["skim through", "skim", "skim-read"]],
+ ["dễ sử dụng", ["user-friendly", "easy to use"]],
+ ["tràn ngập quảng cáo", ["be flooded with ads", "flooded with ads", "be full of ads", "full of ads", "be flooded with advertisements", "flooded with advertisements"]],
+ ["khi đang di chuyển", ["on the go", "on the move"]]
+];
+const MODEL = [
+ "Well, I'd like to talk about a time I got really good service at a small shoe shop near my school. It's tucked away on a side street, so you could easily walk past it without noticing.",
+ "I went there last summer because I needed a pair of trainers for a school trip. It was a Saturday afternoon and the shop was pretty busy, so I wasn't expecting much attention.",
+ "But as soon as I walked in, one of the assistants {1} me with a big smile and asked what I was looking for. I've got quite wide feet, so finding shoes that fit is always a bit of a nightmare for me. She {2} measured my feet and then {3} brought out pair after pair until I found the right one. What impressed me most was that she never {4} me, even though there were other customers waiting.",
+ "She was also really honest. When I picked up a pair that was way over my budget, she told me a cheaper one would do the job just as well. I could {5} believe it, because most shop assistants just want you to spend more.",
+ "I left feeling {6} valued as a customer, and I've {7} the shop to all my friends since then. I {8} go back there whenever I need new shoes, because for me, good service is less about being polite and more about genuinely caring about the customer."
+];
+const BLANK = ["greeted","carefully","patiently","rushed","barely","truly","recommended","still"];
+const EXTRA = ["highly","eagerly","reluctantly","prioritised"];   // in the word bank but not used
+const MODEL_FULL = MODEL.map(p => p.replace(/\{(\d+)\}/g, (m,n) => BLANK[n-1]));
+const KEY_PHRASES = ["tucked away","walk past","a bit of a nightmare","pair after pair","way over my budget","do the job","valued as a customer","genuinely caring"];
+// Part 3 sample answers (written for this lesson): "phrase=meaning; ..."
+const P3S_RAW = [
+ ["What are the differences between the service in large shops and small stores?", "the personal touch=sự quan tâm riêng đến từng khách; family-run=do gia đình tự kinh doanh; regulars=khách quen; impersonal=thiếu sự gần gũi; a wider range of=nhiều lựa chọn hơn", "I'd say the biggest difference is the personal touch. In small, family-run shops, the owners often know their regulars by name and take the time to chat. In large stores, the service tends to be more efficient but also more impersonal, because staff are dealing with hundreds of customers a day. On the other hand, big shops usually offer a wider range of products and clearer return policies, so each has its advantages."],
+ ["What do people do when they get bad service?", "kick up a fuss=làm ầm lên; ask for a refund=yêu cầu hoàn tiền; avoid confrontation=tránh đối đầu; take their business elsewhere=chuyển sang mua ở nơi khác; word of mouth=truyền miệng", "It really depends on the person. Some people will kick up a fuss, demand to speak to the manager or ask for a refund straight away. In Vietnam, though, I think most people avoid confrontation, so they just leave a negative review online or quietly take their business elsewhere. And of course, they tell their friends, so bad service can spread quickly by word of mouth."],
+ ["What are the qualities of being a good restaurant?", "first and foremost=trước hết; consistent=ổn định; attentive staff=nhân viên chu đáo; value for money=đáng đồng tiền; ambience=không khí, không gian", "First and foremost, the food has to be good and, more importantly, consistent, so customers know what to expect every time. Attentive staff also make a big difference, because nobody likes waiting twenty minutes just to order. Beyond that, I think people look for good value for money, a pleasant ambience and, of course, high standards of hygiene."]
+];
+const P3S = P3S_RAW.map(([q, v, a]) => ({q, a, v: v.split(/;\s*/).map(p => { const i = p.indexOf('='); return [p.slice(0,i).trim(), p.slice(i+1).trim()]; })}));
+
+
+
+// ----- My words (same store as the Roll & Speak home page) -----
+const ptBankKey = () => 'rs_vocab_' + (student.name+'|'+(student.cls||'')).toLowerCase();
+function ptBank(){ try{ return JSON.parse(store.get(ptBankKey())||'[]'); }catch(e){ return []; } }
+function sentWith(text, w){
+  const sents = String(text).replace(/\s+/g,' ').match(/[^.!?]+[.!?]+["”]?/g) || [];
+  return (sents.find(x => norm(x).includes(norm(w))) || '').trim();
+}
+function ptSave(word, vi, example){
+  if(!student) return false;
+  word = String(word).trim().replace(/^[^\w$]+|[^\w$]+$/g,'');
+  if(!word) return false;
+  const b = ptBank();
+  if(b.some(x => norm(x.word)===norm(word))) return 'exists';
+  b.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), word, vi:vi||'', note:'', example:example||'', topic:'Practice test', added:Date.now(), box:1, due:Date.now(), right:0, wrong:0});
+  if(window.WordSync) WordSync.commit(student, b); else store.set(ptBankKey(), JSON.stringify(b));
+  return true;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-w]'); if(!b) return;
+  if(!student){ alert('Please log in on the home page first, then save words.'); return; }
+  const r = ptSave(b.dataset.w, b.dataset.vi, b.dataset.ex);
+  if(r) b.textContent = '✓ Saved';
+});
+// ----- learning tabs -----
+const norm = s => String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9:.,'$ ]+/g,' ').replace(/\s+/g,' ').trim();
+const lHl = (text, phrases) => { const ps = phrases.slice().sort((a,b)=>b.length-a.length).map(p => p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); return ps.length ? esc(text).replace(new RegExp('(' + ps.map(p=>esc(p)).join('|') + ')','gi'), '<span class="hl">$1</span>') : esc(text); };
+function showPt(p){
+  document.querySelectorAll('.ptab').forEach(b => b.setAttribute('aria-selected', b.dataset.p===p));
+  ['words','samples','listen','test','past'].forEach(x => $('pt-'+x).hidden = x!==p);
+  if(p==='past') renderPast();
+  if(p!=='listen') lStop();
+}
+document.querySelectorAll('.ptab').forEach(b => b.onclick = () => showPt(b.dataset.p));
+// 1 · Vocabulary test
+$('vgrid').innerHTML = VOC.map(([vi],i) => `<div class="vrow" id="vr${i}"><label for="vi${i}">${i+1}. <span class="vt">${esc(vi)}</span></label><input id="vi${i}" autocomplete="off"></div>`).join('');
+let vTries = 0;
+$('vCheck').onclick = () => {
+  vTries++; let n = 0;
+  VOC.forEach(([vi, ok], i) => {
+    const v = norm($('vi'+i).value), good = !!v && ok.some(k => norm(k) === v);
+    if(good) n++;
+    $('vr'+i).className = 'vrow ' + (good ? 'ok' : 'no');
+    if(!good && vTries >= 2) $('vi'+i).value = ok[0];
+  });
+  $('vScore').textContent = n + ' / ' + VOC.length + (n===VOC.length ? ' 🎉' : vTries >= 2 ? ' – answers shown' : ' – fix the red ones and check again');
+  $('vCheck').textContent = vTries >= 1 ? '✔ Check again' : '✔ Check my answers';
+};
+// 2 · Sample answers
+$('samples').innerHTML = LTOPICS.map((tn,t) => `<h3 class="grp">${esc(tn)}</h3>` + LP1.filter(x => x.t===t).map(x => `<div class="qcard"><p class="qq">${esc(x.q)}</p>`
+  + `<ul class="words">${x.v.map(([w,vi]) => `<li><span><b>${esc(w)}</b> <span class="vi">– ${esc(vi)}</span></span><button class="btn sm" type="button" data-w="${esc(w)}" data-vi="${esc(vi)}" data-ex="${esc(sentWith(x.a.join(" "), w))}">+ Save</button></li>`).join('')}</ul>`
+  + `<button class="btn ghost sm samp" type="button">📄 Show sample answer</button>`
+  + `<div class="sample" hidden>${x.a.map(a => { const lab = /^(Yes|No|Positive|Negative): /.exec(a); const txt = lab ? a.slice(lab[0].length) : a; return `<p>${lab ? '<b>'+lab[1]+':</b> ' : ''}<span class="sel">${lHl(txt, x.v.map(p=>p[0]))}</span></p>`; }).join('')}</div></div>`).join('')).join('')
+  + '<h3 class="grp">Part 3 · Discussion</h3>' + P3S.map(x => `<div class="qcard"><p class="qq">${esc(x.q)}</p>`
+  + `<ul class="words">${x.v.map(([w,vi]) => `<li><span><b>${esc(w)}</b> <span class="vi">– ${esc(vi)}</span></span><button class="btn sm" type="button" data-w="${esc(w)}" data-vi="${esc(vi)}" data-ex="${esc(sentWith(x.a, w))}">+ Save</button></li>`).join('')}</ul>`
+  + `<button class="btn ghost sm samp" type="button">📄 Show sample answer</button>`
+  + `<div class="sample" hidden><p><span class="sel">${lHl(x.a, x.v.map(p=>p[0]))}</span></p></div></div>`).join('');
+document.querySelectorAll('#samples .sample').forEach(el => WordPick.attach(el, {topic:'Speaking practice test 02 · Sample answer'}));
+$('samples').onclick = e => { const b = e.target.closest('.samp'); if(!b) return; const box = b.nextElementSibling; box.hidden = !box.hidden; b.textContent = box.hidden ? '📄 Show sample answer' : '🙈 Hide sample answer'; };
+// 3 · Listen and fill
+$('lBank').innerHTML = BLANK.concat(EXTRA).sort((a,b)=>a.localeCompare(b)).map(w => `<li>${esc(w)}</li>`).join('');
+$('lModel').innerHTML = MODEL.map(p => '<p>' + esc(p).replace(/\{(\d+)\}/g, (m,n) => `<span class="blank"><span class="bn">${n}</span><input data-i="${n-1}" autocomplete="off" aria-label="Blank ${n}"></span>`) + '</p>').join('');
+let lTalking = false, lTries = 0;
+function lStop(){ lTalking = false; if(window.speechSynthesis) speechSynthesis.cancel(); $('lPlay').textContent = '▶ Listen'; }
+$('lPlay').onclick = () => {
+  if(!window.speechSynthesis){ alert('Please open this page in Chrome or Edge to listen.'); return; }
+  if(lTalking){ lStop(); return; }
+  speechSynthesis.cancel(); lTalking = true; $('lPlay').textContent = '⏹ Stop';
+  const n = document.querySelector('.voiceSel') && document.querySelector('.voiceSel').value;
+  const v = voices.find(x => x.name===n) || voices[0];
+  MODEL_FULL.forEach((t,i) => { const u = new SpeechSynthesisUtterance(t); if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+    u.rate = +$('lRate').value; if(i === MODEL_FULL.length-1) u.onend = () => { if(lTalking) lStop(); }; speechSynthesis.speak(u); });
+};
+$('lCheck').onclick = () => {
+  lTries++; let n = 0;
+  document.querySelectorAll('#lModel input').forEach(inp => {
+    const i = +inp.dataset.i, good = norm(inp.value) === norm(BLANK[i]), box = inp.parentElement;
+    if(good) n++;
+    box.className = 'blank ' + (good ? 'ok' : 'no');
+    if(!good && lTries >= 2) inp.value = BLANK[i];
+  });
+  $('lScore').textContent = n + ' / ' + BLANK.length + (n===BLANK.length ? ' 🎉' : lTries >= 2 ? ' – answers shown' : ' – listen again and fix the red ones');
+  $('lCheck').textContent = lTries >= 1 ? '✔ Check again' : '✔ Check my answers';
+  if(n === BLANK.length){ $('lFullBox').hidden = false; $('lFull').innerHTML = MODEL_FULL.map(p => `<p>${lHl(p, KEY_PHRASES)}</p>`).join(''); WordPick.attach($('lFull'), {topic:'Speaking practice test 02 · Model answer'}); }
+  if(n === BLANK.length){ $('lWords').innerHTML = KEY_PHRASES.map(w => `<li><span><b>${esc(w)}</b></span><button class="btn sm" type="button" data-w="${esc(w)}" data-vi="" data-ex="${esc(sentWith(MODEL_FULL.join(' '), w))}">+ Save</button></li>`).join(''); }
+};
+showPt('words');
+
+}
+</script>
+</body>
+</html>

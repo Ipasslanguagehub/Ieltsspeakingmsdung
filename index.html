@@ -452,7 +452,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 
 <main class="band"><div class="wrap wide">
  <section class="hw" id="hw" hidden aria-labelledby="hwTitle">
-  <div class="hw-head"><h2 id="hwTitle">📚 My homework</h2><a class="pt-big" href="practice-test.html"><span aria-hidden="true">🎯</span> Practice test</a><a class="pt-big pt-listen" href="listening.html"><span aria-hidden="true">🎧</span> Listening</a><span class="note" id="hwInfo"></span></div>
+  <div class="hw-head"><h2 id="hwTitle">📚 My homework</h2><a class="pt-big" href="practice-test.html"><span aria-hidden="true">🎯</span> Speaking practice tests</a><a class="pt-big pt-listen" href="listening.html"><span aria-hidden="true">🎧</span> Listening</a><span class="note" id="hwInfo"></span></div>
   <div class="hw-list" id="hwList"></div>
   <details class="hw-older" id="hwOlder" hidden><summary id="hwOlderSum">📂 My older homework</summary><div class="hw-list" id="hwOlderList"></div></details>
  </section>
@@ -1632,7 +1632,7 @@ function hwQText(t){
 const hwTopic = t => (PARTS[t.part] && PARTS[t.part].topics.find(x => x.id === t.topic)) || null;
 // Listening test "rs:5:c15t1:listen:<random>" = Cambridge 15 · Test 1 (listening.html)
 const camName = id => { const m = /^c(\d+)t(\d)$/.exec(id); return m ? 'Cambridge ' + m[1] + ' · Test ' + m[2] : id; };
-const hwLabel = id => { const t = hwParse(id); if(!t) return id; if(t.kind === 'test') return 'Practice test ' + t.topic; if(t.kind === 'listen') return 'Listening ' + camName(t.topic); const tp = hwTopic(t); return 'Part '+t.part+' · '+(tp ? tp.name : t.topic); };
+const hwLabel = id => { const t = hwParse(id); if(!t) return id; if(t.kind === 'test') return 'Speaking practice test ' + t.topic; if(t.kind === 'listen') return 'Listening ' + camName(t.topic); const tp = hwTopic(t); return 'Part '+t.part+' · '+(tp ? tp.name : t.topic); };
 const hwDone = id => hw.results.filter(r => r.item === id).length;
 const hwWho = () => student ? (student.name+'|'+student.cls) : '';
 async function classCall(body){
@@ -1689,7 +1689,7 @@ function hwRender(){
       if(seen[g]) seen[g].parts.push(x); else { seen[g] = {id:x.id, t:{...x.t, kind:'vocab'}, parts:[x]}; out.push(seen[g]); } });
     out.forEach(x => { if(x.parts && x.parts.length === 1){ x.t = x.parts[0].t; delete x.parts; } });
     return out; };
-  const topicOf = t => { if(t.kind === 'test') return 'Practice test ' + t.topic; if(t.kind === 'listen') return '🎧 ' + camName(t.topic); const tp = hwTopic(t); return tp ? tp.name : t.topic; };
+  const topicOf = t => { if(t.kind === 'test') return 'Speaking practice test ' + t.topic; if(t.kind === 'listen') return '🎧 ' + camName(t.topic); const tp = hwTopic(t); return tp ? tp.name : t.topic; };
   const isDone = ({id, t, parts}) => parts ? parts.every(x => hwDone(x.id)) : hwDone(id) >= t.need;
   // one short task line (inside the open part)
   const taskHtml = ({id, t, parts}) => {
@@ -1721,7 +1721,7 @@ function hwRender(){
     <div class="hw-top"><h3>${esc(a.title || 'Homework')}</h3><div class="hw-due">${esc(hwDueText(a, done))}</div></div>
     ${a.note ? `<p class="hw-note" title="${esc(a.note)}">${esc(a.note)}</p>` : ''}
     <div class="hw-pbtns">${parts.map(({p, list}) => { const d = list.filter(isDone).length, ok = d === list.length;
-      return `<button class="hw-pbtn${ok ? ' ok' : ''}" type="button" data-hwpart="${esc(a.id)}|${p}" aria-expanded="${open && open.p === p}">${p === 5 ? 'Listening' : p === 4 ? 'Practice test' : 'Part ' + p}<small>${ok ? '✅ Done' : d + '/' + list.length + ' tasks'}</small><span class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*d/list.length)}%"></i></span></button>`; }).join('')}</div>
+      return `<button class="hw-pbtn${ok ? ' ok' : ''}" type="button" data-hwpart="${esc(a.id)}|${p}" aria-expanded="${open && open.p === p}">${p === 5 ? 'Listening' : p === 4 ? 'Speaking practice test' : 'Part ' + p}<small>${ok ? '✅ Done' : d + '/' + list.length + ' tasks'}</small><span class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*d/list.length)}%"></i></span></button>`; }).join('')}</div>
     ${open ? `<ul class="hw-tasks">${open.list.map(taskHtml).join('')}</ul>` : ''}
   </article>`; };
   list.innerHTML = card(latest);
