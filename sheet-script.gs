@@ -18,6 +18,8 @@ function doPost(e) {
   if (d.type === 'gemini') return gemini(d);
   if (/^(asg_|res_)/.test(d.type || '')) return classroom(d);
   if (d.type === 'acc_get' || d.type === 'acc_set') return accounts(d);
+  if (d.type === 'acc_reset') return accReset(d);
+  if (/^roster_/.test(d.type || '')) return roster(d);
   if (d.type === 'audio') return audio(d);
   if (d.type === 'rs_list' || d.type === 'rs_audio') return rsTeacher(d);
 
@@ -208,6 +210,55 @@ function accounts(d) {
   } finally { lock.releaseLock(); }
 }
 
+const teacherOk = d => !/^CHANGE-ME/.test(TEACHER_PASSWORD) && String(d.tpass || '') === TEACHER_PASSWORD;
+const teacherErr = () => out({ ok: false, error: /^CHANGE-ME/.test(TEACHER_PASSWORD) ? 'Set TEACHER_PASSWORD in Apps Script first' : 'wrong teacher password' });
+const clean = v => String(v == null ? '' : v).replace(/^'/, '');
+// Teacher page: reset a forgotten password = delete the student's row in "Accounts" (they go back to the class password).
+function accReset(d) {
+  if (!teacherOk(d)) return teacherErr();
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = tab(SpreadsheetApp.getActiveSpreadsheet(), 'Accounts', ACC_HEAD);
+    const user = String(d.user || '').trim().toLowerCase(), list = rows(sh);
+    const i = list.findIndex(r => clean(r[0]).toLowerCase() === user);
+    if (i >= 0) sh.deleteRow(i + 2);
+    return out({ ok: true, reset: i >= 0 });
+  } finally { lock.releaseLock(); }
+}
+
+// Students added or removed on the teacher page (tab "Students"). The first list is in accounts.js on the website;
+// this tab adds students to it (Status "active") or takes students out of it (Status "removed").
+const STU_HEAD = ['Username', 'Full name', 'Class', 'Class password fingerprint (do not edit)', 'Status', 'Changed on'];
+function roster(d) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (d.type === 'roster_get') {
+    const sh = ss.getSheetByName('Students');
+    const list = sh ? rows(sh).filter(r => r[0]).map(r => ({ user: clean(r[0]).toLowerCase(), name: clean(r[1]), cls: clean(r[2]), hash: clean(r[3]), status: clean(r[4]) })) : [];
+    return out({ ok: true, list });
+  }
+  if (!teacherOk(d)) return teacherErr();
+  const user = String(d.user || '').trim().toLowerCase();
+  if (!/^[a-z0-9]{2,40}$/.test(user)) return out({ ok: false, error: 'bad username' });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = tab(ss, 'Students', STU_HEAD), list = rows(sh);
+    const i = list.findIndex(r => clean(r[0]).toLowerCase() === user);
+    let row;
+    if (d.type === 'roster_add') {
+      if (!/^[0-9a-f]{64}$/.test(String(d.hash || ''))) return out({ ok: false, error: 'bad password' });
+      if (!String(d.name || '').trim() || !String(d.cls || '').trim()) return out({ ok: false, error: 'missing name or class' });
+      row = [txt(user), txt(String(d.name).trim()), txt(String(d.cls).trim()), txt(d.hash), 'active', new Date()];
+      // a new (or re-added) student starts with the class password
+      const acc = ss.getSheetByName('Accounts');
+      if (acc) { const a = rows(acc).findIndex(r => clean(r[0]).toLowerCase() === user); if (a >= 0) acc.deleteRow(a + 2); }
+    } else if (d.type === 'roster_remove') {
+      row = [txt(user), txt(d.name || ''), txt(d.cls || ''), i >= 0 ? list[i][3] : '', 'removed', new Date()];
+    } else return out({ ok: false, error: 'bad type' });
+    if (i >= 0) sh.getRange(i + 2, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
+    return out({ ok: true });
+  } finally { lock.releaseLock(); }
+}
+
 // AI relay: Google sometimes refuses Gemini requests that come from Cloudflare ("User location is not supported").
 // The Worker then sends the request here, and this script (running on Google's servers) passes it to Gemini.
 function gemini(d) {
@@ -307,7 +358,7 @@ function classroom(d) {
 function doGet() {
   const ready = !/^CHANGE-ME/.test(SECRET);
   const tReady = !/^CHANGE-ME/.test(TEACHER_PASSWORD);
-  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 10 – word banks + AI relay + assignments + answers + student passwords + recordings). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
+  return ContentService.createTextOutput('Roll & Speak sheet script is running (version 11 – word banks + AI relay + assignments + answers + student passwords + recordings + student list). Password set: ' + (ready ? 'YES' : 'NO - change the SECRET line') + '. Teacher password set: ' + (tReady ? 'YES' : 'NO - change the TEACHER_PASSWORD line'));
 }
 
 // Stops text that starts with = + - @ from being treated as a formula.

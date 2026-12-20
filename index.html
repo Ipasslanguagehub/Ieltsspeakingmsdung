@@ -1476,6 +1476,20 @@ document.addEventListener('keydown', e => { if(e.code==='Space' && e.target===do
 // ---- Student log-in (accounts in accounts.js; remembered on this device) ----
 const ACCOUNTS = window.ROLL_SPEAK_ACCOUNTS || [];
 const findAcc = u => ACCOUNTS.find(a => a.user === u);
+// The teacher can add or remove students on the teacher page: get the up-to-date list (accounts.js is the fallback).
+const rosterReady = (async () => {
+  if(!AI_URL || window.TEACHER_PREVIEW) return false;
+  try{
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 10000);
+    const r = await (await fetch(AI_URL.replace(/\/+$/,'')+'/roster', {method:'POST', headers:{'Content-Type':'text/plain'}, body:'{}', signal:ctl.signal})).json();
+    clearTimeout(t);
+    if(!(r && r.ok && Array.isArray(r.list) && r.list.length)) return false;
+    ACCOUNTS.splice(0, ACCOUNTS.length, ...r.list);
+    // a removed student is logged out on this device
+    if(student && student.user && !findAcc(student.user)){ student = null; try{ localStorage.removeItem('rs_student'); }catch(e){} showWho(); setTimeout(() => openSignin(false), 0); }
+    return true;
+  }catch(e){ return false; }
+})();
 async function sha256(t){
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
@@ -1508,6 +1522,7 @@ $('signinForm').onsubmit = async e => {
   const user = $('stUser').value.trim().toLowerCase().replace(/\s+/g,''), pass = $('stPass').value;
   const bad = m => { $('stErr').textContent = m; $('stErr').hidden = false; };
   if(!user || !pass) return;
+  $('stSave').disabled = true; await rosterReady; $('stSave').disabled = false;
   const acc = findAcc(user);
   if(!acc) return bad('Username not found. Check the spelling (no accents, no spaces).');
   let h; try{ h = await sha256(user+':'+pass); }catch(err){ return bad('This browser cannot check passwords. Please use Google Chrome.'); }
@@ -1515,6 +1530,7 @@ $('signinForm').onsubmit = async e => {
   const r = await accountCall({action:'login', user, hash:h});
   $('stSave').disabled = false; $('stSave').textContent = 'Log in';
   let ok, isDefault;
+  if(r && r.acc && r.error === 'no such user') return bad('This account is not active. Please ask your teacher.');
   if(r && r.acc && (r.ok || r.error === 'wrong password')){ ok = r.ok; isDefault = !!r.isDefault; }
   else { ok = h === acc.hash; isDefault = false; }   // password service not reachable: only the class password works (no prompt to change it)
   if(!ok) return bad('Wrong password. Please try again.');
@@ -1578,8 +1594,15 @@ $('stCancel').onclick = () => { rollAfterSignin = false; closePw(); $('signin').
 $('signin').addEventListener('cancel', e => { if(!student) e.preventDefault(); });
 $('who').onclick = () => openSignin(false);
 // Keep the student logged in on this device, but only if the account still exists (old name+class sign-ins are cleared).
-try{ const s = JSON.parse(store.get('rs_student')||'null'); const a = s && findAcc(s.user); if(a) student = {user:a.user, name:a.name, cls:a.cls}; }catch(e){}
+function restoreStudent(){ try{ const s = JSON.parse(store.get('rs_student')||'null'); const a = s && findAcc(s.user); if(a) student = {user:a.user, name:a.name, cls:a.cls}; }catch(e){} }
+restoreStudent();
 showWho();
+// A student the teacher added on the teacher page is not in accounts.js: wait for the up-to-date list, then log them back in.
+if(!student && store.get('rs_student')) rosterReady.then(() => {
+  restoreStudent(); if(!student) return;
+  showWho(); if($('signin').open) $('signin').close();
+  aiUsage = null; loadAiLeft(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow(); hwLoad();
+});
 if(!student) setTimeout(() => openSignin(false), 0);
 setTimeout(hwLoad, 0);
 

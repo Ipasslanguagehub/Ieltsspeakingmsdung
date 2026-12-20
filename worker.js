@@ -130,11 +130,25 @@ export default {
     // Teacher page (Roll & Speak): list answers and play recordings. The sheet script checks the teacher password.
     if (new URL(request.url).pathname === "/teacher") {
       if (!env.SHEET_URL || !env.SHEET_SECRET) return json({ ok: false, error: "Sheet not connected" }, 200, cors);
-      if (!["rs_list", "rs_audio"].includes(body.type)) return json({ ok: false, error: "bad type" }, 200, cors);
+      if (!["rs_list", "rs_audio", "acc_reset", "roster_add", "roster_remove"].includes(body.type)) return json({ ok: false, error: "bad type" }, 200, cors);
       const msg = { type: body.type, tpass: String(body.tpass || "").slice(0, 200), cls: String(body.cls || "").slice(0, 40),
         days: Math.min(Math.max(parseInt(body.days) || 14, 1), 365), file: String(body.file || "").slice(0, 100),
+        user: String(body.user || "").slice(0, 60), name: String(body.name || "").slice(0, 80),
+        hash: /^[0-9a-f]{64}$/.test(String(body.hash || "")) ? String(body.hash) : "",
         secret: String(env.SHEET_SECRET).trim() };
-      return forwardToSheet(env, msg, cors);
+      const res = await forwardToSheet(env, msg, cors);
+      if (/^roster_/.test(body.type)) accCache = null;   // the student list changed: read it again next time
+      return res;
+    }
+
+    // The student list (accounts.js + students added or removed on the teacher page). Used by the log-in and the teacher page.
+    if (new URL(request.url).pathname === "/roster") {
+      try {
+        const list = await defaultAccounts(env);
+        return json({ ok: true, list: list.map(a => ({ user: a.user, name: a.name, cls: a.cls, hash: a.hash })) }, 200, cors);
+      } catch (e) {
+        return json({ ok: false, error: e.message }, 200, cors);
+      }
     }
 
     // Student accounts: check a log-in, or change a password. Default passwords come from accounts.js on the website;
@@ -423,6 +437,21 @@ async function defaultAccounts(env) {
   const text = await r.text(), out = [];
   const re = /user:\s*"([^"]+)"[^}]*?name:\s*"([^"]*)"[^}]*?cls:\s*"([^"]*)"[^}]*?hash:\s*"([0-9a-f]{64})"/g;
   for (const m of text.matchAll(re)) out.push({ user: m[1].toLowerCase(), name: m[2], cls: m[3], hash: m[4] });
+  // Students added or removed on the teacher page (sheet tab "Students") change this list.
+  if (env.SHEET_URL && env.SHEET_SECRET) {
+    try {
+      const sr = await fetch(env.SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ type: "roster_get", secret: String(env.SHEET_SECRET).trim() }) });
+      const j = JSON.parse(await sr.text());
+      for (const x of (j && j.ok && j.list) || []) {
+        const i = out.findIndex(a => a.user === x.user);
+        if (x.status === "removed") { if (i >= 0) out.splice(i, 1); continue; }
+        if (!/^[0-9a-f]{64}$/.test(x.hash || "")) continue;
+        const acc = { user: x.user, name: x.name, cls: x.cls, hash: x.hash };
+        if (i >= 0) out[i] = acc; else out.push(acc);
+      }
+    } catch {}   // sheet not reachable (or old sheet script): use accounts.js only
+  }
   accCache = out; accTime = Date.now();
   return out;
 }

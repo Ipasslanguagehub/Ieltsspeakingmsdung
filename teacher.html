@@ -33,6 +33,7 @@ label{font-weight:700;font-size:15px;display:block;margin-bottom:4px}
 .note{color:var(--soft);font-size:15px}
 .msg{font-weight:700;margin:12px 0 0}
 .msg.bad{color:var(--coral)}
+.stu{border-collapse:collapse;width:100%;min-width:420px}.stu th,.stu td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line, #eadfc4)}.stu td:last-child{text-align:right}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
 .pill{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 details.st{background:var(--card);border-radius:20px;margin-top:12px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
@@ -172,7 +173,7 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
    <button class="tab" role="tab" id="tH" aria-selected="false" aria-controls="tabHomework" type="button">📚 Homework</button>
    <button class="tab" role="tab" id="tO" aria-selected="false" aria-controls="tabOverview" type="button">📖 Topic overview</button>
    <button class="tab" role="tab" id="tL" aria-selected="false" aria-controls="tabListen" type="button">🎧 Listening tests</button>
-   <button class="tab" role="tab" id="tP" aria-selected="false" aria-controls="tabAccounts" type="button">🔑 Passwords</button>
+   <button class="tab" role="tab" id="tP" aria-selected="false" aria-controls="tabAccounts" type="button">👥 Students</button>
    <button class="tab" role="tab" id="tV" aria-selected="false" aria-controls="tabView" type="button">👀 Student view</button>
   </div>
   <div id="tabAnswers" role="tabpanel" aria-labelledby="tA">
@@ -225,6 +226,29 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
   </section>
   </div>
   <div id="tabAccounts" role="tabpanel" aria-labelledby="tP" hidden>
+  <section class="card" style="display:grid;gap:14px;margin-bottom:18px">
+   <h2 style="margin:0">👥 Student accounts</h2>
+   <p class="note" style="margin:0">Only students in this list can log in to Roll &amp; Speak. Changes work within about a minute.</p>
+   <div class="ov-bar" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end">
+    <div><label for="sCls">Class</label><select id="sCls"></select></div>
+    <span class="pill" id="sCount"></span>
+   </div>
+   <div style="overflow:auto"><table class="stu"><thead><tr><th>#</th><th>Full name</th><th>Username</th><th></th></tr></thead><tbody id="sList"></tbody></table></div>
+   <p class="msg" id="sMsg" role="status" hidden></p>
+   <h3 style="margin:8px 0 0">➕ Add a student</h3>
+   <form id="sAdd" class="form" style="display:grid;gap:12px">
+    <div class="two">
+     <div><label for="aName">Full name (with accents)</label><input id="aName" required maxlength="80" placeholder="e.g. Nguyễn Văn An" autocomplete="off"></div>
+     <div><label for="aCls">Class</label><input id="aCls" required maxlength="40" list="clsList" placeholder="e.g. msha2026" autocomplete="off"></div>
+    </div>
+    <div class="two">
+     <div><label for="aUser">Username (made from the name – you can change it)</label><input id="aUser" required maxlength="40" pattern="[a-z0-9]{2,40}" placeholder="nguyenvanan" autocomplete="off"></div>
+     <div><label for="aPass">First password (the class password)</label><input id="aPass" required minlength="4" maxlength="60" autocomplete="off"></div>
+    </div>
+    <div><button class="btn coral" id="aBtn" type="submit">Add student</button></div>
+    <p class="note" style="margin:0">The student logs in with this username and password, then chooses their own password.</p>
+   </form>
+  </section>
   <section class="card" style="display:grid;gap:14px;max-width:560px">
    <h2 style="margin:0">Forgotten password</h2>
    <p class="note" style="margin:0">Choose the student. Their password goes back to the class password you gave them. At the next log-in they will be asked to choose a new one.</p>
@@ -878,6 +902,65 @@ $('pReset').onclick = async () => {
     : `${acc.name} is already using the class password.`;
 };
 fillPwClasses();
+// ---- 👥 Student accounts: add or remove students (kept in the sheet tab "Students", together with accounts.js) ----
+const ACC = window.ROLL_SPEAK_ACCOUNTS = window.ROLL_SPEAK_ACCOUNTS || [];
+const userOf = name => String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]/g, '');
+async function sha256(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join(''); }
+async function loadRoster(){
+  if(!AI_URL) return;
+  try{
+    const r = await (await fetch(AI_URL + '/roster', {method:'POST', headers:{'Content-Type':'text/plain'}, body:'{}'})).json();
+    if(r && r.ok && Array.isArray(r.list)) ACC.splice(0, ACC.length, ...r.list);
+  }catch(e){}
+  fillPwClasses(); fillStuClasses(); fillClassList();
+  if($('vWho').options.length){ $('vWho').innerHTML = ''; if(!$('tabView').hidden) openView(); }
+}
+function fillStuClasses(){
+  const cls = [...new Set(ACC.map(x => String(x.cls || '').trim()).filter(Boolean))].sort(), keep = $('sCls').value;
+  $('sCls').innerHTML = cls.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if(cls.includes(keep)) $('sCls').value = keep;
+  fillStuList();
+}
+function fillStuList(){
+  const c = $('sCls').value, list = ACC.filter(x => String(x.cls || '').trim() === c).sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+  $('sCount').textContent = list.length + ' student' + (list.length === 1 ? '' : 's');
+  $('sList').innerHTML = list.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td>${esc(x.user)}</td><td><button class="btn ghost" type="button" data-rm="${esc(x.user)}">Remove</button></td></tr>`).join('')
+    || '<tr><td colspan="4" class="note">No students in this class.</td></tr>';
+}
+$('sCls').onchange = fillStuList;
+const sMsg = (t, bad) => { const m = $('sMsg'); m.className = 'msg' + (bad ? ' bad' : ''); m.textContent = t; m.hidden = false; };
+const sFail = r => { if(r.error === 'wrong teacher password'){ logout(); $('loginMsg').textContent = explain(r.error); $('loginMsg').hidden = false; return; } sMsg(explain(r.error), true); };
+$('sList').onclick = async e => {
+  const b = e.target.closest('[data-rm]'); if(!b) return;
+  const acc = ACC.find(x => x.user === b.dataset.rm); if(!acc) return;
+  if(!confirm(`Remove ${acc.name} (${acc.user}) from ${acc.cls}? They will not be able to log in any more. Their past answers stay in your sheet.`)) return;
+  b.disabled = true; sMsg('Removing…');
+  const r = await call({type:'roster_remove', user:acc.user, name:acc.name, cls:acc.cls});
+  if(!r.ok){ b.disabled = false; return sFail(r); }
+  ACC.splice(ACC.indexOf(acc), 1); fillStuList(); fillPwClasses();
+  sMsg(`✅ ${acc.name} was removed.`);
+};
+let userEdited = false;
+$('aName').oninput = () => { if(!userEdited) $('aUser').value = userOf($('aName').value); };
+$('aUser').oninput = () => { userEdited = true; $('aUser').value = $('aUser').value.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+$('sAdd').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('aName').value.trim().replace(/\s+/g, ' '), cls = $('aCls').value.trim(), user = $('aUser').value.trim(), pass = $('aPass').value;
+  if(!/^[a-z0-9]{2,40}$/.test(user)) return sMsg('The username can only have letters a–z and numbers (no accents, no spaces).', true);
+  const old = ACC.find(x => x.user === user);
+  if(old && !confirm(`The username ${user} already belongs to ${old.name} (${old.cls}). Replace that account with this one?`)) return;
+  let hash; try{ hash = await sha256(user + ':' + pass); }catch(err){ return sMsg('This browser cannot make passwords. Please use Google Chrome.', true); }
+  $('aBtn').disabled = true; sMsg('Adding…');
+  const r = await call({type:'roster_add', user, name, cls, hash});
+  $('aBtn').disabled = false;
+  if(!r.ok) return sFail(r);
+  const acc = {user, name, cls, hash};
+  if(old) ACC.splice(ACC.indexOf(old), 1, acc); else ACC.push(acc);
+  fillStuClasses(); $('sCls').value = cls; fillStuList(); fillPwClasses(); fillClassList();
+  $('aName').value = ''; $('aUser').value = ''; userEdited = false; $('aName').focus();
+  sMsg(`✅ ${name} was added to ${cls}. Username: ${user} · Password: ${pass}`);
+};
+fillStuClasses();
 function fillClassList(){
   const cls = new Set([...(window.ROLL_SPEAK_ACCOUNTS || []).map(x => x.cls), ...[...$('fCls').options].map(o => o.value).filter(Boolean)]);
   $('clsList').innerHTML = [...cls].map(c => `<option value="${esc(c)}">`).join('');
@@ -890,6 +973,7 @@ $('loginForm').onsubmit = async e => {
   $('loginBtn').disabled = false;
   if(ok) ss.set('rs_tpass', tpass);
 };
+loadRoster();
 function logout(){ tpass = ''; ss.set('rs_tpass', null); $('main').hidden = true; $('loginBox').hidden = false; $('tpass').value = ''; $('tpass').focus(); }
 $('logout').onclick = logout;
 $('reload').onclick = () => load();
