@@ -120,7 +120,11 @@ export default {
       const msg = { secret: String(env.SHEET_SECRET).trim(), type: "audio", id: clip(body.id, 40), name: clip(body.name, 60),
         cls: clip(body.cls, 40), topic: clip(body.topic, 60), question: clip(body.question, 400), mime, data,
         transcript: clip(transcript, 5000) };
-      return forwardToSheet(env, msg, cors);
+      const saved = await forwardToSheet(env, msg, cors);
+      if (!transcript) return saved;
+      // send the words back too, so the test page can use them for the band score
+      let reply = {}; try { reply = await saved.json(); } catch {}
+      return json({ ...reply, transcript: clip(transcript, 5000) }, 200, cors);
     }
 
     // Teacher page (Roll & Speak): list answers and play recordings. The sheet script checks the teacher password.
