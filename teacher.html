@@ -55,6 +55,18 @@ audio{height:40px;max-width:100%}
 .tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
 .tab{appearance:none;border:0;border-radius:999px;min-height:44px;padding:8px 20px;font:600 18px Fredoka,sans-serif;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .tab[aria-selected=true]{background:var(--ink);color:var(--card)}
+.lrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.lrow>b{min-width:120px;font-family:Fredoka,sans-serif;font-weight:600}
+.lrow label{display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap}
+.lrow input[type=checkbox]{width:20px;height:20px;min-height:0;padding:0;margin:0;flex:none}
+.lsbook{margin:0 0 10px}.lsbook>h3{margin:12px 0 6px;font-size:19px}
+details.lst{border:2px solid var(--line);border-radius:14px;padding:6px 12px;margin:6px 0}
+details.lst>summary{cursor:pointer;font:600 17px Fredoka,sans-serif}
+.lkey{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 18px;margin:8px 0;font-size:15px}
+.lkey h4{grid-column:1/-1;margin:8px 0 2px;font-size:16px}
+.lkey span b{display:inline-block;min-width:34px;color:var(--blue)}
+.lans{margin:12px 0 0;border-top:2px solid var(--line);padding-top:10px;white-space:normal;text-align:left}
+.lans table td,.lans table th{white-space:normal;text-align:left}
+.lans .ok{color:var(--green)}.lans .no{color:var(--coral)}
 .tab:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 h2{margin:0 0 12px;font-size:24px}
 .form{display:grid;gap:14px}
@@ -150,6 +162,7 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
    <button class="tab" role="tab" id="tA" aria-selected="true" aria-controls="tabAnswers" type="button">🎧 Answers</button>
    <button class="tab" role="tab" id="tH" aria-selected="false" aria-controls="tabHomework" type="button">📚 Homework</button>
    <button class="tab" role="tab" id="tO" aria-selected="false" aria-controls="tabOverview" type="button">📖 Topic overview</button>
+   <button class="tab" role="tab" id="tL" aria-selected="false" aria-controls="tabListen" type="button">🎧 Listening tests</button>
    <button class="tab" role="tab" id="tP" aria-selected="false" aria-controls="tabAccounts" type="button">🔑 Passwords</button>
    <button class="tab" role="tab" id="tV" aria-selected="false" aria-controls="tabView" type="button">👀 Student view</button>
   </div>
@@ -183,6 +196,7 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
       <label>Tasks</label>
       <div id="hTasks" style="display:grid;gap:10px"></div>
       <div style="margin-top:14px"><b>🎯 Practice tests</b><div id="hTests" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"></div></div>
+      <div style="margin-top:14px"><b>🎧 Listening tests</b> <span class="note">(Cambridge 15–21 · 40 questions each)</span><div id="hListen" style="display:grid;gap:6px;margin-top:6px"></div></div>
       <button class="btn ghost" id="hAdd" type="button" style="margin-top:10px">+ Add a task</button>
      </div>
      <div><label for="hNote">Note for students (optional)</label><textarea id="hNote" maxlength="500" placeholder="e.g. Try to speak for the full time. Use 2 new words in each answer."></textarea></div>
@@ -193,6 +207,13 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
    <h2 style="margin-top:26px">Homework given</h2>
    <p class="msg" id="hwListMsg" role="status" hidden></p>
    <div id="hwList"></div>
+  </div>
+  <div id="tabListen" role="tabpanel" aria-labelledby="tL" hidden>
+  <section class="card">
+   <h2 style="margin:0 0 6px">🎧 Listening tests · Cambridge 15–21</h2>
+   <p class="note" style="margin:0 0 12px">The 28 tests on the student page <a href="listening.html" target="_blank" rel="noopener">listening.html</a> (audio on the left, questions on the right). Students write the <b>key information</b> for every letter question (not for gap fills). Open a test to see its answer key. To give one as homework, tick it in the homework form (📚 Homework tab, “🎧 Listening tests”); the score and each student's answers and key information show under “Who has done it?”.</p>
+   <div id="lsBooks"></div>
+  </section>
   </div>
   <div id="tabAccounts" role="tabpanel" aria-labelledby="tP" hidden>
   <section class="card" style="display:grid;gap:14px;max-width:560px">
@@ -347,7 +368,7 @@ function groupItems(items){
 }
 const SHORT = {match:'🧩 Match', game:'🎮 Word Rush', fill:'✍️ Complete', ideas:'💡 Ideas', vocab:'📚 Vocabulary (🧩 Match + 🎮 Word Rush + ✍️ Complete)'};
 // One chosen question: "rs:3:art:q-1x2y3z:k2x9" – q-<code of the question> (the app makes the same code with qCode).
-const parseItem = id => { const m = String(id).match(/^rs:([1234]):([\w-]+):(\d+|match|game|fill|ideas|test|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
+const parseItem = id => { const m = String(id).match(/^rs:([12345]):([\w-]+):(\d+|match|game|fill|ideas|test|listen|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
   if(m[3].startsWith('q-')) return {part:+m[1], topic:m[2], need:1, kind:'q', qk:m[3].slice(2)};
   return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };
 function qCode(text){   // must stay the same as qCode in index.html
@@ -360,10 +381,13 @@ const qText = t => { const qs = topicQs(t.part, t.topic), i = qs.findIndex(x => 
 const topicName = (p, id) => ((TOPICS[p] || []).find(t => t.id === id) || {name:id}).name;
 const itemLabel = id => { const t = parseItem(id); if(!t) return id;
   if(t.kind === 'test') return 'Practice test ' + t.topic;
+  if(t.kind === 'listen') return '🎧 Listening ' + camName(t.topic);
   const base = `Part ${t.part} · ${topicName(t.part, t.topic)}`;
   if(t.kind === 'q'){ const x = qText(t); return x ? `${base} – 🎯 Q${x.n}: ${x.q}` : `${base} – 🎯 a chosen question (changed since)`; }
   return t.kind === 'speak' ? `${base} – 🎲 ${t.need} ${t.part===2 ? 'cue card' : 'answer'}${t.need>1?'s':''}` : `${base} – ${SHORT[t.kind]}`; };
 const rid = () => Math.random().toString(36).slice(2, 6);
+const camName = id => { const m = /^c(\d+)t(\d)$/.exec(id); return m ? 'Cambridge ' + m[1] + ' · Test ' + m[2] : id; };
+const camBand = s => s >= 39 ? 9 : s >= 37 ? 8.5 : s >= 35 ? 8 : s >= 32 ? 7.5 : s >= 30 ? 7 : s >= 26 ? 6.5 : s >= 23 ? 6 : s >= 18 ? 5.5 : s >= 16 ? 5 : s >= 13 ? 4.5 : s >= 10 ? 4 : s >= 8 ? 3.5 : s >= 6 ? 3 : s >= 4 ? 2.5 : 2;
 const localInput = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*60000); return z.toISOString().slice(0, 16); };
 const fmtDate = iso => iso ? new Date(iso).toLocaleString('en-GB', {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '—';
 
@@ -425,7 +449,7 @@ function givenOf(part, topic){
 const gDay = a => { const d = a.start || a.created; return d ? new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'short'}) : ''; };
 function refreshGiven(){
   document.querySelectorAll('.task').forEach(d => d._given && d._given());
-  document.querySelectorAll('.htest').forEach(c => { const g = givenOf(4, c.value), l = c.parentElement; l.querySelector('.gtag')?.remove();
+  document.querySelectorAll('.htest,.hlisten').forEach(c => { const g = givenOf(c.classList.contains('hlisten') ? 5 : 4, c.value), l = c.parentElement; l.querySelector('.gtag')?.remove();
     if(g.length) l.insertAdjacentHTML('beforeend', `<span class="gtag" title="${esc('Already given: ' + g.map(x => x.a.title + ' (' + x.a.cls + ', ' + gDay(x.a) + ')').join('; '))}">✓ ${esc(gDay(g[0].a))}</span>`); });
 }
 function resetForm(){
@@ -434,11 +458,14 @@ function resetForm(){
   $('hStart').value = localInput(now); $('hDue').value = localInput(due);
   if($('fCls').value) $('hCls').value = $('fCls').value;
   $('hTasks').innerHTML = ''; $('hTasks').appendChild(taskRow());
-  document.querySelectorAll('.htest').forEach(c => c.checked = false); refreshGiven();
+  document.querySelectorAll('.htest,.hlisten').forEach(c => c.checked = false); refreshGiven();
 }
 $('hAdd').onclick = () => $('hTasks').appendChild(taskRow());
 // Practice tests that students can be given as homework (the page is practice-test-<id>.html)
 const PRACTICE_TESTS = [{id:'01', name:'Practice test 01'}];
+// Listening tests (listening.html, data in listening/c<book>t<test>.json) – homework item "rs:5:c15t1:listen:<random>"
+const CAM_BOOKS = [15, 16, 17, 18, 19, 20, 21], CAM_IDS = CAM_BOOKS.flatMap(b => [1, 2, 3, 4].map(t => 'c' + b + 't' + t));
+$('hListen').innerHTML = CAM_BOOKS.map(b => `<div class="lrow"><b>Cambridge ${b}</b>${[1, 2, 3, 4].map(t => `<label><input type="checkbox" class="hlisten" value="c${b}t${t}"> Test ${t}</label>`).join('')}</div>`).join('');
 $('hTests').innerHTML = PRACTICE_TESTS.map(t => `<label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" class="htest" value="${esc(t.id)}"> ${esc(t.name)}</label>`).join('');
 $('hCancel').onclick = () => { resetForm(); $('hMsg').hidden = true; };
 $('hwForm').onsubmit = async e => {
@@ -454,6 +481,7 @@ $('hwForm').onsubmit = async e => {
     return [`rs:${p}:${t}:${k === 'speak' ? n : k}:${rid()}`];
   });
   items.push(...[...document.querySelectorAll('.htest:checked')].map(c => `rs:4:${c.value}:test:${rid()}`));
+  items.push(...[...document.querySelectorAll('.hlisten:checked')].map(c => `rs:5:${c.value}:listen:${rid()}`));
   if(noQ){ m.className = 'msg bad'; m.textContent = 'Tick at least one question for each "questions I choose" task.'; return; }
   if(!items.length){ m.className = 'msg bad'; m.textContent = 'Add at least one task.'; return; }
   if($('hDue').value && $('hDue').value <= $('hStart').value){ m.className = 'msg bad'; m.textContent = 'The deadline must be after the start.'; return; }
@@ -517,7 +545,8 @@ $('hwList').addEventListener('click', async e => {
       g ? g.qks.push(t.qk) : rowsT.push({...t, qks:[t.qk]});
     });
     rowsT.forEach(t => $('hTasks').appendChild(taskRow(t)));
-    document.querySelectorAll('.htest').forEach(c => c.checked = a.items.some(id => { const t = parseItem(id); return !!t && t.kind === 'test' && t.topic === c.value; })); refreshGiven();
+    document.querySelectorAll('.htest').forEach(c => c.checked = a.items.some(id => { const t = parseItem(id); return !!t && t.kind === 'test' && t.topic === c.value; }));
+    document.querySelectorAll('.hlisten').forEach(c => c.checked = a.items.some(id => { const t = parseItem(id); return !!t && t.kind === 'listen' && t.topic === c.value; })); refreshGiven();
     $('hTitle').focus(); window.scrollTo({top:0, behavior:'smooth'}); return;
   }
   // report
@@ -545,6 +574,8 @@ $('hwList').addEventListener('click', async e => {
         return `<td class="${done === ids.length ? 'ok' : 'part'}" title="${esc(detail)}">${done === ids.length ? '✅ ' : ''}${done}/${ids.length} <small class="note">${esc(detail)}</small></td>`;
       }
       const id = ids[0], c = count(n, id);
+      if(t.kind === 'listen'){ const b = best(n, id); if(!b) return `<td class="no">—</td>`;
+        return `<td class="ok"><button class="linkbtn" type="button" data-lis="${esc(n)}|${esc(id)}" title="See the answers and key information">✅ ${b.score}/${b.total} · band ${camBand(b.score)}</button></td>`; }
       if(t.kind !== 'speak'){ const b = best(n, id);
         return `<td class="${c ? 'ok' : 'no'}">${c ? '✅' + (t.kind !== 'ideas' && t.kind !== 'q' && b && b.total ? ' ' + b.score + '/' + b.total : '') : '—'}</td>`; }
       return `<td class="${c >= t.need ? 'ok' : c ? 'part' : 'no'}">${Math.min(c, t.need)}/${t.need}</td>`; });
@@ -560,6 +591,7 @@ $('hwList').addEventListener('click', async e => {
   const head = ({ids, t}) => {
     let top, sub;
     if(t.kind === 'test'){ top = 'Practice test'; sub = '🎯 ' + t.topic; }
+    else if(t.kind === 'listen'){ top = 'Listening'; sub = '🎧 ' + camName(t.topic).replace('Cambridge ', 'Cam '); }
     else {
       top = 'P' + t.part + ' · ' + topicName(t.part, t.topic);
       if(t.kind === 'q'){ const x = qText(t); sub = '🎯 Q' + (x ? x.n : '?'); keyQs.push({top, sub, q: x ? x.q : 'a chosen question (changed since)'}); }
@@ -575,6 +607,16 @@ $('hwList').addEventListener('click', async e => {
     <table><thead><tr><th class="stu">Student · status</th>${heads}</tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>
     ${keyQs.length ? `<ul class="rkey">${keyQs.map(k => `<li><b>${esc(k.top)} ${esc(k.sub)}</b> – ${esc(k.q)}</li>`).join('')}</ul>` : ''}
     <p class="note" style="margin:8px 0 0">Click a name to read and listen to their spoken answers. 📚 Vocabulary = 🧩 match + 🎮 Word Rush + ✍️ complete (score = right the first time / total).</p>`;
+  // 🎧 Listening: a student's answers and key information
+  box.querySelectorAll('[data-lis]').forEach(bt => bt.onclick = ev => {
+    ev.stopPropagation();
+    const [n, id] = bt.dataset.lis.split('|'), b = best(n, id), old = box.querySelector('.lans');
+    if(old && old.dataset.k === bt.dataset.lis){ old.remove(); return; } if(old) old.remove();
+    const rows = (b && b.answers || []).map(x => `<tr><td><b>${esc(x.q)}</b></td><td class="${x.ok ? 'ok' : 'no'}">${esc(x.s)}</td><td>${esc(String(x.a || '').replace(/^Key information: /, ''))}</td></tr>`).join('');
+    box.querySelector('table').insertAdjacentHTML('afterend', `<div class="lans" data-k="${esc(bt.dataset.lis)}"><h3 style="margin:0 0 6px">🎧 ${esc(n)} – ${esc(itemLabel(id))}: ${b.score}/${b.total} (band ${camBand(b.score)})</h3>
+      <table><thead><tr><th>Question</th><th>Answer</th><th>🔑 Key information</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="note">No answers saved.</td></tr>'}</tbody></table></div>`);
+    box.querySelector('.lans').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
   box.querySelectorAll('.rchip').forEach(c => c.onclick = () => {
     box.querySelectorAll('.rchip').forEach(x => x.setAttribute('aria-pressed', x === c));
     box.querySelectorAll('tbody tr[data-st]').forEach(tr => tr.hidden = c.dataset.f !== 'all' && tr.dataset.st !== c.dataset.f);
@@ -662,6 +704,7 @@ $('oPrint').onclick = () => window.print();
 $('oCsv').onclick = ovCsv;
 
 function showTab(w){
+  $('tL').setAttribute('aria-selected', w === 'L'); $('tabListen').hidden = w !== 'L'; if(w === 'L') openListen();
   $('tA').setAttribute('aria-selected', w === 'A'); $('tH').setAttribute('aria-selected', w === 'H'); $('tO').setAttribute('aria-selected', w === 'O'); $('tP').setAttribute('aria-selected', w === 'P'); $('tV').setAttribute('aria-selected', w === 'V');
   $('tabAnswers').hidden = w !== 'A'; $('tabHomework').hidden = w !== 'H'; $('tabOverview').hidden = w !== 'O'; $('tabAccounts').hidden = w !== 'P'; $('tabView').hidden = w !== 'V';
   if(w === 'V') openView();
@@ -673,6 +716,36 @@ $('tH').onclick = () => showTab('H');
 $('tO').onclick = () => showTab('O');
 $('tP').onclick = () => showTab('P');
 $('tV').onclick = () => showTab('V');
+$('tL').onclick = () => showTab('L');
+
+// ---- 🎧 Listening tests: answer keys, and each test opened as students see it ----
+function openListen(){
+  if($('lsBooks').children.length) return;
+  $('lsBooks').innerHTML = CAM_BOOKS.map(b => `<div class="lsbook"><h3>Cambridge ${b}</h3>${[1, 2, 3, 4].map(t => `<details class="lst" data-id="c${b}t${t}"><summary>Test ${t}</summary><div class="lbody note">Loading…</div></details>`).join('')}</div>`).join('');
+}
+$('lsBooks').addEventListener('toggle', async e => {
+  const d = e.target; if(!d.matches || !d.matches('details.lst') || !d.open || d.dataset.done) return;
+  d.dataset.done = '1'; const id = d.dataset.id, body = d.querySelector('.lbody');
+  try{
+    const T = await fetch('listening/' + id + '.json').then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    const nos = Object.keys(T.key).map(Number).sort((a, b) => a - b), seen = new Set();
+    let html = '';
+    nos.forEach(no => {
+      if((no - 1) % 10 === 0) html += `<h4>Part ${(no - 1) / 10 + 1}</h4>`;
+      const k = T.key[no];
+      if(k.t === 'multi'){ if(seen.has(k.with.join())) return; seen.add(k.with.join()); html += `<span><b>${k.with.join('&')}</b> ${esc(k.set.join(', '))} <span class="note">(any order)</span></span>`; return; }
+      html += `<span><b>${no}</b> ${esc(k.show)}${k.t === 'gap' ? '' : ' <span class="note">🔑</span>'}</span>`;
+    });
+    body.className = 'lbody';
+    body.innerHTML = `<div class="lkey">${html}</div><p class="note" style="margin:4px 0 8px">🔑 = students write key information for this question. Gap fills accept the answers shown (with or without words in brackets; capital letters do not matter).</p>
+      <div class="acts"><button class="btn ghost" type="button" data-lview="${esc(id)}">👀 Open as students see it</button><a class="btn ghost" href="${esc(T.src)}" target="_blank" rel="noopener">Source page</a></div>`;
+  }catch(err){ body.textContent = 'Could not load this test: ' + err.message; delete d.dataset.done; }
+}, true);
+$('lsBooks').addEventListener('click', e => {
+  const b = e.target.closest('[data-lview]'); if(!b) return;
+  showTab('V'); try{ sessionStorage.setItem('tpv_student', JSON.stringify({user:'teacher', name:'Teacher (preview)', cls:''})); }catch(err){}
+  $('vFrame').src = 'listening.html?preview=' + Date.now().toString(36) + '#' + b.dataset.lview;
+});
 
 // ---- 👀 Student view: the student app inside this page, in preview mode (preview.js: nothing is saved) ----
 function openView(){
