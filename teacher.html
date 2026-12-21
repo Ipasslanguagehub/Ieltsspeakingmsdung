@@ -182,7 +182,8 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
  <div id="main" hidden>
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="tA" aria-selected="true" aria-controls="tabAnswers" type="button">🎧 Answers</button>
-   <button class="tab" role="tab" id="tH" aria-selected="false" aria-controls="tabHomework" type="button">📚 Homework</button>
+   <button class="tab" role="tab" id="tH" aria-selected="false" aria-controls="tabHomework" type="button">📝 Assign homework</button>
+   <button class="tab" role="tab" id="tR" aria-selected="false" aria-controls="tabReports" type="button">📊 Homework reports</button>
    <button class="tab" role="tab" id="tO" aria-selected="false" aria-controls="tabOverview" type="button">📖 Topic overview</button>
    <button class="tab" role="tab" id="tL" aria-selected="false" aria-controls="tabListen" type="button">🎧 Listening tests</button>
    <button class="tab" role="tab" id="tP" aria-selected="false" aria-controls="tabAccounts" type="button">👥 Students</button>
@@ -226,7 +227,10 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
      <p class="msg" id="hMsg" role="status" hidden></p>
     </form>
    </section>
-   <h2 style="margin-top:26px">Homework given</h2>
+  </div>
+  <div id="tabReports" role="tabpanel" aria-labelledby="tR" hidden>
+   <h2 style="margin:0 0 6px">📊 Homework reports</h2>
+   <p class="note" style="margin:0 0 12px">Click <b>Who has done it?</b> on a homework, then click a student's name to check their work.</p>
    <p class="msg" id="hwListMsg" role="status" hidden></p>
    <div id="hwList"></div>
   </div>
@@ -450,7 +454,7 @@ async function swShow(){
   $('swSub').textContent = a.title + ' · ' + a.cls + ' · student ' + (i + 1) + ' of ' + names.length;
   $('swPrev').disabled = i <= 0; $('swNext').disabled = i >= names.length - 1;
   $('swBadge').className = 'spill ' + (info.st || 'no'); $('swBadge').textContent = info.badge || '';
-  $('swTasks').innerHTML = (info.cells || []).map(({head, cell}) => `<div class="swt"><div class="swh">${head.t.kind === 'test' ? 'Speaking practice test ' + esc(head.t.topic) : head.t.kind === 'listen' ? 'Listening' : 'P' + head.t.part + ' · ' + esc(topicName(head.t.part, head.t.topic))}</div><table><tr>${cell}</tr></table></div>`).join('');
+  $('swTasks').innerHTML = (info.cells || []).map(({head, cell, done}, k) => `<div class="swt"><div class="swh">${head.t.kind === 'test' ? 'Speaking practice test ' + esc(head.t.topic) : head.t.kind === 'listen' ? 'Listening' : 'P' + head.t.part + ' · ' + esc(topicName(head.t.part, head.t.topic))}</div><table><tr>${cell}</tr></table>${done || head.t.kind === 'listen' ? '' : `<button class="linkbtn" type="button" data-mark="${k}" title="The student did this but it was not counted">✔ Mark as done</button>`}</div>`).join('');
   $('swBody').innerHTML = '<p class="note">Loading answers…</p>';
   const list = await swAnswers(a);
   if(sw.names[sw.i] !== n) return;   // the teacher already moved on
@@ -473,6 +477,23 @@ async function swShow(){
   </div>`).join('');
   $('swBody').scrollTop = 0;
 }
+// The teacher knows a student did a task that was not counted (e.g. done before a fix): add the missing result(s).
+async function swMark(k){
+  const {a, names, i, box} = sw, n = names[i], c = (box.repInfo[n] || {}).cells[k]; if(!c) return;
+  const {ids, t} = c.head;
+  if(!confirm(`Mark "${t.kind === 'test' ? 'Speaking practice test ' + t.topic : itemLabel(ids[0])}" as done for ${n}?` + (a.due && Date.parse(a.due) < Date.now() ? '\n\nThe deadline has passed, so it will show as "Done (late)".' : ''))) return;
+  const add = t.kind === 'vocab' ? ids.filter((id, j) => !c.have[j]) : Array(Math.max(1, t.need - (c.have[0] || 0))).fill(ids[0]);
+  $('swBody').insertAdjacentHTML('afterbegin', '<p class="note" id="swMarking">Saving…</p>');
+  for(const item of add){
+    const r = await classCall({type:'res_add', name:n, cls:a.cls, item, label: itemLabel(item) + ' (marked done by the teacher)', score:1, total:1});
+    if(!r.ok){ const m = $('swMarking'); if(m){ m.className = 'msg bad'; m.textContent = explain(r.error); } return; }
+  }
+  // load the class report again, then show this student with the new result
+  const v = box.dataset.v, card = box.closest('.hwi'); box.hidden = true; card.querySelector('[data-act=report]').click();
+  for(let w = 0; w < 100 && box.dataset.v === v; w++) await new Promise(r => setTimeout(r, 100));
+  sw.names = sw.names.length ? sw.names : [n]; swShow();
+}
+document.addEventListener('click', e => { const b = e.target.closest('#swTasks [data-mark]'); if(b){ b.disabled = true; swMark(+b.dataset.mark); } });
 function swGo(d){ if(!sw) return; const j = sw.i + d; if(j < 0 || j >= sw.names.length) return; sw.i = j; swShow(); }
 
 const topicName = (p, id) => ((TOPICS[p] || []).find(t => t.id === id) || {name:id}).name;
@@ -664,7 +685,8 @@ $('hwForm').onsubmit = async e => {
     items:[...new Set(kept)], start:new Date($('hStart').value).toISOString(), due:$('hDue').value ? new Date($('hDue').value).toISOString() : '', note:$('hNote').value.trim()}});
   $('hSave').disabled = false;
   if(!r.ok){ m.className = 'msg bad'; m.textContent = explain(r.error); return; }
-  m.textContent = editId ? '✅ Homework updated.' : '✅ Homework given. Students see it the next time they open the app.';
+  m.innerHTML = (editId ? '✅ Homework updated.' : '✅ Homework given. Students see it the next time they open the app.') + ' <button class="linkbtn" type="button" id="goReports">See it in 📊 Homework reports</button>';
+  $('goReports').onclick = () => showTab('R');
   resetForm(); loadHw();
 };
 async function loadHw(){
@@ -704,7 +726,7 @@ $('hwList').addEventListener('click', async e => {
     if(!r.ok){ b.disabled = false; alert(explain(r.error)); return; } loadHw(); return;
   }
   if(b.dataset.act === 'edit'){
-    editId = a.id; $('hwFormTitle').textContent = 'Edit homework'; $('hSave').textContent = 'Save changes'; $('hCancel').hidden = false;
+    showTab('H'); editId = a.id; $('hwFormTitle').textContent = 'Edit homework'; $('hSave').textContent = 'Save changes'; $('hCancel').hidden = false;
     $('hTitle').value = a.title; $('hCls').value = a.cls; $('hNote').value = a.note || '';
     $('hStart').value = a.start ? localInput(new Date(a.start)) : ''; $('hDue').value = a.due ? localInput(new Date(a.due)) : '';
     $('hTasks').innerHTML = '';
@@ -760,7 +782,7 @@ $('hwList').addEventListener('click', async e => {
     const doneN = tasks.filter(x => taskDone(n, x)).length, st = all ? 'ok' : any ? 'part' : 'no';
     if(st === 'part') started++; else if(st === 'no') notStarted++;
     const badge = all ? (late ? '✅ Done (late)' : '✅ Done') : any ? '⏳ ' + doneN + '/' + tasks.length + ' done' : '⭕ Not started';
-    repInfo[n] = {st, badge, cells: cells.map((c, i) => ({head: tasks[i], cell: c}))};
+    repInfo[n] = {st, badge, cells: cells.map((c, i) => ({head: tasks[i], cell: c, done: taskDone(n, tasks[i]), have: tasks[i].ids.map(id => count(n, id))}))};
     return `<tr data-st="${st}" data-late="${late ? 1 : 0}"><td class="stu"><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button><span class="spill ${st}">${badge}</span></td>${cells.join('')}</tr>`;
   }).join('');
   // Short two-line headings; the full chosen questions are listed under the table.
@@ -798,6 +820,7 @@ $('hwList').addEventListener('click', async e => {
     box.querySelectorAll('.rchip').forEach(x => x.setAttribute('aria-pressed', x === c));
     box.querySelectorAll('tbody tr[data-st]').forEach(tr => tr.hidden = c.dataset.f === 'late' ? tr.dataset.late !== '1' : c.dataset.f !== 'all' && tr.dataset.st !== c.dataset.f);
   });
+  box.dataset.v = String(Date.now());   // the report is ready (the student panel waits for this after "Mark as done")
 });
 // ================= Topic overview =================
 // Questions come from the topic lists in index.html; topic words from reviews.js; key phrases from samples.js.
@@ -882,6 +905,7 @@ $('oCsv').onclick = ovCsv;
 
 function showTab(w){
   $('tL').setAttribute('aria-selected', w === 'L'); $('tabListen').hidden = w !== 'L'; if(w === 'L') openListen();
+  $('tR').setAttribute('aria-selected', w === 'R'); $('tabReports').hidden = w !== 'R'; if(w === 'R') loadHw();
   $('tA').setAttribute('aria-selected', w === 'A'); $('tH').setAttribute('aria-selected', w === 'H'); $('tO').setAttribute('aria-selected', w === 'O'); $('tP').setAttribute('aria-selected', w === 'P'); $('tV').setAttribute('aria-selected', w === 'V');
   $('tabAnswers').hidden = w !== 'A'; $('tabHomework').hidden = w !== 'H'; $('tabOverview').hidden = w !== 'O'; $('tabAccounts').hidden = w !== 'P'; $('tabView').hidden = w !== 'V';
   if(w === 'V') openView();
@@ -890,6 +914,7 @@ function showTab(w){
 }
 $('tA').onclick = () => showTab('A');
 $('tH').onclick = () => showTab('H');
+$('tR').onclick = () => showTab('R');
 $('tO').onclick = () => showTab('O');
 $('tP').onclick = () => showTab('P');
 $('tV').onclick = () => showTab('V');
