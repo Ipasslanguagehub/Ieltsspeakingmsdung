@@ -108,6 +108,18 @@ textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark
 .spill.ok{background:var(--green);color:#fff}.spill.part{background:#e8a317;color:#1d1b2e}.spill.no{background:light-dark(#ffe3e3,#4a2228);color:light-dark(#c53030,#ff9a9a)}
 .rchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
 .rchip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:700 14px Nunito,sans-serif;cursor:pointer}
+#swDlg{border:0;border-radius:24px;padding:0;width:min(980px,96vw);max-height:92vh;background:var(--card);color:var(--ink);display:none;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#swDlg[open]{display:flex}#swDlg::backdrop{background:rgba(20,18,40,.55)}
+.sw-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:16px 20px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--card)}
+.sw-who{flex:1 1 260px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}.sw-who .spill{justify-self:start}.sw-who .note{grid-column:1/-1}
+.sw-nav{display:flex;gap:8px}
+.sw-tasks{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 0}
+.swt{border:2px solid var(--line);border-radius:14px;padding:6px 10px;min-width:150px}.swt .swh{font:700 13px Nunito,sans-serif;opacity:.75}.swt table{border-collapse:collapse}.swt td{padding:2px 0;border:0}
+#swAllWrap{padding:10px 20px 0}
+.sw-body{overflow:auto;padding:12px 20px 20px;display:grid;gap:12px}
+.sw-body .late{color:var(--coral);font-weight:700}
+tr.seen td.stu .linkbtn{opacity:.7}tr.seen td.stu .linkbtn::after{content:' ✓';color:var(--green)}
+tr.seen-now td{background:light-dark(#fff3c4,#3c3866)}
 .rchip[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 .rkey{margin:10px 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}
 .rkey b{font-family:Fredoka,sans-serif;font-weight:600}
@@ -411,6 +423,58 @@ function qCode(text){   // must stay the same as qCode in index.html
 }
 const topicQs = (p, id) => { const t = (OV || []).find(x => x.part == p && x.id === id); return t ? t.qs : []; };
 const qText = t => { const qs = topicQs(t.part, t.topic), i = qs.findIndex(x => qCode(x.q) === t.qk); return i < 0 ? '' : {n:i+1, q:qs[i].q}; };
+// ---- Homework: one student's work in a panel over the class report (Previous / Next, Back to the class) ----
+const swCache = {};   // assignment id → that class's answers since the homework started
+let sw = null;        // {box, a, names, i}
+const swNorm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim().toLowerCase().replace(/\s+/g, ' ');
+function openStudent(btn){
+  const box = btn.closest('.rep'); if(!box || !box.asg) return;
+  // the students in the table as it is shown now (the chosen filter), in the same order
+  const names = [...box.querySelectorAll('tbody tr[data-st]:not([hidden]) button[data-name]')].map(b => b.dataset.name);
+  sw = {box, a: box.asg, names, i: Math.max(0, names.indexOf(btn.dataset.name))};
+  if(!$('swDlg').open) $('swDlg').showModal();
+  swShow();
+}
+async function swAnswers(a){
+  if(swCache[a.id]) return swCache[a.id];
+  const days = Math.min(365, Math.max(1, Math.ceil((Date.now() - (Date.parse(a.start) || Date.now())) / 86400000) + 1));
+  const r = await call({type:'rs_list', cls: a.cls, days});
+  if(!r.ok) return {error: r.error};
+  const from = (Date.parse(a.start) || 0) - 3600000;
+  return swCache[a.id] = (r.answers || []).filter(x => (Date.parse(x.t) || 0) >= from);
+}
+async function swShow(){
+  const {a, names, i, box} = sw, n = names[i], info = box.repInfo[n] || {};
+  (box.viewed = box.viewed || new Set()).add(n);
+  $('swTitle').textContent = n;
+  $('swSub').textContent = a.title + ' · ' + a.cls + ' · student ' + (i + 1) + ' of ' + names.length;
+  $('swPrev').disabled = i <= 0; $('swNext').disabled = i >= names.length - 1;
+  $('swBadge').className = 'spill ' + (info.st || 'no'); $('swBadge').textContent = info.badge || '';
+  $('swTasks').innerHTML = (info.cells || []).map(({head, cell}) => `<div class="swt"><div class="swh">${head.t.kind === 'test' ? 'Speaking practice test ' + esc(head.t.topic) : head.t.kind === 'listen' ? 'Listening' : 'P' + head.t.part + ' · ' + esc(topicName(head.t.part, head.t.topic))}</div><table><tr>${cell}</tr></table></div>`).join('');
+  $('swBody').innerHTML = '<p class="note">Loading answers…</p>';
+  const list = await swAnswers(a);
+  if(sw.names[sw.i] !== n) return;   // the teacher already moved on
+  if(list.error){ $('swBody').innerHTML = `<p class="msg bad">${esc(explain(list.error))}</p>`; return; }
+  // answers that belong to this homework's topics first; "Show all" for everything since the homework started
+  const tops = new Set(groupItems(a.items).map(({t}) => t.kind === 'test' ? 'practice test' : swNorm(topicName(t.part, t.topic))));
+  const mine = list.filter(x => swNorm(x.name) === swNorm(n));
+  const fits = x => [...tops].some(tp => tp && (swNorm(x.topic) === tp || swNorm(x.topic).includes(tp)));
+  const hw = mine.filter(fits), showAll = $('swAll').checked || !hw.length, shown = showAll ? mine : hw;
+  $('swAllWrap').hidden = !mine.length || hw.length === mine.length;
+  $('swAllNote').textContent = ` (${mine.length - hw.length} more)`;
+  if(!shown.length){ $('swBody').innerHTML = `<p class="note">No spoken answers from ${esc(n)} since this homework started (${esc(fmtDate(a.start))}).</p>`; return; }
+  $('swBody').innerHTML = shown.map(x => `<div class="ans">
+    <div class="top"><span>${esc(fmtTime(x.t))}</span><span class="tag">${esc(x.topic)}</span>${x.group ? `<span>${esc(x.group)}</span>` : ''}
+      <span>${x.speak}s of ${x.limit}s · ${x.words} words</span>${a.due && Date.parse(x.t) > Date.parse(a.due) ? '<span class="late">late</span>' : ''}</div>
+    <p class="qq">${esc(x.question)}</p>
+    ${x.rec ? `<div class="player"><button class="btn" type="button" data-rec="${esc(x.rec)}">▶ Play recording</button></div>` : ''}
+    <p class="said${x.answer ? '' : ' none'}">${x.answer ? esc(x.answer) : 'No words were recognised.'}</p>
+    ${x.upgraded ? `<details class="up"><summary>Upgraded answer</summary><p>${esc(x.upgraded)}</p></details>` : ''}
+  </div>`).join('');
+  $('swBody').scrollTop = 0;
+}
+function swGo(d){ if(!sw) return; const j = sw.i + d; if(j < 0 || j >= sw.names.length) return; sw.i = j; swShow(); }
+
 const topicName = (p, id) => ((TOPICS[p] || []).find(t => t.id === id) || {name:id}).name;
 // the whole listening test (every question, with the answers) inside a homework card
 const lname = id => { const m = String(id).match(/^c(\d+)t(\d+)$/); return m ? `Cambridge ${m[1]} · Test ${m[2]}` : id; };
@@ -631,7 +695,7 @@ var hwOlderOpen = false;
 $('hwList').addEventListener('toggle', e => { const d = e.target; if(d.id !== 'hwOlder') return; hwOlderOpen = d.open; d.querySelector('.hw-older-hint').textContent = d.open ? 'Click to close' : 'Click to see them all'; }, true);
 $('hwList').addEventListener('click', async e => {
   const b = e.target.closest('button[data-act]'), lb = e.target.closest('button[data-name]');
-  if(lb){ $('fName').value = lb.dataset.name; showTab('A'); render(); return; }
+  if(lb){ openStudent(lb); return; }
   if(!b) return;
   const card = b.closest('.hwi'), a = hwAll.find(x => x.id === card.dataset.id); if(!a) return;
   if(b.dataset.act === 'delete'){
@@ -660,6 +724,7 @@ $('hwList').addEventListener('click', async e => {
   if(!box.hidden){ box.hidden = true; return; }
   box.hidden = false; box.innerHTML = '<p class="note">Loading…</p>';
   const r = await classCall({type:'asg_report', id:a.id});
+  const repInfo = box.repInfo = {}; box.asg = a;
   if(!r.ok){ box.innerHTML = `<p class="msg bad">${esc(explain(r.error))}</p>`; return; }
   const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
   const roster = (window.ROLL_SPEAK_ACCOUNTS || []).filter(x => norm(x.cls) === norm(a.cls)).map(x => x.name);
@@ -670,7 +735,11 @@ $('hwList').addEventListener('click', async e => {
     .reduce((b, x) => !b || (x.total && x.score/x.total > b.score/b.total) ? x : b, null);
   const ICON = {match:'🧩', game:'🎮', fill:'✍️'};
   const taskDone = (n, {ids, t}) => t.kind === 'vocab' ? ids.every(id => count(n, id)) : count(n, ids[0]) >= t.need;
-  let finished = 0, started = 0, notStarted = 0;
+  // When a task was finished: the time of the result that completed it (late work still counts as done, marked "late").
+  const times = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id).map(x => Date.parse(x.t) || 0).sort((p, q) => p - q);
+  const taskTime = (n, {ids, t}) => t.kind === 'vocab' ? Math.max(...ids.map(id => times(n, id)[0] || 0)) : (times(n, ids[0])[t.need - 1] || 0);
+  const due = a.due ? Date.parse(a.due) : 0;
+  let finished = 0, started = 0, notStarted = 0, lateN = 0;
   const rowsHtml = names.map(n => {
     const cells = tasks.map(({ids, t}) => {
       if(t.kind === 'vocab'){
@@ -686,11 +755,13 @@ $('hwList').addEventListener('click', async e => {
         return `<td class="${c ? 'ok' : 'no'}">${c ? '✅' + (t.kind !== 'ideas' && t.kind !== 'q' && b && b.total ? ' ' + b.score + '/' + b.total : '') : '—'}</td>`; }
       return `<td class="${c >= t.need ? 'ok' : c ? 'part' : 'no'}">${Math.min(c, t.need)}/${t.need}</td>`; });
     const all = tasks.every(x => taskDone(n, x)); if(all) finished++;
+    const late = all && due && Math.max(...tasks.map(x => taskTime(n, x))) > due; if(late) lateN++;
     const any = tasks.some(({ids}) => ids.some(id => count(n, id)));
     const doneN = tasks.filter(x => taskDone(n, x)).length, st = all ? 'ok' : any ? 'part' : 'no';
     if(st === 'part') started++; else if(st === 'no') notStarted++;
-    const badge = all ? '✅ Done' : any ? '⏳ ' + doneN + '/' + tasks.length + ' done' : '⭕ Not started';
-    return `<tr data-st="${st}"><td class="stu"><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button><span class="spill ${st}">${badge}</span></td>${cells.join('')}</tr>`;
+    const badge = all ? (late ? '✅ Done (late)' : '✅ Done') : any ? '⏳ ' + doneN + '/' + tasks.length + ' done' : '⭕ Not started';
+    repInfo[n] = {st, badge, cells: cells.map((c, i) => ({head: tasks[i], cell: c}))};
+    return `<tr data-st="${st}" data-late="${late ? 1 : 0}"><td class="stu"><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button><span class="spill ${st}">${badge}</span></td>${cells.join('')}</tr>`;
   }).join('');
   // Short two-line headings; the full chosen questions are listed under the table.
   const keyQs = [];
@@ -709,10 +780,10 @@ $('hwList').addEventListener('click', async e => {
     return `<th title="${esc(t.kind === 'vocab' ? SHORT.vocab : itemLabel(ids[0]))}">${esc(top)}<small>${esc(sub)}</small></th>`; };
   const heads = tasks.map(head).join('');
   const chip = (f, label) => `<button class="rchip" type="button" data-f="${f}" aria-pressed="${f === 'all'}">${label}</button>`;
-  box.innerHTML = `<div class="rchips">${chip('all', '👥 All ' + names.length)}${chip('ok', '✅ Done ' + finished)}${chip('part', '⏳ Started ' + started)}${chip('no', '⭕ Not started ' + notStarted)}</div>
+  box.innerHTML = `<div class="rchips">${chip('all', '👥 All ' + names.length)}${chip('ok', '✅ Done ' + finished)}${due ? chip('late', '🕓 Done late ' + lateN) : ''}${chip('part', '⏳ Started ' + started)}${chip('no', '⭕ Not started ' + notStarted)}</div>
     <table><thead><tr><th class="stu">Student · status</th>${heads}</tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>
     ${keyQs.length ? `<ul class="rkey">${keyQs.map(k => `<li><b>${esc(k.top)} ${esc(k.sub)}</b> – ${esc(k.q)}</li>`).join('')}</ul>` : ''}
-    <p class="note" style="margin:8px 0 0">Click a name to read and listen to their spoken answers. 📚 Vocabulary = 🧩 match + 🎮 Word Rush + ✍️ complete (score = right the first time / total).</p>`;
+    <p class="note" style="margin:8px 0 0">Click a name to check their work (◀ ▶ or the arrow keys go to the next student; ✓ = already checked). 📚 Vocabulary = 🧩 match + 🎮 Word Rush + ✍️ complete (score = right the first time / total).</p>`;
   // 🎧 Listening: a student's answers and key information
   box.querySelectorAll('[data-lis]').forEach(bt => bt.onclick = ev => {
     ev.stopPropagation();
@@ -725,7 +796,7 @@ $('hwList').addEventListener('click', async e => {
   });
   box.querySelectorAll('.rchip').forEach(c => c.onclick = () => {
     box.querySelectorAll('.rchip').forEach(x => x.setAttribute('aria-pressed', x === c));
-    box.querySelectorAll('tbody tr[data-st]').forEach(tr => tr.hidden = c.dataset.f !== 'all' && tr.dataset.st !== c.dataset.f);
+    box.querySelectorAll('tbody tr[data-st]').forEach(tr => tr.hidden = c.dataset.f === 'late' ? tr.dataset.late !== '1' : c.dataset.f !== 'all' && tr.dataset.st !== c.dataset.f);
   });
 });
 // ================= Topic overview =================
@@ -982,6 +1053,31 @@ $('fDays').onchange = () => load();
 $('fName').oninput = render;
 $('fRec').onchange = render;
 if(tpass){ $('loginBox').hidden = true; $('main').hidden = false; load(true); }
+</script>
+<dialog id="swDlg" aria-labelledby="swTitle">
+ <div class="sw-head">
+  <button class="btn ghost" id="swBack" type="button">← Back to the class</button>
+  <div class="sw-who"><h2 id="swTitle" style="margin:0"></h2><span class="spill" id="swBadge"></span><div class="note" id="swSub"></div></div>
+  <div class="sw-nav"><button class="btn ghost" id="swPrev" type="button" title="Previous student (←)">◀ Previous</button><button class="btn" id="swNext" type="button" title="Next student (→)">Next ▶</button></div>
+ </div>
+ <div class="sw-tasks" id="swTasks"></div>
+ <label class="check" id="swAllWrap" hidden><input id="swAll" type="checkbox"> Show all their answers since the homework started<span id="swAllNote" class="note"></span></label>
+ <div class="sw-body" id="swBody"></div>
+</dialog>
+<script>
+$('swBack').onclick = () => $('swDlg').close();
+$('swPrev').onclick = () => swGo(-1);
+$('swNext').onclick = () => swGo(1);
+$('swAll').onchange = () => swShow();
+$('swDlg').addEventListener('click', e => { if(e.target === $('swDlg')) $('swDlg').close(); });   // click outside = back
+$('swDlg').addEventListener('keydown', e => { if(e.target.closest('input,textarea,audio')) return; if(e.key === 'ArrowLeft') swGo(-1); if(e.key === 'ArrowRight') swGo(1); });
+$('swDlg').addEventListener('close', () => {   // back to the class: the report stays as it was, with this student highlighted
+  if(!sw) return; const n = sw.names[sw.i];
+  sw.box.querySelectorAll('tr.seen-now').forEach(tr => tr.classList.remove('seen-now'));
+  const b = [...sw.box.querySelectorAll('button[data-name]')].find(x => x.dataset.name === n);
+  if(b){ const tr = b.closest('tr'); tr.classList.add('seen', 'seen-now'); b.focus({preventScroll:true}); tr.scrollIntoView({block:'center', behavior:'smooth'}); }
+  (sw.box.viewed || []).forEach(m => { const x = [...sw.box.querySelectorAll('button[data-name]')].find(y => y.dataset.name === m); if(x) x.closest('tr').classList.add('seen'); });   // ✓ = already checked
+});
 </script>
 </body>
 </html>

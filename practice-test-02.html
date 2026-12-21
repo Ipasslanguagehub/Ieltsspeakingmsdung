@@ -521,9 +521,22 @@ function finishTest(timeUp){
     <p class="note">Your answers are saved in <b>📚 My past tests</b>.</p>
     <div class="row" style="justify-content:center"><button class="btn ghost" id="newTest" type="button">🔁 Take a new test</button></div></div>`;
   $('newTest').onclick = () => { startTest(); };
-  if(HW_ITEM && student && AI_URL){ fetch(AI_URL + '/class', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({type:'res_add', name:student.name, cls:student.cls, item:HW_ITEM, label:'Speaking practice test 02', score:1, total:1})}).catch(()=>{}); }
+  reportHomework();
   // The band score is not optional: it is worked out and sent to the teacher as soon as the test ends.
   $('testEnd').hidden = false; autoBand();
+}
+// Homework: the test counts as done (also after the deadline – the teacher sees "Done (late)").
+// Opened from a homework card the link says which homework; opened from the tests page, every homework with this test is counted.
+async function reportHomework(){
+  if(!student || !AI_URL) return;
+  let items = HW_ITEM ? [HW_ITEM] : [];
+  if(!items.length){
+    try{
+      const r = await (await fetch(AI_URL + '/class', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({type:'asg_list', name:student.name, cls:student.cls})})).json();
+      items = [...new Set((r.assignments || []).flatMap(a => a.items || []).filter(id => /^rs:4:02:test(?::|$)/.test(id)))];
+    }catch(e){}
+  }
+  items.forEach(item => fetch(AI_URL + '/class', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({type:'res_add', name:student.name, cls:student.cls, item, label:'Speaking practice test 02', score:1, total:1})}).catch(()=>{}));
 }
 async function autoBand(){
   const run = T;
