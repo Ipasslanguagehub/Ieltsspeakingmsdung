@@ -438,25 +438,35 @@ function startRec(){
 }
 function stopRec(){ recOn = false; if(rec){ const r = rec; rec = null; try{ r.stop(); }catch(e){} } }
 // ----- audio recording for the teacher page (same as the main app) -----
-let aRec = null, aChunks = [], aStream = null;
+let aRec = null, aChunks = [], aTurn = 0, micStream = null, lastUnheard = false;
+// The microphone is opened ONCE for the whole test and kept open. Opening and closing it for every answer made some
+// phones (and tablets) stop giving sound after the first answer: no words and no recording for the rest of the test.
+async function getMic(){
+  if(micStream && micStream.getAudioTracks().some(t => t.readyState === 'live')) return micStream;
+  micStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, channelCount:1}});
+  return micStream;
+}
+function releaseMic(){ if(micStream){ micStream.getTracks().forEach(t => t.stop()); micStream = null; } }
+addEventListener('pagehide', releaseMic);
 function startAudio(){
-  aRec = null; aChunks = [];
+  aRec = null; aChunks = []; const turn = ++aTurn;
   if(!AI_URL || !(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
-  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, channelCount:1}}).then(stream => {
-    aStream = stream;
+  getMic().then(stream => {
+    if(turn !== aTurn) return;   // this answer already ended before the microphone was ready
     const type = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+    const chunks = aChunks;
     aRec = new MediaRecorder(stream, type ? {mimeType:type, audioBitsPerSecond:16000} : {audioBitsPerSecond:16000});
-    aRec.ondataavailable = e => { if(e.data && e.data.size) aChunks.push(e.data); };
+    aRec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
     aRec.start(1000);
-  }).catch(() => { aRec = null; });
+  }).catch(() => { aRec = null; micStream = null; });
 }
 function stopAudio(){
-  const r = aRec, stream = aStream, chunks = aChunks; aRec = null; aStream = null;
-  const free = () => { if(stream) stream.getTracks().forEach(t => t.stop()); };
-  if(!r){ free(); return Promise.resolve(null); }
+  aTurn++;
+  const r = aRec, chunks = aChunks; aRec = null;
+  if(!r) return Promise.resolve(null);
   return new Promise(done => {
-    r.onstop = () => { free(); const blob = chunks.length ? new Blob(chunks, {type: r.mimeType || 'audio/webm'}) : null; done(blob && blob.size > 2000 ? blob : null); };
-    try{ r.stop(); }catch(e){ free(); done(null); }
+    r.onstop = () => { const blob = chunks.length ? new Blob(chunks, {type: r.mimeType || 'audio/webm'}) : null; done(blob && blob.size > 2000 ? blob : null); };
+    try{ r.stop(); }catch(e){ done(null); }
   });
 }
 function sendAudioClip(info, blob){
@@ -474,6 +484,7 @@ function sendAudioClip(info, blob){
 let pendingTx = [];
 function startRecording(secs, st){
   const my = runId; startRec(); startAudio();
+  if(lastUnheard) micMsg('⚠️ Your last answer was not heard. Speak close to the microphone. If it happens again, close other apps that use the microphone, or use Google Chrome.');
   const fill = $('timeFill'); let left = secs, t0 = Date.now();
   if(fill){ fill.style.transition = 'none'; fill.style.width = '100%'; void fill.offsetWidth; fill.style.transition = ''; }
   $('timeLeft').textContent = left + 's';
@@ -506,12 +517,14 @@ function endAnswer(st, t0, secs){
     pendingTx.push(audio.then(blob => blob ? new Promise(r => setTimeout(r, 1500)).then(() =>
       sendAudioClip({id, name:student.name, cls:student.cls || '', topic:'Practice test', question: q, transcribe: !said}, blob)) : '')
       .then(tx => { if(!said && tx){ entry.a = tx; saveRun(run); } }));
+    audio.then(blob => { lastUnheard = !said && !blob && speakSecs >= 5; if(lastUnheard){ releaseMic(); stopRec(); } });
     T.i++;
     stage();
   }, 600);
 }
 function sendLog(data){ if(!AI_URL) return Promise.resolve(); return fetch(AI_URL+'/log', {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(data), keepalive:true}).catch(()=>{}); }
 function finishTest(timeUp){
+  setTimeout(releaseMic, 2000);
   if(!T) return;
   T.running = false; clearInterval(gTimer); clearAll();
   $('gStage').textContent = timeUp ? 'Time is up' : 'Test finished';

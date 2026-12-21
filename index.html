@@ -1837,28 +1837,34 @@ document.addEventListener('visibilitychange', () => { if(document.visibilityStat
 // Voice-to-text and recording share the microphone. Recording is now tried on every device
 // (computers, phones and tablets). If the browser refuses the second microphone user, startRec()
 // quietly gives up and the text answer is still saved, so voice-to-text is never blocked by it.
-let rec = null, recChunks = [], recStream = null, recDoneFn = null;
+let rec = null, recChunks = [], recStream = null, recDoneFn = null, recIdle = null;
 const canRecord = () => !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+// The microphone stays open between answers (closed after 2 minutes without an answer): opening and closing it for
+// every answer made some phones stop giving sound after the first answer.
+function releaseRecMic(){ clearTimeout(recIdle); if(recStream){ recStream.getTracks().forEach(t => t.stop()); recStream = null; } }
+addEventListener('pagehide', releaseRecMic);
 async function startRec(){
-  rec = null; recChunks = [];
+  rec = null; recChunks = []; clearTimeout(recIdle);
   if(!canRecord() || !AI_URL) return;
   try{
-    recStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, channelCount:1}});
-    if(phase !== 'speak'){ recStream.getTracks().forEach(t => t.stop()); recStream = null; return; }
+    if(!(recStream && recStream.getAudioTracks().some(t => t.readyState === 'live')))
+      recStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, channelCount:1}});
+    if(phase !== 'speak'){ recIdle = setTimeout(releaseRecMic, 120000); return; }
     const type = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+    const chunks = recChunks;
     rec = new MediaRecorder(recStream, type ? {mimeType:type, audioBitsPerSecond:16000} : {audioBitsPerSecond:16000});
-    rec.ondataavailable = e => { if(e.data && e.data.size) recChunks.push(e.data); };
+    rec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
     rec.start(1000);
-  }catch(e){ rec = null; if(recStream){ recStream.getTracks().forEach(t => t.stop()); recStream = null; } }
+  }catch(e){ rec = null; releaseRecMic(); }
 }
 function stopRec(){
-  const r = rec, stream = recStream; rec = null; recStream = null;
+  const r = rec, chunks = recChunks; rec = null;
+  recIdle = setTimeout(releaseRecMic, 120000);
   if(!r) return Promise.resolve(null);
   return new Promise(done => {
-    r.onstop = () => { if(stream) stream.getTracks().forEach(t => t.stop());
-      const blob = recChunks.length ? new Blob(recChunks, {type: r.mimeType || 'audio/webm'}) : null; recChunks = [];
+    r.onstop = () => { const blob = chunks.length ? new Blob(chunks, {type: r.mimeType || 'audio/webm'}) : null;
       done(blob && blob.size > 2000 ? blob : null); };
-    try{ r.stop(); }catch(e){ if(stream) stream.getTracks().forEach(t => t.stop()); done(null); }
+    try{ r.stop(); }catch(e){ done(null); }
   });
 }
 function sendAudio(info, blob){
