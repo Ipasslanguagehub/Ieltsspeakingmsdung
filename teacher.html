@@ -670,7 +670,11 @@ $('hwList').addEventListener('click', async e => {
     .reduce((b, x) => !b || (x.total && x.score/x.total > b.score/b.total) ? x : b, null);
   const ICON = {match:'🧩', game:'🎮', fill:'✍️'};
   const taskDone = (n, {ids, t}) => t.kind === 'vocab' ? ids.every(id => count(n, id)) : count(n, ids[0]) >= t.need;
-  let finished = 0, started = 0, notStarted = 0;
+  // When a task was finished: the time of the result that completed it (late work still counts as done, marked "late").
+  const times = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id).map(x => Date.parse(x.t) || 0).sort((p, q) => p - q);
+  const taskTime = (n, {ids, t}) => t.kind === 'vocab' ? Math.max(...ids.map(id => times(n, id)[0] || 0)) : (times(n, ids[0])[t.need - 1] || 0);
+  const due = a.due ? Date.parse(a.due) : 0;
+  let finished = 0, started = 0, notStarted = 0, lateN = 0;
   const rowsHtml = names.map(n => {
     const cells = tasks.map(({ids, t}) => {
       if(t.kind === 'vocab'){
@@ -686,11 +690,12 @@ $('hwList').addEventListener('click', async e => {
         return `<td class="${c ? 'ok' : 'no'}">${c ? '✅' + (t.kind !== 'ideas' && t.kind !== 'q' && b && b.total ? ' ' + b.score + '/' + b.total : '') : '—'}</td>`; }
       return `<td class="${c >= t.need ? 'ok' : c ? 'part' : 'no'}">${Math.min(c, t.need)}/${t.need}</td>`; });
     const all = tasks.every(x => taskDone(n, x)); if(all) finished++;
+    const late = all && due && Math.max(...tasks.map(x => taskTime(n, x))) > due; if(late) lateN++;
     const any = tasks.some(({ids}) => ids.some(id => count(n, id)));
     const doneN = tasks.filter(x => taskDone(n, x)).length, st = all ? 'ok' : any ? 'part' : 'no';
     if(st === 'part') started++; else if(st === 'no') notStarted++;
-    const badge = all ? '✅ Done' : any ? '⏳ ' + doneN + '/' + tasks.length + ' done' : '⭕ Not started';
-    return `<tr data-st="${st}"><td class="stu"><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button><span class="spill ${st}">${badge}</span></td>${cells.join('')}</tr>`;
+    const badge = all ? (late ? '✅ Done (late)' : '✅ Done') : any ? '⏳ ' + doneN + '/' + tasks.length + ' done' : '⭕ Not started';
+    return `<tr data-st="${st}" data-late="${late ? 1 : 0}"><td class="stu"><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button><span class="spill ${st}">${badge}</span></td>${cells.join('')}</tr>`;
   }).join('');
   // Short two-line headings; the full chosen questions are listed under the table.
   const keyQs = [];
@@ -709,7 +714,7 @@ $('hwList').addEventListener('click', async e => {
     return `<th title="${esc(t.kind === 'vocab' ? SHORT.vocab : itemLabel(ids[0]))}">${esc(top)}<small>${esc(sub)}</small></th>`; };
   const heads = tasks.map(head).join('');
   const chip = (f, label) => `<button class="rchip" type="button" data-f="${f}" aria-pressed="${f === 'all'}">${label}</button>`;
-  box.innerHTML = `<div class="rchips">${chip('all', '👥 All ' + names.length)}${chip('ok', '✅ Done ' + finished)}${chip('part', '⏳ Started ' + started)}${chip('no', '⭕ Not started ' + notStarted)}</div>
+  box.innerHTML = `<div class="rchips">${chip('all', '👥 All ' + names.length)}${chip('ok', '✅ Done ' + finished)}${due ? chip('late', '🕓 Done late ' + lateN) : ''}${chip('part', '⏳ Started ' + started)}${chip('no', '⭕ Not started ' + notStarted)}</div>
     <table><thead><tr><th class="stu">Student · status</th>${heads}</tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>
     ${keyQs.length ? `<ul class="rkey">${keyQs.map(k => `<li><b>${esc(k.top)} ${esc(k.sub)}</b> – ${esc(k.q)}</li>`).join('')}</ul>` : ''}
     <p class="note" style="margin:8px 0 0">Click a name to read and listen to their spoken answers. 📚 Vocabulary = 🧩 match + 🎮 Word Rush + ✍️ complete (score = right the first time / total).</p>`;
@@ -725,7 +730,7 @@ $('hwList').addEventListener('click', async e => {
   });
   box.querySelectorAll('.rchip').forEach(c => c.onclick = () => {
     box.querySelectorAll('.rchip').forEach(x => x.setAttribute('aria-pressed', x === c));
-    box.querySelectorAll('tbody tr[data-st]').forEach(tr => tr.hidden = c.dataset.f !== 'all' && tr.dataset.st !== c.dataset.f);
+    box.querySelectorAll('tbody tr[data-st]').forEach(tr => tr.hidden = c.dataset.f === 'late' ? tr.dataset.late !== '1' : c.dataset.f !== 'all' && tr.dataset.st !== c.dataset.f);
   });
 });
 // ================= Topic overview =================

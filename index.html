@@ -1678,11 +1678,11 @@ async function hwLoad(){
   }catch(e){ hwError = e.message; }
   hwRender();
 }
-function hwDueText(a, done){
+function hwDueText(a, done, doneLate){
   if(!a.due) return done ? '✅ Finished' : 'No deadline';
   const d = new Date(a.due), now = Date.now(), days = Math.ceil((d - now)/86400000);
   const when = d.toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit', minute:'2-digit'});
-  if(done) return '✅ Finished · due '+when;
+  if(done) return doneLate ? '✅ Finished late · it was due '+when : '✅ Finished · due '+when;
   if(d < now) return '⏰ Late – it was due '+when;
   return 'Due '+when+' · '+(days<=1 ? (d - now < 86400000 && new Date().getDate()===d.getDate() ? 'today' : 'tomorrow') : days+' days left');
 }
@@ -1694,7 +1694,10 @@ function hwRender(){
   const items = hw.assignments.map(a => {
     const tasks = a.items.map(id => ({id, t:hwParse(id)})).filter(x => x.t);
     const done = tasks.every(x => hwDone(x.id) >= x.t.need);
-    return {a, tasks, done, late: !done && a.due && new Date(a.due) < Date.now()};
+    // finished after the deadline: still done, marked "late"
+    const at = x => hw.results.filter(r => r.item === x.id).map(r => Date.parse(r.t) || Date.now()).sort((p, q) => p - q)[x.t.need - 1] || 0;
+    const doneLate = done && !!a.due && Math.max(...tasks.map(at)) > Date.parse(a.due);
+    return {a, tasks, done, doneLate, late: !done && a.due && new Date(a.due) < Date.now()};
   }).sort((x,y) => (x.done - y.done) || ((x.a.due ? Date.parse(x.a.due) : 9e15) - (y.a.due ? Date.parse(y.a.due) : 9e15)));
   const open = items.filter(x => !x.done).length;
   $('hwCount').textContent = open;
@@ -1737,11 +1740,11 @@ function hwRender(){
   const byNew = items.slice().sort((x, y) => given(y) - given(x));
   const latest = byNew[0], older = byNew.slice(1).sort((x,y) => (x.done - y.done) || (given(y) - given(x)));
   // Each card: title, deadline and one small button per part. A click on a part shows only that part's tasks.
-  const card = ({a, tasks, done, late}) => {
+  const card = ({a, tasks, done, doneLate, late}) => {
     const all = grouped(tasks), parts = [1, 2, 3, 4, 5].map(p => ({p, list: all.filter(x => x.t.part === p)})).filter(x => x.list.length);
     const open = parts.find(x => x.p === hwOpen[a.id]);
     return `<article class="hwc${done ? ' done' : late ? ' late' : ''}">
-    <div class="hw-top"><h3>${esc(a.title || 'Homework')}</h3><div class="hw-due">${esc(hwDueText(a, done))}</div></div>
+    <div class="hw-top"><h3>${esc(a.title || 'Homework')}</h3><div class="hw-due">${esc(hwDueText(a, done, doneLate))}</div></div>
     ${a.note ? `<p class="hw-note" title="${esc(a.note)}">${esc(a.note)}</p>` : ''}
     <div class="hw-pbtns">${parts.map(({p, list}) => { const d = list.filter(isDone).length, ok = d === list.length;
       return `<button class="hw-pbtn${ok ? ' ok' : ''}" type="button" data-hwpart="${esc(a.id)}|${p}" aria-expanded="${open && open.p === p}">${p === 5 ? 'Listening' : p === 4 ? 'Speaking practice test' : 'Part ' + p}<small>${ok ? '✅ Done' : d + '/' + list.length + ' tasks'}</small><span class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*d/list.length)}%"></i></span></button>`; }).join('')}</div>
