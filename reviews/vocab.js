@@ -147,67 +147,6 @@ V('1:cellphones', [
 ]);
 
 // ---------- Part 2 ----------
-V('2:people', [
-  ["look up to", "kính trọng, ngưỡng mộ", "admire, respect", "I've always looked up to my grandfather; he taught for forty years, and even now his former students turn up at Tet to thank him.", 0],
-  ["have a big influence on", "ảnh hưởng lớn đến", "", "My Literature teacher in Grade 10 had a big influence on me – before her class I dreaded writing essays, but she made it so engaging that I now actually look forward to it.", 0],
-  ["role model", "tấm gương", "", "My aunt has been a wonderful role model for me: despite growing up in a poor village, she worked tirelessly and eventually became a doctor.", 0],
-  ["down-to-earth", "giản dị, gần gũi", "humble, modest", "Despite his fame, he's remarkably down-to-earth – in interviews he talks about his family and never flaunts his wealth.", 0],
-  ["hard-working", "chăm chỉ", "diligent*", "My father is the most hard-working person I know; he's up at five every morning to open the shop and never once complains, however exhausted he is.", 0],
-  ["patient", "kiên nhẫn", "", "What sticks in my mind is how patient she was – she would explain the same point five times over until every single student had grasped it.", 0],
-  ["supportive", "luôn ủng hộ, hỗ trợ", "encouraging", "My parents have always been incredibly supportive; when I did badly in my first mock IELTS test, they encouraged me to try again rather than give up.", 0],
-  ["believe in myself", "tin vào bản thân", "have confidence in myself", "The most valuable thing he taught me was to believe in myself, because before that I was far too shy to speak up in front of the class.", 0],
-]);
-V('2:places', [
-  ["breathtaking", "đẹp ngoạn mục", "stunning, spectacular", "We reached the summit just before sunrise, and the view over the misty valley was absolutely breathtaking – a sight I'll never forget.", 0],
-  ["crowded", "đông đúc", "packed", "The old quarter is charming, but it gets unbearably crowded at weekends, so I'd recommend going early on a weekday morning instead.", 0],
-  ["peaceful", "yên bình", "calm, quiet", "It's a peaceful spot where I can sit by the lake with a book and forget about my worries for a while.", 0],
-  ["bustling", "nhộn nhịp", "busy, lively", "From six o'clock, the night market is bustling with life: music blares, the smell of grilled food fills the air, and people haggle at every stall.", 0],
-  ["a hidden gem", "viên ngọc ẩn (nơi tuyệt đẹp ít người biết)", "", "The café I'd like to describe is a hidden gem – tucked away at the end of a tiny alley, it's easy to walk straight past without noticing it.", 0],
-  ["off the beaten track", "ít người biết đến, xa khu du lịch", "", "I'm drawn to places a bit off the beaten track; last year we stayed in a small fishing village with no hotels at all, and it felt wonderfully authentic.", 1],
-  ["scenery", "phong cảnh", "landscape, view", "The scenery in Ha Giang is spectacular, with terraced rice fields clinging to the mountainsides and roads winding through the valleys.", 0],
-  ["clear my head", "làm đầu óc thoải mái", "", "Whenever exam stress gets on top of me, I go there to clear my head, and after an hour by the river I invariably feel much calmer.", 0],
-]);
-V('2:objects', [
-  ["sentimental value", "giá trị tinh thần", "", "The watch itself isn't worth much, but it holds great sentimental value, as it belonged to my grandfather and he gave it to me shortly before he passed away.", 0],
-  ["brand new", "mới tinh", "", "I've had this bike for two years, but because I take such good care of it, it still looks almost brand new.", 0],
-  ["second-hand", "đồ cũ", "used", "I bought a second-hand laptop from my cousin; it cost a fraction of the price of a new one and still runs perfectly smoothly.", 0],
-  ["handy", "tiện lợi", "useful, practical", "Being so compact and light, it's really handy for travelling – I can slip it into my backpack and use it pretty much anywhere.", 0],
-  ["remind me of", "gợi tôi nhớ đến", "", "This bracelet will always remind me of my grandmother; every time I glance at it, I picture her warm smile and hear her stories.", 0],
-  ["can't live without", "không thể sống thiếu", "", "I genuinely can't live without my laptop, since I rely on it for assignments, online lessons and even video calls with my cousins.", 0],
-  ["a gift", "món quà", "a present", "It was a gift from my best friend for my sixteenth birthday, and she'd tucked a handwritten note inside the box, which made it even more special.", 0],
-  ["worth every penny", "đáng từng đồng", "", "The headphones were fairly pricey, but they've been worth every penny – I use them every day, and the sound quality is superb.", 0],
-]);
-V('2:experiences', [
-  ["at first", "lúc đầu", "initially*", "At first, I was a nervous wreck, because I'd never spoken in front of so many people, but after a couple of minutes I began to relax.", 0],
-  ["suddenly", "đột nhiên", "all of a sudden", "We were strolling back to the guesthouse when suddenly the heavens opened, and we had to dash into a tiny café to shelter from the rain.", 0],
-  ["in the end", "cuối cùng", "eventually, finally", "We got lost twice and the coach broke down, but in the end everything worked out, and we arrived with minutes to spare.", 0],
-  ["it turned out that", "hóa ra là", "", "I assumed the old woman was waiting for a bus, but it turned out that she was lost – she'd come from the countryside and couldn't find her granddaughter's house.", 0],
-  ["a sense of achievement", "cảm giác thành tựu", "", "When I finally crossed the finish line, I felt a tremendous sense of achievement, since six months earlier I couldn't even run five kilometres.", 0],
-  ["out of my comfort zone", "ra khỏi vùng an toàn", "", "Joining the debate club took me out of my comfort zone; being naturally shy, I found arguing in front of an audience terrifying, but it did wonders for my confidence.", 0],
-  ["memorable", "đáng nhớ", "unforgettable", "It was one of the most memorable days of my life, largely because my whole family was together for the first time in years.", 0],
-  ["learn the hard way", "học được bài học qua trải nghiệm khó khăn", "", "I learned the hard way to check the forecast before a trip: we went hiking without raincoats, got drenched, and I was laid up with a cold for a week.", 0],
-]);
-V('2:activities', [
-  ["take up", "bắt đầu (một hoạt động)", "start", "I took up badminton two years ago because my friends played every weekend, and these days I'm on the court three times a week.", 0],
-  ["get the hang of it", "quen tay, nắm được cách làm", "", "Swimming was a real struggle at first – I kept swallowing water – but after about a month I finally got the hang of it.", 0],
-  ["keep fit", "giữ dáng, khỏe mạnh", "stay in shape", "I go swimming twice a week to keep fit, and since I started, I've had far more energy and I sleep much more soundly.", 0],
-  ["relieve stress", "giảm căng thẳng", "unwind", "Running really helps me relieve stress; whenever I'm anxious about exams, a thirty-minute jog clears my mind like nothing else.", 0],
-  ["make progress", "tiến bộ", "improve", "I've made a lot of progress since last year: I used to manage only simple tunes, whereas now I can tackle fairly demanding pieces.", 0],
-  ["challenging", "đầy thử thách", "difficult, demanding", "Rock climbing is challenging, both physically and mentally, but that's precisely what makes it so addictive.", 0],
-  ["keep me motivated", "giữ động lực cho tôi", "", "Training on my own was dull, so I joined a running group, and having friends to train with really keeps me motivated, even on miserable rainy days.", 0],
-  ["a steep learning curve", "giai đoạn học khó khăn ban đầu", "", "Coding has a steep learning curve – for the first few weeks I understood next to nothing, but once the basics clicked, it became far easier and genuinely enjoyable.", 1],
-]);
-V('2:media', [
-  ["the plot", "cốt truyện", "the storyline", "The plot is fairly straightforward – a young girl moves to a new city and struggles to fit in – but the way the story unfolds is incredibly moving.", 0],
-  ["it's set in", "lấy bối cảnh ở", "it takes place in", "The film is set in Hanoi in the 1990s, so it offers a fascinating glimpse of the city before the skyscrapers sprang up.", 0],
-  ["the main character", "nhân vật chính", "the protagonist*", "The main character is a young teacher who takes a job in a remote mountain village and gradually transforms her students' lives.", 0],
-  ["moving", "cảm động", "touching", "The ending was so moving that practically everyone in the cinema was in tears, me included.", 0],
-  ["hilarious", "cực kỳ buồn cười", "very funny", "Some scenes are absolutely hilarious – my brother and I were laughing so hard that we had to pause the film to catch our breath.", 0],
-  ["user-friendly", "dễ sử dụng", "easy to use", "What I appreciate most about the app is that it's extremely user-friendly; even my grandmother figured it out within a few minutes.", 0],
-  ["highly recommend", "rất muốn giới thiệu", "", "I'd highly recommend it to anyone learning English, because the lessons are short, entertaining and completely free of charge.", 0],
-  ["it really stuck with me", "nó đọng lại trong tôi", "", "I watched it years ago, but its message really stuck with me: success means very little if you have no one to share it with.", 0],
-]);
-
 // ---------- Part 3 ----------
 V('3:art', [
   ["express feelings", "bày tỏ cảm xúc", "express emotions", "Art gives people a way to express feelings that they might struggle to put into words, which is why painting is often used as a form of therapy.", 0],
