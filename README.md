@@ -60,7 +60,8 @@ If you change `sheet-script.gs` later: **Deploy → Manage deployments → ✏�
 
 ## Speaking Parts
 - **Part 1** – interview: short personal questions (12 topics, 30 seconds). The question is read aloud; the hint shows it after 2 listens.
-- **Part 2** – long turn: a cue card (6 topics × 4 cards). 1 minute to prepare with a notes box, then up to 2 minutes to speak.
+- **Part 2** – long turn: 33 cue cards in 6 topics, no dice. Every card is a small lesson with 3 parts: Explore the ideas (plan), Learn the words (Words, Match, Word Rush, Complete), Practise the test (1 minute to prepare, up to 2 minutes to speak). Lessons are in `speaking-cards.js` (the same file as on the ielts-class and ieltsmsdung082026 sites), one entry for each card title. Link to one card: `#p2/objects/7`.
+  Homework item: `rs:2:<topic>:c-<code of the card>:<random>`; each finished part is one result with score 1, 2 or 3 (= which part).
 - **Part 3** – discussion: longer answers (12 topics, 60 seconds).
 
 Link straight to a part and topic: `?part=2&topic=people`, `?part=1&topic=hometown`, `?part=3&topic=art`.
@@ -92,8 +93,8 @@ Set `TEACHER_PASSWORD` (line 5 of `sheet-script.gs`) – the teacher page asks f
 ## Review sessions
 Part 1 ideas, sample answers and vocabulary examples are written for a **Grade 11 student at a public high school in a small town in northern Vietnam** (Phu Tho province): morning school, extra classes, a family shop, Zalo class groups, milk tea and karaoke with friends.
 
-Every topic in every Part (30 in total) has a **📖 Review** button above the dice. It opens a review page with:
-- **Key ideas** – Part 3 shows two sides of each issue ("One view / Another view"); Part 1 has one card per question with 3 detailed ideas and a "You could say" model sentence (🔊 to listen); Part 2 shows how to plan the 2-minute talk.
+Every topic in Parts 1 and 3 has these on the topic page (Part 2 has them in every cue-card lesson instead):
+- **Key ideas** – Part 3 shows two sides of each issue ("One view / Another view"); Part 1 has one card per question with 3 detailed ideas and a "You could say" model sentence (🔊 to listen).
 - **Up-to-date facts** with their source (UN 2025, ITU 2025, UN Tourism 2026, Reuters Institute 2025, WEF 2025, WHO, Our World in Data).
 - **Topic vocabulary** – one list per topic (8–12 words/phrases) with Vietnamese meaning, **synonyms** where natural ones exist, an **example sentence** for every item, and **\*** for less common words. Click any word or synonym to hear it; + Save adds it (with its example and synonyms) to My words. Edit in `reviews/vocab.js`.
 - **Sentence structures** – simple and more advanced, with examples.
@@ -310,7 +311,8 @@ If you change `sheet-script.gs` later: **Deploy → Manage deployments → ✏�
 
 ## Speaking Parts
 - **Part 1** – interview: short personal questions (12 topics, 30 seconds). The question is read aloud; the hint shows it after 2 listens.
-- **Part 2** – long turn: a cue card (6 topics × 4 cards). 1 minute to prepare with a notes box, then up to 2 minutes to speak.
+- **Part 2** – long turn: 33 cue cards in 6 topics, no dice. Every card is a small lesson with 3 parts: Explore the ideas (plan), Learn the words (Words, Match, Word Rush, Complete), Practise the test (1 minute to prepare, up to 2 minutes to speak). Lessons are in `speaking-cards.js` (the same file as on the ielts-class and ieltsmsdung082026 sites), one entry for each card title. Link to one card: `#p2/objects/7`.
+  Homework item: `rs:2:<topic>:c-<code of the card>:<random>`; each finished part is one result with score 1, 2 or 3 (= which part).
 - **Part 3** – discussion: longer answers (12 topics, 60 seconds).
 
 Link straight to a part and topic: `?part=2&topic=people`, `?part=1&topic=hometown`, `?part=3&topic=art`.
@@ -342,8 +344,8 @@ Set `TEACHER_PASSWORD` (line 5 of `sheet-script.gs`) – the teacher page asks f
 ## Review sessions
 Part 1 ideas, sample answers and vocabulary examples are written for a **Grade 11 student at a public high school in a small town in northern Vietnam** (Phu Tho province): morning school, extra classes, a family shop, Zalo class groups, milk tea and karaoke with friends.
 
-Every topic in every Part (30 in total) has a **📖 Review** button above the dice. It opens a review page with:
-- **Key ideas** – Part 3 shows two sides of each issue ("One view / Another view"); Part 1 has one card per question with 3 detailed ideas and a "You could say" model sentence (🔊 to listen); Part 2 shows how to plan the 2-minute talk.
+Every topic in Parts 1 and 3 has these on the topic page (Part 2 has them in every cue-card lesson instead):
+- **Key ideas** – Part 3 shows two sides of each issue ("One view / Another view"); Part 1 has one card per question with 3 detailed ideas and a "You could say" model sentence (🔊 to listen).
 - **Up-to-date facts** with their source (UN 2025, ITU 2025, UN Tourism 2026, Reuters Institute 2025, WEF 2025, WHO, Our World in Data).
 - **Topic vocabulary** – one list per topic (8–12 words/phrases) with Vietnamese meaning, **synonyms** where natural ones exist, an **example sentence** for every item, and **\*** for less common words. Click any word or synonym to hear it; + Save adds it (with its example and synonyms) to My words. Edit in `reviews/vocab.js`.
 - **Sentence structures** – simple and more advanced, with examples.
