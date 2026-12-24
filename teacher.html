@@ -163,6 +163,7 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
 .hwtest-body ol{margin:6px 0 0;padding-left:22px}
 .hwtest-body li.inc{font-weight:700;color:#1f1d38}
 .hwtest-body .gw .gn{margin-right:2px}
+.ckey{margin:6px 0 12px}.ckey summary{cursor:pointer;font-weight:600}
 </style>
 <script src="eye.js" defer></script>
 </head>
@@ -308,6 +309,7 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
 <script src="accounts.js"></script>
 <script src="reviews.js"></script>
 <script src="samples.js"></script>
+<script src="speaking-cards.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const AI_URL = ((window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl) || '').trim().replace(/\/+$/, '');
@@ -404,7 +406,10 @@ const topicsReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then
   TOPICS = {3: grab(block('const TOPICS = [', 'const P1_TOPICS')), 1: grab(block('const P1_TOPICS = [', 'const P2_TOPICS')), 2: grab(block('const P2_TOPICS = [', 'const PARTS'))};
 }).catch(() => {});
 // 📚 Vocabulary = all three activities (match, Word Rush, complete). It is saved as 3 items with the same ending (":k2x9").
-const KINDS = {speak:'🎲 Speaking (roll the dice)', q:'🎯 Speaking: questions I choose', vocab:'📚 Vocabulary (all 3 activities)', ideas:'💡 Explore the ideas'};
+const KINDS = {card:'🃏 Cue-card lessons I choose (3 parts each)', speak:'🎲 Speaking (roll the dice)', q:'🎯 Speaking: questions I choose', vocab:'📚 Vocabulary (all 3 activities)', ideas:'💡 Explore the ideas'};
+// Part 2 has no dice: whole cue-card lessons (ideas, words, test) or only the speaking. The topic-level words and ideas are gone (older homework keeps them).
+const KINDS2 = {card:KINDS.card, q:'🎯 Speaking only: cue cards I choose', speak:'🎤 Speaking only: students choose the cue cards'};
+const CARD_PARTS = ['💡 Explore the ideas', '📚 Learn the words', '🎤 Practise the test'];   // a result with score 1, 2 or 3 = that part is finished
 const VOC = ['match', 'game', 'fill'];
 const vocGroup = id => { const t = parseItem(id); return t && VOC.includes(t.kind) ? t.part + ':' + t.topic + ':' + String(id).split(':')[4] : ''; };
 // a list of items → tasks as the teacher sees them: {ids:[...], t}
@@ -416,9 +421,10 @@ function groupItems(items){
   out.forEach(x => { if(x.t.kind === 'vocab' && x.ids.length === 1) x.t = parseItem(x.ids[0]); });   // an older single activity
   return out;
 }
-const SHORT = {match:'🧩 Match', game:'🎮 Word Rush', fill:'✍️ Complete', ideas:'💡 Ideas', vocab:'📚 Vocabulary (🧩 Match + 🎮 Word Rush + ✍️ Complete)'};
+const SHORT = {card:'🃏 Cue-card lesson', match:'🧩 Match', game:'🎮 Word Rush', fill:'✍️ Complete', ideas:'💡 Ideas', vocab:'📚 Vocabulary (🧩 Match + 🎮 Word Rush + ✍️ Complete)'};
 // One chosen question: "rs:3:art:q-1x2y3z:k2x9" – q-<code of the question> (the app makes the same code with qCode).
-const parseItem = id => { const m = String(id).match(/^rs:([12345]):([\w-]+):(\d+|match|game|fill|ideas|test|listen|q-[a-z0-9]+)(?::|$)/); if(!m) return null;
+const parseItem = id => { const m = String(id).match(/^rs:([12345]):([\w-]+):(\d+|match|game|fill|ideas|test|listen|[qc]-[a-z0-9]+)(?::|$)/); if(!m) return null;
+  if(m[3].startsWith('c-')) return {part:+m[1], topic:m[2], need:3, kind:'card', qk:m[3].slice(2)};   // one cue-card lesson: "rs:2:objects:c-1x2y3z:k2x9"
   if(m[3].startsWith('q-')) return {part:+m[1], topic:m[2], need:1, kind:'q', qk:m[3].slice(2)};
   return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };
 function qCode(text){   // must stay the same as qCode in index.html
@@ -483,10 +489,11 @@ async function swMark(k){
   const {a, names, i, box} = sw, n = names[i], c = (box.repInfo[n] || {}).cells[k]; if(!c) return;
   const {ids, t} = c.head;
   if(!confirm(`Mark "${t.kind === 'test' ? 'Speaking practice test ' + t.topic : itemLabel(ids[0])}" as done for ${n}?` + (a.due && Date.parse(a.due) < Date.now() ? '\n\nThe deadline has passed, so it will show as "Done (late)".' : ''))) return;
-  const add = t.kind === 'vocab' ? ids.filter((id, j) => !c.have[j]) : Array(Math.max(1, t.need - (c.have[0] || 0))).fill(ids[0]);
+  const add = t.kind === 'card' ? [1, 2, 3].filter(p => !c.parts.includes(p)) : t.kind === 'vocab' ? ids.filter((id, j) => !c.have[j]) : Array(Math.max(1, t.need - (c.have[0] || 0))).fill(ids[0]);
   $('swBody').insertAdjacentHTML('afterbegin', '<p class="note" id="swMarking">Saving…</p>');
-  for(const item of add){
-    const r = await classCall({type:'res_add', name:n, cls:a.cls, item, label: itemLabel(item) + ' (marked done by the teacher)', score:1, total:1});
+  for(const x of add){
+    const item = t.kind === 'card' ? ids[0] : x;
+    const r = await classCall({type:'res_add', name:n, cls:a.cls, item, label: itemLabel(item) + ' (marked done by the teacher)', score: t.kind === 'card' ? x : 1, total: t.kind === 'card' ? 3 : 1});
     if(!r.ok){ const m = $('swMarking'); if(m){ m.className = 'msg bad'; m.textContent = explain(r.error); } return; }
   }
   // load the class report again, then show this student with the new result
@@ -543,7 +550,7 @@ const speakDetails = a => {
   const groups = new Map();
   (a.items || []).map(parseItem).filter(t => t && t.part >= 1 && t.part <= 3 && t.kind !== 'test' && t.kind !== 'listen' && t.kind !== 'vocab').forEach(t => {
     const key = t.part + ':' + t.topic, g = groups.get(key) || {part:t.part, topic:t.topic, qks:[], n:0};
-    if(t.kind === 'q') g.qks.push(t.qk); else if(t.kind === 'speak') g.n = Math.max(g.n, t.need);
+    if(t.kind === 'q' || t.kind === 'card') g.qks.push(t.qk); else if(t.kind === 'speak') g.n = Math.max(g.n, t.need);
     groups.set(key, g); });
   return [...groups.values()].map(g => {
     const info = g.qks.length ? g.qks.length + ' chosen' : g.n ? 'random ' + g.n : 'whole topic';
@@ -574,6 +581,7 @@ const itemLabel = id => { const t = parseItem(id); if(!t) return id;
   if(t.kind === 'test') return 'Speaking practice test ' + t.topic;
   if(t.kind === 'listen') return '🎧 Listening ' + camName(t.topic);
   const base = `Part ${t.part} · ${topicName(t.part, t.topic)}`;
+  if(t.kind === 'card'){ const x = qText(t); return x ? `${base} – 🃏 Cue card ${x.n}: ${x.q}` : `${base} – 🃏 a cue card (changed since)`; }
   if(t.kind === 'q'){ const x = qText(t); return x ? `${base} – 🎯 Q${x.n}: ${x.q}` : `${base} – 🎯 a chosen question (changed since)`; }
   return t.kind === 'speak' ? `${base} – 🎲 ${t.need} ${t.part===2 ? 'cue card' : 'answer'}${t.need>1?'s':''}` : `${base} – ${SHORT[t.kind]}`; };
 const rid = () => Math.random().toString(36).slice(2, 6);
@@ -595,7 +603,7 @@ function taskRow(t){
   const n = document.querySelectorAll('.task').length + 1;
   div.innerHTML = `<div><label for="tp${n}">Part</label><select id="tp${n}" class="p"><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option></select></div>
     <div class="tp"><label for="tt${n}">Topic</label><select id="tt${n}" class="t"></select></div>
-    <div class="tk"><label for="tk${n}">Task</label><select id="tk${n}" class="k">${Object.entries(KINDS).map(([k,v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+    <div class="tk"><label for="tk${n}">Task</label><select id="tk${n}" class="k"></select></div>
     <div><label for="tn${n}" class="nl">Questions to answer</label><input id="tn${n}" class="n" type="number" min="1" max="20" value="${t.need}" required></div>
     <button class="btn ghost x" type="button" aria-label="Remove this task">✕</button>
     <p class="gnote" hidden></p>
@@ -610,11 +618,13 @@ function taskRow(t){
   p.value = t.part; fill(); if(t.topic) tt.value = t.topic;
   const k = div.querySelector('.k'), nBox = div.querySelector('.n').parentElement;
   let chosen = new Set(t.qks || []);
-  const pick = () => {   // the list of questions to tick (only for "questions I choose")
-    qp.hidden = k.value !== 'q'; if(qp.hidden) return;
+  const kinds = keep => { const K = p.value === '2' ? {...KINDS2, ...(t.part === 2 && KINDS[t.kind] && !KINDS2[t.kind] ? {[t.kind]: KINDS[t.kind] + ' (older homework)'} : {})} : Object.fromEntries(Object.entries(KINDS).filter(([x]) => x !== 'card'));
+    k.innerHTML = Object.entries(K).map(([x, v]) => `<option value="${x}">${v}</option>`).join(''); k.value = K[keep] ? keep : Object.keys(K)[0]; };
+  const pick = () => {   // the list of questions to tick (only for "questions I choose" and cue-card lessons)
+    qp.hidden = k.value !== 'q' && k.value !== 'card'; if(qp.hidden) return;
     const qs = topicQs(p.value, tt.value), what = p.value === '2' ? 'cue cards' : 'questions';
     if(!OV){ qp.innerHTML = '<p class="note" style="margin:0">Loading the questions…</p>'; ovReady.then(pick); return; }
-    qp.innerHTML = `<div class="qh"><span>Tick the ${what} students must answer</span><button class="linkbtn" type="button" data-all="1">Tick all</button><button class="linkbtn" type="button" data-all="0">Untick all</button><span class="note cnt" style="margin-left:auto"></span></div>
+    qp.innerHTML = `<div class="qh"><span>${k.value === 'card' ? 'Tick the cue cards. Each one = explore the ideas, learn the words, practise the test' : `Tick the ${what} students must answer`}</span><button class="linkbtn" type="button" data-all="1">Tick all</button><button class="linkbtn" type="button" data-all="0">Untick all</button><span class="note cnt" style="margin-left:auto"></span></div>
       <ol>${qs.map((x, i) => { const key = qCode(x.q), id = 'q' + n + '_' + i;
         const gq = givenOf(p.value, tt.value).filter(g => g.qks.has(key));
         return `<li><label for="${id}"><input type="checkbox" id="${id}" value="${key}"${chosen.has(key) ? ' checked' : ''}><span class="num">${i + 1}.</span><span>${esc(x.q)}${gq.length ? `<span class="gtag" title="${esc('Already given: ' + gq.map(g => g.a.title + ' (' + g.a.cls + ', ' + gDay(g.a) + ')').join('; '))}">✓ ${esc(gDay(gq[0].a))}</span>` : ''}</span></label></li>`; }).join('')}</ol>`;
@@ -626,15 +636,15 @@ function taskRow(t){
   };
   const lab = () => { div.querySelector('.nl').textContent = p.value === '2' ? 'Cue cards to answer' : 'Questions to answer';
     nBox.style.visibility = k.value === 'speak' ? 'visible' : 'hidden'; pick(); };
-  k.value = t.kind || 'speak';
-  lab(); showGiven(); p.onchange = () => { fill(); chosen = new Set(); lab(); showGiven(); }; k.onchange = lab; tt.onchange = () => { chosen = new Set(); pick(); showGiven(); };
+  kinds(t.kind || 'speak');
+  lab(); showGiven(); p.onchange = () => { fill(); kinds(k.value === 'speak' && p.value === '2' ? 'card' : k.value); chosen = new Set(); lab(); showGiven(); }; k.onchange = lab; tt.onchange = () => { chosen = new Set(); pick(); showGiven(); };
   div.querySelector('.x').onclick = () => { div.remove(); if(!document.querySelector('.task')) $('hTasks').appendChild(taskRow()); };
   return div;
 }
 // homework already given (any class), except the one being edited: which topics, tasks and questions, newest first
 function givenOf(part, topic){
   return hwAll.filter(a => a.id !== editId).map(a => { const ts = (a.items || []).map(parseItem).filter(t => t && t.part === +part && t.topic === topic);
-    return ts.length ? {a, kinds: new Set(ts.map(t => VOC.includes(t.kind) ? 'vocab' : t.kind)), qks: new Set(ts.filter(t => t.kind === 'q').map(t => t.qk))} : null; })
+    return ts.length ? {a, kinds: new Set(ts.map(t => VOC.includes(t.kind) ? 'vocab' : t.kind)), qks: new Set(ts.filter(t => t.kind === 'q' || t.kind === 'card').map(t => t.qk))} : null; })
     .filter(Boolean).sort((x, y) => (y.a.start || '').localeCompare(x.a.start || ''));
 }
 const gDay = a => { const d = a.start || a.created; return d ? new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'short'}) : ''; };
@@ -666,14 +676,14 @@ $('hwForm').onsubmit = async e => {
   const items = [...document.querySelectorAll('.task')].flatMap(d => {
     const p = d.querySelector('.p').value, t = d.querySelector('.t').value, k = d.querySelector('.k').value, n = Math.max(1, Math.min(20, +d.querySelector('.n').value || 1));
     if(!t) return [];
-    if(k === 'q'){ const ks = [...d.querySelectorAll('.qpick input:checked')].map(c => c.value); if(!ks.length) noQ = true;
-      return ks.map(key => `rs:${p}:${t}:q-${key}:${rid()}`); }
+    if(k === 'q' || k === 'card'){ const ks = [...d.querySelectorAll('.qpick input:checked')].map(c => c.value); if(!ks.length) noQ = true;
+      return ks.map(key => `rs:${p}:${t}:${k === 'card' ? 'c' : 'q'}-${key}:${rid()}`); }
     if(k === 'vocab'){ const r = rid(); return VOC.map(v => `rs:${p}:${t}:${v}:${r}`); }
     return [`rs:${p}:${t}:${k === 'speak' ? n : k}:${rid()}`];
   });
   items.push(...[...document.querySelectorAll('.htest:checked')].map(c => `rs:4:${c.value}:test:${rid()}`));
   items.push(...[...document.querySelectorAll('.hlisten:checked')].map(c => `rs:5:${c.value}:listen:${rid()}`));
-  if(noQ){ m.className = 'msg bad'; m.textContent = 'Tick at least one question for each "questions I choose" task.'; return; }
+  if(noQ){ m.className = 'msg bad'; m.textContent = 'Tick at least one question or cue card for each task where you choose them.'; return; }
   if(!items.length){ m.className = 'msg bad'; m.textContent = 'Add at least one task.'; return; }
   if($('hDue').value && $('hDue').value <= $('hStart').value){ m.className = 'msg bad'; m.textContent = 'The deadline must be after the start.'; return; }
   // when editing, keep the ids of unchanged tasks so students keep their progress
@@ -731,10 +741,10 @@ $('hwList').addEventListener('click', async e => {
     $('hTitle').value = a.title; $('hCls').value = a.cls; $('hNote').value = a.note || '';
     $('hStart').value = a.start ? localInput(new Date(a.start)) : ''; $('hDue').value = a.due ? localInput(new Date(a.due)) : '';
     $('hTasks').innerHTML = '';
-    const rowsT = [];   // chosen questions of the same topic go back into one task
+    const rowsT = [];   // chosen questions (or cue cards) of the same topic go back into one task
     groupItems(a.items).map(x => VOC.includes(x.t.kind) ? {...x.t, kind:'vocab'} : x.t).forEach(t => {   // an older single activity becomes 📚 Vocabulary
-      if(t.kind !== 'q'){ rowsT.push(t); return; }
-      const g = rowsT.find(x => x.kind === 'q' && x.part === t.part && x.topic === t.topic);
+      if(t.kind !== 'q' && t.kind !== 'card'){ rowsT.push(t); return; }
+      const g = rowsT.find(x => x.kind === t.kind && x.part === t.part && x.topic === t.topic);
       g ? g.qks.push(t.qk) : rowsT.push({...t, qks:[t.qk]});
     });
     rowsT.forEach(t => $('hTasks').appendChild(taskRow(t)));
@@ -753,7 +763,9 @@ $('hwList').addEventListener('click', async e => {
   const roster = (window.ROLL_SPEAK_ACCOUNTS || []).filter(x => norm(x.cls) === norm(a.cls)).map(x => x.name);
   const names = [...new Set([...roster, ...(r.students || []), ...(r.results || []).map(x => x.name)])].sort((x, y) => x.split(' ').pop().localeCompare(y.split(' ').pop(), 'vi') || x.localeCompare(y, 'vi'));
   const tasks = groupItems(a.items);   // 📚 Vocabulary = one column for its 3 activities
-  const count = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id).length;
+  const resOf = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id);
+  const partsOf = (n, id) => [...new Set(resOf(n, id).map(x => +x.score))].sort();   // cue-card lesson: which of the 3 parts are done
+  const count = (n, id) => (parseItem(id) || {}).kind === 'card' ? partsOf(n, id).length : resOf(n, id).length;
   const best = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id)
     .reduce((b, x) => !b || (x.total && x.score/x.total > b.score/b.total) ? x : b, null);
   const ICON = {match:'🧩', game:'🎮', fill:'✍️'};
@@ -774,6 +786,8 @@ $('hwList').addEventListener('click', async e => {
       const id = ids[0], c = count(n, id);
       if(t.kind === 'listen'){ const b = best(n, id); if(!b) return `<td class="no">—</td>`;
         return `<td class="ok"><button class="linkbtn" type="button" data-lis="${esc(n)}|${esc(id)}" title="See the answers and key information">✅ ${b.score}/${b.total} · band ${camBand(b.score)}</button></td>`; }
+      if(t.kind === 'card'){ const P = partsOf(n, id); if(!P.length) return `<td class="no">—</td>`;
+        return `<td class="${c >= 3 ? 'ok' : 'part'}"><button class="linkbtn" type="button" data-plan="${esc(n)}|${esc(id)}" title="${esc(CARD_PARTS.map((x, i) => (P.includes(i + 1) ? '✅ ' : '— ') + x).join(' · '))}. Click to see the plan">${c >= 3 ? '✅ ' : ''}${c}/3</button> <small class="note">${CARD_PARTS.map((x, i) => P.includes(i + 1) ? x.split(' ')[0] : '').join('')}</small></td>`; }
       if(t.kind !== 'speak'){ const b = best(n, id);
         return `<td class="${c ? 'ok' : 'no'}">${c ? '✅' + (t.kind !== 'ideas' && t.kind !== 'q' && b && b.total ? ' ' + b.score + '/' + b.total : '') : '—'}</td>`; }
       return `<td class="${c >= t.need ? 'ok' : c ? 'part' : 'no'}">${Math.min(c, t.need)}/${t.need}</td>`; });
@@ -783,7 +797,7 @@ $('hwList').addEventListener('click', async e => {
     const doneN = tasks.filter(x => taskDone(n, x)).length, st = all ? 'ok' : any ? 'part' : 'no';
     if(st === 'part') started++; else if(st === 'no') notStarted++;
     const badge = all ? (late ? '✅ Done (late)' : '✅ Done') : any ? '⏳ ' + doneN + '/' + tasks.length + ' done' : '⭕ Not started';
-    repInfo[n] = {st, badge, cells: cells.map((c, i) => ({head: tasks[i], cell: c, done: taskDone(n, tasks[i]), have: tasks[i].ids.map(id => count(n, id))}))};
+    repInfo[n] = {st, badge, cells: cells.map((c, i) => ({head: tasks[i], cell: c, done: taskDone(n, tasks[i]), parts: tasks[i].t.kind === 'card' ? partsOf(n, tasks[i].ids[0]) : [], have: tasks[i].ids.map(id => count(n, id))}))};
     return `<tr data-st="${st}" data-late="${late ? 1 : 0}"><td class="stu"><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button><span class="spill ${st}">${badge}</span></td>${cells.join('')}</tr>`;
   }).join('');
   // Short two-line headings; the full chosen questions are listed under the table.
@@ -794,7 +808,8 @@ $('hwList').addEventListener('click', async e => {
     else if(t.kind === 'listen'){ top = 'Listening'; sub = '🎧 ' + camName(t.topic).replace('Cambridge ', 'Cam '); }
     else {
       top = 'P' + t.part + ' · ' + topicName(t.part, t.topic);
-      if(t.kind === 'q'){ const x = qText(t); sub = '🎯 Q' + (x ? x.n : '?'); keyQs.push({top, sub, q: x ? x.q : 'a chosen question (changed since)'}); }
+      if(t.kind === 'card'){ const x = qText(t); sub = '🃏 Card ' + (x ? x.n : '?'); keyQs.push({top, sub, q: x ? x.q : 'a cue card (changed since)'}); }
+      else if(t.kind === 'q'){ const x = qText(t); sub = '🎯 Q' + (x ? x.n : '?'); keyQs.push({top, sub, q: x ? x.q : 'a chosen question (changed since)'}); }
       else if(t.kind === 'vocab') sub = '📚 Vocabulary';
       else if(t.kind === 'speak') sub = '🎲 ' + t.need + ' ' + (t.part === 2 ? 'cue card' : 'answer') + (t.need > 1 ? 's' : '');
       else sub = SHORT[t.kind] || t.kind;
@@ -806,7 +821,16 @@ $('hwList').addEventListener('click', async e => {
   box.innerHTML = `<div class="rchips">${chip('all', '👥 All ' + names.length)}${chip('ok', '✅ Done ' + finished)}${due ? chip('late', '🕓 Done late ' + lateN) : ''}${chip('part', '⏳ Started ' + started)}${chip('no', '⭕ Not started ' + notStarted)}</div>
     <table><thead><tr><th class="stu">Student · status</th>${heads}</tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>
     ${keyQs.length ? `<ul class="rkey">${keyQs.map(k => `<li><b>${esc(k.top)} ${esc(k.sub)}</b> – ${esc(k.q)}</li>`).join('')}</ul>` : ''}
-    <p class="note" style="margin:8px 0 0">Click a name to check their work (◀ ▶ or the arrow keys go to the next student; ✓ = already checked). 📚 Vocabulary = 🧩 match + 🎮 Word Rush + ✍️ complete (score = right the first time / total).</p>`;
+    <p class="note" style="margin:8px 0 0">Click a name to check their work (◀ ▶ or the arrow keys go to the next student; ✓ = already checked). 📚 Vocabulary = 🧩 match + 🎮 Word Rush + ✍️ complete (score = right the first time / total). 🃏 Cue-card lesson = 💡 ideas + 📚 words + 🎤 test: click 1/3, 2/3 or 3/3 to read the student's plan.</p>`;
+  // 🃏 Cue-card lesson: the student's plan
+  box.querySelectorAll('[data-plan]').forEach(bt => bt.onclick = ev => {
+    ev.stopPropagation();
+    const [n, id] = bt.dataset.plan.split('|'), old = box.querySelector('.lans'); if(old){ old.remove(); if(old.dataset.k === bt.dataset.plan) return; }
+    const one = resOf(n, id).filter(x => +x.score === 1).pop(), A = (one && one.answers || []).filter(x => x.q !== 'Part'), P = partsOf(n, id);
+    box.querySelector('table').insertAdjacentHTML('afterend', `<div class="lans" data-k="${esc(bt.dataset.plan)}"><h3 style="margin:0 0 6px">🃏 ${esc(n)} – ${esc(itemLabel(id))}</h3><p>${CARD_PARTS.map((x, i) => (P.includes(i + 1) ? '✅ ' : '⭕ ') + esc(x)).join(' &nbsp; ')}</p>
+      ${A.length ? `<table><thead><tr><th>The student's plan</th><th>Key words</th></tr></thead><tbody>${A.map(x => `<tr><td>${esc(x.s)}</td><td>${esc(x.a)}</td></tr>`).join('')}</tbody></table>` : '<p class="note">No plan yet.</p>'}<p class="note">Click the student's name to hear the recording.</p></div>`);
+    box.querySelector('.lans').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
   // 🎧 Listening: a student's answers and key information
   box.querySelectorAll('[data-lis]').forEach(bt => bt.onclick = ev => {
     ev.stopPropagation();
@@ -826,6 +850,15 @@ $('hwList').addEventListener('click', async e => {
 // ================= Topic overview =================
 // Questions come from the topic lists in index.html; topic words from reviews.js; key phrases from samples.js.
 let OV = null;
+const cardOf = q => (window.CARD_LESSONS || {})[String(q).trim().toLowerCase()];
+// one cue-card lesson for the teacher: ideas, answer keys and the sample answer
+function cardKeys(q){
+  const c = cardOf(q), sm = (window.SAMPLES || {})[String(q).trim().toLowerCase()], at = x => sm.a.toLowerCase().indexOf(x.toLowerCase()); if(!c && !sm) return '';
+  return `<details class="ckey"><summary>Lesson: ideas, answer keys and sample answer</summary>
+    ${c ? `<p><b>Ideas:</b> ${c.ideas.map(x => esc(x[0])).join(' · ')}</p>${c.gaps ? `<p><b>Complete the sentences – answers:</b> ${c.gaps.map((g, k) => `${k + 1} ${esc((g.match(/\{([^}]+)\}/) || [])[1])}`).join(' · ')}</p>` : ''}` : ''}
+    ${sm ? `<p><b>Complete the sample answer – answers:</b> ${sm.v.map(x => x[0]).sort((a, b) => at(a) - at(b)).map((x, k) => `${k + 1} ${esc(x)}`).join(' · ')}</p><p style="white-space:pre-line"><b>Sample answer:</b>\n${esc(sm.a)}</p>` : ''}
+    ${c && c.study ? `<p><b>Study the model answer:</b></p><ul>${c.study.stages.map(x => `<li><b>${esc(x[0])}:</b> ${esc(x[2])}</li>`).join('')}${[['d', 'Description'], ['u', 'Uses'], ['f', 'Feelings']].map(([k, n]) => `<li><b>${n} expressions:</b> ${c.study.marks.filter(x => x[1] === k).map(x => esc(x[0])).join(', ')}</li>`).join('')}</ul>` : ''}</details>`;
+}
 const ovReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then(html => {
   const arr = name => { const i = html.indexOf('const ' + name + ' = ['); if(i < 0) return [];
     let d = 0, j = html.indexOf('[', i);
@@ -853,7 +886,9 @@ const ovReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then(htm
       qs.forEach((x, i) => { const sm = S[x.q.trim().toLowerCase()]; if(!sm) return;
         for(const [ph, vi] of sm.v){ const k = ph.toLowerCase(); if(seen.has(k)) continue; seen.add(k); phrases.push({ph, vi, n:i+1}); } });
       const rv = R[part + ':' + t.id] || {};
-      const words = (rv.vocab || []).map(v => ({w:v[0], vi:v[1], syn:v[2] || '', ex:v[3] || '', rare:!!v[4]}));
+      // Part 2: the words of every cue-card lesson (speaking-cards.js)
+      const vocab = part === 2 ? qs.flatMap((x, i) => ((cardOf(x.q) || {}).words || []).map(v => [v[0], v[1], v[2], v[3], '', i + 1])) : rv.vocab || [];
+      const words = vocab.map(v => ({w:v[0], vi:v[1], syn:v[2] || '', ex:v[3] || '', rare:!!v[4], n:v[5] || 0}));
       OV.push({part, id:t.id, name:t.name, qs, words, phrases});
     }
   }
@@ -880,9 +915,9 @@ function renderOv(){
   const nQ = list.reduce((a, t) => a + t.qs.length, 0), nW = list.reduce((a, t) => a + t.words.length, 0), nP = list.reduce((a, t) => a + t.phrases.length, 0);
   $('oStats').innerHTML = `<span class="pill">${list.length} topics</span><span class="pill">${nQ} questions</span><span class="pill">${nW} topic words</span><span class="pill">${nP} sample-answer phrases</span>`;
   $('ovList').innerHTML = list.map(t => {
-    const qHtml = show === 'v' ? '' : `<h4>${t.part === 2 ? 'Cue cards' : 'Questions'} (${t.qs.length})</h4><ol>${t.qs.map(x => `<li>${hi(x.q)}${x.bullets.length ? '<ul>' + x.bullets.map(b => '<li>' + hi(b) + '</li>').join('') + '</ul>' : ''}</li>`).join('')}</ol>`;
-    const wHtml = show === 'q' || !t.words.length ? '' : `<h4>Topic words (${t.words.length})</h4><table><thead><tr><th>Word</th><th>Vietnamese</th><th>Synonyms</th>${ex ? '<th>Example (Band 7)</th>' : ''}</tr></thead><tbody>${
-      t.words.map(w => `<tr><td>${hi(w.w)}${w.rare ? ' <span title="less common – good for a higher band">*</span>' : ''}</td><td>${hi(w.vi)}</td><td>${hi(w.syn.replace(/\*/g, ''))}</td>${ex ? `<td class="exp">${hi(w.ex)}</td>` : ''}</tr>`).join('')}</tbody></table>`;
+    const qHtml = show === 'v' ? '' : `<h4>${t.part === 2 ? 'Cue cards' : 'Questions'} (${t.qs.length})</h4><ol>${t.qs.map(x => `<li>${hi(x.q)}${x.bullets.length ? '<ul>' + x.bullets.map(b => '<li>' + hi(b) + '</li>').join('') + '</ul>' : ''}${t.part === 2 ? cardKeys(x.q) : ''}</li>`).join('')}</ol>`;
+    const wHtml = show === 'q' || !t.words.length ? '' : `<h4>${t.part === 2 ? 'Words in the cue-card lessons' : 'Topic words'} (${t.words.length})</h4><table><thead><tr><th>Word</th><th>Vietnamese</th><th>Synonyms</th>${ex ? '<th>Example (Band 7)</th>' : ''}</tr></thead><tbody>${
+      t.words.map(w => `<tr><td>${hi(w.w)}${w.rare ? ' <span title="less common – good for a higher band">*</span>' : ''}${w.n ? ` <span class="qn">(card ${w.n})</span>` : ''}</td><td>${hi(w.vi)}</td><td>${hi(w.syn.replace(/\*/g, ''))}</td>${ex ? `<td class="exp">${hi(w.ex)}</td>` : ''}</tr>`).join('')}</tbody></table>`;
     const pHtml = show === 'q' || !t.phrases.length ? '' : `<h4>Key phrases from the sample answers (${t.phrases.length})</h4><ul class="phr">${
       t.phrases.map(x => `<li><b>${hi(x.ph)}</b> – ${hi(x.vi)} <span class="qn">(${t.part === 2 ? 'card' : 'Q'}${x.n})</span></li>`).join('')}</ul>`;
     return `<article class="ovt"><h3><span class="p-part">Part ${t.part}</span>${esc(t.name)}</h3>${qHtml}${wHtml}${pHtml}</article>`;
