@@ -1690,7 +1690,7 @@ try{ hw = JSON.parse(store.get(HW_CACHE)||'null') || hw; }catch(e){}
 const HW_KINDS = {match:'🧩 Match the meanings', game:'🎮 Play Word Rush', fill:'✍️ Complete sample answers', ideas:'💡 Explore the ideas'};
 // One cue-card lesson: "rs:2:objects:c-1x2y3z:k2x9" – 3 parts (ideas, words, test); each finished part is one result, score 1, 2 or 3 = which part.
 // One specific question: "rs:3:art:q-1x2y3z:k2x9" – q-<code made from the question's words> (see qCode; the same code is made on the teacher page).
-const hwParse = id => { const m = String(id).match(/^rs:([12345]):([\w-]+):(\d+|match|game|fill|ideas|test|listen|[qc]-[a-z0-9]+)(?::|$)/); if(!m) return null;
+const hwParse = id => { const m = String(id).match(/^rs:([12345]):([\w-]+):(\d+|match|game|fill|ideas|test|listen|lvocab|ldict|[qc]-[a-z0-9]+)(?::|$)/); if(!m) return null;
   if(m[3].startsWith('c-')) return {part:+m[1], topic:m[2], need:3, kind:'card', qk:m[3].slice(2)};
   if(m[3].startsWith('q-')) return {part:+m[1], topic:m[2], need:1, kind:'q', qk:m[3].slice(2)};
   return /^\d+$/.test(m[3]) ? {part:+m[1], topic:m[2], need:+m[3], kind:'speak'} : {part:+m[1], topic:m[2], need:1, kind:m[3]}; };
@@ -1709,7 +1709,9 @@ function hwQText(t){
 const hwTopic = t => (PARTS[t.part] && PARTS[t.part].topics.find(x => x.id === t.topic)) || null;
 // Listening test "rs:5:c15t1:listen:<random>" = Cambridge 15 · Test 1 (listening.html)
 const camName = id => { const m = /^c(\d+)t(\d)$/.exec(id); return m ? 'Cambridge ' + m[1] + ' · Test ' + m[2] : id; };
-const hwLabel = id => { const t = hwParse(id); if(!t) return id; if(t.kind === 'test') return 'Speaking practice test ' + t.topic; if(t.kind === 'listen') return 'Listening ' + camName(t.topic); const tp = hwTopic(t); return 'Part '+t.part+' · '+(tp ? tp.name : t.topic); };
+// … and its 📚 vocabulary quiz (:lvocab:) and ✍️ dictation (:ldict:), on the same page
+const HW_LIS = {listen: ['Listening ', '🎧 ', '🎧 IELTS Listening test: 4 parts, 40 questions'], lvocab: ['Listening vocabulary ', '📚 ', '📚 Listening vocabulary: learn the words and do the word quiz'], ldict: ['Listening dictation ', '✍️ ', '✍️ Listening dictation: write 5 hard phrases in every part']};
+const hwLabel = id => { const t = hwParse(id); if(!t) return id; if(t.kind === 'test') return 'Speaking practice test ' + t.topic; if(HW_LIS[t.kind]) return HW_LIS[t.kind][0] + camName(t.topic); const tp = hwTopic(t); return 'Part '+t.part+' · '+(tp ? tp.name : t.topic); };
 const hwParts = id => new Set(hw.results.filter(r => r.item === id).map(r => +r.score));   // cue-card lesson: which parts are done
 const hwDone = id => { const t = hwParse(id); return t && t.kind === 'card' ? hwParts(id).size : hw.results.filter(r => r.item === id).length; };
 const hwWho = () => student ? (student.name+'|'+student.cls) : '';
@@ -1771,7 +1773,7 @@ function hwRender(){
       if(seen[g]) seen[g].parts.push(x); else { seen[g] = {id:x.id, t:{...x.t, kind:'vocab'}, parts:[x]}; out.push(seen[g]); } });
     out.forEach(x => { if(x.parts && x.parts.length === 1){ x.t = x.parts[0].t; delete x.parts; } });
     return out; };
-  const topicOf = t => { if(t.kind === 'test') return 'Speaking practice test ' + t.topic; if(t.kind === 'listen') return '🎧 ' + camName(t.topic); const tp = hwTopic(t); return tp ? tp.name : t.topic; };
+  const topicOf = t => { if(t.kind === 'test') return 'Speaking practice test ' + t.topic; if(HW_LIS[t.kind]) return HW_LIS[t.kind][1] + camName(t.topic); const tp = hwTopic(t); return tp ? tp.name : t.topic; };
   const isDone = ({id, t, parts}) => parts ? parts.every(x => hwDone(x.id)) : hwDone(id) >= t.need;
   // one short task line (inside the open part)
   const taskHtml = ({id, t, parts}) => {
@@ -1781,7 +1783,7 @@ function hwRender(){
       what = '📚 Vocabulary ' + parts.map(x => hwDone(x.id) ? '✅' : VOC_ICON[x.t.kind].split(' ')[0]).join(' ');
     } else {
       need = t.need; n = Math.min(hwDone(id), need);
-      what = t.kind === 'listen' ? '🎧 IELTS Listening test: 4 parts, 40 questions'
+      what = HW_LIS[t.kind] ? HW_LIS[t.kind][2]
         : t.kind === 'test' ? '🎯 15-minute speaking test with an estimated band score'
         : t.kind === 'speak' ? '🎲 ' + need + ' ' + (t.part === 2 ? 'cue card' : 'question') + (need > 1 ? 's' : '')
         : t.kind === 'card' ? '🃏 “' + (hwQText(t) || 'a cue card') + '” ' + STEPS.map((x, i) => hwParts(id).has(i + 1) ? '✅' : x[2]).join(' ')
@@ -1826,7 +1828,7 @@ $('hw').addEventListener('click', e => {
   const b = e.target.closest('button[data-hw]'); if(!b) return;
   const t = hwParse(b.dataset.hw); if(!t || tick || rolling) return;
   if(t.kind === 'test'){ location.href = 'practice-test-' + t.topic + '.html?hw=' + encodeURIComponent(b.dataset.hw); return; }
-  if(t.kind === 'listen'){ location.href = 'listening.html?hw=' + encodeURIComponent(b.dataset.hw) + '#' + t.topic; return; }
+  if(HW_LIS[t.kind]){ location.href = 'listening.html?hw=' + encodeURIComponent(b.dataset.hw) + '#' + t.topic; return; }
   choosePart(t.part, t.topic);
   if(t.part === 2){   // cue cards have no dice: open the card, or the list of cards
     const n = t.qk ? questions.findIndex(x => qCode(x.title) === t.qk) : -1;
