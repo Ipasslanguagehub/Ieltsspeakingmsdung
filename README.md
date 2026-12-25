@@ -59,7 +59,7 @@ Setup (about 5 minutes, free):
 If you change `sheet-script.gs` later: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy** (the URL stays the same).
 
 ## Speaking Parts
-- **Part 1** – interview: short personal questions (12 topics, 30 seconds). The question is read aloud; **🔊 Listen again** and **👁 See the question** are right under it.
+- **Part 1** – interview: short personal questions (12 topics, 30 seconds). The question is read aloud; **🔊 Listen again** and **👁 See the question** (opens after two listens) are right under it.
 - **Part 2** – long turn: 33 cue cards in 6 topics, no dice. Every card is a small lesson with 3 parts: Explore the ideas (plan), Learn the words (Words, Match, Word Rush, Complete), Practise the test (1 minute to prepare, up to 2 minutes to speak). Lessons are in `speaking-cards.js` (the same file as on the ielts-class and ieltsmsdung082026 sites), one entry for each card title. Link to one card: `#p2/objects/7`.
   Homework item: `rs:2:<topic>:c-<code of the card>:<random>`; each finished part is one result with score 1, 2 or 3 (= which part).
 - **Part 3** – discussion: longer answers (12 topics, 60 seconds).
@@ -310,7 +310,7 @@ Setup (about 5 minutes, free):
 If you change `sheet-script.gs` later: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy** (the URL stays the same).
 
 ## Speaking Parts
-- **Part 1** – interview: short personal questions (12 topics, 30 seconds). The question is read aloud; **🔊 Listen again** and **👁 See the question** are right under it.
+- **Part 1** – interview: short personal questions (12 topics, 30 seconds). The question is read aloud; **🔊 Listen again** and **👁 See the question** (opens after two listens) are right under it.
 - **Part 2** – long turn: 33 cue cards in 6 topics, no dice. Every card is a small lesson with 3 parts: Explore the ideas (plan), Learn the words (Words, Match, Word Rush, Complete), Practise the test (1 minute to prepare, up to 2 minutes to speak). Lessons are in `speaking-cards.js` (the same file as on the ielts-class and ieltsmsdung082026 sites), one entry for each card title. Link to one card: `#p2/objects/7`.
   Homework item: `rs:2:<topic>:c-<code of the card>:<random>`; each finished part is one result with score 1, 2 or 3 (= which part).
 - **Part 3** – discussion: longer answers (12 topics, 60 seconds).
