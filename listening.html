@@ -60,7 +60,7 @@ h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:10px 0 4px}
 .qbox td p{margin:3px 0}
 .qbox td input.gap{width:115px}
 .qbox img{max-width:100%;height:auto;border-radius:10px;background:#fff}
-.gw{display:inline-flex;align-items:center;gap:4px;margin:2px 4px;white-space:nowrap}
+.gw{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:4px;margin:2px 4px}
 .gn{font:700 14px Fredoka,sans-serif;color:var(--blue)}
 input.gap{font:16px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:10px;padding:3px 8px;width:150px}
 textarea.why{display:block;width:100%;margin-top:8px;min-height:46px;resize:vertical;font:15px Nunito,sans-serif;color:var(--ink);background:light-dark(#fffbea,#1f1d38);border:2px dashed light-dark(#e3c56a,#5a5130);border-radius:12px;padding:7px 11px}
@@ -120,8 +120,10 @@ details.script p{margin:6px 0}
   .qrail{display:none}
   .qbox table{font-size:14px;display:block;overflow-x:auto;max-width:100%}
   input.gap{width:118px}
+  .pgrid{display:block}.pgrid>.lvbox .lvoc{margin:12px 0}
 }
 </style>
+<link rel="stylesheet" href="listen-extras.css">
 </head>
 <body>
 <div class="wrap">
@@ -144,7 +146,9 @@ details.script p{margin:6px 0}
       <li>Choose a test below. Each test has 4 parts. The recording is on the left, the questions are on the right.</li>
       <li>Play the recording and answer the questions. You can pause, go back 5 seconds or slow it down.</li>
       <li>For every question with letters (A, B, C…), write the <b>key information</b> you heard that shows why you chose that answer. Gap fills have no key information box: the words you write are the key information.</li>
-      <li>Press <b>Submit</b>. Then you see your score, your estimated band, the right answers and the audioscript.</li>
+      <li>📚 Under the player there are words and phrases from the recording. Click one to learn it, or do the word quiz under the test.</li>
+      <li>Press <b>Submit</b>. Then you see your score, your estimated band and the right answers.</li>
+      <li>✍️ Then do the <b>listening dictation</b> under each part: 5 phrases that are hard to hear. After you check it, the full audioscript opens.</li>
     </ol>
     <p class="note" style="margin:10px 0 0">Your answers are kept on this device while you work, so you can stop and come back later.</p>
   </section>
@@ -155,6 +159,7 @@ details.script p{margin:6px 0}
   </section>
 
   <div id="hwbar" class="hwbar" hidden></div>
+  <div id="lnav"></div>
   <div id="sheet"></div>
 
   <section class="card" id="sendCard" hidden>
@@ -165,10 +170,17 @@ details.script p{margin:6px 0}
     </div>
     <p class="note" id="src" style="margin:10px 0 0"></p>
   </section>
+  <div id="lvSection" hidden></div>
   </div>
 </div>
 <div id="toast"></div>
 <script src="config.js"></script>
+<script src="wordsync.js"></script>
+<script src="listening-vocab.js"></script>
+<script src="listening-dictation.js"></script>
+<script src="listen-vocab.js"></script>
+<script src="listen-dictation.js"></script>
+<script src="listen-extras.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -198,6 +210,26 @@ const HW_ITEM = params.get('hw') || '';
 const fromHash = () => (location.hash.match(/c\d+t\d/) || [])[0];
 let cur = fromHash() || (HW_ITEM.match(/^rs:5:(c\d+t\d):/) || [])[1] || '';
 let T = null;   // the open test's data
+// 📚 vocabulary and ✍️ dictation (listen-extras.js): homework items "rs:5:c15t1:lvocab:<random>" and "rs:5:c15t1:ldict:<random>"
+const X = ListenExtras({who: me, peek: !!window.TEACHER_PREVIEW, send: async (kind, id, label, score, total, answers) => {
+  if(window.TEACHER_PREVIEW || !AI_URL || !total) return;
+  const clip = v => String(v ?? '').slice(0, 400), ans = answers.map(x => ({q: x.q, s: clip(x.s), a: clip(x.a), ok: !!x.ok, c: clip(x.c)}));
+  try{
+    for(const item of hwItems(id, kind)){
+      const r = await fetch(AI_URL + '/class', {method: 'POST', headers: {'Content-Type': 'application/json'}, keepalive: true, body: JSON.stringify({type: 'res_add', name: student.name, cls: student.cls || '', item, label, score, total, answers: ans})});
+      const j = await r.json().catch(() => ({})); if(!r.ok || j.ok === false) throw new Error();
+    }
+    toast('Score sent to your teacher ✓');
+  }catch(e){ toast('Your score could not be sent. Check the internet.'); }
+}});
+const goOf = () => (location.hash.match(/\/(vocab|dictation)$/) || [])[1] || ({lvocab: 'vocab', ldict: 'dictation'}[HW_ITEM.split(':')[3]] || '');   // homework links …#c15t1/vocab
+let goTo = goOf();
+function drawExtras(){
+  const id = T.id;
+  X.draw({id, pid: id, title: nameOf(id), done: !!result(id), nav: $('lnav'), section: $('lvSection'),
+    parts: T.parts.map((p, i) => { const q = c => $('part' + (i + 1)).querySelector(c);
+      return {script: p.script, items: (window.LISTENING_DICTATION || {})[id + '.' + (i + 1)], audio: q('audio.player'), vocab: q('.lvbox'), dict: q('.dictbox'), text: q('.scriptbox')}; })});
+}
 const cache = {};
 const getTest = id => cache[id] || (cache[id] = fetch('listening/' + id + '.json').then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }));
 const result = id => { try{ return JSON.parse(store.get(resKey(id)) || 'null'); }catch(e){ return null; } };
@@ -266,13 +298,14 @@ function refreshUsed(){
 async function open(id){
   if(T) save();
   cur = id; drawBooks();
-  if(location.hash !== '#' + id) history.replaceState(null, '', location.pathname + location.search + '#' + id);
-  $('sheet').innerHTML = '<section class="card"><p class="note">Loading the test…</p></section>'; $('sendCard').hidden = true;
+  if(location.hash.split('/')[0] !== '#' + id) history.replaceState(null, '', location.pathname + location.search + '#' + id);
+  $('sheet').innerHTML = '<section class="card"><p class="note">Loading the test…</p></section>'; $('sendCard').hidden = true; $('lnav').innerHTML = ''; $('lvSection').hidden = true;
   try{ T = await getTest(id); }catch(e){ T = null; $('sheet').innerHTML = `<section class="card"><p>Could not load this test (${esc(e.message)}). Check your internet and try again.</p></section>`; return; }
   if(cur !== id) return;
   const res = result(id);
   $('hwbar').hidden = !HW_ITEM || !HW_ITEM.includes(':' + id + ':');
-  $('hwbar').textContent = '📚 This test is your homework. Press Submit when you finish, and your teacher gets your score.';
+  $('hwbar').textContent = {lvocab: '📚 The vocabulary of this test is your homework: learn the words, then do the 🎯 word quiz. Your teacher gets your score.',
+    ldict: '✍️ The listening dictation of this test is your homework. ' + (res ? 'It is under each part.' : 'It opens under each part after you do the test and press Submit.')}[HW_ITEM.split(':')[3]] || '📚 This test is your homework. Press Submit when you finish, and your teacher gets your score.';
   $('sheet').innerHTML = T.parts.map((p, i) => `<section class="card part" id="part${i + 1}">
     <h2>Part ${i + 1} <small>${esc(p.qs)}</small></h2>
     <div class="pgrid"><div class="pleft">
@@ -280,26 +313,18 @@ async function open(id){
       <div class="pbtns"><button type="button" class="pill sm" data-skip="-5">⏪ 5 s</button><button type="button" class="pill sm" data-skip="5">5 s ⏩</button>
         <label class="spd">Speed <select data-rate><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option></select></label></div>
       <p class="tip">Pause ⏸ at any question, go back 5 seconds and listen again.</p>
-    </div><div class="qwrap"><div class="qbox">${p.html}</div><div class="qrail" aria-hidden="true"><div class="qthumb"></div></div></div></div>
-    <div class="scriptbox" data-part="${i}"></div></section>`).join('');
+    </div><div class="lvbox"></div><div class="qwrap"><div class="qbox">${p.html}</div><div class="qrail" aria-hidden="true"><div class="qthumb"></div></div></div></div>
+    <div class="dictbox"></div><div class="scriptbox"></div></section>`).join('');
   document.querySelectorAll('#sheet img').forEach(im => { im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; });
   layoutMatching();
   try{ fill(JSON.parse(store.get(draftKey(id)) || '{}')); }catch(e){}
   refreshUsed();
-  chips(); scripts(!!res);
+  chips(); drawExtras();
   $('sendCard').hidden = false; $('msg').textContent = '';
   $('src').innerHTML = `Recordings and questions: <a href="${esc(T.src)}" target="_blank" rel="noopener">ieltstrainingonline.com</a>`;
   if(res) showMarks(res.marks, res.score);
   setupBoxes();
-}
-function scripts(show){
-  document.querySelectorAll('#sheet .scriptbox').forEach(box => {
-    const i = +box.dataset.part, p = T.parts[i];
-    const html = T.fullScript ? (i === 3 ? T.parts[0].script : '') : p.script;
-    const title = T.fullScript ? 'Audioscript – all 4 parts' : 'Audioscript – Part ' + (i + 1);
-    if(!html){ box.innerHTML = ''; return; }
-    box.innerHTML = show ? `<details class="script"><summary>📜 ${title}</summary>${html}</details>` : `<p class="locked">🔒 The answers and the audioscript open after you submit.</p>`;
-  });
+  if(goTo){ X.go(goTo); return goTo = ''; }   // '' = already scrolled to the vocabulary or the dictation
 }
 // right-hand question boxes: their own scroll bar (always visible – some browsers hide the normal one)
 const wide = () => window.innerWidth > 980;
@@ -365,20 +390,19 @@ function showMarks(marks, score){
     const x = document.querySelector(`#sheet [data-x="${no}"]`); if(x) x.innerHTML = `<b>${no}. ${esc(k.show)}</b>`;
     const q = document.querySelector(`#sheet [data-qbox="${no}"]`); if(q) q.classList.add('reviewed');
   }
-  scripts(true);
   if(score != null) $('msg').innerHTML = `Your score: ${score} / 40 · <span class="band">estimated band ${bandOf(score)}</span>`;
 }
 
 // homework items for this test (from the homework list the home page keeps on this device), plus the link's own item
-function hwItems(id){
-  const out = new Set(); if(HW_ITEM && HW_ITEM.includes(':' + id + ':')) out.add(HW_ITEM);
-  try{ const hw = JSON.parse(store.get('rs_hw_cache') || 'null'); (hw && hw.assignments || []).forEach(a => (a.items || []).forEach(x => { if(String(x).startsWith('rs:5:' + id + ':listen')) out.add(x); })); }catch(e){}
-  if(!out.size) out.add('rs:5:' + id + ':listen');
+function hwItems(id, kind = 'listen'){
+  const out = new Set(), base = 'rs:5:' + id + ':' + kind; if((HW_ITEM + ':').startsWith(base + ':')) out.add(HW_ITEM);
+  try{ const hw = JSON.parse(store.get('rs_hw_cache') || 'null'); (hw && hw.assignments || []).forEach(a => (a.items || []).forEach(x => { if((x + ':').startsWith(base + ':')) out.add(x); })); }catch(e){}
+  if(!out.size) out.add(base);
   return [...out];
 }
 
 $('books').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if(b) open(b.dataset.t).then(() => window.scrollTo({top: $('sheet').offsetTop - 10, behavior: 'smooth'})); });
-window.addEventListener('hashchange', () => { const h = fromHash(); if(h && h !== cur) open(h); });
+window.addEventListener('hashchange', () => { const h = fromHash(), g = (location.hash.match(/\/(vocab|dictation)$/) || [])[1]; if(h && h !== cur){ goTo = g || ''; open(h); } else if(h && g) X.go(g); });
 $('sheet').addEventListener('input', e => { e.target.classList.remove('miss'); const q = e.target.closest('.q'); if(q) q.querySelectorAll('.miss').forEach(x => x.classList.remove('miss')); save(); });
 $('sheet').addEventListener('change', e => {
   if(e.target.matches('[data-rate]')){ e.target.closest('.pleft').querySelector('audio').playbackRate = +e.target.value; return; }
@@ -394,7 +418,7 @@ $('sheet').addEventListener('click', e => {
 });
 // one recording at a time
 $('sheet').addEventListener('play', e => document.querySelectorAll('#sheet audio').forEach(a => { if(a !== e.target) a.pause(); }), true);
-$('clear').addEventListener('click', () => { if(!T || !confirm('Clear all your answers for ' + nameOf(T.id) + '?')) return; store.del(draftKey(T.id)); store.del(resKey(T.id)); const id = T.id; T = null; open(id); });
+$('clear').addEventListener('click', () => { if(!T || !confirm('Clear all your answers for ' + nameOf(T.id) + '?')) return; store.del(draftKey(T.id)); store.del(resKey(T.id)); X.forget(T.id); const id = T.id; T = null; open(id); });
 
 $('send').addEventListener('click', async () => {
   if(!T) return;
@@ -428,7 +452,7 @@ $('send').addEventListener('click', async () => {
     return {q: 'Q' + no + ' (Part ' + part + ')', s: (v.ans || '') + (marks[no] ? ' ✓' : ' ✗ (' + k.show + ')'), a: k.t === 'gap' ? '' : 'Key information: ' + (v.why || ''), ok: marks[no], c: k.show};
   });
   store.set(resKey(T.id), JSON.stringify({marks, score, at: Date.now()}));
-  drawBooks(); showMarks(marks, score);
+  drawBooks(); showMarks(marks, score); drawExtras();
   if(window.TEACHER_PREVIEW){ $('msg').innerHTML += ' <span class="note">(preview: not sent)</span>'; return; }
   if(!AI_URL){ $('msg').innerHTML += ' <span class="note">(not sent: no Worker link in config.js)</span>'; return; }
   $('send').disabled = true;
@@ -441,14 +465,14 @@ $('send').addEventListener('click', async () => {
       if(!r.ok || j.ok === false) throw new Error(j.error || 'HTTP ' + r.status);
     }
     toast('Answers sent to your teacher ✓');
-    $('msg').innerHTML = `Sent ✓ Your score: ${score} / 40 · <span class="band">estimated band ${bandOf(score)}</span>. Check the answers and the audioscript under each part.`;
+    $('msg').innerHTML = `Sent ✓ Your score: ${score} / 40 · <span class="band">estimated band ${bandOf(score)}</span>. Check your answers, then do the ✍️ dictation under each part.`;
   }catch(e){
     $('msg').innerHTML += ` <span class="note">Could not send to your teacher (${esc(e.message)}). Press Submit again to retry.</span>`;
   }finally{ $('send').disabled = false; }
 });
 
 drawBooks();
-if(cur && ALL.includes(cur)) open(cur).then(() => { if(T) $('sheet').scrollIntoView({behavior: 'smooth'}); });
+if(cur && ALL.includes(cur)) open(cur).then(x => { if(T && x !== '') $('lnav').scrollIntoView({behavior: 'smooth'}); });
 }
 }
 </script>
