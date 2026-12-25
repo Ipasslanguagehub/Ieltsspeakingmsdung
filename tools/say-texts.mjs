@@ -26,7 +26,8 @@ for(const t of list(page, 'P2_TOPICS')) for(const block of t.text.split(/\n\s*\n
 for(const s of Object.values(w.SAMPLES)) add(s.a);
 const word = x => add(w.SAY.word(x[0]));
 for(const r of Object.values(w.REVIEWS)){ (r.ideas || []).forEach(i => i.say && add(i.say)); (r.vocab || []).forEach(word); }
-for(const c of Object.values(w.CARD_LESSONS)){ c.points.forEach(p => add(p.say)); c.words.forEach(word); }
+for(const c of Object.values(w.CARD_LESSONS)){ c.points.forEach(p => add(p.say)); c.words.forEach(word);
+  if(c.gaps) add(c.gaps.map((g, i) => (i+1) + '. ' + g.replace(/\{([^}]+)\}/, '$1')).join('\n')); }   // "Complete the sentences": the full answer
 // Practice tests: the questions and the model answer of "Listen and fill"
 for(const f of fs.readdirSync(new URL('../', import.meta.url)).filter(f => /^practice-test-\d+\.html$/.test(f))){
   const html = read(f), blank = list(html, 'BLANK');
