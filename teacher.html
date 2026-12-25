@@ -90,6 +90,20 @@ textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .acts .btn{min-height:40px;padding:6px 14px;font-size:15px}
 .rep{overflow-x:auto}
+/* class report: the student list scrolls in its own box, the top bar and the names stay in place */
+.rep .tblbox{overflow:auto;max-height:80vh;max-height:80dvh}
+.rep .tblbox thead th{z-index:3}.rep .tblbox thead th.stu{z-index:4}
+.tag-now{display:inline-block;background:#ffd84d;color:#3a2a00;font:600 13px Fredoka,sans-serif;border-radius:7px;padding:1px 8px;white-space:nowrap}
+.rep td.hwcell,.swt td.hwcell{background:light-dark(#fff8d6,#3a3520)}
+.whotag{display:inline-block;background:light-dark(#e6edff,#26305a);color:var(--blue);border-radius:999px;padding:0 9px;font:700 13px/1.6 Nunito,sans-serif;white-space:nowrap;vertical-align:middle}
+.who{border:2px solid var(--line);border-radius:14px;padding:10px 14px}.who legend{font-weight:700;font-size:15px;padding:0 6px}
+.who label{display:flex;gap:8px;align-items:center;font-weight:600;margin:0;cursor:pointer}.who input{width:20px;height:20px;min-height:0;flex:none;margin:0;padding:0}
+.whoR{display:flex;flex-wrap:wrap;gap:8px 22px}
+.whoL{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 14px;max-height:300px;overflow:auto;margin-top:8px}
+.miss{margin:0;padding:8px 12px;border-left:4px solid #e0a100;font-size:15px}.miss ul{margin:4px 0;padding-left:20px}
+.hwsec{border-top:2px solid var(--line);padding:12px 18px 4px}.hwsec h4{margin:0;font:600 18px Fredoka,sans-serif}
+details.fold{margin:8px 18px 14px;background:light-dark(#fff8e6,#2a2418);border:2px dashed light-dark(#e0b84a,#7a6630);border-radius:16px}
+details.fold>summary{cursor:pointer;padding:10px 14px;font:600 17px Fredoka,sans-serif}
 .rep table{border-collapse:collapse;width:100%;font-size:15px}
 .rep th,.rep td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .rep th{font-family:Fredoka,sans-serif;font-weight:600}
@@ -217,6 +231,10 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
       <div><label for="hStart">Students see it from</label><input id="hStart" type="datetime-local" required></div>
       <div><label for="hDue">Deadline</label><input id="hDue" type="datetime-local"></div>
      </div>
+     <fieldset class="who" id="hWho"><legend>👥 Who gets it?</legend>
+      <div class="whoR" role="radiogroup" aria-label="Who gets this homework?"><label><input type="radio" name="hWhoR" value="all" checked> The whole class</label><label><input type="radio" name="hWhoR" value="some"> 👤 Only chosen students</label></div>
+      <div id="hWhoBox" hidden><p class="note" style="margin:8px 0 0">Tick the students who should do it. The other students do not see this homework. <b id="hWhoN"></b></p><div class="whoL" id="hWhoL"></div></div>
+     </fieldset>
      <div>
       <label>Tasks</label>
       <div id="hTasks" style="display:grid;gap:10px"></div>
@@ -232,7 +250,7 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
   </div>
   <div id="tabReports" role="tabpanel" aria-labelledby="tR" hidden>
    <h2 style="margin:0 0 6px">📊 Homework reports</h2>
-   <p class="note" style="margin:0 0 12px">Click <b>Who has done it?</b> on a homework, then click a student's name to check their work.</p>
+   <p class="note" style="margin:0 0 12px">Click <b>Who has done it?</b> on a homework, then click a student's name to check their work. From 12 hours before the deadline, every task a student has not done yet shows a yellow <span class="tag-now">Do it now</span> in its own cell. Scroll inside the list to see all students; the top bar stays in place.</p>
    <p class="msg" id="hwListMsg" role="status" hidden></p>
    <div id="hwList"></div>
   </div>
@@ -333,7 +351,7 @@ function explain(err){
 async function load(first){
   const m = $('loadMsg'); m.className = 'msg'; m.textContent = 'Loading answers…'; m.hidden = false;
   $('reload').disabled = true;
-  const r = await call({type:'rs_list', cls:$('fCls').value, days:$('fDays').value});
+  const [r] = await Promise.all([call({type:'rs_list', cls:$('fCls').value, days:$('fDays').value}), getHw()]);   // + the homework, to show homework answers first
   $('reload').disabled = false;
   if(!r.ok){
     if(r.error === 'wrong teacher password'){ logout(); $('loginMsg').textContent = explain(r.error); $('loginMsg').hidden = false; return false; }
@@ -354,6 +372,42 @@ function fmtTime(iso){
   const d = new Date(iso);
   return d.toLocaleDateString('en-GB', {day:'2-digit', month:'short'}) + ' · ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
 }
+// one answer (used in the Answers tab)
+const answerHTML = a => `<div class="ans">
+        <div class="top"><span>${esc(fmtTime(a.t))}</span><span class="tag">${esc(a.topic)}</span>${a.group ? `<span>${esc(a.group)}</span>` : ''}
+          <span>${a.speak}s of ${a.limit}s · ${a.words} words</span>${/^Yes/.test(a.hint) ? '<span>used hint</span>' : ''}${/outline/i.test(a.hint) ? '<span>used outline</span>' : ''}</div>
+        <p class="qq">${esc(a.question)}</p>
+        <div class="player">${a.rec ? `<button class="btn" type="button" data-rec="${esc(a.rec)}">▶ Play recording</button>` : '<span class="note">⚠ No recording arrived (microphone blocked, or it was not sent)</span>'}</div>
+        <p class="said${a.answer ? '' : ' none'}">${a.answer ? esc(a.answer) : 'No words were recognised.'}</p>
+        ${a.upgraded ? `<details class="up"><summary>Upgraded answer</summary><p>${esc(a.upgraded)}</p></details>` : ''}
+      </div>`;
+// questions this student has answered but none of the tries has a recording
+function missHTML(list){
+  const by = new Map(); list.forEach(x => { const k = x.topic + '|' + qCode(x.question); if(!by.has(k)) by.set(k, []); by.get(k).push(x); });
+  const miss = [...by.values()].filter(v => !v.some(x => x.rec)).map(v => v[0]);
+  return miss.length ? `<div class="miss"><b>⚠ Answered, but no recording arrived (${miss.length} of ${by.size} question${by.size === 1 ? '' : 's'}):</b><ul>${miss.map(x => `<li>${esc(String(x.question).split('\n')[0])} <span class="note">· ${esc(fmtTime(x.t))}</span></li>`).join('')}</ul>If you need to hear ${miss.length > 1 ? 'them' : 'it'}, ask the student to record again.</div>` : '';
+}
+// does a spoken answer belong to this homework? (same topic; the chosen question or cue card; given after the homework started)
+function answerFits(x, a){
+  if((Date.parse(x.t) || 0) < (Date.parse(a.start || a.created) || 0) - 3600000) return false;
+  const tab = swNorm(x.topic), code = qCode(x.question);
+  return a.items.map(parseItem).some(t => { if(!t) return false; if(t.kind === 'test') return tab.includes('practice test');
+    if(!['speak', 'q', 'card'].includes(t.kind)) return false;
+    return tab === swNorm(('P' + t.part + ' ' + topicName(t.part, t.topic)).replace(/[\[\]*?/\\:]/g, ' ')) && (t.kind === 'speak' || t.qk === code); });
+}
+const isSpeaking = a => a.items.map(parseItem).some(t => t && ['speak', 'q', 'card', 'test'].includes(t.kind));
+// one student's answers: 🎤 the newest speaking homework first, older homework and other practice in a 📁 folder
+function studentAnswers(g){
+  const s = g[0], c = swNorm(s.cls), user = (ACC.find(x => swNorm(x.name) === swNorm(s.name) && swNorm(x.cls) === c) || {}).user;
+  const start = a => Date.parse(a.start || a.created) || 0;
+  const L = hwAll.filter(a => swNorm(a.cls) === c && start(a) <= Date.now() && isSpeaking(a) && (!a.only || a.only.includes(user))).sort((x, y) => start(y) - start(x));
+  if(!L.length) return missHTML(g) + g.map(answerHTML).join('');
+  const used = new Set(), S = L.map(a => { const own = g.filter(x => !used.has(x) && answerFits(x, a)); own.forEach(x => used.add(x)); return {a, own}; });
+  const k = S.findIndex(x => !x.a.only) + 1 || S.length, rest = g.filter(x => !used.has(x)), old = S.slice(k).filter(x => x.own.length);
+  const sec = ({a, own}) => `<div class="hwsec"><h4>🎤 ${esc(a.title)}${whoTag(a)} <span class="note">· ${a.due ? 'due ' + esc(fmtDate(a.due)) + ' · ' : ''}${own.length} answer${own.length === 1 ? '' : 's'}</span></h4>${own.length ? missHTML(own) : '<p class="note" style="margin:4px 0 8px">No answers for this homework in the days shown above.</p>'}</div>${own.map(answerHTML).join('')}`;
+  const n = old.reduce((t, x) => t + x.own.length, 0) + rest.length;
+  return S.slice(0, k).map(sec).join('') + (n ? `<details class="fold"><summary>📁 ${old.length ? 'Older homework' + (rest.length ? ' and other answers' : '') : 'Other answers (not homework)'} (${n})</summary>${old.map(sec).join('')}${rest.length ? (old.length ? '<div class="hwsec"><h4>Other answers (not homework)</h4></div>' : '') + rest.map(answerHTML).join('') : ''}</details>` : '');
+}
 function render(){
   const q = $('fName').value.trim().toLowerCase(), onlyRec = $('fRec').checked;
   const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
@@ -369,14 +423,7 @@ function render(){
     return `<details class="st"><summary><span class="av">${esc((s.name.trim().split(/\s+/).pop() || '?').charAt(0).toUpperCase())}</span>
       <span><span class="nm">${esc(s.name)}</span><br><span class="note">${esc(s.cls)}</span></span>
       <span class="cnt">${g.length} answer${g.length===1?'':'s'}<br>🎧 ${nRec}</span></summary>
-      ${g.map(a => `<div class="ans">
-        <div class="top"><span>${esc(fmtTime(a.t))}</span><span class="tag">${esc(a.topic)}</span>${a.group ? `<span>${esc(a.group)}</span>` : ''}
-          <span>${a.speak}s of ${a.limit}s · ${a.words} words</span>${/^Yes/.test(a.hint) ? '<span>used hint</span>' : ''}${/outline/i.test(a.hint) ? '<span>used outline</span>' : ''}</div>
-        <p class="qq">${esc(a.question)}</p>
-        <div class="player">${a.rec ? `<button class="btn" type="button" data-rec="${esc(a.rec)}">▶ Play recording</button>` : '<span class="note">No recording (microphone blocked, or before recordings started)</span>'}</div>
-        <p class="said${a.answer ? '' : ' none'}">${a.answer ? esc(a.answer) : 'No words were recognised.'}</p>
-        ${a.upgraded ? `<details class="up"><summary>Upgraded answer</summary><p>${esc(a.upgraded)}</p></details>` : ''}
-      </div>`).join('')}
+      ${studentAnswers(g)}
     </details>`;
   }).join('');
 }
@@ -400,6 +447,30 @@ document.addEventListener('click', async e => {
 // ================= Homework =================
 // A task id: "rs:<part>:<topic id>:<how many answers>:<random>" – the app counts a student's answers for it.
 let TOPICS = {1:[], 2:[], 3:[]}, hwAll = [], editId = '';
+// Homework for chosen students only: one extra item "only:<username>,<username>" (no such item = the whole class). a.only = [usernames] or null.
+const ONLY = /^only:/;
+const splitOnly = a => { const m = (a.items || []).find(i => ONLY.test(i)); return {...a, items: (a.items || []).filter(i => !ONLY.test(i)), only: m ? m.slice(5).split(',').filter(Boolean) : null}; };
+const nameOfUser = u => (ACC.find(x => x.user === u) || {name: u}).name;
+const whoNames = a => a.only.map(nameOfUser).sort((x, y) => x.localeCompare(y, 'vi'));
+const whoTag = a => a.only ? ` <span class="whotag" title="${esc(whoNames(a).join(', '))}">👤 ${a.only.length} student${a.only.length === 1 ? '' : 's'}</span>` : '';
+let whoSel = new Set();   // the students ticked in the homework form
+const whoOn = () => document.querySelector('input[name=hWhoR]:checked').value === 'some';
+const whoPicked = () => [...$('hWhoL').querySelectorAll('input:checked')].map(x => x.value);
+function whoCount(){ $('hWhoN').textContent = whoPicked().length + ' ticked'; }
+function drawWho(){
+  $('hWhoBox').hidden = !whoOn(); const c = swNorm($('hCls').value), L = ACC.filter(x => swNorm(x.cls) === c).sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+  $('hWhoL').innerHTML = L.map(x => `<label><input type="checkbox" value="${esc(x.user)}" ${whoSel.has(x.user) ? 'checked' : ''}> ${esc(x.name)}</label>`).join('') || '<span class="note">Type the class above first. No students are in this class yet.</span>';
+  whoCount();
+}
+function setWho(only){ whoSel = new Set(only || []); document.querySelector(`input[name=hWhoR][value=${only ? 'some' : 'all'}]`).checked = true; drawWho(); }
+$('hWho').addEventListener('change', e => { if(e.target.name === 'hWhoR'){ drawWho(); return; } e.target.checked ? whoSel.add(e.target.value) : whoSel.delete(e.target.value); whoCount(); });
+$('hCls').addEventListener('input', drawWho);
+// the homework of all classes, newest first → the answer of the sheet
+async function getHw(){
+  await topicsReady; const r = await classCall({type:'asg_all'});
+  if(r.ok) hwAll = (r.assignments || []).map(splitOnly).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+  return r;
+}
 const topicsReady = fetch('index.html?t=' + Date.now()).then(r => r.text()).then(html => {
   const block = (from, to) => { const a = html.indexOf(from), b = html.indexOf(to, a); return a < 0 ? '' : html.slice(a, b); };
   const grab = t => [...t.matchAll(/\{id:'([\w-]+)',\s*name:'([^']+)'/g)].map(m => ({id:m[1], name:m[2]}));
@@ -474,11 +545,11 @@ async function swShow(){
   $('swAllWrap').hidden = !mine.length || hw.length === mine.length;
   $('swAllNote').textContent = ` (${mine.length - hw.length} more)`;
   if(!shown.length){ $('swBody').innerHTML = `<p class="note">No spoken answers from ${esc(n)} since this homework started (${esc(fmtDate(a.start))}).</p>`; return; }
-  $('swBody').innerHTML = shown.map(x => `<div class="ans">
+  $('swBody').innerHTML = missHTML(shown) + shown.map(x => `<div class="ans">
     <div class="top"><span>${esc(fmtTime(x.t))}</span><span class="tag">${esc(x.topic)}</span>${x.group ? `<span>${esc(x.group)}</span>` : ''}
       <span>${x.speak}s of ${x.limit}s · ${x.words} words</span>${a.due && Date.parse(x.t) > Date.parse(a.due) ? '<span class="late">late</span>' : ''}</div>
     <p class="qq">${esc(x.question)}</p>
-    ${x.rec ? `<div class="player"><button class="btn" type="button" data-rec="${esc(x.rec)}">▶ Play recording</button></div>` : ''}
+    ${x.rec ? `<div class="player"><button class="btn" type="button" data-rec="${esc(x.rec)}">▶ Play recording</button></div>` : '<p class="note" style="margin:0">⚠ No recording arrived</p>'}
     <p class="said${x.answer ? '' : ' none'}">${x.answer ? esc(x.answer) : 'No words were recognised.'}</p>
     ${x.upgraded ? `<details class="up"><summary>Upgraded answer</summary><p>${esc(x.upgraded)}</p></details>` : ''}
   </div>`).join('');
@@ -614,7 +685,7 @@ function taskRow(t){
     return `<option value="${esc(x.id)}">${g.length ? '✓ ' : ''}${esc(x.name)}${g.length ? ' (given ' + gDay(g[0].a) + ')' : ''}</option>`; }).join(''); if(v) tt.value = v; };
   const gnote = div.querySelector('.gnote');
   const showGiven = () => { const g = givenOf(p.value, tt.value); gnote.hidden = !g.length;
-    gnote.innerHTML = g.length ? '✓ Already given: ' + g.map(x => `<b>${esc(x.a.title)}</b> (${esc(x.a.cls)}, ${esc(gDay(x.a))}) – ${esc([...x.kinds].map(k => SHORT[k] || KINDS[k] || k).join(', '))}`).join(' · ') + '. You can still give it again.' : ''; };
+    gnote.innerHTML = g.length ? '✓ Already given: ' + g.map(x => `<b>${esc(x.a.title)}</b> (${esc(x.a.cls)}${x.a.only ? ', only ' + esc(whoNames(x.a).join(', ')) : ''}, ${esc(gDay(x.a))}) – ${esc([...x.kinds].map(k => SHORT[k] || KINDS[k] || k).join(', '))}`).join(' · ') + '. You can still give it again.' : ''; };
   div._given = () => { fill(); showGiven(); pick(); };
   p.value = t.part; fill(); if(t.topic) tt.value = t.topic;
   const k = div.querySelector('.k'), nBox = div.querySelector('.n').parentElement;
@@ -659,6 +730,7 @@ function resetForm(){
   const now = new Date(), due = new Date(now.getTime() + 7*86400000); due.setHours(21, 0, 0, 0);
   $('hStart').value = localInput(now); $('hDue').value = localInput(due);
   if($('fCls').value) $('hCls').value = $('fCls').value;
+  setWho(null);
   $('hTasks').innerHTML = ''; $('hTasks').appendChild(taskRow());
   document.querySelectorAll('.htest,.hlisten').forEach(c => c.checked = false); refreshGiven();
 }
@@ -688,6 +760,8 @@ $('hwForm').onsubmit = async e => {
   items.push(...[...document.querySelectorAll('.hlisten:checked')].map(c => `rs:5:${c.value}:${c.dataset.k}:${rid()}`));
   if(noQ){ m.className = 'msg bad'; m.textContent = 'Tick at least one question or cue card for each task where you choose them.'; return; }
   if(!items.length){ m.className = 'msg bad'; m.textContent = 'Add at least one task.'; return; }
+  const only = whoOn() ? whoPicked() : null;
+  if(only && !only.length){ m.className = 'msg bad'; m.textContent = 'Tick at least one student in “Who gets it?”, or choose The whole class.'; return; }
   if($('hDue').value && $('hDue').value <= $('hStart').value){ m.className = 'msg bad'; m.textContent = 'The deadline must be after the start.'; return; }
   // when editing, keep the ids of unchanged tasks so students keep their progress
   const old = editId ? (hwAll.find(a => a.id === editId) || {items:[]}).items : [];
@@ -696,28 +770,27 @@ $('hwForm').onsubmit = async e => {
     if(same) used.add(same); return same || id; });
   m.textContent = 'Saving…'; $('hSave').disabled = true;
   const r = await classCall({type:'asg_save', assignment:{id: editId || undefined, title:$('hTitle').value.trim(), cls:$('hCls').value.trim(),
-    items:[...new Set(kept)], start:new Date($('hStart').value).toISOString(), due:$('hDue').value ? new Date($('hDue').value).toISOString() : '', note:$('hNote').value.trim()}});
+    items:[...new Set(kept), ...(only ? ['only:' + only.join(',')] : [])], start:new Date($('hStart').value).toISOString(), due:$('hDue').value ? new Date($('hDue').value).toISOString() : '', note:$('hNote').value.trim()}});
   $('hSave').disabled = false;
   if(!r.ok){ m.className = 'msg bad'; m.textContent = explain(r.error); return; }
-  m.innerHTML = (editId ? '✅ Homework updated.' : '✅ Homework given. Students see it the next time they open the app.') + ' <button class="linkbtn" type="button" id="goReports">See it in 📊 Homework reports</button>';
+  m.innerHTML = (editId ? '✅ Homework updated.' : `✅ Homework given. ${only ? 'The chosen students' : 'Students'} see it the next time they open the app.`) + ' <button class="linkbtn" type="button" id="goReports">See it in 📊 Homework reports</button>';
   $('goReports').onclick = () => showTab('R');
   resetForm(); loadHw();
 };
 async function loadHw(){
   const m = $('hwListMsg'); m.hidden = false; m.className = 'msg'; m.textContent = 'Loading…';
-  await topicsReady; await ovReady;
-  const r = await classCall({type:'asg_all'});
+  await ovReady;
+  const r = await getHw();
   if(!r.ok){ m.className = 'msg bad'; m.textContent = explain(r.error); return; }
-  hwAll = (r.assignments || []).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
   m.hidden = !!hwAll.length; m.textContent = 'No homework yet.'; refreshGiven();
   const now = Date.now();
   // newest homework on top: for each class the one that started last (plus any not started yet); all the others go in a 📁 folder, newest first
   const st = a => new Date(a.start || a.created || 0).getTime(), top = new Set(), seen = new Set();
   hwAll.filter(a => st(a) > now).forEach(a => top.add(a));
-  hwAll.filter(a => !(st(a) > now)).sort((a, b) => st(b) - st(a) || (b.created || '').localeCompare(a.created || '')).forEach(a => { if(!seen.has(a.cls)){ seen.add(a.cls); top.add(a); } });
+  hwAll.filter(a => !(st(a) > now)).sort((a, b) => st(b) - st(a) || (b.created || '').localeCompare(a.created || '')).forEach(a => { if(!seen.has(a.cls)){ top.add(a); if(!a.only) seen.add(a.cls); } });   // newer homework for chosen students stays on top too
   const latest = hwAll.filter(a => top.has(a)).sort((a, b) => st(b) - st(a)), older = hwAll.filter(a => !top.has(a)).sort((a, b) => st(b) - st(a));
   const card = a => `<article class="hwi" data-id="${esc(a.id)}">
-    <h3>${esc(a.title)} <span class="note">· ${esc(a.cls)}</span></h3>
+    <h3>${esc(a.title)} <span class="note">· ${esc(a.cls)}</span>${whoTag(a)}</h3>
     <div class="note">From ${esc(fmtDate(a.start))} · Deadline ${esc(fmtDate(a.due))}${a.due && Date.parse(a.due) < now ? ' (finished)' : new Date(a.start) > now ? ' (not started yet)' : ''}</div>
     <ul>${groupItems(a.items).map(x => `<li>${esc(x.t.kind === 'vocab' ? `Part ${x.t.part} · ${topicName(x.t.part, x.t.topic)} – ${SHORT.vocab}` : itemLabel(x.ids[0]))}</li>`).join('')}</ul>
     ${listenDetails(a)}${speakDetails(a)}${practiceDetails(a)}
@@ -741,7 +814,7 @@ $('hwList').addEventListener('click', async e => {
   }
   if(b.dataset.act === 'edit'){
     showTab('H'); editId = a.id; $('hwFormTitle').textContent = 'Edit homework'; $('hSave').textContent = 'Save changes'; $('hCancel').hidden = false;
-    $('hTitle').value = a.title; $('hCls').value = a.cls; $('hNote').value = a.note || '';
+    $('hTitle').value = a.title; $('hCls').value = a.cls; setWho(a.only); $('hNote').value = a.note || '';
     $('hStart').value = a.start ? localInput(new Date(a.start)) : ''; $('hDue').value = a.due ? localInput(new Date(a.due)) : '';
     $('hTasks').innerHTML = '';
     const rowsT = [];   // chosen questions (or cue cards) of the same topic go back into one task
@@ -765,7 +838,8 @@ $('hwList').addEventListener('click', async e => {
   if(!r.ok){ box.innerHTML = `<p class="msg bad">${esc(explain(r.error))}</p>`; return; }
   const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
   const roster = (window.ROLL_SPEAK_ACCOUNTS || []).filter(x => norm(x.cls) === norm(a.cls)).map(x => x.name);
-  const names = [...new Set([...roster, ...(r.students || []), ...(r.results || []).map(x => x.name)])].sort((x, y) => x.split(' ').pop().localeCompare(y.split(' ').pop(), 'vi') || x.localeCompare(y, 'vi'));
+  const chosen = a.only && new Set(whoNames(a).map(norm));   // homework for chosen students: only their rows
+  const names = [...new Set([...roster, ...(r.students || []), ...(r.results || []).map(x => x.name)])].filter(n => !chosen || chosen.has(norm(n))).sort((x, y) => x.split(' ').pop().localeCompare(y.split(' ').pop(), 'vi') || x.localeCompare(y, 'vi'));
   const tasks = groupItems(a.items);   // 📚 Vocabulary = one column for its 3 activities
   const resOf = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id);
   const partsOf = (n, id) => [...new Set(resOf(n, id).map(x => +x.score))].sort();   // cue-card lesson: which of the 3 parts are done
@@ -778,9 +852,11 @@ $('hwList').addEventListener('click', async e => {
   const times = (n, id) => (r.results || []).filter(x => norm(x.name) === norm(n) && x.item === id).map(x => Date.parse(x.t) || 0).sort((p, q) => p - q);
   const taskTime = (n, {ids, t}) => t.kind === 'vocab' ? Math.max(...ids.map(id => times(n, id)[0] || 0)) : (times(n, ids[0])[t.need - 1] || 0);
   const due = a.due ? Date.parse(a.due) : 0;
+  const soon = !!due && Date.now() >= due - 12 * 3600e3;   // from 12 hours before the deadline: "Do it now" in every cell with nothing done yet
   let finished = 0, started = 0, notStarted = 0, lateN = 0;
   const rowsHtml = names.map(n => {
     const cells = tasks.map(({ids, t}) => {
+      if(soon && !ids.some(id => count(n, id))) return '<td class="hwcell" title="Not done yet"><span class="tag-now">Do it now</span></td>';
       if(t.kind === 'vocab'){
         const done = ids.filter(id => count(n, id)).length;
         const detail = ids.map(id => { const k = parseItem(id).kind, b = best(n, id); return ICON[k] + ' ' + (b ? (b.total ? b.score + '/' + b.total : '✅') : '—'); }).join('  ');
@@ -825,7 +901,7 @@ $('hwList').addEventListener('click', async e => {
   const heads = tasks.map(head).join('');
   const chip = (f, label) => `<button class="rchip" type="button" data-f="${f}" aria-pressed="${f === 'all'}">${label}</button>`;
   box.innerHTML = `<div class="rchips">${chip('all', '👥 All ' + names.length)}${chip('ok', '✅ Done ' + finished)}${due ? chip('late', '🕓 Done late ' + lateN) : ''}${chip('part', '⏳ Started ' + started)}${chip('no', '⭕ Not started ' + notStarted)}</div>
-    <table><thead><tr><th class="stu">Student · status</th>${heads}</tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table>
+    <div class="tblbox"><table><thead><tr><th class="stu">Student · status</th>${heads}</tr></thead><tbody>${rowsHtml || '<tr><td colspan="9" class="note">No students found for this class.</td></tr>'}</tbody></table></div>
     ${keyQs.length ? `<ul class="rkey">${keyQs.map(k => `<li><b>${esc(k.top)} ${esc(k.sub)}</b> – ${esc(k.q)}</li>`).join('')}</ul>` : ''}
     <p class="note" style="margin:8px 0 0">Click a name to check their work (◀ ▶ or the arrow keys go to the next student; ✓ = already checked). 📚 Vocabulary = 🧩 match + 🎮 Word Rush + ✍️ complete (score = right the first time / total). 🃏 Cue-card lesson = 💡 ideas + 📚 words + 🎤 test: click 1/3, 2/3 or 3/3 to read the student's plan.</p>`;
   // 🃏 Cue-card lesson: the student's plan
@@ -833,7 +909,7 @@ $('hwList').addEventListener('click', async e => {
     ev.stopPropagation();
     const [n, id] = bt.dataset.plan.split('|'), old = box.querySelector('.lans'); if(old){ old.remove(); if(old.dataset.k === bt.dataset.plan) return; }
     const one = resOf(n, id).filter(x => +x.score === 1).pop(), A = (one && one.answers || []).filter(x => x.q !== 'Part'), P = partsOf(n, id);
-    box.querySelector('table').insertAdjacentHTML('afterend', `<div class="lans" data-k="${esc(bt.dataset.plan)}"><h3 style="margin:0 0 6px">🃏 ${esc(n)} – ${esc(itemLabel(id))}</h3><p>${CARD_PARTS.map((x, i) => (P.includes(i + 1) ? '✅ ' : '⭕ ') + esc(x)).join(' &nbsp; ')}</p>
+    box.querySelector('.tblbox').insertAdjacentHTML('afterend', `<div class="lans" data-k="${esc(bt.dataset.plan)}"><h3 style="margin:0 0 6px">🃏 ${esc(n)} – ${esc(itemLabel(id))}</h3><p>${CARD_PARTS.map((x, i) => (P.includes(i + 1) ? '✅ ' : '⭕ ') + esc(x)).join(' &nbsp; ')}</p>
       ${A.length ? `<table><thead><tr><th>The student's plan</th><th>Key words</th></tr></thead><tbody>${A.map(x => `<tr><td>${esc(x.s)}</td><td>${esc(x.a)}</td></tr>`).join('')}</tbody></table>` : '<p class="note">No plan yet.</p>'}<p class="note">Click the student's name to hear the recording.</p></div>`);
     box.querySelector('.lans').scrollIntoView({behavior:'smooth', block:'nearest'});
   });
@@ -845,7 +921,7 @@ $('hwList').addEventListener('click', async e => {
     const test = parseItem(id).kind === 'listen';   // the word quiz and the dictation: question, what the student wrote, the right answer
     const rows = (b && b.answers || []).map(x => test ? `<tr><td><b>${esc(x.q)}</b></td><td class="${x.ok ? 'ok' : 'no'}">${esc(x.s)}</td><td>${esc(String(x.a || '').replace(/^Key information: /, ''))}</td></tr>`
       : `<tr><td><b>${esc(x.q)}</b> ${esc(x.s)}</td><td class="${x.ok ? 'ok' : 'no'}">${x.ok ? '✓' : '✗'} ${esc(x.a || '(nothing)')}</td><td>${esc(x.c)}</td></tr>`).join('');
-    box.querySelector('table').insertAdjacentHTML('afterend', `<div class="lans" data-k="${esc(bt.dataset.lis)}"><h3 style="margin:0 0 6px">${esc(n)} – ${esc(itemLabel(id))}: ${b.score}/${b.total}${test ? ` (band ${camBand(b.score)})` : ''}</h3>
+    box.querySelector('.tblbox').insertAdjacentHTML('afterend', `<div class="lans" data-k="${esc(bt.dataset.lis)}"><h3 style="margin:0 0 6px">${esc(n)} – ${esc(itemLabel(id))}: ${b.score}/${b.total}${test ? ` (band ${camBand(b.score)})` : ''}</h3>
       <table><thead><tr><th>Question</th><th>Answer</th><th>${test ? '🔑 Key information' : 'Right answer'}</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="note">No answers saved.</td></tr>'}</tbody></table></div>`);
     box.querySelector('.lans').scrollIntoView({behavior:'smooth', block:'nearest'});
   });
@@ -1024,14 +1100,14 @@ function fillPwClasses(){
   fillPwStudents();
 }
 $('pCls').onchange = fillPwStudents;
-$('pReset').onclick = async () => {
-  const user = $('pStu').value, m = $('pMsg');
+$('pReset').onclick = () => resetPw($('pStu').value, $('pReset'), $('pMsg'));
+async function resetPw(user, btn, m){
   const acc = (window.ROLL_SPEAK_ACCOUNTS || []).find(x => x.user === user);
   if(!acc) return;
   if(!confirm(`Reset ${acc.name}'s password to the class password?`)) return;
-  $('pReset').disabled = true; m.className = 'msg'; m.textContent = 'Resetting…'; m.hidden = false;
+  btn.disabled = true; m.className = 'msg'; m.textContent = 'Resetting…'; m.hidden = false;
   const r = await call({type:'acc_reset', user});
-  $('pReset').disabled = false;
+  btn.disabled = false;
   if(!r.ok){
     if(r.error === 'wrong teacher password'){ logout(); $('loginMsg').textContent = explain(r.error); $('loginMsg').hidden = false; return; }
     m.className = 'msg bad'; m.textContent = explain(r.error); return;
@@ -1040,7 +1116,7 @@ $('pReset').onclick = async () => {
   m.textContent = r.reset
     ? `✅ ${acc.name}'s password is back to the class password. Give them the class password; they will choose a new one when they log in.`
     : `${acc.name} is already using the class password.`;
-};
+}
 fillPwClasses();
 // ---- 👥 Student accounts: add or remove students (kept in the sheet tab "Students", together with accounts.js) ----
 const ACC = window.ROLL_SPEAK_ACCOUNTS = window.ROLL_SPEAK_ACCOUNTS || [];
@@ -1052,7 +1128,7 @@ async function loadRoster(){
     const r = await (await fetch(AI_URL + '/roster', {method:'POST', headers:{'Content-Type':'text/plain'}, body:'{}'})).json();
     if(r && r.ok && Array.isArray(r.list)) ACC.splice(0, ACC.length, ...r.list);
   }catch(e){}
-  fillPwClasses(); fillStuClasses(); fillClassList();
+  fillPwClasses(); fillStuClasses(); fillClassList(); drawWho();
   if($('vWho').options.length){ $('vWho').innerHTML = ''; if(!$('tabView').hidden) openView(); }
 }
 function fillStuClasses(){
@@ -1064,13 +1140,14 @@ function fillStuClasses(){
 function fillStuList(){
   const c = $('sCls').value, list = ACC.filter(x => String(x.cls || '').trim() === c).sort((a, b) => a.name.localeCompare(b.name, 'vi'));
   $('sCount').textContent = list.length + ' student' + (list.length === 1 ? '' : 's');
-  $('sList').innerHTML = list.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td>${esc(x.user)}</td><td><button class="btn ghost" type="button" data-rm="${esc(x.user)}">Remove</button></td></tr>`).join('')
+  $('sList').innerHTML = list.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td>${esc(x.user)}</td><td><button class="btn ghost" type="button" data-rp="${esc(x.user)}">Reset password</button> <button class="btn ghost" type="button" data-rm="${esc(x.user)}">Remove</button></td></tr>`).join('')
     || '<tr><td colspan="4" class="note">No students in this class.</td></tr>';
 }
 $('sCls').onchange = fillStuList;
 const sMsg = (t, bad) => { const m = $('sMsg'); m.className = 'msg' + (bad ? ' bad' : ''); m.textContent = t; m.hidden = false; };
 const sFail = r => { if(r.error === 'wrong teacher password'){ logout(); $('loginMsg').textContent = explain(r.error); $('loginMsg').hidden = false; return; } sMsg(explain(r.error), true); };
 $('sList').onclick = async e => {
+  const p = e.target.closest('[data-rp]'); if(p){ resetPw(p.dataset.rp, p, $('sMsg')); return; }
   const b = e.target.closest('[data-rm]'); if(!b) return;
   const acc = ACC.find(x => x.user === b.dataset.rm); if(!acc) return;
   if(!confirm(`Remove ${acc.name} (${acc.user}) from ${acc.cls}? They will not be able to log in any more. Their past answers stay in your sheet.`)) return;
