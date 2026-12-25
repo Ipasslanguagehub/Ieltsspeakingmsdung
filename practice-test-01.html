@@ -260,6 +260,8 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
 <script src="config.js"></script>
 <script src="wordsync.js"></script>
 <script src="wordpick.js"></script>
+<script src="say-list.js"></script>
+<script src="say.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -295,15 +297,21 @@ let voices = [];
 const quality = v => (/natural|neural/i.test(v.name) ? 10 : /online|enhanced|premium/i.test(v.name) ? 7 : /google/i.test(v.name) ? 5 : 0) + (/en[-_](gb|us)/i.test(v.lang) ? 1 : 0);
 function loadVoices(){
   voices = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^en[-_]/i.test(v.lang)).sort((a,b) => quality(b)-quality(a) || a.name.localeCompare(b.name));
-  const saved = store.get('rs_test_voice'), chosen = voices.find(v => v.name===saved) || voices[0];
-  const html = !voices.length ? '<option value="">(no English voice found)</option>' : voices.map(v => `<option value="${esc(v.name)}"${v===chosen?' selected':''}>${esc(v.name.replace(/^(Microsoft|Google|Apple)\s+/i,''))}</option>`).join('');
+  const saved = store.get('rs_test_voice'), chosen = voices.find(v => v.name===saved);
+  // the recording is the normal voice: it works on every phone. A device voice is used only when the student picks one.
+  const html = '<option value="">Recorded voice (best)</option>' + voices.map(v => `<option value="${esc(v.name)}"${v===chosen?' selected':''}>${esc(v.name.replace(/^(Microsoft|Google|Apple)\s+/i,''))}</option>`).join('');
   document.querySelectorAll('.voiceSel').forEach(s => s.innerHTML = html);
 }
 document.querySelectorAll('.voiceSel').forEach(s => s.onchange = e => { store.set('rs_test_voice', e.target.value); });
 if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = loadVoices; } loadVoices();
+const pickedVoice = () => { const s = document.querySelector('.voiceSel'); return s ? s.value : ''; };
 function speak(text, rate){
+  if(!pickedVoice() && SAY.play(text, {fail: () => deviceSpeak(text, rate)})) return true;
+  return deviceSpeak(text, rate);
+}
+function deviceSpeak(text, rate){
   if(!window.speechSynthesis) return false;
-  const n = document.querySelector('.voiceSel') && document.querySelector('.voiceSel').value;
+  const n = pickedVoice();
   const u = new SpeechSynthesisUtterance(text), v = voices.find(x => x.name===n) || voices[0];
   if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
   u.rate = rate || 1; speechSynthesis.speak(u); return true;
@@ -327,7 +335,7 @@ function renderClock(){
   $('gClock').textContent = fmt(left); $('gClock').classList.toggle('low', left <= 60);
   if(left <= 0 && T.running) finishTest(true);
 }
-function clearAll(){ runId++; clearInterval(ansTimer); ansTimer = null; clearInterval(prepTimer); prepTimer = null; stopRec(); if(window.speechSynthesis) speechSynthesis.cancel(); }
+function clearAll(){ runId++; clearInterval(ansTimer); ansTimer = null; clearInterval(prepTimer); prepTimer = null; stopRec(); SAY.stop(); if(window.speechSynthesis) speechSynthesis.cancel(); }
 function startTest(){
   clearAll();
   T = {stages: buildStages(), i: 0, answers: [], t0: Date.now(), running: true, id: 'run-' + Date.now().toString(36)};
@@ -844,17 +852,26 @@ $('samples').onclick = e => { const b = e.target.closest('.samp'); if(!b) return
 // 3 · Listen and fill
 $('lBank').innerHTML = BLANK.slice().sort((a,b)=>a.localeCompare(b)).map(w => `<li>${esc(w)}</li>`).join('');
 $('lModel').innerHTML = MODEL.map(p => '<p>' + esc(p).replace(/\{(\d+)\}/g, (m,n) => `<span class="blank"><span class="bn">${n}</span><input data-i="${n-1}" autocomplete="off" aria-label="Blank ${n}"></span>`) + '</p>').join('');
-let lTalking = false, lTries = 0;
-function lStop(){ lTalking = false; if(window.speechSynthesis) speechSynthesis.cancel(); $('lPlay').textContent = '▶ Listen'; }
+let lTalking = false, lTries = 0, lRun = 0;
+function lStop(){ lTalking = false; SAY.stop(); if(window.speechSynthesis) speechSynthesis.cancel(); $('lPlay').textContent = '▶ Listen'; }
 $('lPlay').onclick = () => {
-  if(!window.speechSynthesis){ alert('Please open this page in Chrome or Edge to listen.'); return; }
   if(lTalking){ lStop(); return; }
+  if(!pickedVoice() && MODEL_FULL.every(SAY.has)){   // the recordings, one paragraph after the other
+    lStop(); lTalking = true; $('lPlay').textContent = '⏹ Stop';
+    const run = ++lRun, next = i => { if(!lTalking || run !== lRun) return; if(i === MODEL_FULL.length){ lStop(); return; }
+      let bad = false; SAY.play(MODEL_FULL[i], {rate: +$('lRate').value, fail: () => { bad = true; lStop(); lDevice(); }, end: () => setTimeout(() => { if(!bad) next(i + 1); }, 350)}); };
+    next(0); return;
+  }
+  lDevice();
+};
+function lDevice(){
+  if(!window.speechSynthesis){ alert('Please open this page in Chrome or Edge to listen.'); return; }
   speechSynthesis.cancel(); lTalking = true; $('lPlay').textContent = '⏹ Stop';
-  const n = document.querySelector('.voiceSel') && document.querySelector('.voiceSel').value;
+  const n = pickedVoice();
   const v = voices.find(x => x.name===n) || voices[0];
   MODEL_FULL.forEach((t,i) => { const u = new SpeechSynthesisUtterance(t); if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
     u.rate = +$('lRate').value; if(i === MODEL_FULL.length-1) u.onend = () => { if(lTalking) lStop(); }; speechSynthesis.speak(u); });
-};
+}
 $('lCheck').onclick = () => {
   lTries++; let n = 0;
   document.querySelectorAll('#lModel input').forEach(inp => {

@@ -610,6 +610,8 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 <script src="samples.js"></script>
 <script src="reviews.js"></script>
 <script src="speaking-cards.js"></script>
+<script src="say-list.js"></script>
+<script src="say.js"></script>
 <script>
 {
 const TOPICS = [
@@ -1016,7 +1018,8 @@ let dict = null, tts = null, webRec = null, listening = false;
 let micHeard = false, micErr = '', micFails = 0;
 let listens = 0, revealed = false, hintUsed = false, outlineUsed = false;
 let student = null, attempt = null;
-const canSpeak = () => !!(tts || window.speechSynthesis);
+const qSay = c => c && (c.say || c.q);
+const canSpeak = t => !!(tts || window.speechSynthesis || SAY.has(t));
 const AI_URL = (window.ROLL_SPEAK_CONFIG && window.ROLL_SPEAK_CONFIG.aiUrl || '').trim();
 const CIRC = 276.5;
 const faceRot = {1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
@@ -1145,21 +1148,21 @@ function roll(){
   setTimeout(()=>{ rolling=false; showQuestion(); }, delay);
 }
 function showQuestion(keepQ){
-  if(window.speechSynthesis) speechSynthesis.cancel();   // the last question must not still be playing
+  SAY.stop(); if(window.speechSynthesis) speechSynthesis.cancel();   // the last question must not still be playing
   const c = $('card'); c.classList.remove('empty','pop'); void c.offsetWidth; c.classList.add('pop');
   
   $('count').textContent = PARTS[part].name + ' · ' + topic.name + (current.topic ? ' · ' + current.topic : '');
   $('left').textContent = part===2 ? '' : pool.length ? pool.length + ' left in the bag' : 'Last one! The bag refills next roll.';
   $('hint').textContent = 'Roll again for a new question';
   secs = +$('secs').value || 60; left = secs; setRing();
-  $('timerRow').hidden = false; $('qTools').hidden = !canSpeak(); $('start').hidden = false; $('start').disabled = false; $('stop').hidden = true;
+  $('timerRow').hidden = false; $('qTools').hidden = !canSpeak(qSay(current)); $('start').hidden = false; $('start').disabled = false; $('stop').hidden = true;
   phase = 'ready';
-  if(!keepQ){ listens = 0; revealed = part===2 || !canSpeak(); hintUsed = false; outlineUsed = false; $('notes').value = part===2 ? planNotes() : ''; }
+  if(!keepQ){ listens = 0; revealed = part===2 || !canSpeak(qSay(current)); hintUsed = false; outlineUsed = false; $('notes').value = part===2 ? planNotes() : ''; }
   c.hidden = false; renderP2Help(); $('later').textContent = part===2 ? 'Choose another card (upgrade later)' : 'Next question (upgrade later)';
   showOutline(!!keepQ && $('outlineBtn').getAttribute('aria-pressed')==='true'); $('outlineBtn').hidden = false;
   attempt = {id: Date.now().toString(36)+Math.random().toString(36).slice(2,8), tShown: Date.now(), tStart: 0, logged: null};
   showQText();
-  if(!keepQ && canSpeak() && part!==2) setTimeout(listenQ, 250);
+  if(!keepQ && canSpeak(qSay(current)) && part!==2) setTimeout(listenQ, 250);
   $('notesBox').hidden = part!==2 || !$('notes').value;
   $('start').textContent = part===2 ? 'Start preparing (1 min)' : 'Start speaking';
   $('answerBox').hidden = true; $('afterRow').hidden = true; $('ans').value = ''; $('pendingNote').hidden = true;
@@ -1296,7 +1299,7 @@ function showQText(){
 function listenLabel(t){ const b = $('listenQ'); if(b.dataset.label) b.dataset.label = t; else b.textContent = t; }
 function listenQ(){
   if(!current) return;
-  if(!(speakingBtn === $('listenQ') && window.speechSynthesis && speechSynthesis.speaking)){ listens++; showQText(); }   // pressing Stop is not one more listen
+  if(!(speakingBtn === $('listenQ') && (SAY.playing() || (window.speechSynthesis && speechSynthesis.speaking)))){ listens++; showQText(); }   // pressing Stop is not one more listen
   speak(current.say || current.q, $('listenQ'));
 }
 
@@ -1407,7 +1410,7 @@ function renderResult(said, d){
      <div class="pickbar" id="pickbar" role="status"></div>
     </div>
     <div class="row" style="margin-top:16px">
-     <button class="btn" id="hear"${(tts||window.speechSynthesis)?'':' hidden'}>Listen to it</button>
+     <button class="btn" id="hear"${canSpeak(d.upgraded)?'':' hidden'}>Listen to it</button>
      <button class="btn coral" id="retry">Say it again (new ${secs>=120?'2 min':secs+'s'})</button>
      <button class="btn ghost" id="next">${part===2 ? 'Choose another card' : 'Roll a new question'}</button>
     </div>
@@ -1482,11 +1485,23 @@ function speechChunks(t, max){
 }
 let speakingBtn = null;
 function speak(text, btn){
-  if(!text || !window.speechSynthesis) return;
+  if(!text) return;
   // Pressing the same button again stops the reading.
-  if(btn && speakingBtn === btn && speechSynthesis.speaking){ speechSynthesis.cancel(); return; }
-  speechSynthesis.cancel();
-  if(speakingBtn && speakingBtn.dataset.label){ speakingBtn.textContent = speakingBtn.dataset.label; }
+  if(btn && speakingBtn === btn && SAY.playing()){ SAY.stop(); return; }
+  if(btn && speakingBtn === btn && window.speechSynthesis && speechSynthesis.speaking){ speechSynthesis.cancel(); return; }
+  SAY.stop(); if(window.speechSynthesis) speechSynthesis.cancel();
+  if(speakingBtn && speakingBtn.dataset.label){ speakingBtn.textContent = speakingBtn.dataset.label; delete speakingBtn.dataset.label; speakingBtn = null; }
+  if(SAY.has(text)){
+    const label = btn && btn.textContent;
+    if(btn){ btn.dataset.label = label; btn.textContent = '⏹ Stop'; speakingBtn = btn; }
+    SAY.play(text, {fail: () => deviceSpeak(text, btn), end: () => { if(btn && btn.dataset.label){ btn.textContent = btn.dataset.label; delete btn.dataset.label; } if(speakingBtn === btn) speakingBtn = null; }});
+    return;
+  }
+  deviceSpeak(text, btn);
+}
+// The device's own computer voice: only for texts without a recording (own questions, AI answers, own words).
+function deviceSpeak(text, btn){
+  if(!window.speechSynthesis) return;
   const v = bestVoice();
   const max = v && v.localService ? 1200 : 220;
   const parts = speechChunks(speakable(text), max);
@@ -2227,7 +2242,7 @@ $('journal').addEventListener('click', async e => {
   renderJournal(); showPending();
   if($('upAllMsg')) $('upAllMsg').textContent = mineHit ? myLimitMsg(aiUsage) : limitHit ? LIMIT_MSG : failed ? failed+' could not be upgraded (the AI is busy). Try again in a minute.' : '';
 });
-$('journalClose').onclick = () => { speechSynthesis && speechSynthesis.cancel(); $('journal').close(); showPending(); };
+$('journalClose').onclick = () => { SAY.stop(); if(window.speechSynthesis) speechSynthesis.cancel(); $('journal').close(); showPending(); };
 $('jPart').onchange = renderJournal; $('jSearch').oninput = renderJournal;
 journalCountShow();
 
@@ -2301,11 +2316,11 @@ async function phraseIPA(phrase){
 // Click a word to hear it: real recording for single words when available, otherwise the browser voice.
 async function sayWord(w, el){
   const words = String(w).replace(/\.{3}|…/g,'').split(/[\s/]+/).map(cleanWord).filter(Boolean);
-  if(words.length === 1){
+  if(words.length === 1 && !SAY.has(SAY.word(w))){
     const d = await lookupWord(words[0]);
-    if(d && d.audio){ try{ speechSynthesis && speechSynthesis.cancel(); await new Audio(d.audio).play(); return; }catch(e){} }
+    if(d && d.audio){ try{ SAY.stop(); if(window.speechSynthesis) speechSynthesis.cancel(); await new Audio(d.audio).play(); return; }catch(e){} }
   }
-  speak(String(w).replace(/\.{3}|…/g,'').replace(/\s*\/\s*/g,', '), null);
+  speak(SAY.word(w), null);
 }
 // HTML for a clickable word with its IPA (filled in later by fillPron).
 const pw = w => `<span class="pw" role="button" tabindex="0" data-say="${esc(w)}" title="Click to hear">${esc(w)}</span>`;
@@ -2442,7 +2457,7 @@ function openLesson(){
 }
 function goP2List(){
   if(tick){ $('status').textContent = 'Finish this answer first (press I\'m finished).'; return; }
-  stopRush(); if(window.speechSynthesis) speechSynthesis.cancel(); hidePop();
+  stopRush(); SAY.stop(); if(window.speechSynthesis) speechSynthesis.cancel(); hidePop();
   openNo = 0; current = ''; setHash(); renderP2List(); resetCard(); setP2Mode();
   $('topics').scrollIntoView({behavior: calm(), block:'start'});
 }
@@ -2679,7 +2694,7 @@ function nextRush(){
   const box = $('actBody'), words = rush.words;
   let x; do{ x = words[Math.floor(Math.random()*words.length)]; } while(words.length > 1 && x[0] === rush.last);
   rush.last = x[0];
-  const kinds = ['say','vi','gap'].filter(k => k !== 'gap' || gapSentence(x[3], x[0])).filter(k => k !== 'say' || canSpeak());
+  const kinds = ['say','vi','gap'].filter(k => k !== 'gap' || gapSentence(x[3], x[0])).filter(k => k !== 'say' || canSpeak(SAY.word(x[0])));
   const kind = kinds[Math.floor(Math.random()*kinds.length)];
   const opts = shuffle([x, ...shuffle(words.filter(y => y[0] !== x[0])).slice(0, 3)]);
   const clue = kind === 'say' ? `<div class="kind">🔊 Listen</div><button class="btn" type="button" id="rushHear">🔊 Play again</button>`
