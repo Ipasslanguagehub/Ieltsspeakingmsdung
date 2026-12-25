@@ -1750,8 +1750,9 @@ async function hwLoad(){
   try{
     const j = await classCall({type:'asg_list', name:student.name, cls:student.cls});
     if(!('assignments' in j)) throw new Error('old script');
-    // keep only homework made for Roll & Speak
-    hw = {assignments:(j.assignments||[]).filter(a => (a.items||[]).some(hwParse)), results:j.results||[], who:hwWho()};
+    // keep only homework made for Roll & Speak, and homework for chosen students (extra item "only:<username>,<username>") only if this student is one of them
+    const only = a => (a.items||[]).find(i => /^only:/.test(i));
+    hw = {assignments:(j.assignments||[]).filter(a => (a.items||[]).some(hwParse) && (!only(a) || only(a).slice(5).split(',').includes(student.user))).map(a => ({...a, only:!!only(a), items:a.items.filter(i => !/^only:/.test(i))})), results:j.results||[], who:hwWho()};
     hwLoaded = true; hwError = ''; hwCards(); store.set(HW_CACHE, JSON.stringify(hw));
   }catch(e){ hwError = e.message; }
   hwRender();
@@ -1817,7 +1818,8 @@ function hwRender(){
   // Only the newest homework is shown; the others go to "📂 My older homework".
   const given = x => Date.parse(x.a.start || x.a.created || '') || 0;
   const byNew = items.slice().sort((x, y) => given(y) - given(x));
-  const latest = byNew[0], older = byNew.slice(1).sort((x,y) => (x.done - y.done) || (given(y) - given(x)));
+  const k = byNew.findIndex(x => !x.a.only) + 1 || byNew.length;   // homework only for chosen students never hides the newest class homework
+  const latest = byNew.slice(0, k), older = byNew.slice(k).sort((x,y) => (x.done - y.done) || (given(y) - given(x)));
   // Each card: title, deadline and one small button per part. A click on a part shows only that part's tasks.
   const card = ({a, tasks, done, doneLate, late}) => {
     const all = grouped(tasks), parts = [1, 2, 3, 4, 5].map(p => ({p, list: all.filter(x => x.t.part === p)})).filter(x => x.list.length);
@@ -1829,7 +1831,7 @@ function hwRender(){
       return `<button class="hw-pbtn${ok ? ' ok' : ''}" type="button" data-hwpart="${esc(a.id)}|${p}" aria-expanded="${open && open.p === p}">${p === 5 ? 'Listening' : p === 4 ? 'Speaking practice test' : 'Part ' + p}<small>${ok ? '✅ Done' : d + '/' + list.length + ' tasks'}</small><span class="hw-bar" aria-hidden="true"><i style="width:${Math.round(100*d/list.length)}%"></i></span></button>`; }).join('')}</div>
     ${open ? `<ul class="hw-tasks">${open.list.map(taskHtml).join('')}</ul>` : ''}
   </article>`; };
-  list.innerHTML = card(latest);
+  list.innerHTML = latest.map(card).join('');
   if(older.length){
     const todo = older.filter(x => !x.done).length;
     $('hwOlderSum').textContent = '📂 My older homework (' + older.length + (todo ? ' · ' + todo + ' not finished' : '') + ')';
