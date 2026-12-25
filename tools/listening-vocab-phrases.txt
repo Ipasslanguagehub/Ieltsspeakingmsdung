@@ -1,0 +1,1163 @@
+# phrase|kind|Vietnamese|simple English meaning|example ({...} = the missing part in the quiz)|pattern that finds it in the audioscripts (regular expression)
+get in touch with|phrase|liên lạc với|to write to or phone someone|Please {get in touch with} me tomorrow.|(get|getting|got) in touch with
+in advance|phrase|trước|before something happens|Buy your tickets {in advance}.|in advance
+on the job|phrase|trong khi làm việc|while you are working|She learned to cook {on the job}.|on the job
+look good on your CV|phrase|làm đẹp hồ sơ của bạn|to help you get a job later|Volunteer work will {look good on your CV}.|look good on your CV
+last-minute|adjective|sát giờ, phút chót|done at the latest possible time|We found a {last-minute} holiday.|last-minute
+personal touch|collocation|sự quan tâm riêng|the way something is done to make people feel special|The small hotel has a {personal touch}.|personal touch
+at the last minute|phrase|vào phút chót|as late as possible|He cancelled {at the last minute}.|at the last minute
+take it easy|idiom|thư giãn, nghỉ ngơi|to relax and not do too much|I'm going to {take it easy} this weekend.|take it easy
+date back to|phrasal verb|có từ thời|to have existed since a time in the past|The castle {dates back to} 1200.|(dates?|dated|dating) back to
+the highlight of|phrase|điểm nổi bật nhất của|the best part of something|The show was {the highlight of} our trip.|the highlight of
+look after|phrasal verb|chăm sóc|to take care of someone|I {look after} my little brother.|(look|looks|looking|looked) after
+get on with|phrasal verb|hoà hợp với|to be friendly with someone|I {get on with} my cousins.|(get|gets|getting|got) on (well )?with
+put up with|phrasal verb|chịu đựng|to accept something bad without complaining|I can't {put up with} the noise.|(put|puts|putting) up with
+take into consideration|phrase|cân nhắc, tính đến|to think about something when you decide|You must {take} the cost {into consideration}.|(take|taking|took|taken) into consideration
+get over|phrasal verb|vượt qua|to feel better after something bad|It took me a week to {get over} the flu.|(get|gets|got|getting) over the
+die off|phrasal verb|chết dần|to die one by one until none are left|The old trees are {dying off}.|(die|dying|died) off
+kill germs|collocation|diệt vi khuẩn|to destroy very small things that cause illness|Soap helps to {kill germs}.|kills? germs
+at the expense of|phrase|gây hại cho, đánh đổi bằng|so that someone or something else is harmed|He worked hard {at the expense of} his health.|at the expense of
+as long as|phrase|miễn là|only if|You can go {as long as} you come back early.|as long as
+play a key role|collocation|đóng vai trò quan trọng|to be very important in something|Teachers {play a key role} in our lives.|(play|plays|played|playing) (a|an) (key|important|major|big|crucial|vital|central) (role|part)
+go down well|phrasal verb|được đón nhận tốt|to be liked by people|My joke didn't {go down well}.|(go|goes|went) down (very |really )?well
+face to face|phrase|gặp trực tiếp|with the other person in front of you|I prefer to talk {face to face}.|face to face
+take part|phrasal verb|tham gia|to do an activity with other people|Twenty children {took part} in the race.|(take|takes|taking|took|taken) part
+make sense|phrase|hợp lý|to be a good or clear idea|It {makes sense} to leave early.|(make|makes|made|making) (perfect |more |good |no )?sense
+change your mind|idiom|đổi ý|to make a different decision|I've {changed my mind} about the red one.|(change|changes|changed|changing) (its|your|my|his|her|their) minds?
+more or less|phrase|gần như, hầu như|almost|The work is {more or less} finished.|more or less
+break out|phrasal verb|bùng nổ|to start suddenly (a war, a fire)|A fire {broke out} in the kitchen.|(break|breaks|broke|broken) out
+on schedule|phrase|đúng tiến độ|at the planned time|The bridge was finished {on schedule}.|on schedule
+be up to someone|phrase|tuỳ ai quyết định|to be someone's decision|You can stay or go. It{'s up to you}.|up to (us|you|them|him|her|me)\b
+be in charge of|phrase|phụ trách|to be responsible for something|She {is in charge of} the shop.|in charge of
+come out|phrasal verb|được phát hành|to appear in shops or cinemas|Her new book {comes out} in May.|(when it came out|came out in|comes? out in|coming out (in|soon))
+draw on|phrasal verb|dựa vào|to use knowledge or experience|Writers often {draw on} their own lives.|(draw|draws|drew|drawing|drawn) on (his|her|their|our|the|a)
+use up|phrasal verb|dùng hết|to use all of something|We've {used up} all the milk.|(use|uses|using|used) up
+set up|phrasal verb|thành lập, lập ra|to start a company or organisation|They {set up} a small company.|(set|setting|sets) up
+support yourself|collocation|tự nuôi sống bản thân|to earn enough money to live|He works at night to {support himself}.|support (themselves|yourself|himself|herself|myself|ourselves)
+in the long term|phrase|về lâu dài|for a long time into the future|{In the long term}, this is cheaper.|in the long(er)?[ -]term
+keep track of|idiom|theo dõi|to know what is happening to something|It's hard to {keep track of} my money.|(keep|keeps|keeping|kept) track of
+as far as … goes|phrase|xét về mặt|when we are talking about|{As far as} the price {goes}, it's fine.|as far as (the )?[a-z]+( [a-z]+){0,4} (goes?|is concerned|are concerned)
+have a careful look at|collocation|xem kỹ|to read or look at something with care|I'll {have a careful look at} your plan.|careful look at
+catch on|phrasal verb|trở nên phổ biến|to become popular|The new game soon {caught on}.|(catch|catches|caught) on\b
+up and running|idiom|đang hoạt động|working well|Our website is {up and running}.|up and running
+give it a go|idiom|thử xem|to try something|I've never skied, but I'll {give it a go}.|(give|gave|giving) (it|that|this) a go
+make a difference|phrase|tạo ra sự khác biệt|to have an effect on something|Your help really {made a difference}.|(difference all this made|(make|makes|made|making) (a|any|all the|some|no)( [a-z]+)? difference)
+get involved in|phrase|tham gia vào|to take part in something|Parents can {get involved in} school life.|(get|getting|got|be|become|became|gets) (more |actively |very )?involved (in|with)
+go about|phrasal verb|bắt tay vào làm|to start doing something in a certain way|How do I {go about} finding a job?|(go|going|went) about (it|a|the|this|getting|finding|doing)
+bear in mind|idiom|ghi nhớ, lưu ý|to remember something important|{Bear in mind} that the shop closes at five.|(bear|bearing) in mind
+work out|phrasal verb|tìm ra, tính ra|to find the answer by thinking|I can't {work out} this puzzle.|(work|works|working|worked) (it )?out (what|how|why|the|which|where|that|a|if|whether|exactly|who)
+human interest story|collocation|câu chuyện về đời người|a news story about people's lives and feelings|The paper printed a {human interest story}.|human interest story
+be essential for|collocation|rất cần thiết cho|to be completely necessary for something|Water {is essential for} life.|essential (for|to)
+be credited with|phrase|được ghi nhận là đã|to be said to be the person who did something|He {is credited with} inventing the radio.|credited with
+readily available|collocation|dễ tìm, dễ mua|easy to get|Fresh fruit is {readily available} here.|readily available
+large-scale|adjective|quy mô lớn|happening over a big area or with many people|It is a {large-scale} project.|large-scale
+trade secret|collocation|bí mật nghề nghiệp|something a company knows and does not tell others|The recipe is a {trade secret}.|trade secrets?
+value for money|collocation|đáng đồng tiền|good for the price you pay|The hotel is good {value for money}.|value for money
+out of order|phrase|bị hỏng|not working (a machine)|The lift is {out of order}.|out of order
+plan ahead|phrasal verb|lên kế hoạch trước|to think about what you will do in the future|You need to {plan ahead} for the exam.|(plan|planning) ahead
+put down|phrasal verb|ghi lại|to write something|I'll {put} your name {down}.|(put (that|it|this|you|your name) down|put down (your|that|the))
+to be honest|phrase|thành thật mà nói|used when you say what you really think|{To be honest}, I don't like it.|to be (perfectly |quite |totally )?honest
+up to date|phrase|cập nhật|having the newest information|This map is not {up to date}.|up to date|up-to-date
+let off steam|idiom|xả năng lượng, xả stress|to use up energy or strong feelings|The children {let off steam} in the park.|let(ting)? off steam
+keep an eye on|idiom|để mắt đến|to watch someone or something|Can you {keep an eye on} my bag?|(keep|keeping|kept|keeps) an eye on
+in constant use|phrase|được dùng liên tục|used all the time|The printer is {in constant use}.|in constant use
+a bit out of the way|phrase|hơi xa trung tâm|far from the centre of a place|The café is {a bit out of the way}.|out of the way
+break down|phrasal verb|hỏng (máy)|to stop working (a machine)|Our car {broke down} on the way.|(break|breaks|breaking|broke|broken) down
+come across|phrasal verb|tình cờ gặp|to find something by chance|I {came across} an old photo.|(come|comes|coming|came) across
+go blank|phrase|trống rỗng (đầu óc)|to suddenly not remember anything|My mind {went blank} in the exam.|(go|goes|went|going) (completely |totally )?blank
+do someone a favour|idiom|giúp ai một việc|to do something to help someone|Can you {do me a favour}?|do (you|me|him|her|us|them) a favour
+have a go at|idiom|thử làm|to try something|I'd like to {have a go at} painting.|(have|having|had) a go( at)?\b
+heavy going|idiom|khó đọc, khó nuốt|difficult or boring to read or do|I found the book {heavy going}.|heavy going
+be affected by|phrase|bị ảnh hưởng bởi|to be changed by something|Many homes {were affected by} the storm.|affected by
+take place|phrasal verb|diễn ra|to happen|The meeting will {take place} on Monday.|(take|takes|taking|took|taken) place\b
+fall out of use|phrase|không còn được dùng|to stop being used|The old road {fell out of use}.|(fall|fell|fallen) out of use
+the vast majority of|phrase|đại đa số|almost all|{The vast majority of} students passed.|vast majority of
+all over the country|phrase|khắp cả nước|in every part of the country|Fans came from {all over the country}.|(all over|all across|across|throughout) the country
+as well as|phrase|cũng như, vừa … vừa|and also|She sings {as well as} dances.|as well as
+think up|phrasal verb|nghĩ ra|to use your imagination to make an idea|They {thought up} a new game.|(think|thinks|thinking|thought) up
+come up with|phrasal verb|nảy ra (ý tưởng)|to think of an idea or plan|She {came up with} a great idea.|(come|comes|coming|came) up with
+clear up|phrasal verb|dọn dẹp|to make a place tidy|Please {clear up} after the party.|(clear|cleared|clearing) up
+pick up|phrasal verb|học lỏm, học nhanh|to learn something quickly and easily|He {picked up} some Thai on holiday.|(pick|picks|picked) (it|this|that|up office skills|up (some|a|the) (language|skill)[a-z]*) up|pick up office
+you can't miss it|phrase|bạn sẽ thấy ngay thôi|it is very easy to see|The bank is on the corner. {You can’t miss it}.|you can.t miss it
+work experience|collocation|thực tập, kinh nghiệm làm việc|time spent working to learn about a job|I did my {work experience} in a bank.|work experience
+come about|phrasal verb|xảy ra|to happen|How did this problem {come about}?|(come|came|comes) about\b
+long-term plan|collocation|kế hoạch dài hạn|a plan for a long time into the future|What is your {long-term plan}?|long-term plan
+carry out|phrasal verb|thực hiện|to do something that was planned|They {carried out} a survey.|(carry|carries|carrying|carried) out
+far from ideal|phrase|không hề lý tưởng|not good for what you need|The weather was {far from ideal}.|far from ideal
+look out onto|phrasal verb|nhìn ra|to have a view of|My window {looks out onto} a garden.|looks? (out )?(onto|on to|at the river)
+be looking forward to|phrasal verb|mong chờ|to be excited about something in the future|I {am looking forward to} the trip.|looking forward to
+put someone off|phrasal verb|làm nản lòng|to make someone not want to do something|The price {put me off}.|(put|puts|putting) (us|me|you|him|her|them|people[a-z ]*) off|(really|was|were) put off
+what a letdown|idiom|thật thất vọng|used when something is not as good as you hoped|The film was boring. {What a letdown}!|letdown
+pour with rain|collocation|mưa như trút|to rain a lot|It {poured with rain} all day.|(pour|poured|pouring|pours) with rain
+hand in|phrasal verb|nộp|to give work to a teacher|{Hand in} your homework on Friday.|(hand|handed|handing) (it |them |this )?in\b
+do your own thing|idiom|làm theo cách của mình|to do what you want, not what others do|She likes to {do her own thing}.|do (our|your|my|their|his|her) own thing
+food chain|collocation|chuỗi thức ăn|a series of living things, each eaten by the next|Plants are at the bottom of the {food chain}.|food chains?
+have access to|phrase|có thể tiếp cận|to be able to use or see something|All students {have access to} the library.|(have|has|had|having|get|gain) (easy |good |more )?access to
+write down|phrasal verb|ghi lại|to put words on paper|{Write down} your address.|(write|wrote|writing|written) ([a-z]+ )?down
+under control|phrase|trong tầm kiểm soát|able to be managed|The fire is {under control}.|under [a-z]* ?[a-z]* ?control
+be inspired by|phrase|được truyền cảm hứng bởi|to get ideas or energy from something|The song {was inspired by} a poem.|inspired by
+have a profound influence on|collocation|có ảnh hưởng sâu sắc đến|to change someone or something very much|My grandmother {had a profound influence on} me.|profound (influence|effect|impact) on
+state of mind|collocation|trạng thái tinh thần|how you feel and think at a certain time|A walk can change your {state of mind}.|state of mind
+take control of|phrase|làm chủ, kiểm soát|to start to manage something yourself|You must {take control of} your life.|take control of
+as easy as it sounds|phrase|dễ như ta tưởng|as simple as people think|Baking bread isn't {as easy as it sounds}.|as easy as it sounds
+cope with|phrasal verb|xử lý, đối phó|to manage something difficult|Can you {cope with} all this work?|(cope|copes|coping|coped) with
+give someone an idea of|phrase|cho ai biết sơ qua|to help someone understand a little|This photo {gives you an idea of} the house.|(give|gives|gave) (you|me|us|them) (some|an|a better|a good|a rough) idea of
+sort out|phrasal verb|phân loại, sắp xếp|to organise things or solve a problem|I need to {sort out} my clothes.|(sort|sorted|sorting) (it |them |this )?out
+touch up|phrasal verb|chỉnh sửa nhẹ|to make small changes to improve something|I {touched up} the paint on the door.|(touch|touched|touching) up
+have a look through|phrase|xem qua|to look at many things quickly|{Have a look through} these magazines.|have a look (through|at)
+in focus|phrase|rõ nét (ảnh)|clear and sharp (a picture)|The bird isn't {in focus}.|in focus
+pack up|phrasal verb|đóng gói|to put things into boxes or bags|We {packed up} our things.|(pack|packed|packing) up
+lack of money|collocation|thiếu tiền|not having enough money|The plan failed because of {lack of money}.|lack of money
+planning permission|collocation|giấy phép xây dựng|official permission to build something|They got {planning permission} for a garage.|planning permission
+junk food|collocation|đồ ăn vặt không tốt|food that is quick to eat but bad for you|Don't eat too much {junk food}.|junk food
+side dish|collocation|món ăn kèm|a small dish eaten with the main food|I'd like rice as a {side dish}.|side dish(es)?
+cater for|phrasal verb|phục vụ, đáp ứng|to give people what they need or want|The hotel {caters for} families.|(cater|caters|catering) (particularly |especially )?for
+get bored with|phrase|chán|to stop being interested in something|I soon {got bored with} the game.|(get|got|getting) bored (with|of)
+get mixed up|phrase|bị nhầm lẫn|to become confused|I {got mixed up} about the dates.|(get|got|getting) mixed up
+come true|phrase|trở thành sự thật|to really happen (a dream)|Her dream {came true}.|(come|comes|came) true
+in the middle of the night|phrase|giữa đêm|late at night when people are sleeping|The baby woke up {in the middle of the night}.|in the middle of the night
+give up|phrasal verb|từ bỏ|to stop doing something|He {gave up} smoking.|(give|gave|given|giving|gives) (it |this |that |them )?up\b
+fit in with|phrasal verb|phù hợp với|to be right for a situation or plan|The class doesn't {fit in with} my work.|(fit|fits|fitted) in with
+bad dream|collocation|ác mộng|a dream that is frightening|She had a {bad dream} last night.|bad dreams?
+suffer from|phrasal verb|mắc, chịu đựng (bệnh)|to have an illness or problem|He {suffers from} headaches.|(suffer|suffers|suffering|suffered) (from|with)
+mental health|collocation|sức khoẻ tinh thần|how healthy your mind is|Sport is good for your {mental health}.|mental health
+lower the risk of|collocation|giảm nguy cơ|to make something bad less likely|Walking {lowers the risk of} heart disease.|(lower|lowers|reduce|reduces|reducing|lowering) the risk of
+keep fit|phrase|giữ dáng, giữ sức khoẻ|to stay healthy by doing exercise|I swim to {keep fit}.|(keep|keeping|stay|staying) fit
+when it comes to|phrase|khi nói đến|when we are talking about|{When it comes to} cooking, he is the best.|when it comes to
+burn calories|collocation|đốt calo|to use energy from food by moving|Running {burns} a lot of {calories}.|burns? (about [0-9]+ |a lot of |more )?calories
+start off|phrasal verb|bắt đầu|to begin by doing something|We {started off} with a song.|(start|starts|started|starting) off
+stand in for|phrasal verb|làm thay|to do someone's job when they are away|I'm {standing in for} Tom today.|(stand|stands|standing|stood) in for
+have something to do with|phrase|có liên quan đến|to be connected with something|His job {has something to do with} computers.|(something|a lot|nothing|anything|much) to do with
+fill up|phrasal verb|dần kín chỗ|to become full|The hall {filled up} quickly.|(fill|fills|filling|filled) up
+for a start|phrase|trước hết|used to give the first of several reasons|I can't go. {For a start}, I'm ill.|for a start
+be keen to|phrase|rất muốn|to want to do something very much|She {is keen to} learn French.|keen (to|on)
+career ladder|idiom|nấc thang sự nghiệp|the steps to better and better jobs|He is moving up the {career ladder}.|career ladder
+health and safety|collocation|an toàn lao động|rules that protect people at work|We had a {health and safety} talk.|health and safety
+a wide range of|phrase|nhiều loại|many different kinds of|The shop has {a wide range of} shoes.|a (wide|whole|broad|huge|vast|great) range of
+tell the difference|collocation|phân biệt được|to see how two things are not the same|The twins look the same. I can't {tell the difference}.|tell the difference
+lose weight|collocation|giảm cân|to become thinner|He wants to {lose weight}.|(lose|losing|lost) weight
+on purpose|phrase|cố ý|because you wanted to do it|She broke it {on purpose}.|on purpose
+add up|phrasal verb|cộng dồn thành nhiều|to slowly become a large amount|Small costs soon {add up}.|adds? up
+in terms of|phrase|xét về mặt|when you think about one part of something|{In terms of} price, this one is best.|in terms of
+go into decline|collocation|suy tàn dần|to become less strong or popular|The village {went into decline}.|(go|goes|went|going|fell|fall) into decline
+pass down|phrasal verb|truyền lại|to give or teach something to younger people|The story was {passed down} in my family.|(pass|passed|passing) (it |them )?(down|on) (from|to|through|the)
+take over|phrasal verb|thay thế, tiếp quản|to start to control or do something in place of others|Machines have {taken over} many jobs.|(take|takes|took|taken|taking) over\b
+make money|collocation|kiếm tiền|to earn money|She {makes money} by selling cakes.|((make|makes|making|made) (extra |more |some |a lot of |any )?money)|((make|makes|making|made)( [a-z]+)? money)
+have something in mind|idiom|đang nghĩ đến|to be thinking of a certain thing|What colour do you {have in mind}?|(have|has|had) (something |anything )?in mind
+high season|collocation|mùa cao điểm|the busiest time of the year for hotels|Rooms cost more in {high season}.|high season
+in the near future|phrase|trong tương lai gần|soon|We will move {in the near future}.|in the (very )?near future
+environmentally friendly|collocation|thân thiện với môi trường|not harmful to nature|These bags are {environmentally friendly}.|environmentally[- ]friendly
+central heating|collocation|hệ thống sưởi trung tâm|a system that warms a whole building|The flat has {central heating}.|central heating
+make the most of|idiom|tận dụng tối đa|to enjoy or use something as much as you can|{Make the most of} your holiday.|(make|makes|making|made) the most of
+put on hold|idiom|tạm hoãn|to stop something for a time|The project was {put on hold}.|(put|putting) (it |this |them )?on hold
+for the time being|phrase|tạm thời|for now|Stay here {for the time being}.|for the time being
+cycle path|collocation|đường dành cho xe đạp|a path for bicycles|There is a {cycle path} by the river.|cycle (path|lane|track)s?
+run alongside|collocation|chạy dọc theo|to go next to something (a road, a path)|The road {runs alongside} the beach.|(run|runs|running) (alongside|along)
+in the end|phrase|cuối cùng|after thinking or after a long time|{In the end}, we stayed at home.|in the end\b
+have an impact on|collocation|có tác động đến|to have an effect on something|The film {had} a big {impact on} me.|impact (on|of)
+air pollution|collocation|ô nhiễm không khí|dirty air that is bad for you|{Air pollution} is worse in winter.|air pollution
+public transport|collocation|giao thông công cộng|buses and trains that everyone can use|I use {public transport} every day.|public transport
+success story|collocation|câu chuyện thành công|a person or thing that is very successful|The school is a real {success story}.|success stor(y|ies)
+take off|phrasal verb|thành công nhanh chóng|to become popular quickly|Her business has {taken off}.|(have taken off|(really|soon|quickly) took off)|(business takes off)
+state-of-the-art|adjective|hiện đại nhất|using the newest ideas and technology|It's a {state-of-the-art} hospital.|state[- ]of[- ]the[- ]art
+refer to|phrasal verb|nói đến, chỉ|to talk about or mean something|This word {refers to} a kind of bird.|(refer|refers|referred|referring) to
+stock up with|phrasal verb|tích trữ|to buy a lot of something to use later|We {stocked up with} food before the storm.|(stock|stocked|stocking) up (with|on)
+lack of intelligence|collocation|sự kém thông minh|not being clever|His problem isn't {lack of intelligence}.|lack of intelligence
+be similar to|phrase|giống với|almost the same as|Your bag {is similar to} mine.|similar to
+cut down|phrasal verb|chặt (cây)|to make a tree fall by cutting it|They {cut down} the old tree.|(cut|cutting) down
+have an effect on|collocation|có ảnh hưởng đến|to change something|Sleep {has} a big {effect on} your health.|(have|has|had|having) (a|an|any|no|some)( [a-z]+)? (effect|influence) on
+in good condition|phrase|trong tình trạng tốt|not damaged or broken|The bike is old but {in good condition}.|in good condition
+all year round|phrase|quanh năm|during the whole year|The pool is open {all year round}.|all year round
+get to know|phrase|tìm hiểu, làm quen|to learn about a person or place|I want to {get to know} the city.|(get|gets|got|getting) to know
+low tide|collocation|thuỷ triều xuống|the time when the sea is furthest from the land|We walked on the sand at {low tide}.|low tide
+be free of|phrase|không có (thứ xấu)|to not have something bad|The beach {is free of} rubbish.|free of (litter)
+guided walk|collocation|chuyến đi bộ có hướng dẫn|a walk with someone who tells you about the place|We went on a {guided walk} in the forest.|guided (walk|tour)s?
+set off|phrasal verb|khởi hành|to start a journey|We {set off} at six in the morning.|(set|sets|setting) off
+on top of that|phrase|thêm vào đó|in addition|I was late and {on top of that}, I forgot my bag.|on top of that
+end up|phrasal verb|rốt cuộc|to finally be in a place or situation|We got lost and {ended up} at the beach.|(end|ends|ended|ending) up
+stand out from|phrasal verb|nổi bật|to be easy to notice because it is different|Her red coat {stood out from} the others.|(stand|stands|stood|standing) out
+loss of life|collocation|thiệt hại về người|people being killed|The storm caused great {loss of life}.|loss of life
+lost for words|idiom|không nói nên lời|so surprised that you can't speak|When I won, I was {lost for words}.|lost for words
+on the other hand|phrase|mặt khác|used to compare two different facts|It's cheap. {On the other hand}, it's far.|on the other hand
+sought after|phrase|được săn lùng, được ưa chuộng|wanted by many people|Tickets for the show are really {sought after}.|sought[- ]after
+as a matter of routine|phrase|như thường lệ|as a normal part of what you do|They check the bags {as a matter of routine}.|as a matter of routine
+under pressure|phrase|chịu áp lực|feeling worried because you have too much to do|I work well {under pressure}.|under pressure
+your heart sinks|idiom|thấy nản, chùng lòng|you suddenly feel sad or worried|{My heart sank} when I saw the test.|heart (sank|sinks)
+throw away|phrasal verb|vứt đi|to put something in the rubbish|Don't {throw away} that box.|(throw|threw|thrown|throwing) ([a-z]+ )?away
+oil spill|collocation|sự cố tràn dầu|oil that has gone into the sea by accident|The {oil spill} killed many birds.|oil spills?
+have in common|phrase|có điểm chung|to share the same thing|We {have} a lot {in common}.|(have|has|had) (a lot |something |nothing |much |all )?in common
+twists and turns|idiom|những khúc quanh co|many bends or changes|The road has many {twists and turns}.|twists and turns
+dead end|collocation|ngõ cụt|a road or path that goes nowhere|This street is a {dead end}.|dead ends?
+sense of direction|collocation|khả năng định hướng|knowing which way to go|I have a bad {sense of direction}.|sense of direction
+come from|phrasal verb|bắt nguồn từ|to have started in a place or thing|This word {comes from} French.|(comes|come|came) from (a|the|an|his|her)
+a sense of balance|collocation|cảm giác cân bằng|the feeling of being calm and steady|Yoga gives me {a sense of balance}.|sense of balance
+keep up to date|phrase|cập nhật|to make sure something has the newest information|{Keep} your records {up to date}.|keep (them|you|it|her|him|me|[a-z ]+) up to date
+be in need of|phrase|cần|to need something|The house {is in need of} repair.|in need of
+get back to|phrasal verb|liên lạc lại|to speak or write to someone again later|I'll {get back to} you tomorrow.|(get|getting|got) back to (you|me|us|him|her|them)
+need a lift|collocation|cần đi nhờ xe|to want someone to take you in their car|Do you {need a lift} home?|needs? a lift
+right up someone's street|idiom|đúng sở trường, sở thích|exactly the right thing for someone|This job is {right up my street}.|right up (my|your|his|her|their) street
+social event|collocation|sự kiện giao lưu|a party or meeting where people enjoy themselves|The club has a {social event} every month.|social events?
+leave your mark|idiom|để lại dấu ấn|to do something that has a lasting effect|She {left her mark} on the school.|(left|leave|leaving) (their|its|his|her|your) mark
+break off contact|collocation|cắt đứt liên lạc|to stop talking to someone|He {broke off contact} with his brother.|(broke|break|broken) off contact
+dress up|phrasal verb|mặc đẹp, hoá trang|to wear special or smart clothes|The children {dressed up} as animals.|(dress|dressed|dressing) up
+go about your work|phrase|làm công việc thường ngày|to do your normal job|The men {went about their work}.|(go|going|went) about (their|your|his|her) (work|business|lives)
+step back into|phrase|quay ngược về|to feel that you are in an earlier time|In this town you {step back into} the past.|step back (into|in)
+lay out|phrasal verb|thiết kế, bố trí|to plan and arrange a garden or building|The garden was {laid out} in 1800.|(lay|laid) out
+hardly ever|phrase|hầu như không bao giờ|almost never|I {hardly ever} watch TV.|hardly ever
+take notes|collocation|ghi chép|to write down important things you hear|{Take notes} during the talk.|(take|taking|took|make|making|made) notes
+talk things through|phrasal verb|bàn bạc kỹ|to discuss something in detail|Let's {talk things through} before we decide.|(talk|talked) (things|me|it|you|us) through
+work well|collocation|có hiệu quả|to be successful|Our plan {worked well}.|(work|works|worked|working) (really |very |quite )?well
+have an emotional impact on|collocation|tác động mạnh đến cảm xúc|to make people feel strongly|The film {had an emotional impact on} us.|emotional (impact|effect)
+relate to|phrasal verb|đồng cảm, liên hệ|to understand how someone feels|I can {relate to} this story.|((can|could) relate to)|(relates( more)? to)
+be familiar with|phrase|quen thuộc với|to know something well|Are you {familiar with} this song?|familiar with
+make a start|phrase|bắt đầu|to begin|It's late. Let's {make a start}.|(make|made) a start
+in decline|phrase|đang suy giảm|becoming weaker or fewer|Small shops are {in decline}.|in decline
+a great deal of|phrase|rất nhiều|a lot of|She spends {a great deal of} time reading.|a great deal (of|about)?
+mother tongue|collocation|tiếng mẹ đẻ|the first language you learn as a child|My {mother tongue} is Vietnamese.|mother tongue
+uphill struggle|idiom|cuộc chiến gian nan|something that is very difficult to do|Learning to read was an {uphill struggle}.|uphill (struggle|battle)
+at risk of|phrase|có nguy cơ|in danger of|These animals are {at risk of} dying out.|at (great |high )?risk of
+raise a question|collocation|đặt ra câu hỏi|to make people think about something|The report {raises} some {questions}.|(raise|raises|raised) ([a-z]+ )?questions?
+be good for|phrase|tốt cho, phù hợp với|to be right or useful for something|This beach {is good for} children.|(good for (surfing|you|your|the|children|our|their))|(good for (you|the|your))
+physically demanding|collocation|đòi hỏi thể lực|needing a strong body|Building work is {physically demanding}.|physically demanding
+look up|phrasal verb|tra cứu|to find information in a book or online|{Look up} the word in a dictionary.|(look|looked|looking) (it |them )?up\b(?! to)
+tired out|phrase|mệt lử|very tired|We were {tired out} after the walk.|tired out
+have the same appeal|collocation|có sức hấp dẫn như nhau|to be as attractive|The new film doesn't {have the same appeal}.|have the same appeal
+keep warm|collocation|giữ ấm|to stay warm|Wear a hat to {keep warm}.|keep (your|their|his|her)? ?[a-z]* ?[a-z]* ?[a-z]* ?warm
+have a good look around|phrase|xem kỹ xung quanh|to walk around a place and see it|{Have a good look around} the shop.|(have|had) a (good )?look (a)?round
+safe in the knowledge that|phrase|yên tâm vì biết rằng|not worried because you know something|She slept well, {safe in the knowledge that} the door was locked.|safe in the knowledge that
+come a long way|idiom|tiến bộ nhiều|to make a lot of progress|Our school has {come a long way}.|(come|came) a long way
+be well worth it|phrase|rất đáng|to be worth the money or time|The ticket is expensive, but it's {well worth it}.|well worth
+rely on|phrasal verb|dựa vào, trông cậy|to need or trust someone or something|You can {rely on} me.|(rely|relies|relied|relying) (on|upon)
+give in|phrasal verb|nhượng bộ|to agree to something after saying no|Dad finally {gave in} and bought a dog.|(give|gave|given|giving) in\b
+fresh air|collocation|không khí trong lành|clean air outside|Let's get some {fresh air}.|fresh air
+trip over|phrasal verb|vấp phải|to hit your foot on something and fall|Don't {trip over} the bag.|(trip|tripped|tripping) over
+end in a draw|collocation|kết thúc hoà|to finish with the same score|The match {ended in a draw}.|(end|ends|ended) in a draw
+go to plan|phrase|diễn ra theo kế hoạch|to happen as you wanted|The party didn't {go to plan}.|(go|goes|went) (according )?to plan
+on the spot|phrase|ngay tại chỗ, ngay lập tức|immediately, in that place|They gave me the job {on the spot}.|on[- ]the[- ]spot
+be in a panic|phrase|hoảng loạn|to feel very worried and not able to think|She {was in a panic} before the show.|in a panic
+time management|collocation|quản lý thời gian|using your time well|Good {time management} helps students.|time management
+like crazy|idiom|như điên|very fast or very much|We worked {like crazy} to finish.|like crazy
+the big picture|idiom|bức tranh toàn cảnh|the most important general idea|Don't forget {the big picture}.|big picture
+keep in mind|phrase|ghi nhớ|to remember something|{Keep in mind} that it may rain.|(keep|keeping|kept) (it |them |that )?in mind
+something of a mystery|phrase|điều khá bí ẩn|something people don't fully understand|His past is {something of a mystery}.|something of a mystery
+put forward|phrasal verb|đưa ra (ý kiến)|to suggest an idea|She {put forward} a new plan.|(put|puts|putting) forward
+come to a conclusion|collocation|đi đến kết luận|to decide after thinking|We {came to the} same {conclusion}.|((come|came|comes) to (this|the|a|that)( [a-z]+)? conclusion)|((come|came|comes) to (this|the|a|that|any)( [a-z]+)? conclusions?)
+turn out|phrasal verb|hoá ra|to be found to be something in the end|The stranger {turned out} to be my cousin.|(turn|turns|turned) out
+make history|collocation|làm nên lịch sử|to do something that people will remember|The team {made history} last night.|(make|made|making) history
+become aware|collocation|nhận ra|to notice or realise something|I {became aware} of a strange noise.|(become|became|becoming) aware
+common practice|collocation|việc làm phổ biến|something that many people do|It is {common practice} to tip here.|common practice
+could do with|phrase|cần|to need or want something|I {could do with} a cup of tea.|could do with
+in a hurry|phrase|vội vàng|needing to do something quickly|I can't talk, I'm {in a hurry}.|in a hurry
+put someone in touch with|phrase|giúp ai liên lạc với|to help two people contact each other|I can {put you in touch with} a good dentist.|put (you|me|us|them|him|her) in touch with
+take on|phrasal verb|nhận vào làm, đảm nhận|to give someone a job; to accept work|The shop {took on} two new workers.|(take|takes|took|taken|taking) (them |him |her |you |staff )?on\b(?! a )
+deal with|phrasal verb|giải quyết, xử lý|to do something about a problem|I'll {deal with} it tomorrow.|(deal|deals|dealt|dealing) with
+do your best|phrase|cố hết sức|to try as hard as you can|Just {do your best} in the exam.|(do|does|did|doing) (our|your|my|their|his|her) (very )?best
+run smoothly|collocation|diễn ra suôn sẻ|to go well with no problems|The event {ran smoothly}.|(run|runs|ran|running) smoothly
+preferential treatment|collocation|sự ưu ái|being treated better than others|He got {preferential treatment}.|preferential treatment
+step in|phrasal verb|vào giúp, can thiệp|to help when there is a problem|The teacher {stepped in} to stop the fight.|(step|stepped|steps|stepping) in\b
+make life easier|phrase|làm cuộc sống dễ dàng hơn|to make things less difficult|Phones {make life easier}.|(make|makes|made|making) life (easier|difficult|hard|easy)
+make an effort|collocation|nỗ lực|to try hard to do something|She {makes an effort} to be friendly.|(make|makes|made|making) (a|an)( [a-z]+)? effort
+all-expenses-paid|adjective|được bao toàn bộ chi phí|with everything paid for by someone else|He won an {all-expenses-paid} trip.|all[- ]expenses[- ]paid
+be proud of|phrase|tự hào về|to feel pleased about someone or something|I {am proud of} my daughter.|proud (of|to)
+be used to|phrase|quen với|to know something well because you often do it|I{'m used to} getting up early.|(was|am|is|are|be|I'm|we're|you're|who's|not|get|got|getting) used to
+what makes you say that|phrase|sao bạn nói vậy|used to ask why someone thinks something|"He's sad." "{What makes you say that}?"|what makes you say that
+in bulk|phrase|với số lượng lớn|in large amounts|It's cheaper to buy rice {in bulk}.|in bulk
+put together|phrasal verb|tổng hợp, sắp xếp lại|to make something by joining parts or ideas|We {put together} a plan.|(put|putting) (it |them )?together
+well looked after|phrase|được chăm sóc tốt|given good care|The garden is {well looked after}.|well (looked after|cared for)
+take care|collocation|cẩn thận|to be careful|{Take care} when you cross the road.|(take|takes|taking|took) (great |good )?care (not |to |when |with )
+do a survey|collocation|làm khảo sát|to ask people questions to get information|We {did a survey} about food.|(do|doing|did|carry out|conduct) (a|the)( [a-z]+)* survey
+date of birth|collocation|ngày sinh|the day, month and year you were born|Write your name and {date of birth}.|date of birth
+ages ago|phrase|lâu lắm rồi|a long time ago|I finished that book {ages ago}.|ages ago
+be keen on|phrase|thích|to like something|I'm not {keen on} football.|keen on
+on time|phrase|đúng giờ|not late|The train was {on time}.|on time
+depend on|phrasal verb|phụ thuộc vào|to change because of something else|It {depends on} the weather.|(depend|depends|depended|depending) (on|upon)
+in someone's experience|phrase|theo kinh nghiệm của ai|from what someone has seen or done|{In my experience}, dogs are friendly.|in (my|our|your|his|her) experience
+take a look at|phrase|xem qua|to look at something for a short time|{Take a look at} this photo.|(take|taking|took) (a|another) look (at|in)
+raise money|collocation|gây quỹ|to collect money for something|We {raised money} for the hospital.|(raise|raises|raised|raising) money
+appeal to|phrasal verb|hấp dẫn đối với|to be attractive or interesting to someone|The idea {appeals to} me.|(appeal|appeals|appealed|appealing) to
+first aid|collocation|sơ cứu|simple medical help given quickly|She learned {first aid} at school.|first aid
+dream job|collocation|công việc mơ ước|the job you want most of all|Being a pilot is my {dream job}.|dream job
+keep an open mind|idiom|giữ suy nghĩ cởi mở|to be ready to accept new ideas|{Keep an open mind} until you try it.|(keep|kept|keeping) an open mind
+one thing's for certain|phrase|một điều chắc chắn là|used to say something is definitely true|{One thing’s for certain}, he will be late.|one thing.s for (certain|sure)
+pick yourself up|idiom|đứng dậy sau thất bại|to feel strong again after something bad|He lost, but he {picked himself up}.|(pick|picked) (herself|himself|yourself|themselves|myself) up
+a gap in the market|collocation|khoảng trống thị trường|something people want that nobody is selling|She saw {a gap in the market} for healthy snacks.|gap in the market
+fall apart|phrasal verb|rách nát, vỡ tan|to break into pieces|My old shoes are {falling apart}.|(fall|fell|falls|falling|fallen) apart
+wipe out|phrasal verb|xoá sổ|to destroy something completely|The disease {wiped out} the village.|((wipe|wiped|wiping) out)|(wiped out)
+law enforcement|collocation|việc thực thi pháp luật|making people obey the law|{Law enforcement} is weak in this area.|law enforcement
+solve a problem|collocation|giải quyết vấn đề|to find an answer to a problem|We need to {solve this problem}.|(solve|solved|solving) (the|this|a|that) problem
+as soon as|phrase|ngay khi|immediately after|Call me {as soon as} you arrive.|as soon as(?! possible)
+settle in|phrasal verb|ổn định, thích nghi chỗ mới|to become happy in a new place|The new boy has {settled in} well.|(settled?|settling) in (very )?well
+living standards|collocation|mức sống|how rich or comfortable people's lives are|{Living standards} are rising.|living standards
+medical attention|collocation|sự chăm sóc y tế|help from a doctor or nurse|He needs {medical attention}.|medical attention
+have an eye for detail|idiom|tinh ý với chi tiết|to be good at noticing small things|A good designer {has an eye for detail}.|an eye for detail
+get the hang of|idiom|quen tay, biết cách làm|to learn how to do something|I soon {got the hang of} it.|(get|got|getting) the hang of
+evening off|collocation|được nghỉ|time when you don't have to work|I get one {Sunday off} a month.|(sunday|day|days|week|afternoon|weekend|evening)s? off
+to begin with|phrase|ban đầu|at first|{To begin with}, I didn't like the job.|to begin with
+be responsible for|phrase|chịu trách nhiệm về|to have the job of doing something|You {are responsible for} the tickets.|responsible for
+housing development|collocation|khu nhà ở mới|a group of new houses built at the same time|A new {housing development} is near the river.|housing development
+show up|phrasal verb|xuất hiện, đến|to come to a place|Only ten people {showed up}.|(show|shows|showed|shown) up
+long distance|collocation|quãng đường dài|a long way|She runs {long distances}.|long distances?
+take account of|phrase|tính đến|to think about something when you decide|The plan {takes account of} the cost.|(take|takes|taken|took|taking) (account of|(it|that|this) into account|into account)
+blend in with|phrasal verb|hoà hợp với|to look the same as the things around|The house {blends in with} the trees.|(blend|blends|blended) in
+make a good impression|collocation|tạo ấn tượng tốt|to make people like you|Wear a suit to {make a good impression}.|made? a (good|great|bad) impression
+make sense of|phrase|hiểu được|to understand something difficult|I can't {make sense of} this map.|make sense of
+give an account of|collocation|kể lại, tường thuật|to say or write what happened|She {gave an account of} the trip.|(gave|give|gives|given)( [a-z]+)* account of
+beat someone to it|idiom|làm trước ai|to do something before another person|I wanted the last cake, but he {beat me to it}.|beat (him|me|her|them|us|you) to it
+as a result of|phrase|do, bởi vì|because of|He was late {as a result of} the snow.|as a result of
+mortality rate|collocation|tỷ lệ tử vong|the number of people who die in a period|The {mortality rate} is falling.|mortality rate
+primary source|collocation|nguồn tài liệu gốc|a text from the time you are studying|A diary is a {primary source}.|primary sources?
+come into fashion|phrase|trở thành mốt|to become popular in clothes|Long skirts {came into fashion} again.|(come|came|coming) into fashion
+personal possessions|collocation|đồ dùng cá nhân|the things you own|Take your {personal possessions} with you.|personal possessions
+go back in time|phrase|quay ngược thời gian|to imagine being in the past|I'd like to {go back in time}.|(go|going|went) back in time
+credit card|collocation|thẻ tín dụng|a plastic card used to buy things and pay later|Can I pay by {credit card}?|credit cards?
+application form|collocation|mẫu đơn|a paper you complete to ask for something|Fill in this {application form}.|application form
+feel free to|phrase|cứ tự nhiên|used to tell someone they can do something|{Feel free to} ask questions.|feel free to
+be related to|phrase|có liên quan đến|to be connected with|The two problems {are related to} each other.|related to
+enter a competition|collocation|tham gia cuộc thi|to take part in a contest|She {entered a} singing {competition}.|(competitions? I entered|enter(ed|ing)?( [a-z]+)* competitions?)
+do someone harm|collocation|gây hại cho ai|to hurt someone|A little sugar won't {do you any harm}.|(do|does|did) (you|us|them|him|her|me)( [a-z]+)? harm
+past its best|phrase|không còn tươi ngon|not as good or fresh as before|This fruit is {past its best}.|past (their|its|his|her) best
+first thing in the morning|phrase|ngay từ sáng sớm|very early in the day|I'll call you {first thing in the morning}.|first thing in the morning
+a word of advice|phrase|một lời khuyên|used before you tell someone what to do|{A word of advice}: don't drive in the city.|word of advice
+be aware of|phrase|biết, nhận thức được|to know about something|{Are} you {aware of} the danger?|aware (of|that)
+locally sourced|collocation|có nguồn gốc địa phương|coming from places near here|The restaurant uses {locally sourced} food.|locally sourced
+a real eye-opener|idiom|điều mở mang tầm mắt|something that teaches you a surprising fact|My trip to India was {a real eye-opener}.|eye-opener
+lose your job|collocation|mất việc|to no longer have a job|He {lost his job} last year.|(lose|lost|losing) (their|his|her|your|my|the) jobs?
+for a change|phrase|để thay đổi không khí|because it is different from usual|Let's eat out {for a change}.|for a change
+leisure time|collocation|thời gian rảnh|time when you are not working|What do you do in your {leisure time}?|leisure time
+in demand|phrase|được cần đến nhiều|wanted by many people|Good teachers are {in demand}.|in demand
+in the foreseeable future|phrase|trong tương lai gần|as far as you can see into the future|Nothing will change {in the foreseeable future}.|foreseeable future
+meet demand|collocation|đáp ứng nhu cầu|to give enough of what people want|The factory can't {meet demand}.|(meet( [a-z]+)? demand)|((meet|meeting)( [a-z]+)? demand)
+launch a satellite|collocation|phóng vệ tinh|to send a satellite into space|They {launched a satellite} last week.|(launch|launched|launching)( [a-z]+)? satellites?
+in other words|phrase|nói cách khác|used to say the same thing in a different way|She's "between jobs", {in other words}, unemployed.|in other words
+in addition|phrase|ngoài ra|also|{In addition}, you get free lunch.|in addition
+in spite of|phrase|mặc dù|used to say that something is surprising|We went out {in spite of} the rain.|in spite of
+key issue|collocation|vấn đề then chốt|the most important problem|Money is the {key issue}.|key issue
+set of|collocation|một bộ, một loạt|a group of things that belong together|I need {a set of} keys.|(a|the) set of
+under stress|phrase|bị căng thẳng|feeling worried and tired|He is {under} a lot of {stress} at work.|under( [a-z]+)* stress
+follow up|phrasal verb|theo dõi tiếp, tìm hiểu thêm|to do something more about it|I'll {follow up} your idea.|(follow|followed|following) (this |that |it )?up
+work out all right|phrase|ổn thoả|to end well|Don't worry, it will {work out all right}.|work(ed|s)? out (all right|well|fine|okay)
+have parking available|collocation|có chỗ đỗ xe|to have a place to leave a car|The hotel has {parking available}.|parking available
+stay calm|collocation|giữ bình tĩnh|to not become worried or angry|{Stay calm} and call for help.|(stay|keep|look) calm
+background information|collocation|thông tin nền|facts that help you understand something|Read this {background information} first.|background information
+charge for|collocation|thu tiền|to ask someone to pay for something|They {charge for} parking here.|(no|extra) charge
+make your way|phrase|đi đến|to go to a place|{Make your way} to the exit, please.|(make|made|making) (your|their|our|his|her) way
+stop for a rest|collocation|dừng lại nghỉ|to stop and relax|We {stopped for a rest} under a tree.|stop for a rest
+see something in a new light|idiom|nhìn nhận theo cách mới|to think about something in a different way|The trip made me {see} him {in a new light}.|in a (whole )?(new|different) light
+motor skills|collocation|kỹ năng vận động|using your muscles to do things|Drawing helps children's {motor skills}.|motor skills
+settle down|phrasal verb|ngồi yên, ổn định|to become quiet and calm|The children {settled down} to work.|(settle|settled|settling) down
+in the right order|phrase|đúng thứ tự|one after another in the correct way|Put the pictures {in the right order}.|in the (right|correct) order
+be good with your hands|phrase|khéo tay|able to make or repair things|My uncle is {good with his hands}.|good with (your|his|her|their) hands
+lose interest|collocation|mất hứng thú|to stop being interested|He soon {lost interest} in the game.|(lose|losing|lost) interest
+try out|phrasal verb|dùng thử, thử nghiệm|to test something to see if it works|I want to {try out} my new bike.|(try|trying|tried) (it |this |them )?out\b
+at the height of|phrase|ở đỉnh cao của|at the best or strongest time of|She was {at the height of} her career.|at the height of
+be highly regarded|collocation|được đánh giá cao|to be respected by many people|He {is highly regarded} as a teacher.|highly regarded
+feel strongly about|collocation|có quan điểm mạnh mẽ về|to have strong opinions about something|She {feels strongly about} animal rights.|(feel|feels|felt)( very)? strongly about
+work of art|collocation|tác phẩm nghệ thuật|a painting, statue or beautiful thing|The cake was a {work of art}.|works? of art
+in contrast to|phrase|trái ngược với|very different from|{In contrast to} his sister, he is shy.|in contrast (to|with)
+be true to your values|phrase|trung thành với giá trị của mình|to do what you believe is right|He {was} always {true to his values}.|true to (his|her|their|your|its) values
+open to the public|phrase|mở cửa cho công chúng|able to be visited by everyone|The palace is {open to the public}.|open to the public
+a variety of|phrase|nhiều loại|many different kinds of|The shop sells {a variety of} cheeses.|a( [a-z]+)? variety of
+change over time|collocation|thay đổi theo thời gian|to become different as years pass|Languages {change over time}.|(change|changes|changed|changing) over time
+school party|collocation|đoàn học sinh|a group of students on a trip|A {school party} was in the museum.|school part(y|ies)
+sense of freedom|collocation|cảm giác tự do|feeling free|Cycling gives me a {sense of freedom}.|sense of freedom
+make a booking|collocation|đặt chỗ|to arrange to have a table, room or seat|I'd like to {make a booking} for two.|make a booking
+go from strength to strength|idiom|ngày càng phát triển|to become more and more successful|Her business is {going from strength to strength}.|((go|goes|going|gone) from strength to strength)|(from strength to strength)
+eat out|phrasal verb|đi ăn ngoài|to have a meal in a restaurant|We {eat out} on Fridays.|(eat|eating|ate) out
+meet up|phrasal verb|gặp nhau|to come together with friends|Let's {meet up} after class.|(meet|meets|meeting|met) up
+boat trip|collocation|chuyến đi thuyền|a journey on a boat for fun|We went on a {boat trip} down the river.|boat trips?
+get a chance to|phrase|có cơ hội|to be able to do something nice|We {got the chance to} meet the singer.|(get|had|have|got|has|gives?) (the|a) (chance|opportunity) (to|for)
+be worth it|phrase|đáng công|to be good enough for the time or money|It's a long walk, but it{'s worth it}.|worth it\b
+hard work|collocation|công việc vất vả|something that needs a lot of effort|Looking after a baby is {hard work}.|hard work
+play around with|phrasal verb|thử nghiệm với|to try different ways of doing something|I like to {play around with} colours.|play around with
+go bad|collocation|bị hỏng, bị thiu|to become not safe to eat|The milk has {gone bad}.|(go|goes|gone|went) bad
+fit to eat|phrase|ăn được|safe or good enough to eat|This meat isn't {fit to eat}.|fit to eat
+eating habits|collocation|thói quen ăn uống|the way you usually eat|I want to change my {eating habits}.|eating habits
+take a risk|collocation|mạo hiểm|to do something that may be dangerous|Don't {take a risk} with your health.|(take|taking|took|taken) (a|any|the)( [a-z]+)? risks?
+keep something quiet|phrase|giữ kín|to not tell other people|She {kept it quiet} about her new job.|kept( [a-z]+)? quiet
+take someone seriously|phrase|coi trọng lời ai|to think what someone says is important|Nobody {took me seriously}.|(took|take|taking) (him|her|me|them|us|it) seriously
+well preserved|collocation|được bảo tồn tốt|kept in good condition for a long time|The old city is {well preserved}.|well[- ]preserved
+way of life|collocation|lối sống|how people live|I love the island {way of life}.|way of life
+be buried in|phrase|bị chôn trong|to be under the ground or under something|The gold {was buried in} the garden.|buried in
+thanks to|phrase|nhờ có|because of someone or something good|{Thanks to} you, we won.|thanks to
+have a chat|collocation|trò chuyện|to talk in a friendly way|Come in and {have a chat}.|(have|having|had) a chat
+come along|phrasal verb|đi cùng, đến tham gia|to go somewhere with someone|Would you like to {come along}?|((come|came|coming) along)|((come|coming|came) along)
+note down|phrasal verb|ghi chú lại|to write something so you remember it|{Note down} the address.|note (that |it |this )?down
+play by ear|idiom|chơi (nhạc) theo tai nghe|to play music without reading notes|He can {play} the piano {by ear}.|by ear
+one at a time|phrase|từng người một|separately, one after another|Come in {one at a time}.|one at a time
+keep time|collocation|giữ nhịp|to play or sing at the right speed|The drummer helps us {keep time}.|(keep|keeping) time
+make up|phrasal verb|sáng tác, bịa ra|to invent a story or song|She {made up} a funny song.|(make|makes|made|making) (it )?up\b(?! (of|for|your|her|his))
+get used to|phrase|quen dần với|to become familiar with something|I soon {got used to} the noise.|(got|get|getting) used to
+pursue an interest|collocation|theo đuổi sở thích|to spend time on something you enjoy|Now he has time to {pursue his interest} in art.|pursue (that|an|his|her|their|my|your) interest
+member of the public|collocation|người dân|an ordinary person|A {member of the public} found the bag.|members? of the public
+in working order|phrase|hoạt động tốt|working properly (a machine)|My old radio is {in working order}.|in( good)? working order
+extreme weather|collocation|thời tiết cực đoan|very bad storms, heat or cold|{Extreme weather} is more common now.|extreme weather
+save lives|collocation|cứu mạng người|to stop people from dying|Seat belts {save lives}.|(save|saving|saves|saved) lives
+drag yourself out of bed|idiom|cố lê mình ra khỏi giường|to get up when you don't want to|I {dragged myself out of bed} at five.|drag(ging|ged)? (yourself|myself|himself|herself) out of bed
+charity shop|collocation|cửa hàng từ thiện|a shop that sells used things to help people|I bought this coat in a {charity shop}.|charity shops?
+there's more to it than that|phrase|không chỉ đơn giản như vậy|it is not as simple as it seems|You can't just mix it. {There’s more to it than that}.|more to it than
+go out of fashion|phrase|lỗi mốt|to stop being popular|These jeans never {go out of fashion}.|(go|gone|goes|went|going) out of fashion
+for one reason or another|phrase|vì lý do này hay lý do khác|for some reason that isn't important|Many people leave {for one reason or another}.|for one reason or another
+take an approach|collocation|dùng cách tiếp cận|to do something in a certain way|We need to {take a} different {approach}.|(take|taking|took|taken) (a|an|this)( [a-z]+){0,3} approach
+come back to life|idiom|sống lại|to be alive or active again|The garden {came back to life} in spring.|(come|came|comes) back to life
+human being|collocation|con người|a person|{Human beings} need water to live.|human beings?
+come as no surprise|phrase|không có gì ngạc nhiên|to be something you expected|His success {came as no surprise}.|(come|came|comes) as (no|a) surprise
+generally speaking|phrase|nói chung|in most cases|{Generally speaking}, girls read more.|generally speaking
+in length|phrase|về chiều dài|how long something is|The snake is two metres {in length}.|in length
+plenty of time|collocation|nhiều thời gian|more than enough time|Don't hurry, we have {plenty of time}.|plenty of time
+run out of|phrasal verb|hết|to have no more of something|We've {run out of} milk.|(run|runs|running|ran) out of
+settle into|phrasal verb|quen với (chỗ mới)|to become comfortable in a new place|She {settled into} her new job.|(settle|settling|settled) into
+go with|phrasal verb|hợp với|to look or taste good with something|White wine {goes with} fish.|(go|goes|went) with (curry|the|a|it|your)
+ground floor|collocation|tầng trệt|the floor of a building at street level|The café is on the {ground floor}.|ground[- ]floor
+come up|phrasal verb|sắp diễn ra|to be going to happen soon|My birthday is {coming up}.|(coming|comes|come) up (soon|again|next|this)
+role play|collocation|đóng vai|acting as another person to learn or practise|We did a {role play} in class.|role[- ]play
+language barrier|collocation|rào cản ngôn ngữ|not understanding each other because of language|The {language barrier} made it hard to work.|language barrier
+be bound to|phrase|chắc chắn sẽ|to be certain to happen|You're {bound to} pass the exam.|bound to
+cry with laughter|collocation|cười chảy nước mắt|to laugh so much that tears come|The film made us {cry with laughter}.|cry with laughter
+read aloud|collocation|đọc to|to read so that others can hear|The teacher {read} the story {aloud}.|read(ing)? aloud
+make a mental note|idiom|ghi nhớ trong đầu|to try to remember something|I {made a mental note} to call her.|(make|made) a mental note
+teaching practice|collocation|thực tập sư phạm|teaching in a school as part of training|She is doing her {teaching practice}.|teaching practice
+tell apart|phrasal verb|phân biệt|to see the difference between two things|I can't {tell} the twins {apart}.|tell (them|you|the[a-z ]+) apart
+control group|collocation|nhóm đối chứng|people or animals in a test that are not changed|The {control group} got no medicine.|control group
+fill in a form|collocation|điền vào mẫu đơn|to write information on a form|Please {fill in this form}.|(fill|filling|filled) (in|out) (a|the|this|your|an)( [a-z]+)? form
+find its way into|phrase|lọt vào|to arrive somewhere by chance|Plastic {finds its way into} the sea.|(find|finds|found) (their|its) way into
+over a period of time|phrase|qua một khoảng thời gian|slowly, during some weeks, months or years|The colour changed {over a period of time}.|over a period of
+widespread attention|collocation|sự chú ý rộng rãi|interest from many people|The story got {widespread attention}.|widespread attention
+on a larger scale|phrase|trên quy mô lớn hơn|in a bigger way|We want to do this {on a larger scale}.|on a (larger|big|huge|global|large|massive|grand) scale
+wear down|phrasal verb|mòn đi|to become thinner because of being used|The steps have {worn down}.|(wear|wears|worn) (down|away)
+get something wrong|phrase|làm sai|to make a mistake|I {got} two answers {wrong}.|(get|got|getting)( [a-z]+){1,3} wrong
+sell-by date|collocation|hạn bán|the date by which food should be sold|Check the {sell-by date} on the milk.|sell-by dates?
+in case|phrase|phòng khi|because something might happen|Take an umbrella {in case} it rains.|in case\b
+wash up|phrasal verb|rửa bát đĩa|to clean plates and cups after a meal|I'll {wash up} after dinner.|(wash|washing|washed) up
+take up|phrasal verb|bắt đầu (một sở thích)|to start a new hobby or sport|She {took up} tennis last year.|(take|takes|taking|took|taken) up (running|the challenge|a|in)
+take your mind off|idiom|giúp quên đi lo nghĩ|to help you stop worrying|Music {takes my mind off} work.|(take|takes|taking) (your|my|his|her) mind off
+sense of achievement|collocation|cảm giác thành tựu|feeling proud of what you did|Finishing the race gave me a {sense of achievement}.|sense of achievement
+be left behind|phrase|bị bỏ lại phía sau|to be slower than the others|Run faster or you'll {be left behind}.|left behind
+a busy schedule|collocation|lịch trình bận rộn|a lot of things to do|She has {a} very {busy schedule}.|busy schedule
+sign up for|phrasal verb|đăng ký|to put your name down for a course or event|I {signed up for} a dance class.|(sign|signed|signing) up (for|to)
+keep someone going|phrase|giúp ai tiếp tục|to help someone not to stop|A cup of coffee {keeps me going}.|(kept|keep|keeps) (me|you|them|him|her|us) going
+can't be bothered|idiom|chẳng buồn làm|to not want to use time or energy on something|I {can't be bothered} to cook tonight.|(can.t|couldn.t) be bothered
+be drawn to|phrase|bị thu hút bởi|to be attracted to something|I'm always {drawn to} old houses.|drawn to
+such a shame|phrase|thật đáng tiếc|used when you are sad about something|It's {such a shame} you can't come.|(such a|a real|what a) (shame|pity)
+first edition|collocation|ấn bản đầu tiên|one of the first copies of a book|This {first edition} costs a lot.|first editions?
+eye-catching|adjective|bắt mắt|very noticeable and attractive|She wore an {eye-catching} dress.|eye[- ]catching
+climate change|collocation|biến đổi khí hậu|the way the Earth's weather is changing|{Climate change} affects everyone.|climate change
+do damage|collocation|gây thiệt hại|to harm something|The storm {did} a lot of {damage}.|(do|does|did|done|doing)( [a-z]+){0,4} damage
+bear fruit|collocation|ra quả|to produce fruit|This tree {bears fruit} in July.|(bear|bears) fruit
+on a huge scale|phrase|trên quy mô rất lớn|in a very big way|They build houses {on a huge scale}.|on a huge scale
+play a critical role|collocation|đóng vai trò then chốt|to be very important in something|Bees {play a critical role} in nature.|critical role
+result in|phrasal verb|dẫn đến|to make something happen|The accident {resulted in} two deaths.|(result|results|resulted|resulting) in
+source of employment|collocation|nguồn việc làm|something that gives people jobs|The factory is the main {source of employment}.|source of employment
+special occasion|collocation|dịp đặc biệt|an important day like a birthday|I keep this dress for a {special occasion}.|special occasions?
+pay attention to|collocation|chú ý đến|to listen to or watch something carefully|{Pay attention to} the teacher.|(pay|pays|paying|paid)( [a-z]+)? attention to
+close down|phrasal verb|đóng cửa hẳn|to stop being a business|The old cinema {closed down}.|(close|closed|closing|closes) down
+have a great time|collocation|có khoảng thời gian tuyệt vời|to enjoy yourself a lot|We {had a great time} at the party.|(have|had|having) a (great|good|lovely|fantastic|wonderful) time
+lively atmosphere|collocation|không khí sôi động|a place that feels full of life and fun|The café has a {lively atmosphere}.|lively atmosphere
+pay a deposit|collocation|đặt cọc|to give part of the money first|You need to {pay a deposit} to book the room.|(pay a|want a|your)( [^ ]+)? deposit|deposit to book
+stand the test of time|idiom|trường tồn với thời gian|to still be good after many years|His songs {stand the test of time}.|(stand|stands|stood) the test of time
+give an insight into|collocation|cho cái nhìn sâu sắc về|to help you understand something|The book {gives an insight into} village life.|insight into
+keep things simple|phrase|giữ mọi thứ đơn giản|to not make something difficult|Let's {keep things simple}.|(keep|keeping|kept) (things|it) simple
+as far as I'm concerned|phrase|theo tôi, đối với tôi|used to give your own opinion|{As far as I’m concerned}, he is right.|as far as I.m concerned
+everyday life|collocation|cuộc sống hằng ngày|the normal things you do every day|I use English in {everyday life}.|everyday life
+make progress|collocation|tiến bộ|to get better at something|She is {making} good {progress}.|(progress has been made|(make|makes|making|made)( [a-z]+)? progress)
+go along|phrasal verb|tiếp tục, trong khi làm|to continue doing something|You will learn {as you go along}.|as (we|you|I|they) go along
+do more good than harm|phrase|lợi nhiều hơn hại|to be more helpful than bad|Sport {does more good than harm}.|more good than harm
+end up doing|phrase|rốt cuộc làm gì|to finally do something you did not plan|We {ended up walking} home.|(end|ends|ended|ending) up [a-z]+ing
+strike up a conversation|collocation|bắt chuyện|to start talking to someone you don't know|She {struck up a conversation} on the train.|(strike|struck|striking) up a conversation
+can't stand|phrase|không chịu nổi|to hate something|I {can’t stand} loud music.|can.t stand
+there's no doubt that|phrase|không còn nghi ngờ gì|it is certainly true that|{There’s no doubt that} she is clever.|no doubt (that|about)
+immune system|collocation|hệ miễn dịch|the part of the body that fights illness|Vitamin C helps your {immune system}.|immune system
+get worse|collocation|trở nên tệ hơn|to become more bad|The weather is {getting worse}.|(get|gets|got|getting) worse
+by mistake|phrase|do nhầm lẫn|without wanting to|I took your bag {by mistake}.|by mistake
+take steps to|collocation|thực hiện các bước để|to do things to reach a goal|We must {take steps to} save water.|(take|takes|taking|took|taken) steps to
+in great demand|phrase|được nhiều người muốn|wanted by many people|These houses are {in great demand}.|in great demand
+stuck in traffic|collocation|bị kẹt xe|not able to move because of too many cars|I was {stuck in traffic} for an hour.|stuck in traffic
+work from home|collocation|làm việc tại nhà|to do your job in your house|My mum {works from home}.|(work|works|working|worked) from home
+means of transport|collocation|phương tiện giao thông|something you use to travel|The bus is my {means of transport}.|means of transport
+drop off|phrasal verb|giao, thả xuống|to take someone or something to a place and leave|I {dropped off} the parcel this morning.|(drop|drops|dropping|dropped) (it |them |her |him )?off
+lose touch with|collocation|mất liên lạc với|to stop talking or writing to someone|I {lost touch with} my old friends.|(lose|losing|lost) touch with
+give up work|phrasal verb|nghỉ việc|to stop having a job|She {gave up work} to look after her baby.|(give|gave|given|giving) up work
+take a break|collocation|nghỉ giải lao|to stop working for a short time|You look tired. {Take a break}.|(need|take|have|took|had) a break
+come round|phrasal verb|ghé qua nhà|to visit someone's house|{Come round} for dinner on Sunday.|(come|came|coming|comes) round
+be in trouble|phrase|gặp rắc rối|to have a problem|You'll {be in trouble} if you are late.|in( [a-z]+)? trouble
+have a fall|collocation|bị ngã|to fall down and get hurt|My grandmother {had a fall} last week.|(have|having|had) a fall
+straight away|phrase|ngay lập tức|immediately|I'll do it {straight away}.|straight away
+sense of community|collocation|tinh thần cộng đồng|feeling that you belong to a group|Our street has a real {sense of community}.|sense of community
+make someone feel welcome|phrase|làm ai cảm thấy được chào đón|to be friendly to a new person|They {made me feel welcome}.|(make|made|making)( [a-z]+){1,4} feel( so)? welcome
+at short notice|phrase|gấp, đột xuất|with little time to prepare|He had to leave {at short notice}.|at short notice
+put on a show|collocation|trình diễn|to perform for people|The children {put on a show}.|put(ting)? on a show
+as smoothly as possible|phrase|càng suôn sẻ càng tốt|with as few problems as you can|We want the day to go {as smoothly as possible}.|as smoothly as possible
+for free|phrase|miễn phí|without paying|Children can enter {for free}.|for free
+narrow down|phrasal verb|thu hẹp (lựa chọn)|to have fewer things to choose from|I {narrowed down} the list to three books.|narrow (it |them |the topic )?down
+struggle to|phrase|chật vật để|to find something very difficult|I {struggle to} get up early.|(struggle|struggled|struggling) (to|with)
+get a lot out of|phrase|học được nhiều từ|to learn or enjoy something from an activity|I {got a lot out of} the course.|(get|got|getting) (much|a lot|the most) out of
+population density|collocation|mật độ dân số|how many people live in an area|The city has a high {population density}.|population density
+be linked to|phrase|có liên hệ với|to be connected with|Smoking {is linked to} cancer.|linked (to|with)
+shopping centre|collocation|trung tâm mua sắm|a big building with many shops|They opened a new {shopping centre}.|shopping centres?
+stick to|phrasal verb|bám sát, giữ đúng|to not change what you are doing|Let's {stick to} the plan.|stick to
+raise someone's profile|collocation|nâng cao danh tiếng|to make more people know about something|The event {raised our school's profile}.|raise (its|their|his|her|the)( [a-z]+)? profile
+get your message across|idiom|truyền tải thông điệp|to make people understand what you want to say|A picture can {get your message across}.|(get|getting|got) (your|their|the|his|her) message across
+carbon footprint|collocation|lượng khí thải carbon|how much a person or thing harms the air|Cycling makes your {carbon footprint} smaller.|carbon footprint
+marketing campaign|collocation|chiến dịch tiếp thị|a plan to make people buy something|The {marketing campaign} was a success.|(marketing|media) campaigns?
+decide against|phrasal verb|quyết định không|to choose not to do something|We {decided against} buying a car.|(decide|decided) against
+be due to|phrase|dự kiến|to be planned to happen at a certain time|The train {is due to} arrive at six.|(I.m|is|was) due to (move|leave|arrive|start|open)
+place an order|collocation|đặt hàng|to ask a shop to send you something|I'd like to {place an order}.|(place|placed|placing) an order
+at no extra cost|phrase|không tính thêm phí|without paying more|You get breakfast {at no extra cost}.|at no extra cost
+take out insurance|collocation|mua bảo hiểm|to start to have insurance|{Take out insurance} before you travel.|(take|took|taking) out insurance
+price range|collocation|khoảng giá|the prices between the lowest and the highest|What is your {price range}?|price range
+special offer|collocation|ưu đãi đặc biệt|a lower price for a short time|There's a {special offer} on shoes.|special offers?
+by chance|phrase|tình cờ|not planned|We met {by chance} at the station.|by chance
+be onto something|idiom|sắp tìm ra điều hay|to have found something important|I think you{'re onto something}.|onto something
+in the meantime|phrase|trong lúc đó|between now and another time|Dinner is at seven. {In the meantime}, have a snack.|in the meantime
+turn out to be|phrase|hoá ra là|to be found to be|The ring {turned out to be} gold.|(turn|turned|turns) out to be
+up and down the country|phrase|khắp cả nước|in all parts of the country|There are clubs {up and down the country}.|up and down the country
+for sure|phrase|chắc chắn|without any doubt|I don't know {for sure}.|for sure
+lead off|phrasal verb|rẽ ra từ|to go away from a main path|A path {leads off} to the beach.|(lead|leads|leading) off
+look into|phrasal verb|tìm hiểu, điều tra|to try to find out about something|The police are {looking into} it.|(look|looked|looking|looks) into
+draw huge crowds|collocation|thu hút đông đảo khán giả|to make many people come|The singer {draws huge crowds}.|(draw|draws|drew)( [a-z]+)? crowds
+printing press|collocation|máy in|a machine that prints books and papers|The first book came off the {printing press}.|printing press
+contrary to|phrase|trái với|opposite to|{Contrary to} what he said, it's easy.|contrary to
+on someone's behalf|phrase|thay mặt ai|for another person|She spoke {on my behalf}.|on (my|your|his|her|their|our|[a-z ]+.s) behalf
+with someone in mind|phrase|có tính đến ai|thinking about a certain group of people|The park was made {with children in mind}.|with( [a-z]+){1,3} in mind
+decline with age|collocation|giảm theo tuổi tác|to get worse as you get older|Our hearing {declines with age}.|declines?( also decline)? with age
+free of charge|phrase|miễn phí|without paying|Tea is {free of charge}.|free of charge
+have difficulty doing|collocation|gặp khó khăn khi làm|to find it hard to do something|He {has difficulty walking}.|(have|has|had) difficulty
+waste energy|collocation|lãng phí năng lượng|to use more power than you need|Don't {waste energy}. Turn off the lights.|(waste|wasting|wastes) energy
+put someone at risk|phrase|khiến ai gặp nguy hiểm|to make someone be in danger|Fast driving {puts people at risk}.|(put|puts|putting)( [a-z]+){1,3} at risk
+a tight budget|collocation|ngân sách eo hẹp|only a little money to spend|We're travelling on {a tight budget}.|tight budget
+get a feel for|idiom|cảm nhận được, làm quen|to begin to understand something|Walk around to {get a feel for} the town.|feel for the
+get a good deal|collocation|mua được giá hời|to buy something at a good price|I {got a good deal} on this phone.|good deals?
+spend a fortune|idiom|tiêu cả đống tiền|to spend a lot of money|She {spent a fortune} on shoes.|(spend|spent|spending) a fortune
+have no idea|phrase|không biết gì|to not know|I {have no idea} where he is.|(have|had|.ve|has) no idea
+wander off|phrasal verb|đi lang thang mất|to walk away from where you should be|The little boy {wandered off} in the shop.|(wander|wandered|wandering) off
+contact details|collocation|thông tin liên lạc|your phone number, email or address|Leave your {contact details} here.|contact details
+send off|phrasal verb|đuổi khỏi sân|to make a player leave the game|The referee {sent off} two players.|(send|sent)( players)? off
+set a limit|collocation|đặt giới hạn|to decide the highest number allowed|They {set a limit} of ten people.|(set|setting|sets) a limit
+score a goal|collocation|ghi bàn|to get the ball into the goal|She {scored} the winning {goal}.|(score|scored|scoring|scores)( [a-z]+)? ?(a|the)( [a-z]+)? goal
+by hand|phrase|bằng tay|using your hands, not a machine|I wrote the letter {by hand}.|by hand
+it occurs to someone|phrase|ai đó chợt nghĩ ra|an idea comes into your mind|{It never occurred to me} to ask.|occurred to
+learning difficulties|collocation|khó khăn trong học tập|problems that make it hard to learn|She teaches children with {learning difficulties}.|learning difficulties
+speed up|phrasal verb|tăng tốc|to become faster|The car {speeded up}.|(speed|speeds|speeded|sped|speeding) up
+join up|phrasal verb|nối lại|to connect things|{Join up} the dots to make a picture.|(join|joined|joining) up
+lack of practice|collocation|thiếu luyện tập|not doing something enough|My French is bad because of {lack of practice}.|lack of practice
+bird of prey|collocation|chim săn mồi|a bird that kills animals for food|An eagle is a {bird of prey}.|birds? of prey
+pose a threat to|collocation|gây nguy hiểm cho|to be a danger to|Plastic {poses a threat to} fish.|(pose|poses|posed|posing) a threat
+scare away|phrasal verb|xua đuổi|to frighten an animal so that it leaves|The noise {scared away} the birds.|(scare|scared|scaring|frighten|drive|driving) (away|off)
+national park|collocation|vườn quốc gia|a large area of nature protected by the government|We walked in the {national park}.|national parks?
+a combination of|phrase|sự kết hợp của|two or more things together|It's {a combination of} luck and hard work.|a combination
+carry on with|phrasal verb|tiếp tục|to continue doing something|{Carry on with} your work.|(carry|carried|carrying) on( with)?
+have a look online|collocation|tìm xem trên mạng|to search on the internet|I'll {have a look online} for a hotel.|(have|had|having) a look
+move on to|phrasal verb|chuyển sang|to start doing the next thing|Let's {move on to} question two.|(move|moving|moved) on to
+have fun|collocation|vui chơi|to enjoy yourself|We {had} a lot of {fun} at the park.|(have|had|having)( a lot of)? fun
+get started|phrase|bắt đầu|to begin doing something|Are you ready? Let's {get started}.|(get|getting|got) started
+low budget|collocation|kinh phí thấp|made or done with little money|It was a {low budget} film.|low[- ]budget
+work for free|phrase|làm việc không lương|to work without being paid|He {worked for free} at the zoo.|work(ing|ed)? for free
+at all times|phrase|mọi lúc|always|Keep your passport with you {at all times}.|at all times
+get behind schedule|collocation|bị chậm tiến độ|to be later than planned|The work {got behind schedule}.|behind schedule
+hard copy|collocation|bản in|a document on paper|Please send me a {hard copy}.|hard copy
+positive attitude|collocation|thái độ tích cực|thinking and acting in a hopeful way|She has a {positive attitude} to work.|positive attitude
+whatever you do|phrase|dù thế nào đi nữa|used to tell someone strongly not to do something|{Whatever you do}, don't open that door.|whatever you do
+a bit of a rush|phrase|hơi vội|something done quickly without enough time|Breakfast was {a bit of a rush}.|a bit of a rush
+way above my head|idiom|quá khó hiểu với tôi|too difficult for me to understand|The maths lesson was {way above my head}.|above my head
+state the obvious|idiom|nói điều hiển nhiên|to say something everyone already knows|I don't want to {state the obvious}, but it's raining.|(state|stating|states) the obvious
+hard going|idiom|khó khăn, vất vả|difficult to do or read|The first week was {hard going}.|hard going
+show its age|idiom|lộ vẻ cũ kỹ|to look old|My phone is {showing its age}.|(show|showing|shows) (its|his|her|their) age
+make it clear|phrase|làm rõ|to say something so that it is easy to understand|She {made it clear} that she was angry.|(make|made|makes|making) it( really)? clear
+natural resource|collocation|tài nguyên thiên nhiên|something from nature that people use, like water|Water is a {natural resource}.|natural resources?
+fossil fuel|collocation|nhiên liệu hoá thạch|coal, oil or gas|Burning {fossil fuels} harms the air.|fossil fuels?
+spring up|phrasal verb|mọc lên nhanh|to appear suddenly|New shops {spring up} every month.|(spring|springs|sprang|springing) up
+think ahead|phrasal verb|nghĩ trước|to plan for the future|A good driver {thinks ahead}.|think( very far)? ahead
+stand up to|phrasal verb|chịu được|to not be damaged by something|These shoes {stand up to} hard use.|(stand|stands|stood) up to
+rich soil|collocation|đất màu mỡ|earth that is good for plants|Tomatoes need {rich soil}.|rich soil
+fill up fast|collocation|nhanh kín chỗ|to become full quickly|Book now, the class is {filling up fast}.|filling up fast
+waiting list|collocation|danh sách chờ|a list of people who are waiting for a place|I'm on the {waiting list} for the course.|waiting list
+good value|collocation|đáng tiền|worth the price or more|The lunch menu is {good value}.|(good|great|really good) value
+extra charge|collocation|phụ phí|more money you have to pay|There's an {extra charge} for breakfast.|extra charge
+get rid of|phrase|loại bỏ|to throw away or remove something|I want to {get rid of} my old phone.|(get|got|getting) rid of
+from far and wide|idiom|từ khắp mọi nơi|from many different places|Fans came {from far and wide}.|far and wide
+take in the view|collocation|ngắm cảnh|to look at a beautiful place for some time|We stopped to {take in the view}.|take in the views?
+in time for|phrase|kịp lúc|early enough for something|We got home {in time for} dinner.|in time for
+win an award|collocation|giành giải thưởng|to get a prize for being very good|The film {won} three {awards}.|(win|won|wins|winning)( [a-z]+)? awards?
+in the news|phrase|trên bản tin|talked about on TV or in newspapers|Our school was {in the news}.|in the news
+on the increase|phrase|đang gia tăng|becoming more|Crime is {on the increase}.|on the increase
+mention in passing|phrase|nhắc qua|to say something quickly while talking about another thing|He {mentioned} it only {in passing}.|in passing
+trial and error|idiom|thử và sai|trying different ways until one works|I learned to cook by {trial and error}.|trial and error
+eat on the go|phrase|ăn khi đang di chuyển|to eat while you are travelling or busy|A sandwich is easy to {eat on the go}.|on the go
+make the right choice|collocation|lựa chọn đúng|to choose the best thing|I think you {made the right choice}.|(make|made|making) the right (choice|decision)
+make up your mind|idiom|quyết định|to decide|Hurry! {Make up your mind}!|(make|made|making) up (our|your|my|his|her|their) minds?
+waste time|collocation|lãng phí thời gian|to not use time well|Don't {waste time} on your phone.|(waste|wasted|wasting)( a lot of| any)? time
+on a daily basis|phrase|hằng ngày|every day|I use English {on a daily basis}.|on a daily basis
+beauty spot|collocation|danh lam thắng cảnh|a place that is famous for being beautiful|The lake is a well-known {beauty spot}.|beauty spots?
+day trip|collocation|chuyến đi trong ngày|a journey where you go and come back on the same day|We went on a {day trip} to Ninh Binh.|day trips?
+go far enough|phrase|đủ mạnh, đủ hiệu quả|to do as much as is needed|The new rules don't {go far enough}.|go far enough
+behind the times|idiom|lỗi thời|old-fashioned|My dad's clothes are {behind the times}.|behind the times
+package holiday|collocation|kỳ nghỉ trọn gói|a holiday where travel and hotel are sold together|We booked a {package holiday} to Spain.|package holidays?
+get away from it all|idiom|tránh xa mọi thứ để nghỉ ngơi|to go somewhere quiet to relax|I need to {get away from it all}.|get away from (it all|everything)
+keep in touch|phrase|giữ liên lạc|to continue to write or speak to someone|Let's {keep in touch}.|(keep|keeping|kept) in touch
+peak season|collocation|mùa cao điểm|the busiest time for travel|Hotels cost more in {peak season}.|(peak|high) season
+be booked up|phrase|kín chỗ|with no tickets or rooms left|The hotel {is booked up} in July.|booked up
+hang around|phrasal verb|la cà, chờ loanh quanh|to stay in a place doing nothing|We {hung around} at the station.|(hang|hung|hanging) (a)?round
+keep a lookout for|idiom|để mắt tìm|to watch carefully for something|{Keep a lookout for} a blue car.|(keep|keeping|kept) a lookout for
+school holidays|collocation|kỳ nghỉ của học sinh|the weeks when schools are closed|The beach is busy in the {school holidays}.|school holidays
+at a later date|phrase|vào một ngày sau đó|some time in the future|We can meet {at a later date}.|at a later date
+in between|phrase|ở giữa|in the middle of two things|I like red, blue and everything {in between}.|in between
+make a profit|collocation|có lãi|to earn more money than you spend|The shop {made a profit} last year.|(make|made|making) a profit
+lose patience|collocation|mất kiên nhẫn|to become angry after waiting too long|The driver {lost patience}.|(lose|lost|losing) patience
+work-life balance|collocation|cân bằng công việc và cuộc sống|having enough time for work and for yourself|She has a good {work-life balance}.|work[- –]life balance
+go wrong|phrase|gặp trục trặc|to have problems|Everything {went wrong} on the first day.|(go|goes|went|gone|going)( very)? wrong
+get confused|phrase|bị nhầm lẫn|to not understand clearly|I {get confused} with these two words.|(get|got|getting) confused
+be better for the environment|collocation|tốt hơn cho môi trường|to harm nature less|Trains {are better for the environment} than planes.|better for the environment
+beyond recognition|phrase|đến mức không nhận ra|so much that you don't know it any more|The town has changed {beyond recognition}.|beyond recognition
+without a doubt|phrase|không nghi ngờ gì|certainly|She is {without a doubt} the best player.|without a doubt
+follow suit|idiom|làm theo|to do the same as someone else|One shop cut its prices and others {followed suit}.|(follow|followed|following|follows) suit
+to this day|phrase|cho đến tận ngày nay|even now|{To this day}, I don't eat fish.|to this day
+have a vital role to play|collocation|có vai trò thiết yếu|to be very important in something|Parents {have a vital role to play}.|(have|has|had) a( [a-z]+)? role to play
+block out|phrasal verb|che khuất|to stop light or noise coming in|The curtains {block out} the sun.|(block|blocks|blocked) out
+be on your way|phrase|đang trên đường|to be going somewhere now|I{'m on my way} home.|on (my|your|his|her|their|our) way
+can't wait to|phrase|nóng lòng muốn|to be very excited about doing something|I {can’t wait to} see you.|can.t wait to
+job interview|collocation|phỏng vấn xin việc|a meeting to see if you are right for a job|I have a {job interview} on Friday.|job interview
+have time to spare|collocation|có thời gian rảnh|to have more time than you need|I {have} ten {minutes to spare}.|minutes to spare
+wherever you go|phrase|dù bạn đi đâu|in every place|You see coffee shops {wherever you go}.|wherever you go
+down-to-earth|adjective|thực tế, giản dị|friendly and practical|The actor is very {down-to-earth}.|down[- ]to[- ]earth
+at the top of your game|idiom|ở đỉnh cao phong độ|doing something as well as you can|She is {at the top of her game}.|at the top of (your|his|her|their) game
+turn around a business|collocation|vực dậy việc kinh doanh|to make a business successful again|She {turned around the} family {business}.|turned around
+signs of illness|collocation|dấu hiệu bệnh|things that show someone is ill|The doctor looked for {signs of illness}.|signs of illness
+charge up|phrasal verb|sạc đầy|to put electricity into a battery|I need to {charge up} my phone.|(charge|charged|charging) (them |it )?up
+get to know one another|phrase|làm quen với nhau|to become friends|The game helps students {get to know one another}.|get to know (one another|each other)
+vegetable plot|collocation|mảnh vườn trồng rau|a small piece of land for growing vegetables|Grandpa has a {vegetable plot}.|vegetable plots?
+there's no escaping the fact|phrase|không thể phủ nhận|used to say that something is certainly true|{There’s no escaping the fact} that we need money.|no escaping the fact
+devote time to|collocation|dành thời gian cho|to spend time on something important|She {devotes} a lot of {time to} her students.|(devote|devotes|devoted)( [a-z]+)*? time to
+ease pain|collocation|làm giảm đau|to make pain less strong|This cream will {ease the pain}.|ease (their|the|your|his|her)? ?pain
+have a positive effect on|collocation|có tác động tích cực đến|to change someone or something in a good way|Sport {has a positive effect on} children.|positive effects? on
+feel uncomfortable|collocation|cảm thấy khó chịu|to not feel relaxed or to have a little pain|I {feel uncomfortable} in these shoes.|(feel|felt|feeling) uncomfortable
+be out|phrasal verb|đi vắng|to be away from home|My parents {are out} this evening.|(is|are|’s|'s|was) out for
+make decisions|collocation|đưa ra quyết định|to choose what to do|Good leaders make decisions quickly.|(make|made|making) (a |good |my |the )*(final )?decisions?
+pull along|phrasal verb|kéo theo|to move something behind you|This suitcase is easy to {pull along}.|pull along
+sell over a million copies|collocation|bán được hơn một triệu bản|to be bought by a very large number of people|The book {sold over a million copies}.|sold over a million
+give someone the chance to|collocation|cho ai cơ hội để|to make it possible for someone to do something|The trip {gave me the chance to} speak French.|(give|gives|gave|giving|get|got|have) (\w+ ){0,4}(the|a) chance (to|of)
+tend to|phrase|có xu hướng|to do something usually|People tend to eat more in winter.|tends? to
+be allowed to|phrase|được phép|to have permission to do something|We're not {allowed to} use phones in class.|allowed to
+do a good job|collocation|làm tốt|to do something well|You {did a good job} on this project.|good at his job|(do|did|doing) a good job
+clear the table|collocation|dọn bàn|to take the plates off the table|Can you clear the table, please?|clear(ed)? the table
+what's it like|phrase|nó như thế nào?|you ask this when you want to know about something|I've never been to Paris. {What's it like}?|what(’s|'s| is| was) (\w+ ){1,5}like|what .{1,20} look like
+look forward to|phrasal verb|mong chờ|to feel happy about something in the future|I look forward to meeting you.|look(ing)? forward to
+get to the top|collocation|lên đến đỉnh|to reach the highest place or level|It took us three hours to get to the top.|(get|got) to the top
+turn down|phrasal verb|vặn nhỏ, giảm|to make sound or heat lower|Please turn down the music.|turn (the \w+ )?down|turn it down
+be meant to be|phrase|được cho là|people say it is|The new café {is meant to be} very good.|meant to be
+be supposed to|phrase|phải, đáng lẽ phải|should; to have a duty to do something|You're {supposed to} wear a uniform.|supposed to
+just right|phrase|vừa đúng, hoàn hảo|exactly as it should be|The soup is just right now.|just right|just about right
+put a cross|collocation|đánh dấu chéo|to draw an X on a paper|Put a cross next to the right answer.|put a cross
+if you like|phrase|nếu bạn thích|say this when you offer something|We can go by taxi if you like.|if you like
+shake hands with|collocation|bắt tay với|to hold someone's hand when you meet|I {shook hands with} the president.|sh(ake|aking|ook) hands
+have a great view|collocation|có tầm nhìn đẹp|to be able to see something well|We {had a great view} of the stage.|(great|good|lovely|wonderful|beautiful|clearest possible|fantastic) views?
+pay attention|collocation|chú ý|to listen or look carefully|Please pay attention to the teacher.|pay(ing)? attention
+can't afford|phrase|không đủ tiền mua|to not have enough money for something|I can't afford a new phone.|(can’t|can't|couldn’t|couldn't|could|not sure I can|can) afford
+do the washing-up|collocation|rửa bát|to wash the dishes after a meal|I {did the washing-up} last night.|washing[- ]up
+piece of music|collocation|bản nhạc|one song or work of music|This is a famous piece of music.|piece of (\w+ )?music|play(ing)? the piece
+waste money|collocation|lãng phí tiền|to spend money badly|Don't waste money on sweets.|wast(e|ing|ed) (\w+ )?(\w+ )?money|waste of money
+work in an office|collocation|làm việc ở văn phòng|to have a job in an office|My aunt {works in an office}.|(work|works|working|sit|sitting) (\w+ )?in (an|the|his) office
+take medicine|collocation|uống thuốc|to use something to get better when you are ill|You must take medicine twice a day.|(gave|take) (me )?(this |some )?(medicine|pills)|pills I take
+have time off|collocation|có thời gian nghỉ|to not go to work or school|I had some {time off} last week.|time off|day off
+fall off|phrasal verb|ngã khỏi|to drop from something to the ground|He {fell off} his bike.|(fall|fell|falling) off
+stay behind|phrasal verb|ở lại|to not leave when the others leave|He had to stay behind after class.|(stay|stayed) behind
+put something back|phrasal verb|để lại chỗ cũ|to return something to its place|{Put the book back} on the shelf.|(put|take|took) (it|them) back|put (it|them) back
+over the road|phrase|bên kia đường|on the other side of the street|There's a bakery over the road.|over the road|other side of the road
+right next to|phrase|ngay cạnh|very close to|The bank is right next to the school.|right next to|just next to|next to
+be up to you|idiom|tùy bạn|it is your decision|We can stay or go. It's {up to you}.|up to you
+pay by credit card|collocation|trả bằng thẻ tín dụng|to use a plastic card to pay|Can I pay by credit card?|credit cards?
+take care of|collocation|chăm sóc|to look after someone or something|She {takes care of} her sister.|(take|takes|taking) care of
+apply for a job|collocation|nộp đơn xin việc|to ask for a job in writing|He {applied for a job} in a bank.|appl(y|ied|ying|ies) (for|to)
+get up early|collocation|dậy sớm|to leave your bed early in the morning|I have to get up early tomorrow.|(get|got|getting) up (so |too )?early|get up at
+driving lesson|collocation|buổi học lái xe|a class to learn to drive|I have a driving lesson today.|driving lessons?
+what it's like|phrase|nó thế nào|how something feels or is|You don't know what it's like to be famous.|what it(’s|'s| was| would be) like|know what life was like
+win a competition|collocation|thắng cuộc thi|to be the best in a competition|She {won a competition} at school.|w[oi]n(ning|s)? (the |a |your |his )?(\w+ )?(\w+ )?(competition|prize|prizes|cup|match|money)
+get away from|phrasal verb|thoát khỏi|to leave a place or person|I want to get away from the city.|get away from
+fall asleep|collocation|ngủ thiếp đi|to start to sleep|I {fell asleep} on the sofa.|(fall|fell|falling) asleep
+get experience|collocation|có thêm kinh nghiệm|to learn by doing something|I want to {get experience} in a shop.|(get|getting|got|some|more|previous|good) (more )?experience
+all over the world|phrase|trên khắp thế giới|in every part of the world|People all over the world like football.|(all over|(all )?(a)?round) the world
+go out somewhere|phrasal verb|đi chơi đâu đó|to leave home for fun|Shall we go out somewhere tonight?|(go|going|went) out (somewhere|to|for|with|at)
+have a hard day|collocation|có một ngày vất vả|to have a day with a lot of work|I've {had a hard day} at work.|(hard|busy|awful|bad) (day|morning)
+get something to eat|collocation|kiếm gì đó để ăn|to buy or find food|Let's get something to eat.|something to (eat|drink|wear|read)
+be stuck in a traffic jam|collocation|bị kẹt xe|to be in a line of cars that can't move|We {were stuck in a traffic jam} for an hour.|traffic jams?|in traffic
+make an appointment|collocation|đặt lịch hẹn|to plan a time to see someone|I'd like to make an appointment with Dr Lee.|(make|have|for my) an? (hospital )?appointment|(make|have) an appointment
+be based on|phrase|dựa trên|to be made from something else|The film {is based on} a true story.|based on
+happy ending|collocation|kết thúc có hậu|when a story ends in a good way|I like films with a happy ending.|happy ending
+answer questions|collocation|trả lời câu hỏi|to say or write what someone asks|She {answered questions} about her book.|answers? (\w+ )?(\w+ )?questions|any (further )?questions|some questions
+guided tour|collocation|chuyến tham quan có hướng dẫn|a visit with a person who tells you about the place|We went on a guided tour of the castle.|guided (tours?|walks?)
+connected with|phrase|liên quan đến|about something, or joined to it|He has a job connected with sport.|connected with
+come to stay|collocation|đến ở chơi|to visit and sleep at someone's house|My cousin {is coming to stay} this weekend.|com(e|ing) to (stay|visit|see)
+a day out|phrase|một ngày đi chơi|a day trip for fun|We had a day out at the zoo.|day out
+apart from|phrase|ngoại trừ|except|Everyone came apart from Tom.|apart from
+have a long wait|collocation|phải chờ lâu|to wait for a long time|We {had a long wait} at the station.|(long|half our time) wait(ing)?|keep her waiting|wait so long
+call back|phrasal verb|gọi lại|to phone someone again|I'll {call you back} later.|(call|phone|ring) (\w+ )?back|returning your call
+give someone a call|collocation|gọi điện cho ai|to phone someone|I'll {give you a call} tonight.|give (\w+ ){1,2}a (call|ring)
+keep a promise|collocation|giữ lời hứa|to do what you said you would do|He always {keeps his promises}.|keep your promise
+have an exam|collocation|có bài thi|to take an important test|I {have an exam} on Friday.|(have|got|doing|pass|passed) (\w+ )?(\w+ )?(exams?|examinations|test)
+offer someone a lift|collocation|đề nghị cho ai đi nhờ|to say you can take someone in your car|My neighbour {offered me a lift}.|offered me a lift
+give someone ideas|collocation|cho ai ý tưởng|to help someone think of something|This book {gave me some ideas}.|(give|gave|get|got|getting) (\w+ )?(some |any |good |many |a lot of )*(my best )?ideas?|give you some (good )?ideas
+warm clothes|collocation|quần áo ấm|clothes that keep you warm|Bring some warm clothes for the evening.|warm clothes|keep you warm
+double room|collocation|phòng đôi|a hotel room for two people|We booked a double room for three nights.|double room|(single|twin|shared) (and \w+ )?rooms?
+good position|collocation|vị trí tốt|a place that is useful|The hotel is in a good position near the beach.|(wonderful|good|great) position
+free ticket|collocation|vé miễn phí|a ticket you don't pay for|I won a free ticket to the concert.|free tickets?
+make someone feel|collocation|khiến ai cảm thấy|to give someone a feeling|This song {makes me feel} happy.|(make|makes|made|making) (\w+ )(\w+ )?feel
+go well with|phrasal verb|hợp với|to look good together with something|This scarf {goes well with} your coat.|go(es)? (really )?well with|to go with
+first floor|collocation|tầng một (trên tầng trệt)|the floor above the ground floor|The bookshop is on the first floor.|(first|ground|top|second) floor
+as part of a team|collocation|làm việc trong nhóm|with other people|I enjoy working as part of a team.|part of a team|as a team
+get married|collocation|kết hôn|to become husband and wife|They {got married} last summer.|get(ting)? married|got married|marr(y|ied)
+remind someone of|phrasal verb|làm ai nhớ đến|to make someone think of something|This photo {reminds me of} my grandma.|remind(s|ed)? \w+ of
+make a nice couple|collocation|là một cặp đẹp đôi|to look good together|They make a nice couple.|nice couple
+activity holiday|collocation|kỳ nghỉ vận động|a holiday when you do sports|We went on an activity holiday in Wales.|activity holiday|adventure holidays?|(walking|camping|diving) (holiday|trip)
+be covered in|phrase|được phủ đầy|to have a lot of something on it|The ground {was covered in} snow.|covered in
+grown up|phrase|trưởng thành|an adult|Her children are all grown up.|grow(n|ing) up
+do an experiment|collocation|làm thí nghiệm|to test something in science|We {did an experiment} with water.|experiments?|experimenting
+special event|collocation|sự kiện đặc biệt|a planned activity that is not usual|The museum has a special event today.|special events?|local event
+used to|phrase|đã từng (trước đây)|something you did in the past but not now|I {used to} play the piano.|used to
+as well|phrase|cũng|also|She sings and plays the guitar as well.|as well\b(?! as)
+be mad about something|idiom|mê mẩn cái gì|to like something very much|My brother {is mad about} cars.|mad about
+be ready for a change|collocation|sẵn sàng thay đổi|to want to do something new|After two years I {was ready for a change}.|for a change|want a change|(it’s|it's|be) a change
+save up|phrasal verb|để dành tiền|to keep money to buy something later|I'm {saving up} for a new bike.|sav(e|ed|ing) up|save (\w+ )?money
+spend time doing|collocation|dành thời gian làm gì|to use time for something|I {spend a lot of time reading}.|spen(d|t|ds|ding) (\w+ ){0,5}(time|day|days|week|weeks|hours|years|months|evening|nights|life|minutes)
+be full of|phrase|đầy|having a lot of something|The garden {is full of} flowers.|full of
+rather than|phrase|hơn là, thay vì|instead of|I'd like tea rather than coffee.|rather than
+instead of|phrase|thay vì|in the place of|I walk to school instead of taking the bus.|instead of
+a waste of time|collocation|tốn thời gian|something that is not useful to do|That meeting was a waste of time.|waste of time
+good value for money|collocation|đáng đồng tiền|good for the price you pay|The lunch here is good value for money.|good value
+be on a diet|phrase|đang ăn kiêng|to eat special food or less food|My dad {is on a diet}.|(special|on a) diet
+in the fresh air|collocation|ngoài trời, nơi thoáng đãng|outside|I like working in the fresh air.|fresh air
+in the open air|phrase|ngoài trời|outside, not in a building|The concert is in the open air.|open[- ]air|outdoor concert
+save someone's life|collocation|cứu sống ai|to stop someone from dying|The doctor {saved her life}.|life was saved|save .{1,10}life
+be afraid of|phrase|sợ|to feel fear about something|She {is afraid of} dogs.|(afraid|frightened|scared) of
+get bored|collocation|thấy chán|to start to feel bored|I {get bored} on long journeys.|(get|got|bit) (bored|boring)|bored with
+in fact|phrase|thực ra|say this to give more information|It isn't cheap. In fact, it's very expensive.|in fact
+at the bottom of|phrase|ở dưới đáy|in the lowest part of|The keys were at the bottom of my bag.|at the bottom|to the bottom
+in the background|phrase|ở phía sau, làm nền|behind the main thing|You can see mountains in the background.|in the background|background scene
+in the distance|phrase|ở đằng xa|far away|We saw a boat in the distance.|in the distance
+at the front|phrase|ở phía trước|in the first part|She always sits at the front.|(at|in|by|down) the front|front row|in front
+hand out|phrasal verb|phát ra|to give something to everyone in a group|The teacher {handed out} the tests.|hand out|give away
+by the way|phrase|nhân tiện|say this to add a new subject|By the way, where is Tom?|by the way
+for the first time|phrase|lần đầu tiên|never before now|I flew in a plane for the first time.|for the first time|first time|first visit
+let someone know|collocation|cho ai biết|to tell someone something|{Let me know} if you can come.|let (me|us|you) know
+leave a message|collocation|để lại lời nhắn|to say or write something for a person who isn't there|You can leave a message after the beep.|(left|leave|leaving) (a|this) message|this is a message|left a note
+earn a living|collocation|kiếm sống|to work to get money to live|He {earns his living} as a writer.|(earns? .{1,8}|for a )living
+earn money|collocation|kiếm tiền|to get money for work|I want to earn money this summer.|earn (\w+ ){0,3}(money|much|more)|make(s)? (\w+ ){0,2}money
+take turns|collocation|thay phiên nhau|to do something one after another|We {take turns} to cook dinner.|take turns
+have a rest|collocation|nghỉ ngơi|to stop working and relax|You should have a rest now.|(good|to|you) rest\b|rest your|have a break|need a break
+long-distance|phrase|đường dài|going a long way|He is a long-distance lorry driver.|long[- ]distance|travelling long
+hurt your foot|collocation|bị đau chân|to do something that makes your foot painful|She {hurt her foot} on the stairs.|hurt (my|his|her) \w+|injured my
+be a success|collocation|thành công|to go very well|The party {was a success}.|(great|be a|a) success|(very|been|become so) successful
+go well|collocation|diễn ra tốt đẹp|to happen in a good way|I hope your interview {goes well}.|goes well|do(ing)? well|done (really |so )?well|done well
+in the middle of|phrase|ở giữa|not near the edges|There is a tree in the middle of the garden.|in the middle|in the centre|right in the
+on the way|phrase|trên đường đi|while you are going somewhere|I bought some milk on the way home.|on (the|my|their) way
+on your own|phrase|một mình|alone, without help|Did you do this {on your own}?|(on|of) (your|my|their|his|her) own|by (yourself|myself)
+all sorts of|phrase|đủ loại|many different kinds of|The shop sells all sorts of things.|all (sorts|kinds) of
+plenty of|phrase|nhiều, dồi dào|a lot of; more than enough|There is plenty of food for everyone.|plenty (of|to|more|left)
+a couple of|phrase|một vài, hai ba|two or a few|I'll be back in a couple of days.|a couple of|couple of
+quite a lot|phrase|khá nhiều|a large number or amount|We learned quite a lot today.|quite a (lot|few)
+no longer|phrase|không còn nữa|not now, but in the past|He no longer lives here.|no longer|any more
+at the same time|phrase|cùng lúc|when another thing is happening|They both spoke at the same time.|at the same time
+according to|phrase|theo như|as someone or something says|According to the map, we are near the river.|according to
+work on|phrasal verb|làm, thực hiện|to spend time making or improving something|She is {working on} a new book.|work(ing|ed)? on
+have enough money for|collocation|có đủ tiền cho|to be able to pay for something|I don't {have enough money for} a taxi.|enough (money|room|time|sleep|students|chairs|energy)
+bed and breakfast|phrase|nhà nghỉ kèm bữa sáng|a small hotel that gives you a room and breakfast|We stayed in a bed and breakfast.|bed and breakfast
+be included in the price|collocation|đã bao gồm trong giá|you don't pay more for it|Lunch {is included in the price}.|includ(es|ed|ing) (\w+ ){0,3}(meals|cost|coffee|dinner|accommodation|price|in the)|in the (cost|price)
+find it difficult to|phrase|thấy khó|to have problems doing something|I {find it difficult to} get up early.|(find|finding|found) (it|them) (\w+ ){0,3}(difficult|hard|easy|stressful|boring|interesting)
+work as|phrasal verb|làm nghề|to have a certain job|She {works as} a nurse.|work(s|ed|ing)? as
+get off|phrasal verb|xuống (xe, tàu)|to leave a bus or train|Get off at the next stop.|(get|got) off
+get lost|collocation|bị lạc|to not know where you are|We {got lost} in the old town.|get lost|find (my|your) way
+get everything right|collocation|làm đúng mọi thứ|to make no mistakes|I {got everything right} in the test.|(got|get) (everything|it|that) (just )?right
+it's a good point|collocation|ý đó hay đấy|say this when someone's idea is good|{That's a good point}. I'll tell him.|good point
+black and white|phrase|đen trắng|with no other colours|I love old black and white films.|black and white
+at the top of|phrase|ở phía trên cùng của|on the highest part of|Write your name at the top of the page.|(at|to|on) (the )?top (of|floor)|on top of
+come from a family|collocation|xuất thân từ một gia đình|to be born in a kind of family|He {comes from a family} of doctors.|come from a family|child in a \w+ family
+as pleased as|phrase|vui như|with the same happy feeling|She was {as pleased as} her parents.|as pleased as
+just after|phrase|ngay sau|a short time after|I got home just after six.|just after
+for a long time|phrase|trong một thời gian dài|for many days, months or years|We waited for a long time.|(for|’s|'s|take|took me|has been) a (long time|while)|lasts? (for )?(four|three|\w+ weeks|long|one)|didn't last long
+the star of the show|collocation|ngôi sao của buổi diễn|the best or most popular person in a show|The little dog was the star of the show.|star of
+finish early|collocation|kết thúc sớm|to end before the usual time|We finish early on Fridays.|finish(ed|es|ing)? (early|earlier|late|about|at)|late finishing
+do something for me|collocation|làm giúp tôi một việc|to help me|Could you {do something for me}?|do something for me
+it depends|phrase|còn tùy|say this when you can't give one answer|Do you like fish? – {It depends} how it's cooked.|it depends
+for my birthday|phrase|nhân dịp sinh nhật tôi|because it is my birthday|I got a phone for my birthday.|(for|on) (\w+ ){1,2}birthday|birthday party
+think of doing|phrase|định làm gì|to have a plan to do something|I'm {thinking of changing} my job.|think(ing)? of (\w+ing|a new)
+meet in the park|collocation|gặp nhau ở công viên|to come together in the park|Let's {meet in the park} at six.|meet (\w+ )?(in|outside|at|us|by)
+finish doing|phrase|làm xong việc gì|to stop because the work is done|I've {finished cleaning} my room.|finished (doing|putting|with|the|college)
+a piece of paper|collocation|một tờ giấy|one sheet of paper|Can I have a piece of paper?|piece(s)? of (paper|chocolate|that|\w+)
+a few minutes|phrase|vài phút|a short time|I'll be ready in a few minutes.|(a few|five|ten|twenty) (minutes|days|weeks|months|years|things|times|nights)
+go up|phrasal verb|đi lên, tăng|to climb, or to become more|Prices {go up} every year.|\b(go|going|went|gone) (up|uphill)
+have room for|collocation|đủ chỗ cho|to have enough space for|We {have room for} two more people.|room (for|on|to|in)|lots of space|more space
+in the summer|phrase|vào mùa hè|during the hottest season|We often swim in the summer.|(in|during|over|this|last) (the )?summer
+would prefer to|phrase|thích ... hơn|to like one thing more than another|I {would prefer to} stay at home.|(’d|'d|would|I) prefer
+the way to|phrase|đường đến|how you get to a place|Can you tell me the way to the bank?|the way to
+on the right|phrase|ở bên phải|not on the left|The café is on the right.|on the (right|left)|turn right|first left
+wait a minute|phrase|đợi một chút|say this when you need a little time|Wait a minute, I'll get my coat.|(wait|just) a (minute|second)|won't be a second
+think of|phrasal verb|nghĩ về, nghĩ ra|to have an idea or opinion about something|What do you think of my new dress?|think(ing)? of|thought (of|about)
+have a lesson|collocation|có buổi học|to be taught something|I {have a lesson} at four.|(have|had|having|for my|few more|singing|art|good) (\w+ )?lessons?
+your own|phrase|của riêng bạn|that belongs only to you|Bring your own lunch.|(my|your|his|her|their|our) own (?!or)
+carry a bag|collocation|xách túi|to hold a bag and take it somewhere|She {carried a bag} on her back.|carry your case|carr(y|ied) .{1,12}(bag|case|suitcase)|carry a
+forget to|phrase|quên làm gì|to not remember to do something|Don't {forget to} call me.|(forget|forgotten|forgot) (to|about|it|your)|forgot
+do an exam|collocation|làm bài thi|to take a test|You can't talk when you {are doing an exam}.|doing an exam|got an exam
+write it down|phrasal verb|viết nó ra|to put something on paper|{Write it down} so you don't forget.|(write|writing|get) (it |something |\w+ )?down
+it's my fault|phrase|đó là lỗi của tôi|I am the person who did something wrong|I'm sorry, it's my fault.|my fault
+get there|phrase|đến đó|to arrive at that place|We'll get there before lunch.|(get|got) there
+car park|collocation|bãi đỗ xe|a place where people leave their cars|The car park is behind the hotel.|car parks?|parking
+have an accident|collocation|gặp tai nạn|to be in a bad event that you didn't want|He {had an accident} on his bike.|(have|had|your|lorry|by) (an )?accident
+would you like to|phrase|bạn có muốn|say this to invite someone|{Would you like to} come with us?|would you like
+be good quality|collocation|có chất lượng tốt|to be made well|These shoes {are good quality}.|(good|better|excellent|top)[- ]quality|quality of
+cost more than|collocation|đắt hơn|to have a higher price than|This one {costs more than} that one.|costs? (a lot |much )?(more|less|you a lot|about|around)
+summer holidays|collocation|kỳ nghỉ hè|the long school holiday in summer|What will you do in the summer holidays?|(summer|long|the) holidays?
+sound like|phrase|nghe như là|to seem from what you hear|That {sounds like} a good plan.|sounds? (like|as if|colourful|great|fun|interesting|wonderful|better|reasonable|so boring|dull)
+famous for|phrase|nổi tiếng về|known by many people because of something|The town is famous for its cheese.|famous for|famous (building|people|places|cook|name)
+on foot|phrase|đi bộ|walking|We went to school on foot.|on foot|minutes(’|') walk|short walk
+put up a tent|collocation|dựng lều|to make a tent ready to sleep in|We {put up the tent} before dark.|put the tents? up|put up (the|a) tents?
+get home safely|collocation|về nhà an toàn|to arrive home without problems|Call me when you {get home safely}.|home safely|get home
+too tired to|phrase|quá mệt để|with no energy to do something|I was {too tired to} cook.|too (tired|busy|hard|big|young|heavy) (to|for)
+turn off your phone|collocation|tắt điện thoại|to stop your phone from working|Please turn off your phone.|turn (them|it|off the \w+) off|turn off|switch(ed)? (it )?on
+be over|phrase|kết thúc|to be finished|The party {was over} at ten.|(be|it’s|it's|holiday’s|holiday's|will it be) over\b
+have a shower|collocation|tắm vòi sen|to wash under water that falls on you|I {have a shower} every morning.|showers
+stay open late|collocation|mở cửa muộn|to close later than usual|The shop {stays open late} on Fridays.|open (late|until|till|every|daily|all|from)
+good marks|collocation|điểm tốt|high points in a test|She always gets good marks in maths.|good marks|(lower|bad|full|improve your) marks
+look something up|phrasal verb|tra cứu|to find information in a book or online|{Look the word up} in a dictionary.|look (it |\w+ )?up
+eat healthily|collocation|ăn uống lành mạnh|to eat food that is good for you|It's important to eat healthily.|eat (healthily|well)|healthy (way|meals|snacks)
+be on sale|collocation|được bán|that people can buy|The tickets {are on sale} now.|on sale
+help yourself|idiom|cứ tự nhiên lấy|to take what you want|Please {help yourself} to some cake.|help (your|our|my)sel(f|ves)
+wait and see|idiom|chờ xem sao|to be patient and find out later|We'll have to wait and see.|wait and see
+in the mornings|phrase|vào các buổi sáng|during the early part of each day|I run in the mornings.|in the (mornings?|evenings?|afternoon|afternoons)
+at a speed of|collocation|với tốc độ|how fast something goes|The train goes at a speed of 200 km an hour.|at a speed
+look out for|phrasal verb|để ý, coi chừng|to watch carefully so that you see something|Look out for the big red sign.|look out for
+at the far end|phrase|ở đầu đằng kia|at the end that is not near you|There's a door at the far end of the room.|far end|other end
+get tickets|collocation|mua vé|to buy tickets for an event|Did you {get tickets} for the match?|(get|got|buy|bought|book|booked) (\w+ ){0,4}tickets?
+there's no way|idiom|không đời nào, không thể nào|it is impossible that|There's no way I can finish today.|there(’|')s no way
+have got everything|phrase|đã có đủ mọi thứ|to have all the things you need|{Have you got everything} for the trip?|(have we|have you) got everything
+decide to|phrase|quyết định làm gì|to choose to do something|We {decided to} stay at home.|decided? to
+look for|phrasal verb|tìm kiếm|to try to find something|I'm {looking for} my keys.|look(ing|ed)? for
+be in season|phrase|đang vào mùa|to be ready to eat at that time of year|Strawberries {are in season} in June.|in season
+quick to prepare|phrase|nấu nhanh|not taking much time to make|This soup is quick to prepare.|quick to prepare
+ahead of time|phrase|trước, sớm hơn|before it is needed|You can make the salad ahead of time.|ahead of time
+be quite safe|collocation|khá an toàn|to have no danger|Don't worry. It{'s quite safe}.|quite safe
+make a stop|collocation|dừng lại|to stop for a short time on a trip|The bus {made a stop} in the village.|make any stops|extra stop
+walk down|phrasal verb|đi dọc theo|to go along on foot|We {walked down} the main street.|walk(ing)? (down|along|through)
+be looking for|phrase|đang tìm|to be trying to find something|{I'm looking for} a present for my mum.|(am|is|are|'m|'s|'re) looking for
+in the house|phrase|ở trong nhà|inside, not outside|The children are playing {in the house}.|in the house
+in a good position|phrase|ở vị trí đẹp / thuận tiện|in a place that is good for something|The hotel is {in a good position} near the beach.|in a (good|wonderful|great) position
+please note|phrase|xin lưu ý|used before important information|{Please note} that the shop is closed on Monday.|please note
+use of the|phrase|(được) sử dụng (cái gì)|when you are allowed to use something|The price includes {use of the} swimming pool.|use of the
+# basic (used only when a part has too few others)
+sounds great|idiom|nghe tuyệt đấy|say this when you like someone's idea|A picnic by the lake sounds great!|sounds? (great|good|fun|lovely|nice|perfect|brilliant|interesting|amazing|like a good idea|like fun|delicious)|sounds really
+what a pity|idiom|tiếc quá|say this when you feel sorry about something|You can't come? What a pity!|(what|that's) a (pity|shame)|too bad
+take part in|collocation|tham gia vào|to do an activity with other people|Twenty students will take part in the race.|(take|took|taking|takes|taken) part
+find out|phrasal verb|tìm hiểu, biết được|to get information about something|I want to find out more about the course.|(find|finding|found|finds) (some \w+ )?out
+have a look|collocation|xem thử|to look at something for a short time|Can I have a look at your photos?|(have|had|having|take) a (quick |good )?look
+be good at|collocation|giỏi về|to do something well|You need to {be good at} maths for this job.|\b(good|great|brilliant|better|best) at (?!the|night|least)
+be able to|phrase|có thể, có khả năng|can do something|I won't {be able to} come on Friday.|able to
+make sure|collocation|đảm bảo, nhớ chắc chắn|to check that something is done or is right|Please make sure you lock the door.|(make|made|making) sure
+in time|phrase|kịp giờ|early enough to do something|We got there in time for lunch.|\bin time\b
+at least|phrase|ít nhất|not less than; maybe more|You should sleep for at least eight hours.|at least
+at the moment|phrase|hiện tại, ngay lúc này|now|She's busy at the moment. Can you call later?|at the moment
+at first|phrase|lúc đầu|in the beginning|I was afraid of the water at first.|\bat first\b
+all the time|phrase|suốt, lúc nào cũng|again and again, or without stopping|My little brother talks all the time.|all the time
+as usual|phrase|như thường lệ|in the way that happens most of the time|Tom was late, as usual.|as usual
+as soon as possible|idiom|càng sớm càng tốt|very quickly, without waiting|Please call me as soon as possible.|as soon as
+get ready for|collocation|chuẩn bị cho|to prepare yourself for something|I need to {get ready for} school.|(get|getting|got|be|is|are|all) ready\b|ready (for|to)
+take photos|collocation|chụp ảnh|to use a camera to make pictures|You can't take photos in this museum.|(take|took|taking|taken|takes) (\w+ ){0,3}(photos?|pictures?|photographs?)\b
+take ages|idiom|mất rất nhiều thời gian|to need a very long time|It {takes ages} to learn a language well.|(take|took|takes|taking|for|spent|spend) (me |us |him |her )?ages|for ages
+give someone a lift|collocation|cho ai đi nhờ xe|to take someone somewhere in your car|My dad {gave me a lift} to school.|(give|gave|giving|given) \w+ (\w+ )?a lift
+get a discount|collocation|được giảm giá|to pay less than the usual price|Students can get a discount on tickets.|(get|got|a|any|\w+%|percent|per cent|student|big|special) (\w+ )?discounts?\b
+have dinner|collocation|ăn tối|to eat your evening meal|We usually have dinner at seven.|(have|had|having|has) (\w+ )?dinner
+have lunch|collocation|ăn trưa|to eat your meal in the middle of the day|Let's have lunch in the park.|(have|had|having|has) (\w+ )?(lunch|breakfast)
+go shopping|collocation|đi mua sắm|to visit shops and buy things|I often go shopping with my mum.|(go|went|going|goes|do|doing|did|the|some) (food |the )?shopping
+go swimming|collocation|đi bơi|to swim for fun or sport|Let's go swimming this afternoon.|(go|went|going|goes) (\w+ )?swimming
+go camping|collocation|đi cắm trại|to stay in a tent for a holiday|We go camping every summer.|(go|went|going|goes) camping
+go sightseeing|collocation|đi ngắm cảnh|to visit famous places as a tourist|On the first day we want to go sightseeing.|(go|went|going|goes|do|some) sightseeing
+go for a walk|collocation|đi dạo|to walk for fun|Shall we go for a walk by the river?|(for|a|long|nice) walk\b|(go|went|going) walking|walk(ed|ing)? (by|along|through|around|in) (the|a)
+go on a trip|collocation|đi một chuyến|to travel somewhere for a short time|Our class will go on a trip to the farm.|(go|went|going|goes) on (a|the|our|this|that|an) (\w+ )?(\w+ )?(trip|tour|journey)|(a|the|our|school|class|day|this|your) trip\b
+go on holiday|collocation|đi nghỉ|to travel to a place to relax|Where do you want to go on holiday this year?|(go|went|going|goes) (away )?on (\w+ )?(\w+ )?(\w+ )?holidays?
+go out|phrasal verb|đi chơi, ra ngoài|to leave home to do something fun|Do you want to go out tonight?|\b(go|going|went|goes) out\b
+spend time|collocation|dành thời gian|to use your time doing something|I like to spend time with my family.|(spend|spent|spending|spends) (\w+ ){0,4}(time|hours?|days?|weekend|week|holidays?|evening|afternoon|morning|months?)
+don't worry|idiom|đừng lo|say this to make someone feel better|Don't worry, we have a lot of time.|don't worry|no need to worry
+of course|idiom|tất nhiên rồi|used to say "yes" strongly|Of course you can use my phone.|of course\b
+no problem|idiom|không vấn đề gì|say this when you are happy to help|"Can you help me?" "Sure, no problem!"|no problem
+you're right|phrase|bạn nói đúng|say this when you agree with someone|You're right, it's too cold to swim.|(you're|that's|you are|he's|she's) (\w+ )?right\b
+why don't we|phrase|sao chúng ta không...|use this to give an idea|Why don't we go to the cinema?|why don't (we|you|i)|why not
+how about|phrase|...thì sao?|use this to give an idea|How about a pizza tonight?|(how|what) about
+shall we|phrase|chúng ta ... nhé?|use this to ask if others like your idea|Shall we meet outside the station?|shall (we|i)\b
+would rather|phrase|thích ... hơn|to like one thing more than another|I would rather stay at home tonight.|(would|'d) rather|rather
+I'd like to|phrase|tôi muốn...|a polite way to say what you want|I'd like to learn the guitar.|(i|he|she|we|they)('d| would) (really )?(like|love) to
+I'm afraid|idiom|tôi e là, tiếc là|a polite way to give bad news|I'm afraid we don't have your size.|i'm afraid\b(?! of)
+in my opinion|phrase|theo ý kiến của tôi|used to say what you think|In my opinion, the book is better than the film.|in my opinion
+I don't mind|idiom|tôi thế nào cũng được|it is not a problem for me|Tea or coffee? I don't mind.|(don't|doesn't|didn't|wouldn't|won't|do you|never) mind
+I can't believe|idiom|tôi không thể tin được|used when something surprises you a lot|I can't believe it's already December!|(can't|couldn't|don't|didn't) believe
+make a mistake|collocation|mắc lỗi|to do something wrong|Everyone can make a mistake sometimes.|(make|made|making) (\w+ )?(\w+ )?mistakes?
+do your homework|collocation|làm bài tập về nhà|to finish the work your teacher gave you|{Do your homework} before you watch TV.|(do|did|doing|done|finish|finished|got|have|my|your|the|with) (\w+ )?homework
+do sport|collocation|chơi thể thao|to play or practise a sport|I do sport three times a week.|(do|does|doing|did|play|playing) (\w+ )?(sports?|exercise)\b
+do the housework|collocation|làm việc nhà|to clean and wash things at home|We all do the housework on Saturdays.|housework|(do|doing|did) the (washing|cleaning|dishes)|wash(ing)? (up|the (dirty |dinner )?dishes)
+do well|collocation|làm tốt|to have a good result|I hope you do well in the exam.|(do|did|doing|does|done) (\w+ )?(well|great)\b|(played|play|plays|sings?|draws?) (\w+ )?well\b
+do a project|collocation|làm dự án|to do a long piece of school work|We have to do a project about animals.|(do|doing|did|the|our|my|a|this|your|school|science|history|geography) project\b
+do a course|collocation|học một khóa học|to study a subject for some weeks or months|She wants to do a course in photography.|(do|doing|did|does|take|taking|teach|painting|language|cooking|english|french|computer|photography|summer|interesting|other|evening) (\w+ )?courses?\b
+make friends|collocation|kết bạn|to get to know new people and like them|It's easy to make friends at this school.|(make|made|making) (\w+ )?friends
+save money|collocation|tiết kiệm tiền|to spend less, or keep money for later|We cook at home to save money.|sav(e|ed|ing) (\w+ )?(\w+ )?(money|£|pounds)
+spend money on|collocation|tiêu tiền vào|to use your money to buy something|I don't spend money on games.|(spend|spent|spending|spends) (\w+ )?(\w+ )?(money|£)|money on
+cost a lot|collocation|tốn nhiều tiền|to be expensive|New phones cost a lot.|costs? (\w+ )?(a lot|too much|so much|more)|lots? of money|too much money|too expensive
+pay for|phrasal verb|trả tiền cho|to give money to buy something|My parents pay for my piano lessons.|(pay|paid|paying|pays) (\w+ )?(\w+ )?for
+be interested in|collocation|quan tâm đến, hứng thú với|to want to know more about something|{Are} you {interested in} history?|interested in
+be worried about|collocation|lo lắng về|to think something bad may happen|She {is worried about} the test tomorrow.|(worried|worry) (\w+ )?about
+be tired of|collocation|chán, mệt vì|to not want something any more because you had too much of it|I{'m tired of} this game. Let's play another one.|(tired|bored) (of|with)
+be late for|collocation|bị trễ|to arrive after the right time|Hurry up or we'll {be late for} class.|\blate (for|to (?!get|go|do|see|buy|start))
+be on holiday|collocation|đang đi nghỉ|to be away from work or school for fun|I'll {be on holiday} next week.|(is|was|be|were|'m|are|while|been|'re|who's|he's) on holiday
+be famous for|collocation|nổi tiếng vì|known by many people because of something|Italy {is famous for} its food.|famous for|become famous|famous
+be away|phrase|đi vắng|to not be at home or at work|My parents {are away} until Sunday.|\b(be|is|are|was|were|i'm|he's|she's|they're|going) away\b
+be back|phrase|trở về, quay lại|to return to a place|I'll {be back} in ten minutes.|\b(be|is|are|was|come|came|coming|get|got|getting|go|went|going) back\b
+be free|phrase|rảnh|to have time because you are not busy|Will you {be free} on Saturday?|(are you|i'm|be|not|isn't|you're|she's|he's) free\b(?! time)
+free time|collocation|thời gian rảnh|time when you don't have to work|What do you do in your free time?|free time
+be careful|phrase|hãy cẩn thận|think about what you do so nothing bad happens|Be careful with that glass!|careful
+be sure|phrase|chắc chắn|to know that something is true or right|{Are} you {sure} the shop is open today?|not sure (it|that|you|he|she|they|we|i|the|there|if|about)\b|are you sure|to be sure
+be born|phrase|được sinh ra|to start your life|I {was born} in Hanoi.|\bborn\b
+get dressed|collocation|mặc quần áo|to put your clothes on|I get dressed after breakfast.|(get|got|getting) (dressed|changed)
+get home|collocation|về đến nhà|to arrive at your house|What time do you get home from school?|(get|got|getting|gets|go|went|going|come|came|coming|arrive|arrived|back|walk|walked|drive|take \w+) home
+get the bus|collocation|đi xe buýt|to travel by bus|I get the bus to work.|(get|got|take|took|taking|catch|caught|getting|missed|miss|by|the) (the |a )?bus\b
+take the train|collocation|đi tàu hỏa|to travel by train|We can take the train to London.|(get|got|take|took|taking|catch|caught|getting|missed|miss|by|the|first|next) (the |a |my |our )?train\b
+get a ticket|collocation|mua vé|to buy a paper that lets you go in or travel|You can get a ticket at the station.|(get|got|buy|bought|booked?|have|collect|sell|selling|free|the|your|our|my|for) (\w+ )?(\w+ )?tickets?\b
+get to|phrasal verb|đến (nơi nào đó)|to arrive at a place|How do I get to the station?|how (do|can|did|will) (\w+ )?(get|got) (to|there)|(get|got|getting) (to (the|school|work|london|my|your)|there)\b
+get a job|collocation|có việc làm|to start working for money|She wants to get a job in a hotel.|(get|got|find|found|new|a|summer|looking for a) (\w+ )?job\b
+get some rest|collocation|nghỉ ngơi một chút|to relax or sleep|You look tired. Go and get some rest.|(get|need|have|some|a) (some )?rest\b
+get wet|collocation|bị ướt|to have water on you or your clothes|Take an umbrella or you will get wet.|(get|got|getting|too|very|was|so) wet
+get a cold|collocation|bị cảm lạnh|to become a little ill, with a cough and a red nose|Wear a coat or you'll get a cold.|(get|got|catch|caught) a (bad )?cold\b
+feel ill|collocation|cảm thấy ốm|to be not well|If you {feel ill}, go home and rest.|(feel|felt|feeling|feels|was|is|being|be|were|you) (\w+ )?(ill|sick|unwell)\b
+see a doctor|collocation|đi khám bác sĩ|to visit someone who can help when you are ill|If the pain doesn't stop, see a doctor.|(see|saw|go to|went to|to|visit|the|a) (the |a )?doctor
+have a cold|collocation|bị cảm|to be a little ill, with a cough|I {have a cold}, so I'm staying in bed.|(have|had|has|'ve got|got) a (\w+ )?cold
+have a headache|collocation|bị đau đầu|to feel pain in your head|I have a headache from the loud music.|(a|bad|terrible) headache
+have a party|collocation|tổ chức tiệc|to invite people to eat, dance and enjoy themselves|We're going to have a party on Friday.|(have|had|having|give|organis\w+) (a|the|our|my|his|her) (\w+ )?(\w+ )?party|(birthday|class|leaving) party
+have a problem with|collocation|gặp vấn đề với|when something is not right|I have a problem with my computer.|(problems?|trouble) with|(have|had|got|any|having|a) (\w+ )?(problems?)
+have a break|collocation|nghỉ giải lao|to stop working for a short time|Let's have a break and get some water.|(have|had|having|a|the|lunch|during|at|need) (\w+ )?break\b
+have a meeting|collocation|có cuộc họp|to talk about something with other people at work|We have a meeting every Monday.|(have|had|having|a|the|our|important) (\w+ )?meeting\b(?! (point|place))
+have an idea|collocation|có ý tưởng|to think of something you could do|I have an idea! Let's make a video.|(have|had|'ve got|got|any) (\w+ )?ideas?\b
+that's a good idea|idiom|ý kiến hay đấy|say this when you like a plan|Go by bike? That's a good idea!|(good|great|brilliant|excellent) idea
+have time to|collocation|có thời gian để|to not be too busy to do something|I don't have time to cook today.|(have|had|got|'ve|much|enough|any|more|no|plenty of|lots of|of) (\w+ )?time (to|for)|got time|have time|enough time|plenty of time
+have to|phrase|phải|must; it is necessary|I have to clean my room.|(have|has|had|'ll have|got) to\b
+have the same|phrase|có cùng, giống nhau|to have something that is not different|My friend and I have the same birthday.|the same\b
+wait for|phrasal verb|đợi|to stay until someone comes or something happens|Please wait for me at the gate.|wait(ing|ed)? (\w+ )?for\b
+look at|phrasal verb|nhìn vào|to use your eyes to see something|Look at this lovely picture!|(look|looking|looked|looks) (\w+ )?at\b
+look good|collocation|trông đẹp, trông ổn|to seem nice|That blue shirt will look good on you.|(look|looks|looked|looking) (\w+ )?(good|great|nice|lovely|smart|beautiful|better|amazing|cool)\b
+think about|phrasal verb|suy nghĩ về|to use your mind to decide or remember|Think about your answer before you speak.|(think|thinking|thought|thinks) (about|of)\b
+think so|phrase|nghĩ vậy|to believe that something is true|"Is she at home?" "Yes, I think so."|think so\b
+I suppose so|idiom|chắc là vậy|say this when you agree but are not very sure|Can you come? Well, I suppose so.|suppose
+I'm not sure|phrase|tôi không chắc|say this when you don't know exactly|I'm not sure what time it starts.|not (\w+ )?sure
+you know what|idiom|bạn biết không|say this before you tell someone something new|You know what? I passed my test!|you know what|guess what
+let me see|idiom|để tôi xem|say this when you are thinking or checking|Let me see... the next bus is at five.|let('s| me) (just )?(see|check|think|look|have)
+come on|idiom|thôi nào, nhanh lên|say this to make someone hurry or do something|Come on, we're going to be late!|come on\b
+excuse me|idiom|xin lỗi (để hỏi)|say this politely to start talking to someone|Excuse me, where is the station?|excuse me
+thank you for|phrase|cảm ơn vì|say this to be polite when someone did something nice|Thank you for your help.|(thank you|thanks) (\w+ )?(\w+ )?for
+that's why|phrase|đó là lý do|used to give the reason|I missed the bus. That's why I'm late.|that's why|that's because
+because of|phrase|bởi vì|used to give the reason for something|We stayed inside because of the rain.|because of
+a lot of|phrase|nhiều|a large number|There were a lot of people at the show.|(lots|a lot|loads|plenty) of
+a bit|phrase|một chút|a little|I'm a bit hungry.|\ba bit\b
+much better|collocation|tốt hơn nhiều|a lot nicer or more healthy than before|This phone is much better than my old one.|(much|even|feeling|feel|a lot) better\b
+not as good as|phrase|không tốt bằng|worse than something else|The film was not as good as the book.|as (?!well|long|soon|much|usual|many|you|part)\w+ as\b
+the best|phrase|tốt nhất|better than all the others|This is the best cake in town.|(the|my|your) best\b
+most of|phrase|hầu hết|nearly all|Most of my friends live near me.|most (of|people|students)
+at the weekend|phrase|vào cuối tuần|on Saturday and Sunday|We visit our grandparents at the weekend.|(at|this|next|last|the|every|for the) weekends?\b
+half an hour|phrase|nửa tiếng|30 minutes|It takes half an hour to walk there.|half an hour|half[- ]hour
+quarter of an hour|phrase|mười lăm phút|15 minutes|Wait a quarter of an hour and then eat.|quarters? (of an hour|past|to)
+in total|phrase|tổng cộng|when you add everything together|There are 30 students in total.|in total|altogether
+in front of|phrase|ở phía trước|near the side that faces you|Don't stand in front of the TV.|(in|at the) front( of)?
+next to|phrase|bên cạnh|at the side of something|Come and sit next to me.|\bnext to\b|next door|beside
+close to|phrase|gần|near|Our hotel is close to the beach.|(close|closer|near|nearer) to|\bnear(by)?\b|not far|too far
+on the corner|phrase|ở góc phố|at the place where two streets meet|There's a small shop on the corner.|on the corner
+at the end of|phrase|ở cuối|in the last part of something|We have a test at the end of the month.|(at|by|before|until) the end( of)?
+on my own|phrase|một mình|alone, without other people|I like to travel on my own.|on (my|your|his|her|their|our) own|\balone\b|by (myself|yourself|himself|herself)
+over there|phrase|ở đằng kia|in that place, not near you|Can you see the man over there?|over there
+in the countryside|phrase|ở vùng quê|in a place with fields, away from the city|It's quiet in the countryside.|in the countryside
+in the city centre|phrase|ở trung tâm thành phố|in the middle part of a big town|All the big shops are in the city centre.|(city|town) cent(re|er)|\bin town\b
+turn left|collocation|rẽ trái|to change direction to the left side|Turn left at the bank.|(turn|on|the) (your |the )?(left|right)( hand)?\b(?! now)
+come with me|phrase|đi cùng tôi|to go somewhere together with someone|Do you want to come with me to the shop?|(come|came|coming|go|went|going) with (me|you|us|him|her|them|my|your)\b
+grow up|phrasal verb|lớn lên|to change from a child to an adult|I want to be a pilot when I grow up.|(grow|grew|growing|grown) up
+give back|phrasal verb|trả lại|to return something to someone|Please give back my book tomorrow.|(give|gave|giving|bring|brought|bringing) (\w+ )?(\w+ )?back
+put on|phrasal verb|mặc vào|to start wearing something|It's cold, so put on your coat.|(put|putting|puts) (it |them |my |your |some |a |the )?(\w+ )?on\b(?! the)
+put away|phrasal verb|cất đi|to put something back in its place|Please put away your books.|(put|putting) (\w+ )?away
+tidy up|phrasal verb|dọn dẹp|to put things in the right places|Tidy up your room before dinner.|tidy(ing)? (\w+ )?|tidied
+wake up|phrasal verb|thức dậy|to stop sleeping|I wake up at six every day.|(wake|woke|waking|wakes) (\w+ )?up
+sit down|phrasal verb|ngồi xuống|to move your body onto a chair|Please sit down and open your books.|(sit|sat|sitting) down
+talk about|phrasal verb|nói về|to speak with someone about a subject|Let's talk about your holiday.|(talk|talking|talked|talks) (\w+ )?about
+listen to|collocation|lắng nghe|to try to hear something|I listen to music on the bus.|(listen|listening|listened|listens) to
+laugh at|phrasal verb|cười (ai, điều gì)|to make a happy sound because something is funny|They always laugh at his jokes.|laugh(ing|ed|s)? at
+work hard|collocation|làm việc / học chăm chỉ|to put a lot of energy into your job or studies|You must work hard to pass this exam.|(work|works|worked|working|study|studied|studying) (\w+ )?(\w+ )?hard
+work together|collocation|cùng nhau làm|to do something with other people|If we work together, we'll finish quickly.|(work|working|study) (\w+ )?(\w+ )?(\w+ )?(\w+ )?together
+play the guitar|collocation|chơi đàn ghi-ta|to make music with a thing that has six strings|My uncle taught me to play the guitar.|(play|plays|played|playing) (the |\w+ )?(\w+ )?(guitar|piano|violin|drums|keyboard|music|instruments?)
+play a game|collocation|chơi trò chơi|to do something fun with rules|Do you want to play a game with us?|(play|plays|played|playing) (\w+ )?(\w+ )?games?\b|(computer|video|online) games?\b
+play football|collocation|chơi bóng đá|to do the sport where you kick a ball|The boys play football after school.|(play|plays|played|playing) (\w+ )?football|football (match|practice|team)
+win a prize|collocation|giành giải thưởng|to get something because you were the best|You can win a prize for the best photo.|(win|won|winning|wins|the|first|a|get|giving|give) (\w+ )?(\w+ )?prizes?\b
+watch TV|collocation|xem ti vi|to look at programmes on a screen|We watch TV after dinner.|(watch|watching|watched|watches|on) (\w+ )?(tv|television)\b
+see a film|collocation|xem phim|to watch a story on a big screen|Shall we see a film tonight?|(see|saw|seeing|seen|watch|watched|watching) (\w+ )?(\w+ )?(film|movie)s?\b
+tell a story|collocation|kể chuyện|to say what happened in a book or in your life|My grandma can tell a story very well.|(tell|told|telling|a|the|good|true|interesting|short|read) (\w+ )?(\w+ )?stor(y|ies)\b
+read a book|collocation|đọc sách|to look at a story on paper and understand it|I read a book every month.|(read|reading|reads) (\w+ )?(\w+ )?(books?|novels?)\b
+write a letter|collocation|viết thư|to put your words on paper and send them|I want to write a letter to my friend in Japan.|(write|wrote|writing|written) (\w+ )?(\w+ )?(letters?|to (him|her|me|you))\b
+send an email|collocation|gửi email|to write to someone with a computer or phone|Send an email to your teacher.|(send|sent|sending|an|by|write|get|my|your) (\w+ )?e?-?mails?\b|emailed
+make a phone call|collocation|gọi điện thoại|to speak to someone who is not with you|I need to make a phone call to my boss.|(phone|make|made|quick) (a )?calls?\b|(a|the|your|my) (phone )?call\b
+send a message|collocation|gửi tin nhắn|to write to someone's phone|Send a message when you arrive.|(send|sent|sending|text|got) (\w+ )?(\w+ )?(message|text)\b|texted
+leave something at home|collocation|để quên đồ ở nhà|to forget to take a thing with you|Oh no! I {left my phone at home}.|(left|leave|forgot) (\w+ )(\w+ )?(\w+ )?(at home|at school|on the|in the|at the)
+miss the bus|collocation|lỡ xe buýt|to arrive too late to travel|Hurry or you will miss the bus.|(miss|missed|missing) (the|my|our|her|his) (\w+ )?(bus|train|flight|plane|coach)
+lose your keys|collocation|làm mất chìa khóa|to not know where the things for your door are|I {lost my keys} and couldn't open the door.|(lose|lost|losing) (my|your|his|her|the) (\w+ )?keys
+make a cake|collocation|làm bánh|to cook something sweet for a birthday or party|Let's make a cake for Grandma.|(make|made|making|bake|baked|cook|cooked|cooking|bring|brought|bringing|have|had|some|a|birthday) (\w+ )?(\w+ )?cakes?\b
+cook a meal|collocation|nấu một bữa ăn|to make food for lunch or dinner|He can cook a meal for ten people.|(cook|make|made|making|cooking|cooked) (\w+ )?(\w+ )?(meals?|dinner|lunch)\b
+order food|collocation|gọi món|to ask for what you want to eat|You can order food with this app.|order(ed|ing)? (some |our |your |the )?(food|dessert|something|drinks?|coffee|fish|steak|pizza|pasta)
+fish and chips|phrase|cá và khoai tây chiên|a famous British meal|We ate fish and chips by the sea.|fish and chips
+fruit and vegetables|phrase|trái cây và rau củ|healthy food from plants|Eat fruit and vegetables every day.|fruit and vegetables|vegetables
+a cup of|phrase|một tách|the amount in a small thing you drink from|Would you like a cup of tea?|cups? of|glass of|for (a )?coffee|a coffee
+try something new|collocation|thử điều gì mới|to do a thing for the first time|On holiday I like to try something new.|(try|tried|trying) (\w+ )?(\w+ )?(new|different)\b|something (\w+ )?(\w+ )?(new|different)
+learn how to|collocation|học cách|to get the skill to do something|I want to learn how to cook.|(learn|learned|learnt|learning|learns) (how )?to\b
+teach yourself|collocation|tự học|to learn without a teacher|You can {teach yourself} to draw with online videos.|(teach|taught|teaching) (my|your|him|her)self
+help someone with|collocation|giúp ai việc gì|to do part of a job for another person|I always {help my dad with} the cooking.|help(ed|ing|s)? (out )?((me|you|him|her|us|them|my \w+|your \w+|his \w+) )?(\w+ )?with
+ask for help|collocation|nhờ giúp đỡ|to say that you need someone to do something for you|If it's too hard, ask for help.|ask(ed|ing)? (\w+ )?for (\w+ )?help|(can|could) you help|need (\w+ )?help
+give advice|collocation|cho lời khuyên|to tell someone what is best to do|My sister {gives} me good {advice}.|(give|gave|some|any|good|your|for|need|ask \w+ for) (\w+ )?advice
+agree with|collocation|đồng ý với|to think the same as someone|I agree with my dad about that.|(agree|agreed|agrees) with|i agree
+belong to|phrasal verb|thuộc về|to be someone's thing|Does this coat {belong to} you?|belongs?\b
+be made of|collocation|được làm bằng|to be built from something, like wood or gold|This table {is made of} wood.|made (of|from)
+wear a uniform|collocation|mặc đồng phục|to have special clothes for school or work|Do you have to wear a uniform?|(wear|wearing|wore|school|a|the) uniforms?
+in the right size|phrase|đúng cỡ|not too big and not too small for you|I like these shoes, but they don't have them {in the right size}.|(right|wrong|my|your|bigger|smaller|same|a|what|which|different|larger) size
+near the sea|phrase|gần biển|not far from the beach|They live in a house near the sea.|(by|near|next to) the (sea|seaside|beach|coast)
+have bad weather|collocation|gặp thời tiết xấu|when it is rainy, windy or cold|We always have bad weather in January.|(bad|awful|terrible|horrible|wet|cold|rainy) weather|weather('s| was| is| will be) (\w+ )?(bad|awful|terrible|horrible)|weather (wasn't|isn't) (\w+ )?(good|nice|great)
+heavy traffic|collocation|giao thông đông đúc|a lot of cars on the road|We were late because of heavy traffic.|(heavy|bad|terrible|a lot of|so much|much|the|lots of) (\w+ )?traffic\b(?! light)
+drive a car|collocation|lái ô tô|to control something with four wheels on the road|I want to learn to drive a car.|(drive|drove|driving|drives) (\w+ )?(\w+ )?car
+park the car|collocation|đỗ xe|to leave something you drive in a place|Where can I park the car?|park(ed|ing)? (the|my|our|your|his|her) (\w+ )?car
+ride a bike|collocation|đi xe đạp|to sit on something with two wheels and move|She can ride a bike without hands.|(ride|rode|riding|rides|on|by) (my |a |your |his |her |the |our )?(\w+ )?(bikes?|bicycles?)
+by public transport|phrase|bằng phương tiện công cộng|on buses and trains|It's cheaper to travel by public transport.|public transport
+by car|phrase|bằng ô tô|not on foot or by bus; with something you drive|It takes an hour by car.|by (car|taxi)\b
+stay at home|collocation|ở nhà|to not go out|I want to stay at home and read tonight.|(stay|stayed|staying|be|was|sit|spent) (\w+ )?(\w+ )?(at )?home
+stay in a hotel|collocation|ở khách sạn|to sleep in a room you pay for when you travel|We'll stay in a hotel for two nights.|(stay|stayed|staying) (\w+ )?(in|at) (\w+ )?(\w+ )?(hotels?|guest[- ]?houses?|campsite|farm|flats?)
+share a room|collocation|ở chung phòng|to sleep in the same place as another person|I share a room with my sister.|shar(e|ing) (a |the )?(room|flat)
+stay up late|collocation|thức khuya|to go to bed after the usual time|I can stay up late on Fridays.|(stay|stayed|staying) up|(go|went|going) to bed late|up late
+go to sleep|collocation|đi ngủ|to close your eyes and rest at night|I go to sleep at ten.|(go|went|going|get|got|to|fall|fell) (to )?(sleep|asleep)\b
+take a rest|collocation|nghỉ ngơi|to stop and relax|We walked for an hour, then sat down to take a rest.|(take|took|have|had|need) (a )?(short |little )?rest\b
+have a baby|collocation|sinh em bé|to become a mother or father|My aunt is going to have a baby.|(have|had|having|has) a baby
+fall over|phrasal verb|bị ngã|to go down to the ground by accident|Be careful not to fall over on the ice.|(fall|fell|fallen|falling) (over|down|off)
+break your leg|collocation|gãy chân|to hurt the bone you need for walking|He {broke his leg} when he was skiing.|(break|broke|broken|hurt) (\w+ )?(leg|arm|foot|back|knee|finger|hand|ankle)
+answer the phone|collocation|nghe điện thoại|to speak when someone calls you|Can you answer the phone, please?|answer(ed|ing)? (\w+ )?(phone|call)
+be in a hurry|idiom|đang vội|to need to do things quickly|I can't talk now. I{'m in a hurry}.|in a hurry
+once a week|phrase|một lần một tuần|one time every seven days|I have a piano lesson once a week.|(once|twice|three times|times) an? (day|week|month|year)
+every day|phrase|mỗi ngày|on Monday, Tuesday, Wednesday and all the others|I drink milk every day.|(every|each) day\b
+years old|phrase|(bao nhiêu) tuổi|used to say someone's age|My sister is ten years old.|years? old
+as a present|phrase|làm quà|given to someone on a special day|I got this watch as a present.|as (a|his|her|my) (\w+ )?(present|gift)|(birthday|leaving|christmas|free) (present|gift)s?
+happy birthday|idiom|chúc mừng sinh nhật|say this to someone on the day they become a year older|Happy birthday! Here's a card for you.|happy birthday|(my|your|his|her) (\w+ )?birthday
+be a member of|collocation|là thành viên của|to belong to a club or group|She {is a member of} the school chess club.|\bmembers? of\b|(become|be|are|a) (\w+ )?members?\b
+join a club|collocation|tham gia câu lạc bộ|to become part of a group with the same hobby|I want to join a club to meet new people.|join(ed|ing|s)? (\w+ )?(\w+ )?(clubs?|group|team)
+have a day off|collocation|có một ngày nghỉ|to not go to work or school one time|I have a day off on Friday.|(day|days|week|time|morning|afternoon) off
+after work|phrase|sau giờ làm|when you finish your job for the day|We play tennis after work.|(after|before|from|finish) work\b
+finish work|collocation|tan làm|to stop your job for the day|My dad can finish work at five.|(finish|finished|finishes|finishing) (work|school|lessons|early|late|at|my|your|the|it|our)\b
+do the shopping|collocation|đi mua đồ (ăn)|to buy food and things for the house|My parents do the shopping on Sundays.|(do|doing|did|the) (the |some |food |\w+ )?shopping\b
+try hard|collocation|cố gắng nhiều|to do your best|If you try hard, you will learn quickly.|(try|tried|trying) (\w+ )?hard|tried and tried
+make a noise|collocation|gây ồn|to be loud|Don't make a noise. The baby is sleeping.|(mak\w+|made) (\w+ )?(\w+ )?noise
+one of my favourite|phrase|một trong những ... yêu thích của tôi|a thing that I like more than most others|This is one of my favourite songs.|favou?rites?
+be fun|collocation|vui|to be something you enjoy|A day at the zoo will {be fun}.|\bfun\b
+make someone laugh|collocation|làm ai cười|to be so funny that people smile|His jokes always {make me laugh}.|(made|make|makes|making) \w+ (all )?laugh
+write your name|collocation|viết tên của bạn|to put on paper what people call you|{Write your name} at the top of the page.|(write|put|add|give|leave|giving|wrote) (\w+ )?(\w+ )?names?\b
+ask a question|collocation|đặt câu hỏi|to say something because you want an answer|You can ask a question after the talk.|(ask|asked|asking|any|have) (\w+ )?(\w+ )?questions?
+give information|collocation|cung cấp thông tin|to tell people facts|The website {gives information} about prices.|(give|get|need|more|any|for|some) (\w+ )?(\w+ )?information
+bring a friend|collocation|dẫn theo một người bạn|to come together with someone you like|You can bring a friend to the party.|(bring|brought|bringing) (\w+ )?(friends?|sister|brother|parents|family|cousin|someone)
+choose between|collocation|chọn giữa|to decide which of two things you want|I can't choose between the red and the blue one.|(choose|chose|choosing|chosen) (between|from)
+be open|phrase|mở cửa|(of a shop, etc.) when you can go in|The museum {is open} until six.|\b(is|are|be|'s|stays?) (\w+ )?open\b|open (until|from|at|every|\d+)|\bopens (at|on|from)\b
+be in a play|collocation|diễn trong một vở kịch|to act in a story in a theatre|My sister {was in a play} at school last week.|(in|the|a|school|this|our) (a )?plays?\b
+an hour and a half|phrase|một tiếng rưỡi|90 minutes|The film lasts {an hour and a half}.|hours? and a half
+board game|collocation|trò chơi trên bàn cờ|something like chess that you play on a table|Let's play a {board game} after dinner.|board games?
+like best|collocation|thích nhất|to enjoy more than all the others|Which colour do you {like best}?|(like|liked|love) (the )?best
+on the website|phrase|trên trang web|on a page on the internet|You can find our address {on the website}.|on (the|our|their|my|this) website
+a long way from|phrase|xa ...|not near a place|Our school is {a long way from} my house.|(a )?long way|far (away )?from
+move into|phrasal verb|chuyển vào (nơi ở mới)|to start living or working in a new place|We {moved into} our new flat in May.|(move|moved|moving|moves) (back )?(in|into|to)\b
+at night|phrase|vào ban đêm|when it is dark and people sleep|It is very quiet here {at night}.|\bat night\b|late at night
+last night|phrase|tối qua|on the evening before today|I watched a good film {last night}.|last night
+be busy|phrase|bận rộn|to have a lot of things to do|I can't come. I{'m busy} tonight.|\bbusy\b(?! (street|road|place|month|city))
+fashion show|collocation|buổi trình diễn thời trang|an event where people wear new clothes for others to see|Her dress was in the {fashion show}.|(fashion|costume) shows?
+on a team|phrase|trong một đội|playing a sport or game together with others|She plays {on a} basketball {team}.|(on|in|for|join) (a|the|our|my|your|his|her) (\w+ )?(\w+ )?team\b
+go outside|collocation|đi ra ngoài trời|to leave a building|It's sunny. Let's {go outside}!|(go|went|going|be|wait|waiting|sit|eat|play) outside
+make a list|collocation|lập danh sách|to write names or things one under another|{Make a list} before you go to the shop.|(make|made|making) (a|the) list|a list of
+how was|phrase|... thế nào?|use this to ask if someone enjoyed something|{How was} your trip to Da Nang?|how('s| was| were) (your|the|school|it|work|her|his|\w+[?,])
+take something home|collocation|mang cái gì về nhà|to have a thing with you when you go back to your house|You can {take} your books {home} today.|(take|took|taking) (\w+ )?(\w+ )?(\w+ )?home
+would like more details|phrase|muốn biết thêm chi tiết|to want to know more facts|If you {would like more details}, send me an email.|details\b
+at the back of|phrase|ở phía sau, ở cuối|in the part that is furthest from the front|I always sit {at the back of} the bus.|(at|in|on) the back\b
+let me know|idiom|cho tôi biết nhé|say this when you want someone to tell you something later|{Let me know} what time you will arrive.|let (me|us|you|him|her) know
+notice board|collocation|bảng thông báo|a place on a wall where people put information|I saw it on the school {notice board}.|notice ?boards?
+find time|collocation|sắp xếp được thời gian|to be able to do something when you are busy|I can't {find time} to read these days.|find (the )?time|find a time
+great news|collocation|tin tuyệt vời|information that makes you very happy|I've got {great news}! I passed the exam!|(good|great|bad|some|any) news\b
+on stage|phrase|trên sân khấu|in front of people at a show|She sings {on stage} every week.|on (the )?stage
+a kind of|phrase|một loại ...|one type of something|Badminton is {a kind of} sport.|(kinds?|types?|sorts?|different types) of\b
+come first|collocation|về nhất|to win a race or competition|I hope I {come first} in the race!|(come|came|comes) (in )?(first|second|third|last)\b
+sign up|phrasal verb|đăng ký|to write your name on a list to do something|You can {sign up} for the trip today.|(sign|signed|signing) (\w+ )?(up|for)
+meeting point|collocation|điểm hẹn, điểm tập trung|a place where people come together|The {meeting point} is in front of the museum.|meeting (point|place)s?
+as you know|phrase|như bạn đã biết|say this before something that people already know|{As you know}, we have a test tomorrow.|as you (all )?(all |already )?know|you all know
+at the start of|phrase|lúc bắt đầu|in the first part of something|We always sing {at the start of} the lesson.|(at|from|before) the (start|beginning)( of)?
+the second half|collocation|nửa sau, hiệp hai|the last 50% of a game or show|They scored two goals in {the second half}.|(first|second) half
+on the first floor|phrase|ở tầng một (trên tầng trệt)|in the rooms one level up from the street|My office is {on the first floor}.|on the (first|second|third|fourth|ground|top) floor
+it was kind of you|idiom|bạn thật tốt bụng|say this to thank someone for being nice|{It was kind of you} to carry my bag.|kind of (you|him|her)
+on the other side|phrase|ở phía bên kia|across from where you are|The shops are {on the other side} of the road.|the other side
+be asleep|phrase|đang ngủ|to not be awake|Be quiet! The baby {is asleep}.|asleep
+know a lot about|collocation|biết nhiều về|to have much information about something|My dad {knows a lot about} cars.|(know|knows|knew) (a lot |much |lots |more )about
+play tennis|collocation|chơi quần vợt|to do the sport with rackets and a small yellow ball|I {play tennis} with my cousin.|(play|plays|played|playing) (table )?tennis
+so far|phrase|cho đến bây giờ|until now|I've read ten pages {so far}.|\bso far\b|until now
+next month|phrase|tháng sau|in the four weeks after this one ends|We're moving house {next month}.|next month\b
+ask someone to|collocation|nhờ, bảo ai làm gì|to tell a person that you would like them to do something|I'll {ask} my brother {to} help us.|(ask|asked|asking) (\w+ )(\w+ )?to\b
+want someone to|collocation|muốn ai làm gì|to wish that another person would do something|My parents {want me to} study law.|(want|wants|wanted|need|needs|like) (me|you|him|her|us|them|my \w+|his \w+|her \w+) to\b
+too much|phrase|quá nhiều|more than you want or need|I ate {too much} at the party.|too (much|many)\b
+that's all right|idiom|không sao đâu|say this when something is not a problem|"Sorry I'm late." "{That's all right}."|(that's|it's|it'll be|be) (ok|okay|all right|alright|fine)\b
+welcome to|phrase|chào mừng đến với|say this to people who arrive at a place|{Welcome to} our school!|welcome (to|aboard|back)
+all day|phrase|cả ngày|from morning to evening|It rained {all day}, so we stayed inside.|\ball day\b|the whole day
+what's the matter|idiom|có chuyện gì vậy?|ask this when someone looks sad or ill|You look sad. {What's the matter}?|what('s| is| was) (the matter|wrong|the problem|happened)|what happened|what's wrong
+hope so|phrase|hy vọng vậy|to want something to be true|"Will it be sunny?" "I {hope so}!"|hope so\b
+best friend|collocation|bạn thân nhất|the friend you like the most|My {best friend} lives next door.|best friends?
+not yet|phrase|vẫn chưa|not until now, but maybe later|"Have you finished?" "{Not yet}."|not yet|(haven't|hasn't) [^.?!]{0,30}yet
+in the world|phrase|trên thế giới|of all places everywhere|This is the tallest building {in the world}.|(in|around|round) the world
+in the future|phrase|trong tương lai|in the time that will come|I want to be a doctor {in the future}.|in the future|the future
+come to an end|idiom|kết thúc|to finish|All good things {come to an end}.|(come|came|comes) to an end
+during the holidays|phrase|trong kỳ nghỉ|at the time when there is no school|I worked in a shop {during the holidays}.|during (the|my|this|your|our) (\w+ )?holidays?
+not ... either|phrase|cũng không|used to say that a second negative thing is true too|I {don't} like fish and my sister {doesn't} like it {either}.|either[.,?!]
+with some friends|phrase|cùng vài người bạn|together with people you know and like|I went to the beach {with some friends}.|with (a|some|my|your|his|her|the|two|other) (\w+ )?(friends?|family|classmates)\b
+in the winter|phrase|vào mùa đông|during the coldest part of the year|We often go skiing {in the winter}.|(in|last|this|next) (the )?winter\b
+be mad about|idiom|mê mẩn, cuồng|to like something very, very much|My brother {is mad about} football.|\bmad\b|crazy about|really into
+from the past|phrase|từ quá khứ|from a time long ago|The museum has things {from the past}.|(from|in) the past
+like it a lot|collocation|rất thích nó|to enjoy something very much|I saw that film and I {liked it a lot}.|(like|liked|love|loved|likes|enjoy|enjoyed) (\w+ )?(\w+ )?(a lot|very much|so much)
+bring something to|collocation|mang gì đó đến|to take a thing with you when you go to a place|You can {bring} a cake {to} the party.|(bring|brought|bringing) (\w+ ){1,5}to\b|bring (some|something|anything|your|a)\b
+last time|phrase|lần trước|on the day this happened before|We lost {last time}, but we won today.|last time
+have trouble with|collocation|gặp khó khăn với|to find something difficult|I {have trouble with} spelling.|(have|had|having) (\w+ )?trouble
+full price|collocation|giá đầy đủ|all of the usual cost, with nothing taken off|Adults must pay the {full price}.|(full|normal|usual) price
+last year|phrase|năm ngoái|in the twelve months before this year|We moved to Hanoi {last year}.|last year\b
+lucky you|idiom|bạn sướng thế!|say this when something good happens to a friend|"I'm going to Paris!" "{Lucky you}!"|lucky (you|him|her|sophie|me)
+say it again|collocation|nói lại lần nữa|to repeat something|Sorry, can you {say it again}?|(say|said) (it|that) again
+be pleased to|collocation|vui lòng, rất vui được|to be happy that you can do something|I'll {be pleased to} help you.|(pleased|happy|glad) to\b
+the age of|phrase|độ tuổi|how old someone is|She learned to swim at {the age of} four.|\bages? of\b|(my|your|her|his|same|early) age\b|\baged\b
+send a postcard|collocation|gửi bưu thiếp|to write a card with a picture to someone when you travel|{Send} me {a postcard} from Italy!|(send|sent|sending) (\w+ )?(\w+ )?(\w+ )?(postcards?|this one|one)\b
+things to do|collocation|những việc để làm|jobs or activities that you can do|There are lots of {things to do} in the city.|(things?|something|anything|nothing|lots|a lot) (\w+ )?to (do|see)\b
+write a story|collocation|viết một câu chuyện|to put your ideas on paper for people to read|We have to {write a story} for homework.|(write|wrote|writing|written) (\w+ )?(\w+ )?(story|stories|books?|about|articles?|pages)\b|(story|book) about
+last week|phrase|tuần trước|in the seven days before this week|I saw her {last week}.|last week\b
+next week|phrase|tuần sau|in the seven days after this week|The test is {next week}.|next week\b
+go to bed|collocation|đi ngủ|to lie down to sleep at night|What time do you {go to bed}?|(go|went|going|get|got) (back )?to bed
+get up|phrasal verb|thức dậy, đứng dậy|to leave your bed or stand up|Farmers {get up} very early.|(get|got|getting|gets) up\b
+put back|phrasal verb|để lại chỗ cũ|to return something to its place|{Put} the milk {back} in the fridge.|put (\w+ )?(\w+ )?back
+after school|phrase|sau giờ học|when lessons finish for the day|I play football {after school}.|(after|before) (school|class|lessons?)\b
+after lunch|phrase|sau bữa trưa|when you have finished your meal in the middle of the day|We had a rest {after lunch}.|(after|before) (lunch|dinner|breakfast)
+look tired|collocation|trông mệt mỏi|to seem to need some sleep|You {look tired}. Go to bed early tonight.|(look|looks|looked) (\w+ )?tired
+start at|collocation|bắt đầu lúc|to begin at a certain time|Lessons {start at} eight o'clock.|(start|starts|started|begin|begins|starting|open|opens) (at|on|in|from)\b
+during the lesson|phrase|trong giờ học|from the start to the end of a class|Don't use your phone {during the lesson}.|during\b
+next time|phrase|lần sau|when this happens again|{Next time}, I'll bring my camera.|next time
+better than|phrase|tốt hơn ...|nicer or more useful than another thing|This phone is {better than} my old one.|(better|worse|more \w+|cheaper|faster|bigger|easier|longer|older|quicker|taller|healthier) than\b
+than usual|phrase|hơn bình thường|different from what happens most days|I got up earlier {than usual}.|than usual
+be lucky|phrase|may mắn|to have good things happen to you|You {were lucky} to get a ticket!|\blucky\b
+hurry up|idiom|nhanh lên|say this to make someone be faster|{Hurry up}! The bus is coming.|hurry( up)?\b
+last summer|phrase|mùa hè năm ngoái|in the hot season one year ago|We went to Da Nang {last summer}.|(last|this|next|in the|for the) summer\b
+share with|phrasal verb|dùng chung, chia sẻ với|to use or have something together with another person|I {share} a room {with} my sister.|\bshar(e|ed|es|ing)\b
+something to eat|phrase|cái gì đó để ăn|some food|I'm hungry. Let's get {something to eat}.|(something|things?|anything|nothing) (\w+ )?to (eat|drink)
+all night|phrase|cả đêm|from evening until morning|The baby cried {all night}.|\ball night
+the best one|phrase|cái tốt nhất|the thing that is nicer than all the others|I tried five cakes and this is {the best one}.|the (best|biggest|cheapest|oldest|fastest|busiest|longest|coldest|hottest|earliest|youngest)\b
+how much|phrase|bao nhiêu (tiền)|use this to ask about a price|{How much} is this T-shirt?|how much\b
+how long|phrase|bao lâu|use this to ask about time|{How long} does the journey take?|how long\b
+I'm sure|phrase|tôi chắc chắn|say this when you believe something strongly|{I'm sure} you'll pass the test.|i'm (?!not)(\w+ )?sure\b
+need to|phrase|cần phải|to have to do something|You {need to} drink more water.|needs? to\b
+too late|phrase|quá muộn|after the right time|It's {too late} to call her now.|too late|never too early
+for a week|phrase|trong một tuần|during seven days|We stayed there {for a week}.|for (a|one|two|three|a few|ten|five|the whole|a whole|\d+) (\w+ )?(weeks?|days?|months?|hours?|minutes|nights|years?)\b
+have a chance to|collocation|có cơ hội|to be able to do something at that time|You'll {have a chance to} meet the actors.|chance|opportunity|possibility
+collect things|collocation|sưu tầm đồ|to keep many of the same kind of object as a hobby|My dad likes to {collect things} like old coins.|collects? (things|money|\w+s)\b
+get fit|collocation|có thân hình khỏe mạnh, cân đối|to make your body strong and healthy|I run every day to {get fit}.|(get|getting|keep|be|you're) fit\b
+the night before|phrase|đêm hôm trước|in the evening of the day that comes earlier|I packed my bag {the night before}.|the (night|day|week|year) before
+sing a song|collocation|hát một bài|to make music with your voice|Let's {sing a song} for Grandma.|(sing|sang|singing) (\w+ )?(\w+ )?songs?\b
+up to|phrase|lên đến, tối đa|not more than a number|The bus can carry {up to} 50 people.|up to (\w+ )?(\d+|one|two|three|four|five|six|ten|twenty)\b
+so many|phrase|rất nhiều|a very large number of|There are {so many} people here!|so (many|much)\b
+ask for|phrasal verb|xin, hỏi xin|to say that you would like to have something|He {asked for} a glass of water.|(ask|asked|asking) (\w+ )?for\b
+gift shop|collocation|cửa hàng quà lưu niệm|a place where tourists buy small things|I bought this pen in the museum {gift shop}.|gift shop
+what if|phrase|nếu ... thì sao?|used to ask about something bad that may happen|{What if} it rains tomorrow?|what if\b
+I guess|phrase|tôi đoán là|used when you think something is true but are not sure|{I guess} he is still at work.|i('m| am)? guess(ing)?\b
+we'll see|phrase|để xem đã|used when you do not want to decide now|"Can we get a dog?" "{We'll see}."|we'll see(?= ?[.,!?]|$| now)
+a lot to see|collocation|nhiều thứ để xem|many interesting things for visitors to look at|There is {a lot to see} in London.|a lot to see

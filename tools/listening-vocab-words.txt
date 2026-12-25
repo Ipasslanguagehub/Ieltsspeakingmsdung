@@ -1,0 +1,1588 @@
+# word|part of speech|IPA|Vietnamese|simple English meaning|example|other forms to look for in the audioscripts
+recruit|verb|/rɪˈkruːt/|tuyển dụng|to find new people to work for a company|The agency recruits staff for banks.|recruits
+vacancy|noun|/ˈveɪkənsi/|vị trí còn trống|a job that is available|There is a vacancy for a cook.|vacancies
+complicated|adjective|/ˈkɒmplɪkeɪtɪd/|phức tạp|difficult to understand or do|The rules are too complicated.
+registration|noun|/ˌredʒɪˈstreɪʃn/|sự đăng ký|the act of putting your name on an official list|Registration takes five minutes.
+basic|adjective|/ˈbeɪsɪk/|cơ bản|simple and most important|I know some basic Spanish.
+performance|noun|/pəˈfɔːməns/|sự thể hiện, màn trình diễn|how well someone does something; a show|Her performance in the test was excellent.|performances
+destination|noun|/ˌdestɪˈneɪʃn/|điểm đến|the place where someone is going|Bali is a popular destination.|destinations
+alternative|adjective|/ɔːlˈtɜːnətɪv/|thay thế, khác|that you can use or do instead|We took an alternative route.
+parliament|noun|/ˈpɑːləmənt/|quốc hội|the group of people who make the laws of a country|Parliament voted for the new law.
+heritage|noun|/ˈherɪtɪdʒ/|di sản|the history and traditions of a country|The old town is part of our heritage.
+overlook|verb|/ˌəʊvəˈlʊk/|nhìn ra|to have a view of something from above|Our room overlooks the sea.|overlooks
+leisurely|adjective|/ˈleʒəli/|thong thả|done slowly, without hurrying|We had a leisurely walk by the river.
+sibling|noun|/ˈsɪblɪŋ/|anh chị em ruột|a brother or sister|I have two siblings.|siblings
+stereotype|noun|/ˈsteriətaɪp/|khuôn mẫu, định kiến|a fixed idea about a type of person that is often wrong|Films often use stereotypes.|stereotypes
+trait|noun|/treɪt/|nét tính cách|a quality in someone's character|Kindness is a good trait.|traits
+sociable|adjective|/ˈsəʊʃəbl/|hoà đồng|enjoying being with other people|She is sociable and loves parties.
+envious|adjective|/ˈenviəs/|ghen tị|wanting something that another person has|He was envious of my new phone.
+harsh|adjective|/hɑːʃ/|khắt khe, khắc nghiệt|unkind or severe|His words were harsh but true.
+apologise|verb|/əˈpɒlədʒaɪz/|xin lỗi|to say sorry|You should apologise to your sister.|apologised;apologises
+rivalry|noun|/ˈraɪvəlri/|sự ganh đua|competition between people or teams|There is a lot of rivalry between the two schools.
+disinfectant|noun|/ˌdɪsɪnˈfektənt/|chất khử trùng|a liquid that kills germs|Clean the floor with disinfectant.
+alarming|adjective|/əˈlɑːmɪŋ/|đáng báo động|making you worried or frightened|The number of accidents is alarming.
+species|noun|/ˈspiːʃiːz/|loài|a group of animals or plants of the same kind|This species lives only in Asia.
+vegetation|noun|/ˌvedʒəˈteɪʃn/|thảm thực vật|the plants in an area|There is little vegetation in the desert.
+consume|verb|/kənˈsjuːm/|tiêu thụ|to eat, drink or use something|We consume too much sugar.|consumed;consumes
+evidence|noun|/ˈevɪdəns/|bằng chứng|facts that show something is true|There is evidence that sleep helps memory.
+dense|adjective|/dens/|rậm rạp, dày đặc|with a lot of things or people close together|They got lost in the dense forest.
+amateur|adjective|/ˈæmətə(r)/|nghiệp dư|doing something for fun, not as a job|He plays for an amateur team.
+composer|noun|/kəmˈpəʊzə(r)/|nhà soạn nhạc|a person who writes music|Mozart was a great composer.|composers
+lifestyle|noun|/ˈlaɪfstaɪl/|lối sống|the way a person lives|She has a healthy lifestyle.
+participant|noun|/pɑːˈtɪsɪpənt/|người tham gia|a person who takes part in something|Each participant gets a T-shirt.|participants
+lifeguard|noun|/ˈlaɪfɡɑːd/|nhân viên cứu hộ|a person who helps swimmers in danger|The lifeguard watched the pool.|lifeguards
+transformation|noun|/ˌtrænsfəˈmeɪʃn/|sự biến đổi|a complete change|The transformation of the park took a year.
+council|noun|/ˈkaʊnsl/|hội đồng (thành phố)|the group of people who run a town or city|The council built a new library.
+familiar|adjective|/fəˈmɪliə(r)/|quen thuộc|that you know well|I saw a familiar face in the crowd.
+ownership|noun|/ˈəʊnəʃɪp/|quyền sở hữu|the fact of owning something|The ownership of the house changed.
+statue|noun|/ˈstætʃuː/|bức tượng|a figure of a person made of stone or metal|There is a statue of the king.|statues
+residential|adjective|/ˌrezɪˈdenʃl/|thuộc khu dân cư|with houses rather than offices or factories|We live in a quiet residential area.
+eventually|adverb|/ɪˈventʃuəli/|cuối cùng|in the end, after a long time|We eventually found the hotel.
+visible|adjective|/ˈvɪzəbl/|có thể nhìn thấy|that can be seen|The tower is visible from here.
+display|noun|/dɪˈspleɪ/|cuộc trưng bày|things arranged for people to look at|The children made a display about animals.|displays
+poverty|noun|/ˈpɒvəti/|sự nghèo đói|the state of being poor|Many families live in poverty.
+quotation|noun|/kwəʊˈteɪʃn/|câu trích dẫn|words taken from a book or speech|She began her essay with a quotation.|quotations
+justice|noun|/ˈdʒʌstɪs/|công lý, công bằng|fair treatment of people|They fought for justice.
+inherit|verb|/ɪnˈherɪt/|thừa kế|to get money or a house from someone who has died|He inherited his uncle's farm.|inherited;inherits
+fortune|noun|/ˈfɔːtʃuːn/|gia tài|a very large amount of money|She made a fortune in business.
+rural|adjective|/ˈrʊərəl/|thuộc nông thôn|in the countryside|Rural schools are often small.
+unpredictable|adjective|/ˌʌnprɪˈdɪktəbl/|khó đoán trước|changing so that you cannot know what will happen|The weather is unpredictable in spring.
+sustainable|adjective|/səˈsteɪnəbl/|bền vững|that can continue without harming nature|We need sustainable energy.
+income|noun|/ˈɪnkʌm/|thu nhập|money that a person earns|His income is small.
+agriculture|noun|/ˈæɡrɪkʌltʃə(r)/|nông nghiệp|farming|Agriculture is important in Vietnam.
+cultivate|verb|/ˈkʌltɪveɪt/|canh tác|to prepare land and grow plants on it|They cultivate rice here.|cultivated
+reliable|adjective|/rɪˈlaɪəbl/|đáng tin cậy|that you can trust or depend on|My old car is still reliable.
+warehouse|noun|/ˈweəhaʊs/|nhà kho|a large building where goods are kept|The books are in the warehouse.|warehouses
+administrative|adjective|/ədˈmɪnɪstrətɪv/|hành chính|connected with office work and organising|She does administrative work at a school.
+requirement|noun|/rɪˈkwaɪəmənt/|yêu cầu|something that you need or must have|Good English is a requirement for this job.|requirements
+commute|noun|/kəˈmjuːt/|quãng đường đi làm|the journey to work and back|My commute takes an hour.
+responsibility|noun|/rɪˌspɒnsəˈbɪləti/|trách nhiệm|something that it is your job to do|Feeding the dog is my responsibility.|responsibilities
+stock|noun|/stɒk/|hàng trong kho|the goods that a shop has to sell|We have a lot of winter stock.
+licence|noun|/ˈlaɪsns/|giấy phép, bằng lái|an official paper that lets you do something|You need a licence to drive.
+scheme|noun|/skiːm/|dự án, chương trình|a plan to help people or do something|The city started a bike scheme.|schemes
+resident|noun|/ˈrezɪdənt/|cư dân|a person who lives in a place|Residents complained about the noise.|residents;residents’
+motorist|noun|/ˈməʊtərɪst/|người lái ô tô|a person who drives a car|Motorists must stop here.|motorists
+volunteer|noun|/ˌvɒlənˈtɪə(r)/|tình nguyện viên|a person who works without being paid|Volunteers cleaned the beach.|volunteers
+wealthy|adjective|/ˈwelθi/|giàu có|rich|Her parents are wealthy.|wealthier
+supportive|adjective|/səˈpɔːtɪv/|ủng hộ, giúp đỡ|giving help and encouragement|My teachers are very supportive.
+benefit|noun|/ˈbenɪfɪt/|lợi ích|a good result of something|One benefit of cycling is good health.|benefits
+assignment|noun|/əˈsaɪnmənt/|bài tập được giao|a piece of work that a teacher gives you|The assignment is due on Friday.|assignments
+coverage|noun|/ˈkʌvərɪdʒ/|việc đưa tin|the way news is reported|There was a lot of coverage of the fire.
+column|noun|/ˈkɒləm/|cột (báo)|one of the long narrow parts of a printed page|The story filled two columns.|columns
+headline|noun|/ˈhedlaɪn/|tiêu đề báo|the title of a newspaper story in large letters|The headline was very funny.|headlines
+misleading|adjective|/ˌmɪsˈliːdɪŋ/|gây hiểu lầm|giving a wrong idea|The advert was misleading.
+deliberately|adverb|/dɪˈlɪbərətli/|cố tình|on purpose|He deliberately broke the window.
+controversy|noun|/ˈkɒntrəvɜːsi/|sự tranh cãi|public disagreement about something|The new law caused controversy.
+laundry|noun|/ˈlɔːndri/|việc giặt giũ, đồ giặt|clothes that need washing, or washing them|I do my laundry on Sundays.
+excavation|noun|/ˌekskəˈveɪʃn/|sự khai quật|digging in the ground to find old things|The excavation found gold coins.
+luxurious|adjective|/lʌɡˈʒʊəriəs/|sang trọng|very comfortable and expensive|They stayed in a luxurious hotel.
+physician|noun|/fɪˈzɪʃn/|bác sĩ|a doctor|The physician gave him some medicine.
+recommend|verb|/ˌrekəˈmend/|đề xuất, khuyên dùng|to say that something is good or should be done|I recommend this restaurant.|recommended;recommends
+patent|verb|/ˈpætnt/|cấp bằng sáng chế|to get the legal right to be the only one to make something|He patented his invention.|patented
+necessity|noun|/nəˈsesəti/|thứ thiết yếu|something that you must have|Water is a necessity.|necessities
+inexpensive|adjective|/ˌɪnɪkˈspensɪv/|không đắt|not costing much money|We had an inexpensive lunch.
+survey|noun|/ˈsɜːveɪ/|cuộc khảo sát|a set of questions to find out what people think|We did a survey about food.|surveys
+satisfaction|noun|/ˌsætɪsˈfækʃn/|sự hài lòng|the feeling of being pleased with something|Customer satisfaction is very important.
+frustrating|adjective|/frʌˈstreɪtɪŋ/|bực bội|making you annoyed because you cannot do what you want|Slow internet is frustrating.
+discount|noun|/ˈdɪskaʊnt/|giảm giá|an amount taken off the price|Students get a discount.|discounts
+upgrade|verb|/ˌʌpˈɡreɪd/|nâng cấp|to make something better or more modern|They upgraded the station.|upgraded
+overview|noun|/ˈəʊvəvjuː/|cái nhìn tổng quan|a short general description|He gave us an overview of the plan.
+boundary|noun|/ˈbaʊndri/|ranh giới|the line that marks the edge of an area|The river is the boundary of the farm.
+irrespective of|phrase|/ˌɪrɪˈspektɪv əv/|bất kể|without thinking about|Everyone can join, irrespective of age.
+contribute|verb|/kənˈtrɪbjuːt/|đóng góp|to give something, for example money or time, to help|Many people contributed to the project.|contributed;contributes;contributing
+disastrous|adjective|/dɪˈzɑːstrəs/|thảm khốc|very bad, causing great damage|The fire was disastrous.
+skateboard|noun|/ˈskeɪtbɔːd/|ván trượt|a small board with wheels that you stand on|He got a skateboard for his birthday.
+melt|verb|/melt/|tan chảy|to change from solid to liquid because of heat|The ice melted quickly.|melted
+domestic|adjective|/dəˈmestɪk/|dùng trong nhà, nội địa|used in the home; or inside one country|Fridges are domestic machines.
+component|noun|/kəmˈpəʊnənt/|bộ phận, linh kiện|one of the parts of a machine|The factory makes computer components.|components
+dump|verb|/dʌmp/|vứt bừa bãi|to leave something you don't want in a bad place|Someone dumped a sofa in the park.|dumped
+appliance|noun|/əˈplaɪəns/|thiết bị gia dụng|a machine used in the home|This shop sells kitchen appliances.|appliances
+competitor|noun|/kəmˈpetɪtə(r)/|đối thủ cạnh tranh|a company or person that competes with another|Our prices are lower than our competitors'.|competitors
+revolution|noun|/ˌrevəˈluːʃn/|cuộc cách mạng|a very big change in ideas or ways of doing things|Computers started a revolution.
+phenomenon|noun|/fəˈnɒmɪnən/|hiện tượng|something that happens or exists|Snow is a rare phenomenon here.
+possessions|noun|/pəˈzeʃnz/|của cải, đồ đạc|the things that you own|They lost all their possessions in the flood.
+massive|adjective|/ˈmæsɪv/|to lớn|very big|The company had massive success.
+retail|noun|/ˈriːteɪl/|ngành bán lẻ|the business of selling goods in shops|She works in retail.|retailing
+entrepreneur|noun|/ˌɒntrəprəˈnɜː(r)/|doanh nhân khởi nghiệp|a person who starts a business|He is a young entrepreneur.|entrepreneurs
+distribution|noun|/ˌdɪstrɪˈbjuːʃn/|sự phân phối|sending goods to shops or people|Trucks are used for distribution.
+persuade|verb|/pəˈsweɪd/|thuyết phục|to make someone agree to do something|I persuaded her to come.|persuaded;persuading
+engineering|noun|/ˌendʒɪˈnɪərɪŋ/|kỹ thuật|the work of designing and building machines, roads or bridges|He is studying engineering.
+presumably|adverb|/prɪˈzjuːməbli/|có lẽ, chắc là|used to say that something is probably true|Presumably you are tired after the trip.
+construct|verb|/kənˈstrʌkt/|xây dựng|to build something|They constructed a new bridge.|constructed;constructs
+animation|noun|/ˌænɪˈmeɪʃn/|phim hoạt hình, hoạt hoạ|making pictures or models seem to move|The film uses computer animation.
+enrol|verb|/ɪnˈrəʊl/|đăng ký học|to put your name on the list for a course|I want to enrol on a cooking course.
+manufacturer|noun|/ˌmænjuˈfæktʃərə(r)/|nhà sản xuất|a company that makes goods in a factory|The car manufacturer is Japanese.|manufacturers
+founder|noun|/ˈfaʊndə(r)/|người sáng lập|a person who starts a company or organisation|She is the founder of the school.
+apprenticeship|noun|/əˈprentɪʃɪp/|thời gian học việc|a time when you learn a job by working|He did an apprenticeship as a cook.
+determined|adjective|/dɪˈtɜːmɪnd/|quyết tâm|wanting very much to do something and not stopping|She is determined to win.
+expand|verb|/ɪkˈspænd/|mở rộng|to become bigger or make something bigger|The company wants to expand.|expanded;expanding
+premises|noun|/ˈpremɪsɪz/|cơ sở, nhà xưởng|the building and land that a business uses|Smoking is not allowed on the premises.
+refurbishment|noun|/ˌriːˈfɜːbɪʃmənt/|sự tân trang|cleaning and repairing a building to make it look new|The hotel is closed for refurbishment.
+corridor|noun|/ˈkɒrɪdɔː(r)/|hành lang|a long narrow passage inside a building|His room is at the end of the corridor.|corridors
+introductory|adjective|/ˌɪntrəˈdʌktəri/|giới thiệu, mở đầu|coming at the start|Read the introductory chapter first.
+handout|noun|/ˈhændaʊt/|tài liệu phát tay|a paper with information given to students|The teacher gave us a handout.|handouts
+texture|noun|/ˈtekstʃə(r)/|kết cấu bề mặt|how something feels when you touch it|This cloth has a soft texture.
+evolution|noun|/ˌiːvəˈluːʃn/|sự tiến hoá|the way living things change slowly over a very long time|We learned about evolution in biology.
+proposal|noun|/prəˈpəʊzl/|bản đề xuất|a formal plan or suggestion|My tutor liked my proposal.|proposals
+evaluate|verb|/ɪˈvæljueɪt/|đánh giá|to decide how good something is|We must evaluate the results.|evaluated;evaluating
+vague|adjective|/veɪɡ/|mơ hồ|not clear or exact|His answer was very vague.
+predator|noun|/ˈpredətə(r)/|động vật ăn thịt|an animal that kills and eats other animals|Lions are predators.|predators
+portrait|noun|/ˈpɔːtreɪt/|tranh chân dung|a painting or photo of a person|She painted a portrait of her mother.
+exploit|verb|/ɪkˈsplɔɪt/|khai thác, lợi dụng|to use something for your own benefit|We exploit the sea for food.
+philosophy|noun|/fəˈlɒsəfi/|triết học|the study of ideas about life and how to live|He teaches philosophy at university.|philosophies
+appealing|adjective|/əˈpiːlɪŋ/|hấp dẫn|attractive or interesting|The idea sounds appealing.
+principle|noun|/ˈprɪnsəpl/|nguyên tắc|a basic rule or belief|Honesty is one of my principles.|principles
+destructive|adjective|/dɪˈstrʌktɪv/|có tính tàn phá|causing damage|Anger can be destructive.
+jealousy|noun|/ˈdʒeləsi/|sự ghen tị|the feeling of wanting what another person has|Jealousy can hurt a friendship.
+perspective|noun|/pəˈspektɪv/|góc nhìn|a way of thinking about something|Travel gives you a new perspective.
+inspiration|noun|/ˌɪnspəˈreɪʃn/|nguồn cảm hứng|something that gives you ideas|Nature is her inspiration.
+resilience|noun|/rɪˈzɪliəns/|khả năng phục hồi, kiên cường|the ability to be strong again after problems|Sport teaches resilience.
+setback|noun|/ˈsetbæk/|trở ngại, thất bại tạm thời|a problem that stops or slows progress|Losing the match was only a setback.|setbacks
+obstacle|noun|/ˈɒbstəkl/|chướng ngại|something that makes it hard to go forward|Money was the main obstacle.|obstacles
+attic|noun|/ˈætɪk/|gác mái|the room at the top of a house under the roof|Old toys are in the attic.
+convert|verb|/kənˈvɜːt/|chuyển đổi|to change something into a different form|They converted the barn into a house.|converted;converting
+restriction|noun|/rɪˈstrɪkʃn/|sự hạn chế|a rule that limits what you can do|There are restrictions on parking here.|restrictions
+maximum|adjective|/ˈmæksɪməm/|tối đa|the largest possible|The maximum speed is 50.
+minimum|noun|/ˈmɪnɪməm/|mức tối thiểu|the smallest amount possible|You need a minimum of three players.
+fragile|adjective|/ˈfrædʒaɪl/|dễ vỡ, mỏng manh|easy to break or damage|Be careful, these glasses are fragile.
+precious|adjective|/ˈpreʃəs/|quý giá|very important or valuable to you|These letters are precious to me.
+cardboard|noun|/ˈkɑːdbɔːd/|bìa cứng|thick, stiff paper used for boxes|The books were in a cardboard box.
+scan|verb|/skæn/|quét (ảnh)|to copy a picture into a computer|Please scan your passport.|scanned
+commission|verb|/kəˈmɪʃn/|đặt làm|to ask someone to make something for you|The king commissioned a painting.|commissioned
+heir|noun|/eə(r)/|người thừa kế|the person who gets the money or house when someone dies|His heir was his oldest daughter.
+grant|verb|/ɡrɑːnt/|cấp, cho phép|to give something officially|They granted us permission.|granted
+unsatisfactory|adjective|/ˌʌnˌsætɪsˈfæktəri/|không thoả đáng|not good enough|The hotel service was unsatisfactory.
+cuisine|noun|/kwɪˈziːn/|ẩm thực|the food of a country or place|I love Vietnamese cuisine.
+storage|noun|/ˈstɔːrɪdʒ/|việc cất giữ|keeping things in a place until you need them|We use the garage for storage.
+magnificent|adjective|/mæɡˈnɪfɪsnt/|tráng lệ, tuyệt đẹp|very beautiful or impressive|The view was magnificent.
+population|noun|/ˌpɒpjuˈleɪʃn/|dân số|the number of people who live in a place|The population of the town is growing.|populations
+psychology|noun|/saɪˈkɒlədʒi/|tâm lý học|the study of the mind|She is studying psychology.
+predict|verb|/prɪˈdɪkt/|dự đoán|to say what will happen|Nobody can predict the future.|predicted
+coincidence|noun|/kəʊˈɪnsɪdəns/|sự trùng hợp|two things happening together by chance|What a coincidence! I was born there too.
+trigger|verb|/ˈtrɪɡə(r)/|kích hoạt, gây ra|to make something start|Dust can trigger a cough.|triggered
+methodology|noun|/ˌmeθəˈdɒlədʒi/|phương pháp nghiên cứu|the way a study is done|Explain your methodology in the report.
+observation|noun|/ˌɒbzəˈveɪʃn/|sự quan sát|watching something carefully|The nurse kept him under observation.
+ethical|adjective|/ˈeθɪkl/|thuộc đạo đức|about what is right and wrong|Is it ethical to test on animals?
+regulation|noun|/ˌreɡjuˈleɪʃn/|quy định|an official rule|There are new safety regulations.|regulations
+correlation|noun|/ˌkɒrəˈleɪʃn/|sự tương quan|a connection between two things|There is a correlation between sleep and health.
+universal|adjective|/ˌjuːnɪˈvɜːsl/|phổ quát, chung|true for everyone everywhere|Music is a universal language.
+hormone|noun|/ˈhɔːməʊn/|hoóc-môn|a chemical in the body that changes how it works|Stress hormones make your heart beat fast.|hormones
+anxiety|noun|/æŋˈzaɪəti/|sự lo âu|the feeling of being worried|He felt anxiety before the exam.
+prescribe|verb|/prɪˈskraɪb/|kê đơn|to say what medicine or treatment someone should have|The doctor prescribed some pills.|prescribed
+adolescent|adjective|/ˌædəˈlesnt/|thuộc tuổi vị thành niên|at the age between child and adult|Adolescent boys eat a lot.
+workout|noun|/ˈwɜːkaʊt/|buổi tập thể dục|a time of physical exercise|I did a short workout this morning.|workouts
+isolation|noun|/ˌaɪsəˈleɪʃn/|sự cô lập|being alone and away from other people|Old people often suffer from isolation.
+obesity|noun|/əʊˈbiːsəti/|bệnh béo phì|the condition of being very fat|Obesity is a serious health problem.
+collaboration|noun|/kəˌlæbəˈreɪʃn/|sự hợp tác|working together with other people|The book was a collaboration between friends.
+instructor|noun|/ɪnˈstrʌktə(r)/|người hướng dẫn|a person who teaches a skill|My driving instructor is very patient.|instructors
+supervisor|noun|/ˈsuːpəvaɪzə(r)/|người giám sát|a person who watches and controls other workers|Ask your supervisor for help.|supervisors
+submit|verb|/səbˈmɪt/|nộp|to give a paper or form to someone in charge|Submit your essay by Monday.|submitted
+waterproofs|noun|/ˈwɔːtəpruːfs/|đồ chống nước|clothes that keep you dry in the rain|Bring your waterproofs to the camp.
+medication|noun|/ˌmedɪˈkeɪʃn/|thuốc|medicine|He takes medication for his heart.
+adjust|verb|/əˈdʒʌst/|điều chỉnh|to change something a little to make it better|Adjust the mirror before you drive.|adjusted
+spare|adjective|/speə(r)/|dự phòng|extra, kept in case you need it|I have a spare key.
+consultant|noun|/kənˈsʌltənt/|chuyên viên tư vấn|a person who gives expert advice|She works as a travel consultant.
+specialise|verb|/ˈspeʃəlaɪz/|chuyên về|to do or sell one kind of thing|This shop specialises in cheese.|specialises
+guarantee|verb|/ˌɡærənˈtiː/|đảm bảo|to promise that something will happen|I can't guarantee good weather.|guaranteed
+variation|noun|/ˌveəriˈeɪʃn/|sự khác nhau|a difference between things|There is a lot of variation in price.
+legislation|noun|/ˌledʒɪsˈleɪʃn/|pháp luật|laws|New legislation protects workers.
+applicant|noun|/ˈæplɪkənt/|người nộp đơn|a person who asks for a job|There were fifty applicants for the job.|applicants
+maintenance|noun|/ˈmeɪntənəns/|sự bảo trì|work to keep something in good condition|Old houses need a lot of maintenance.
+harvesting|noun|/ˈhɑːvɪstɪŋ/|việc thu hoạch|cutting and collecting crops|Harvesting starts in August.
+artificial|adjective|/ˌɑːtɪˈfɪʃl/|nhân tạo|made by people, not natural|These are artificial flowers.
+nutritional|adjective|/njuˈtrɪʃənl/|thuộc dinh dưỡng|about what is in food that is good for your body|Fast food has little nutritional value.
+accurate|adjective|/ˈækjərət/|chính xác|correct and exact|Is your watch accurate?
+absorb|verb|/əbˈzɔːb/|hấp thụ, thấm|to take in liquid or heat|The towel absorbed the water.|absorbed
+brisk|adjective|/brɪsk/|nhanh nhẹn|quick and full of energy|We went for a brisk walk.
+unconscious|adjective|/ʌnˈkɒnʃəs/|vô thức|done without thinking about it|Smiling is often unconscious.
+modification|noun|/ˌmɒdɪfɪˈkeɪʃn/|sự thay đổi nhỏ|a small change to make something better|They made some modifications to the car.|modifications
+elderly|adjective|/ˈeldəli/|lớn tuổi|old (a polite word)|An elderly man sat next to me.
+garment|noun|/ˈɡɑːmənt/|quần áo, món đồ mặc|a piece of clothing|This garment must be washed by hand.|garments
+vanish|verb|/ˈvænɪʃ/|biến mất|to disappear|The cat vanished in the dark.|vanished
+rewarding|adjective|/rɪˈwɔːdɪŋ/|bổ ích, đáng làm|making you feel happy because you did something good|Teaching is a rewarding job.
+carve|verb|/kɑːv/|chạm khắc|to cut wood or stone into a shape|He carved a bird out of wood.|carved
+steel|noun|/stiːl/|thép|a strong hard metal|The bridge is made of steel.
+technological|adjective|/ˌteknəˈlɒdʒɪkl/|thuộc công nghệ|connected with technology|We live in a technological world.
+rent|verb|/rent/|thuê, cho thuê|to pay to use a house or car|We rented a flat by the sea.|rented;renting
+accommodation|noun|/əˌkɒməˈdeɪʃn/|chỗ ở|a place to live or stay|The price includes accommodation.
+patio|noun|/ˈpætiəʊ/|sân hiên|a flat area outside a house where people sit|We ate breakfast on the patio.
+presume|verb|/prɪˈzjuːm/|cho rằng|to think that something is true|I presume you know each other.
+monument|noun|/ˈmɒnjumənt/|đài tưởng niệm, di tích|a building or statue to remember a person or event|The monument is on top of the hill.
+herb|noun|/hɜːb/|cây thảo mộc|a plant used in cooking or medicine|Mint is a herb.
+pedestrian|noun|/pəˈdestriən/|người đi bộ|a person walking in the street|Pedestrians must use the bridge.|pedestrians
+overtake|verb|/ˌəʊvəˈteɪk/|vượt (xe)|to go past another vehicle or person|It is dangerous to overtake here.|overtaking
+rumour|noun|/ˈruːmə(r)/|tin đồn|a story that may not be true|There is a rumour that he is leaving.|rumours
+commuter|noun|/kəˈmjuːtə(r)/|người đi làm xa hằng ngày|a person who travels to work every day|The train was full of commuters.|commuters
+purchase|verb|/ˈpɜːtʃəs/|mua|to buy something|You can purchase tickets online.|purchased
+recreation|noun|/ˌrekriˈeɪʃn/|sự giải trí|things people do to enjoy themselves|The park is used for recreation.
+fumes|noun|/fjuːmz/|khói thải|strong gas or smoke that smells bad|Car fumes are bad for your health.
+emission|noun|/ɪˈmɪʃn/|khí thải|gas that goes into the air|We must cut carbon emissions.|emissions
+invest|verb|/ɪnˈvest/|đầu tư|to spend money to make something better or to earn more|The city invested in new buses.|invested
+beneficial|adjective|/ˌbenɪˈfɪʃl/|có lợi|having a good effect|Exercise is beneficial to your health.
+publicity|noun|/pʌbˈlɪsəti/|sự quảng bá|making people know about something|The concert got a lot of publicity.
+launch|verb|/lɔːntʃ/|ra mắt|to start something new|They launched a new phone.|launched
+persuasion|noun|/pəˈsweɪʒn/|sự thuyết phục|making someone agree to do something|It took a lot of persuasion to make him come.
+extinction|noun|/ɪkˈstɪŋkʃn/|sự tuyệt chủng|when a kind of animal or plant no longer exists|Tigers are in danger of extinction.
+inhabitant|noun|/ɪnˈhæbɪtənt/|cư dân|a person who lives in a place|The village has 300 inhabitants.|inhabitants
+voyage|noun|/ˈvɔɪɪdʒ/|chuyến đi biển dài|a long journey by ship|The voyage took three months.
+specimen|noun|/ˈspesɪmən/|mẫu vật|an example of something that scientists study|The museum has a rare specimen.
+skeleton|noun|/ˈskelɪtn/|bộ xương|all the bones in a body|We saw a dinosaur skeleton.
+clumsy|adjective|/ˈklʌmzi/|vụng về|moving in a way that is not careful|He is clumsy and often drops things.
+uneven|adjective|/ʌnˈiːvn/|gồ ghề|not smooth or flat|Be careful, the path is uneven.
+devastating|adjective|/ˈdevəsteɪtɪŋ/|tàn khốc|causing a lot of damage|The storm was devastating.
+conservation|noun|/ˌkɒnsəˈveɪʃn/|sự bảo tồn|protecting nature|She works for a wildlife conservation group.
+ban|verb|/bæn/|cấm|to say that something is not allowed|Phones are banned in class.|banned
+nature reserve|noun|/ˈneɪtʃə rɪˌzɜːv/|khu bảo tồn thiên nhiên|an area where animals and plants are protected|We saw deer in the nature reserve.
+habitat|noun|/ˈhæbɪtæt/|môi trường sống|the natural home of an animal or plant|The forest is the habitat of many birds.|habitats
+biodiversity|noun|/ˌbaɪəʊdaɪˈvɜːsəti/|đa dạng sinh học|many different kinds of animals and plants in one place|The rainforest has great biodiversity.
+install|verb|/ɪnˈstɔːl/|lắp đặt|to put something in place so it can be used|They installed new lights.|installed;installing
+ambitious|adjective|/æmˈbɪʃəs/|tham vọng|wanting to do something difficult|It was an ambitious plan.
+tide|noun|/taɪd/|thuỷ triều|the rise and fall of the sea|At low tide you can walk to the island.
+coastline|noun|/ˈkəʊstlaɪn/|đường bờ biển|the land along the edge of the sea|Vietnam has a long coastline.
+exterior|noun|/ɪkˈstɪəriə(r)/|bên ngoài|the outside of something|The exterior of the house is white.
+unique|adjective|/juˈniːk/|độc đáo|not like anything else|Every person is unique.
+shipwreck|noun|/ˈʃɪprek/|vụ đắm tàu|an accident in which a ship is destroyed at sea|He survived a shipwreck.|shipwrecks
+isolated|adjective|/ˈaɪsəleɪtɪd/|hẻo lánh|far away from other places|They live in an isolated village.
+inquisitive|adjective|/ɪnˈkwɪzətɪv/|tò mò, ham tìm hiểu|wanting to know about everything|Cats are inquisitive animals.
+sailor|noun|/ˈseɪlə(r)/|thuỷ thủ|a person who works on a ship|The sailor told us stories about the sea.|sailors
+placement|noun|/ˈpleɪsmənt/|đợt thực tập|a short job that is part of a course|She did a placement at a hospital.
+livestock|noun|/ˈlaɪvstɒk/|gia súc|farm animals|The farmer sold some of his livestock.
+straightforward|adjective|/ˌstreɪtˈfɔːwəd/|đơn giản, dễ hiểu|easy to do or understand|The test was quite straightforward.
+supplement|noun|/ˈsʌplɪmənt/|chất bổ sung|something added to food to make it healthier|He takes vitamin supplements.|supplements
+overpriced|adjective|/ˌəʊvəˈpraɪst/|quá đắt|costing more than it should|The food here is overpriced.
+embarrassing|adjective|/ɪmˈbærəsɪŋ/|đáng xấu hổ|making you feel shy or stupid|I made an embarrassing mistake.
+antibiotic|noun|/ˌæntibaɪˈɒtɪk/|thuốc kháng sinh|a medicine that kills bacteria|The doctor gave me antibiotics.|antibiotics
+module|noun|/ˈmɒdjuːl/|học phần|one part of a course|I chose a module on art history.|modules
+dissertation|noun|/ˌdɪsəˈteɪʃn/|luận văn|a long piece of writing for a university degree|She is writing her dissertation.
+contaminated|adjective|/kənˈtæmɪneɪtɪd/|bị nhiễm bẩn|made dirty or dangerous|The water was contaminated.
+diverse|adjective|/daɪˈvɜːs/|đa dạng|very different from each other|London is a diverse city.
+maze|noun|/meɪz/|mê cung|a place with many paths where it is easy to get lost|We got lost in the maze.|mazes
+intricate|adjective|/ˈɪntrɪkət/|phức tạp, tinh vi|with many small details or parts|The box has an intricate pattern.
+metaphor|noun|/ˈmetəfə(r)/|phép ẩn dụ|a way of describing something by calling it something else|The road is a metaphor for life.
+spiritual|adjective|/ˈspɪrɪtʃuəl/|thuộc tinh thần, tâm linh|about the spirit, not the body|Music can be a spiritual experience.
+meditation|noun|/ˌmedɪˈteɪʃn/|thiền|sitting quietly to make your mind calm|Meditation helps me relax.
+tomb|noun|/tuːm/|lăng mộ|a large stone place where a dead person lies|They found gold in the king's tomb.|tombs
+tribe|noun|/traɪb/|bộ lạc|a group of people with the same language and customs|The tribe lives in the mountains.
+crisis|noun|/ˈkraɪsɪs/|khủng hoảng|a time of great danger or difficulty|The country is in a crisis.
+retire|verb|/rɪˈtaɪə(r)/|nghỉ hưu|to stop working because you are old|My dad retired last year.|retired
+voluntary|adjective|/ˈvɒləntri/|tình nguyện|done without being paid|I do voluntary work at weekends.
+donate|verb|/dəʊˈneɪt/|quyên góp|to give something to help others|People donated clothes and food.|donated
+flexible|adjective|/ˈfleksəbl/|linh hoạt|able to change easily|My working hours are flexible.
+neighbouring|adjective|/ˈneɪbərɪŋ/|lân cận|near or next to a place|Students come from neighbouring villages.
+refreshments|noun|/rɪˈfreʃmənts/|đồ ăn nhẹ và nước uống|drinks and small things to eat at an event|Refreshments are served at ten.
+decorate|verb|/ˈdekəreɪt/|trang trí, sơn sửa nhà|to make something look nice; to paint a room|We decorated the living room.|decorated
+estate|noun|/ɪˈsteɪt/|điền trang, khu đất lớn|a large area of land with a big house|The family owns a large estate.|estates
+demolish|verb|/dɪˈmɒlɪʃ/|phá huỷ, dỡ bỏ|to knock down a building|They demolished the old factory.|demolished;demolishing
+servant|noun|/ˈsɜːvənt/|người hầu|a person who works in someone else's house|The rich family had ten servants.|servants
+literary|adjective|/ˈlɪtərəri/|thuộc văn học|connected with books and writing|He won a literary prize.
+dominate|verb|/ˈdɒmɪneɪt/|nổi bật, chi phối|to be the largest or most important thing|The castle dominates the town.|dominates
+plough|verb|/plaʊ/|cày|to turn over the earth before planting|The farmer ploughed the field.|ploughed
+carriage|noun|/ˈkærɪdʒ/|xe ngựa, toa tàu|a vehicle pulled by horses; part of a train|The queen arrived in a carriage.|carriages
+imagery|noun|/ˈɪmɪdʒəri/|hình ảnh (trong văn học)|words that make pictures in your mind|The poem is full of imagery.
+stunning|adjective|/ˈstʌnɪŋ/|tuyệt đẹp|very beautiful|The view from the top is stunning.
+contemporary|adjective|/kənˈtemprəri/|đương đại|belonging to the present time|I like contemporary art.
+conventional|adjective|/kənˈvenʃənl/|truyền thống, thông thường|usual and not new|She prefers conventional clothes.
+tension|noun|/ˈtenʃn/|sự căng thẳng|a feeling that people may get angry|There was tension between the two teams.
+memorable|adjective|/ˈmemərəbl/|đáng nhớ|easy to remember because it is special|It was a memorable evening.
+violence|noun|/ˈvaɪələns/|bạo lực|hurting people|There is too much violence in this film.
+bilingual|adjective|/ˌbaɪˈlɪŋɡwəl/|song ngữ|able to speak two languages|Their children are bilingual.
+staggering|adjective|/ˈstæɡərɪŋ/|đáng kinh ngạc|very surprising|The price was staggering.
+predominantly|adverb|/prɪˈdɒmɪnəntli/|chủ yếu|mostly|The students are predominantly female.
+fluent|adjective|/ˈfluːənt/|lưu loát|able to speak a language easily and well|She is fluent in French.
+inevitable|adjective|/ɪnˈevɪtəbl/|không thể tránh|certain to happen|Change is inevitable.
+identity|noun|/aɪˈdentəti/|bản sắc, danh tính|who a person is|Language is part of our identity.
+justify|verb|/ˈdʒʌstɪfaɪ/|biện minh|to give a good reason for something|How can you justify the cost?
+surfing|noun|/ˈsɜːfɪŋ/|lướt sóng|riding on waves on a board|Surfing is popular in Australia.
+demanding|adjective|/dɪˈmɑːndɪŋ/|đòi hỏi nhiều sức|needing a lot of energy or skill|Nursing is a demanding job.
+hostel|noun|/ˈhɒstl/|nhà nghỉ tập thể|a cheap place to stay|We stayed in a youth hostel.|hostels
+challenging|adjective|/ˈtʃælɪndʒɪŋ/|đầy thử thách|difficult but interesting|The course is challenging.
+wetsuit|noun|/ˈwetsuːt/|đồ lặn|rubber clothes that keep you warm in water|You need a wetsuit to dive here.|wetsuits
+kayak|noun|/ˈkaɪæk/|thuyền kayak|a small narrow boat for one or two people|We rented a kayak for an hour.|kayaks
+invaluable|adjective|/ɪnˈvæljuəbl/|vô giá, rất hữu ích|extremely useful|Your advice was invaluable.
+insure|verb|/ɪnˈʃɔː(r)/|bảo hiểm|to pay money so that you get help if something goes wrong|Is your car insured?|insured
+substantial|adjective|/səbˈstænʃl/|nhiều, đáng kể|large in amount|We had a substantial breakfast.
+allergy|noun|/ˈælədʒi/|dị ứng|a condition that makes you ill when you eat or touch something|He has an allergy to nuts.|allergies
+register|verb|/ˈredʒɪstə(r)/|đăng ký|to put a name on an official list|You must register for the course.|registered
+parental|adjective|/pəˈrentl/|thuộc về cha mẹ|of parents|Children need parental support.
+restrict|verb|/rɪˈstrɪkt/|hạn chế|to limit something|They restrict the number of visitors.|restricted
+inspect|verb|/ɪnˈspekt/|kiểm tra|to look at something carefully|The police inspected the car.|inspected
+priority|noun|/praɪˈɒrəti/|ưu tiên|the most important thing|Safety is our first priority.
+spectator|noun|/spekˈteɪtə(r)/|khán giả (thể thao)|a person who watches a sports event|There were 5,000 spectators.|spectators
+interfere|verb|/ˌɪntəˈfɪə(r)/|can thiệp, cản trở|to stop something from going well|Don't interfere with my work.
+anticipate|verb|/ænˈtɪsɪpeɪt/|lường trước|to expect that something will happen|We didn't anticipate any problems.|anticipated
+deadline|noun|/ˈdedlaɪn/|hạn chót|the last time by which something must be done|The deadline is Friday.
+ultimate|adjective|/ˈʌltɪmət/|cuối cùng, tối hậu|final or most important|The ultimate decision is yours.
+democratic|adjective|/ˌdeməˈkrætɪk/|dân chủ|letting everyone have a say|We made a democratic decision.
+migrate|verb|/maɪˈɡreɪt/|di cư|to move to another place when the seasons change|Many birds migrate in winter.|migrated
+hibernate|verb|/ˈhaɪbəneɪt/|ngủ đông|to sleep through the winter|Bears hibernate in winter.
+abundant|adjective|/əˈbʌndənt/|dồi dào|existing in large amounts|Fish are abundant in this lake.
+instinct|noun|/ˈɪnstɪŋkt/|bản năng|something animals know without learning|Birds build nests by instinct.
+assumption|noun|/əˈsʌmpʃn/|giả định|something you think is true without proof|That is a wrong assumption.|assumptions
+interpretation|noun|/ɪnˌtɜːprɪˈteɪʃn/|cách hiểu, sự diễn giải|the way you explain or understand something|There are many interpretations of the poem.
+bizarre|adjective|/bɪˈzɑː(r)/|kỳ quái|very strange|He told us a bizarre story.
+logical|adjective|/ˈlɒdʒɪkl/|hợp lý|sensible and reasonable|That is a logical answer.
+speculate|verb|/ˈspekjuleɪt/|suy đoán|to guess about something|People speculated about her age.|speculated
+thorough|adjective|/ˈθʌrə/|kỹ lưỡng|done carefully and completely|The doctor did a thorough check.
+polish|verb|/ˈpɒlɪʃ/|đánh bóng|to rub something to make it shine|He polished his shoes.|polished;polishing
+grubby|adjective|/ˈɡrʌbi/|hơi bẩn|dirty|His hands were grubby.
+plumber|noun|/ˈplʌmə(r)/|thợ sửa ống nước|a person who repairs water pipes|The plumber fixed the shower.
+electrician|noun|/ɪˌlekˈtrɪʃn/|thợ điện|a person who repairs electrical things|Call an electrician about the lights.
+undergo|verb|/ˌʌndəˈɡəʊ/|trải qua|to experience something, for example a test|She had to undergo an operation.
+criminal|adjective|/ˈkrɪmɪnl/|thuộc tội phạm|connected with crime|He has no criminal past.
+monitor|verb|/ˈmɒnɪtə(r)/|theo dõi, giám sát|to watch something carefully over time|Doctors monitored her heart.|monitored
+turnover|noun|/ˈtɜːnəʊvə(r)/|tỷ lệ nhân viên thay đổi|how often workers leave and are replaced|Staff turnover is high in restaurants.
+loyal|adjective|/ˈlɔɪəl/|trung thành|always supporting someone or something|He is a loyal friend.
+time-consuming|adjective|/ˈtaɪm kənˌsjuːmɪŋ/|tốn thời gian|taking a lot of time|Cooking can be time-consuming.
+resentful|adjective|/rɪˈzentfl/|bực tức|angry because something is not fair|She felt resentful about the extra work.
+tangible|adjective|/ˈtændʒəbl/|hữu hình, rõ ràng|real and able to be seen|The plan brought tangible benefits.
+retention|noun|/rɪˈtenʃn/|sự giữ lại|keeping something or someone|Staff retention is important.
+voucher|noun|/ˈvaʊtʃə(r)/|phiếu mua hàng|a piece of paper you can use instead of money|I got a voucher for a free meal.|vouchers
+athlete|noun|/ˈæθliːt/|vận động viên|a person who is good at sport|She is a professional athlete.|athletes
+innovative|adjective|/ˈɪnəveɪtɪv/|sáng tạo, đổi mới|new and original|They have an innovative design.
+fortunate|adjective|/ˈfɔːtʃənət/|may mắn|lucky|We are fortunate to live here.
+helmet|noun|/ˈhelmɪt/|mũ bảo hiểm|a hard hat that protects your head|Always wear a helmet on a bike.|helmets
+stitch|verb|/stɪtʃ/|khâu|to join cloth with a needle and thread|She stitched the pieces together.|stitched
+fertilizer|noun|/ˈfɜːtəlaɪzə(r)/|phân bón|something added to soil to help plants grow|Too much fertilizer harms the river.
+moisture|noun|/ˈmɔɪstʃə(r)/|độ ẩm|small drops of water in or on something|Plants need moisture.
+preservative|noun|/prɪˈzɜːvətɪv/|chất bảo quản|something added to food so it lasts longer|This jam has no preservatives.|preservatives
+indigenous|adjective|/ɪnˈdɪdʒənəs/|bản địa|belonging to a place from the beginning|Indigenous people know the forest well.
+evaporate|verb|/ɪˈvæpəreɪt/|bay hơi|to change from liquid into gas|The water evaporated in the sun.|evaporates
+nutrient|noun|/ˈnjuːtriənt/|chất dinh dưỡng|something in food that plants or animals need|Vegetables are full of nutrients.|nutrients
+diameter|noun|/daɪˈæmɪtə(r)/|đường kính|the distance across the middle of a circle|The plate has a diameter of 20 cm.
+sweeten|verb|/ˈswiːtn/|làm ngọt|to make something sweet|She sweetened the tea with honey.|sweetened
+postcode|noun|/ˈpəʊstkəʊd/|mã bưu chính|letters and numbers at the end of an address|What is your postcode?
+check-up|noun|/ˈtʃek ʌp/|khám sức khoẻ định kỳ|a medical examination to see if you are healthy|I had a check-up at the dentist's.
+annoying|adjective|/əˈnɔɪɪŋ/|gây khó chịu|making you a little angry|That noise is annoying.
+pollution|noun|/pəˈluːʃn/|sự ô nhiễm|dirty air, water or land|Pollution is bad in big cities.
+satisfied|adjective|/ˈsætɪsfaɪd/|hài lòng|pleased with something|Are you satisfied with your room?
+organisation|noun|/ˌɔːɡənaɪˈzeɪʃn/|tổ chức|a group of people who work together for a purpose|She works for a charity organisation.
+reliability|noun|/rɪˌlaɪəˈbɪləti/|độ tin cậy|how much you can trust someone or something|People like this car for its reliability.
+crucial|adjective|/ˈkruːʃl/|cực kỳ quan trọng|extremely important|Good food is crucial for health.
+dedication|noun|/ˌdedɪˈkeɪʃn/|sự tận tâm|giving a lot of time and effort to something|I admire her dedication to the team.
+fundraising|noun|/ˈfʌndreɪzɪŋ/|việc gây quỹ|collecting money for a charity|Our fundraising helped the hospital.
+disabled|adjective|/dɪsˈeɪbld/|khuyết tật|not able to use part of your body well|There is a lift for disabled people.
+vulnerable|adjective|/ˈvʌlnərəbl/|dễ bị tổn thương|easily hurt|Young children are vulnerable.
+imaginative|adjective|/ɪˈmædʒɪnətɪv/|giàu trí tưởng tượng|good at thinking of new ideas|She is an imaginative writer.
+journalism|noun|/ˈdʒɜːnəlɪzəm/|nghề báo|writing news for newspapers, TV or the internet|He is studying journalism.
+narrow-minded|adjective|/ˌnærəʊ ˈmaɪndɪd/|thiển cận|not wanting to accept new ideas|Travel makes people less narrow-minded.
+numerous|adjective|/ˈnjuːmərəs/|rất nhiều|many|There are numerous cafés here.
+inspiring|adjective|/ɪnˈspaɪərɪŋ/|truyền cảm hứng|making you want to do something|Her speech was inspiring.
+unpaid|adjective|/ˌʌnˈpeɪd/|không lương|without getting money|He did unpaid work for a month.
+admit|verb|/ədˈmɪt/|thừa nhận|to agree that something is true|He admitted that he was wrong.|admitted
+regret|verb|/rɪˈɡret/|hối tiếc|to feel sorry about something you did|I regret shouting at him.|regretted
+financial|adjective|/faɪˈnænʃl/|thuộc tài chính|connected with money|She has financial problems.
+poacher|noun|/ˈpəʊtʃə(r)/|kẻ săn trộm|a person who kills animals when it is not allowed|Poachers killed two elephants.|poachers
+ivory|noun|/ˈaɪvəri/|ngà voi|the hard white material of an elephant's teeth|It is illegal to sell ivory.
+hunger|noun|/ˈhʌŋɡə(r)/|cơn đói|the feeling you have when you need food|Many children die of hunger.
+dose|noun|/dəʊs/|liều (thuốc)|the amount of medicine you take at one time|Take one dose every morning.
+minimise|verb|/ˈmɪnɪmaɪz/|giảm thiểu|to make something as small as possible|We must minimise the risk.
+breathing|noun|/ˈbriːðɪŋ/|sự thở|taking air in and out of your body|His breathing was slow.
+weapon|noun|/ˈwepən/|vũ khí|something used for fighting, like a gun|The police found a weapon.|weapons
+ecosystem|noun|/ˈiːkəʊsɪstəm/|hệ sinh thái|all the plants and animals in an area living together|Plastic damages the ocean's ecosystem.
+illegal|adjective|/ɪˈliːɡl/|bất hợp pháp|not allowed by law|It is illegal to park here.
+temporary|adjective|/ˈtemprəri/|tạm thời|lasting only a short time|She has a temporary job.
+dynamic|adjective|/daɪˈnæmɪk/|năng động|full of energy and new ideas|He is a dynamic teacher.
+reputation|noun|/ˌrepjuˈteɪʃn/|danh tiếng|what people think about someone or something|The school has a good reputation.
+portion|noun|/ˈpɔːʃn/|khẩu phần|the amount of food for one person|The portions here are huge.|portions
+promote|verb|/prəˈməʊt/|thăng chức, quảng bá|to give someone a better job; to help something grow|She was promoted to manager.|promoted;promotes
+annual|adjective|/ˈænjuəl/|hằng năm|happening once a year, or for one year|The annual meeting is in May.
+unattractive|adjective|/ˌʌnəˈtræktɪv/|không hấp dẫn|not nice to look at or not pleasant|The building is unattractive.
+outskirts|noun|/ˈaʊtskɜːts/|vùng ngoại ô|the parts of a city that are far from the centre|They live on the outskirts of Hanoi.
+criteria|noun|/kraɪˈtɪəriə/|các tiêu chí|the things you use to decide something|What are your criteria for choosing a school?
+drawback|noun|/ˈdrɔːbæk/|điểm hạn chế|a disadvantage|The only drawback is the price.
+steep|adjective|/stiːp/|dốc|rising quickly (a hill)|The path is very steep.
+landscape|noun|/ˈlændskeɪp/|phong cảnh|everything you can see in the countryside|The landscape here is beautiful.
+adjoining|adjective|/əˈdʒɔɪnɪŋ/|liền kề|next to and joined to something|We had adjoining rooms.
+curve|noun|/kɜːv/|khúc cong|a line or road that bends|Slow down on the curve.|curves
+eruption|noun|/ɪˈrʌpʃn/|sự phun trào|when a volcano throws out fire and rocks|The eruption destroyed the village.
+volcanic|adjective|/vɒlˈkænɪk/|thuộc núi lửa|from a volcano|Volcanic soil is good for coffee.
+catastrophic|adjective|/ˌkætəˈstrɒfɪk/|thảm khốc|causing terrible damage|The flood was catastrophic.
+consequence|noun|/ˈkɒnsɪkwəns/|hậu quả|a result of something|Bad food has consequences for your health.|consequences
+haze|noun|/heɪz/|màn sương mù|air that is hard to see through|The hills were hidden by haze.
+weird|adjective|/wɪəd/|kỳ lạ|very strange|I had a weird dream.
+poison|verb|/ˈpɔɪzn/|đầu độc|to harm or kill with something dangerous to eat|The dirty water poisoned the fish.|poisoned
+drought|noun|/draʊt/|hạn hán|a long time without rain|The drought killed the crops.
+famine|noun|/ˈfæmɪn/|nạn đói|a time when many people have no food|Thousands died in the famine.
+unprecedented|adjective|/ʌnˈpresɪdentɪd/|chưa từng có|never having happened before|The rain was unprecedented.
+tailor|noun|/ˈteɪlə(r)/|thợ may|a person who makes clothes, especially suits|The tailor made him a new suit.
+lining|noun|/ˈlaɪnɪŋ/|lớp lót|cloth on the inside of clothes|My coat has a silk lining.
+decorative|adjective|/ˈdekərətɪv/|có tính trang trí|made to look pretty|The plates are only decorative.
+stylish|adjective|/ˈstaɪlɪʃ/|hợp thời trang|fashionable and attractive|She wears stylish clothes.
+theft|noun|/θeft/|sự trộm cắp|the crime of stealing|He reported the theft to the police.
+fabric|noun|/ˈfæbrɪk/|vải|cloth|This fabric is very soft.
+delicate|adjective|/ˈdelɪkət/|tinh xảo, mỏng manh|small and beautiful, or easy to break|She drew delicate flowers.
+bulky|adjective|/ˈbʌlki/|cồng kềnh|large and difficult to carry|The parcel was bulky.
+socialise|verb|/ˈsəʊʃəlaɪz/|giao lưu|to spend time with people for fun|I like to socialise after work.
+membership|noun|/ˈmembəʃɪp/|tư cách thành viên|being a member of a club|Gym membership costs 20 pounds a month.
+photography|noun|/fəˈtɒɡrəfi/|nhiếp ảnh|taking photographs|His hobby is photography.
+criticise|verb|/ˈkrɪtɪsaɪz/|phê bình|to say what is wrong with something|Don't criticise your friends.|criticised
+capture|verb|/ˈkæptʃə(r)/|ghi lại, bắt được|to show something well in a photo; to catch|The photo captures her smile.|captured
+suspect|verb|/səˈspekt/|nghi ngờ|to think something is probably true|I suspect he is lying.|suspected
+poisonous|adjective|/ˈpɔɪzənəs/|có độc|able to make you ill or kill you|This plant is poisonous.
+edible|adjective|/ˈedəbl/|ăn được|safe to eat|These flowers are edible.
+deadly|adjective|/ˈdedli/|chết người|able to kill you|It is a deadly snake.
+endangered|adjective|/ɪnˈdeɪndʒəd/|có nguy cơ tuyệt chủng|in danger of disappearing from the world|Pandas are endangered animals.
+reservoir|noun|/ˈrezəvwɑː(r)/|hồ chứa nước|a lake where water is kept for a city|The reservoir is almost empty.|reservoirs
+adventurous|adjective|/ədˈventʃərəs/|thích phiêu lưu|liking to try new things|Be adventurous and try the soup!
+automation|noun|/ˌɔːtəˈmeɪʃn/|tự động hoá|using machines to do work instead of people|Automation has changed factory work.
+textile|noun|/ˈtekstaɪl/|vải dệt|cloth made by weaving|The town has a textile factory.
+threatened|adjective|/ˈθretnd/|bị đe doạ|feeling that something bad may happen to you|He felt threatened by the new boss.
+optimistic|adjective|/ˌɒptɪˈmɪstɪk/|lạc quan|believing that good things will happen|She is optimistic about her future.
+repetitive|adjective|/rɪˈpetətɪv/|lặp đi lặp lại|doing the same thing many times|The work is boring and repetitive.
+unemployment|noun|/ˌʌnɪmˈplɔɪmənt/|nạn thất nghiệp|the situation of not having a job|Unemployment is high in this area.
+accountant|noun|/əˈkaʊntənt/|kế toán|a person whose job is to check money records|My aunt is an accountant.|accountants
+redundant|adjective|/rɪˈdʌndənt/|dư thừa, mất việc|no longer needed|Many workers were made redundant.
+astronomy|noun|/əˈstrɒnəmi/|thiên văn học|the study of the stars and planets|He bought a telescope to learn astronomy.
+satellite|noun|/ˈsætəlaɪt/|vệ tinh|a machine that goes round the Earth in space|The satellite sends TV pictures.|satellites
+orbit|noun|/ˈɔːbɪt/|quỹ đạo|the path of something moving round a planet|The space station is in orbit.
+collision|noun|/kəˈlɪʒn/|sự va chạm|a crash between two moving things|There was a collision between two trains.|collisions
+debris|noun|/ˈdebriː/|mảnh vỡ|broken pieces of something|Debris from the plane fell into the sea.
+threat|noun|/θret/|mối đe doạ|something that may cause harm|Plastic is a threat to sea life.
+military|adjective|/ˈmɪlətri/|thuộc quân sự|connected with soldiers|It is a military airport.
+commercial|adjective|/kəˈmɜːʃl/|thuộc thương mại|connected with buying and selling|The film was a commercial success.
+accessible|adjective|/əkˈsesəbl/|dễ tiếp cận|easy to reach or use|The beach is accessible by bus.
+congestion|noun|/kənˈdʒestʃən/|sự tắc nghẽn|too much traffic in one place|There is a lot of congestion at 5 p.m.
+enquire|verb|/ɪnˈkwaɪə(r)/|hỏi thông tin|to ask for information|I'm calling to enquire about the job.
+reschedule|verb|/ˌriːˈʃedjuːl/|dời lịch|to change the time of something|Can we reschedule the meeting?|rescheduling
+permanent|adjective|/ˈpɜːmənənt/|lâu dài, cố định|lasting for a long time or for ever|He is looking for a permanent job.
+contract|noun|/ˈkɒntrækt/|hợp đồng|a written agreement|She signed a contract for one year.
+extension|noun|/ɪkˈstenʃn/|phần xây thêm|a new part added to a building|They built an extension to the house.
+accommodate|verb|/əˈkɒmədeɪt/|chứa được|to have enough space for|The hall can accommodate 200 people.
+architectural|adjective|/ˌɑːkɪˈtektʃərəl/|thuộc kiến trúc|connected with the design of buildings|The tower is an architectural wonder.
+outstanding|adjective|/aʊtˈstændɪŋ/|nổi bật, xuất sắc|extremely good|She is an outstanding student.
+cloakroom|noun|/ˈkləʊkruːm/|phòng gửi áo khoác|a room where you can leave coats and bags|Leave your coat in the cloakroom.
+demonstration|noun|/ˌdemənˈstreɪʃn/|buổi trình diễn mẫu|showing how something is done|The cook gave a demonstration.|demonstrations
+staircase|noun|/ˈsteəkeɪs/|cầu thang|a set of stairs inside a building|The staircase is made of wood.
+fence|noun|/fens/|hàng rào|a wall made of wood or wire|There is a fence round the garden.|fences
+educational|adjective|/ˌedʒuˈkeɪʃənl/|mang tính giáo dục|helping you to learn|It is an educational game.
+disruptive|adjective|/dɪsˈrʌptɪv/|gây rối|causing problems so that others can't work|The disruptive boy had to leave the class.
+motivate|verb|/ˈməʊtɪveɪt/|tạo động lực|to make someone want to do something|A good teacher motivates students.|motivated
+verbal|adjective|/ˈvɜːbl/|bằng lời|using words|He gave us verbal instructions.
+engaging|adjective|/ɪnˈɡeɪdʒɪŋ/|lôi cuốn|interesting and pleasant|It is an engaging story.
+reinforce|verb|/ˌriːɪnˈfɔːs/|củng cố|to make something stronger|Games reinforce what children learn.|reinforcing
+fraction|noun|/ˈfrækʃn/|phân số|a part of a whole number, like 1/2|We learned about fractions in maths.|fractions
+exile|noun|/ˈeksaɪl/|sự lưu đày|having to live away from your country|The king died in exile.
+outspoken|adjective|/aʊtˈspəʊkən/|thẳng thắn|saying exactly what you think|She is outspoken about women's rights.
+genius|noun|/ˈdʒiːniəs/|thiên tài|a person who is extremely clever|Einstein was a genius.
+solemn|adjective|/ˈsɒləm/|trang nghiêm|very serious|His face was solemn.
+impressive|adjective|/ɪmˈpresɪv/|ấn tượng|making you admire something|The palace is impressive.
+collapse|verb|/kəˈlæps/|sụp đổ|to fall down suddenly|The old bridge collapsed.|collapsed
+deprived|adjective|/dɪˈpraɪvd/|nghèo khó, thiếu thốn|without enough money, food or good houses|He grew up in a deprived area.
+gesture|noun|/ˈdʒestʃə(r)/|cử chỉ, hành động|something you do to show a feeling|Sending flowers was a kind gesture.
+restore|verb|/rɪˈstɔː(r)/|phục hồi, trùng tu|to make something old look good again|They restored the old church.|restored
+ranger|noun|/ˈreɪndʒə(r)/|nhân viên kiểm lâm|a person who looks after a park or forest|The ranger showed us the oldest tree.|rangers
+wetland|noun|/ˈwetlənd/|vùng đất ngập nước|an area of land that is always wet|Many birds live in the wetland.|wetlands
+extract|verb|/ɪkˈstrækt/|khai thác, chiết xuất|to take something out|They extract oil from the seeds.|extracted
+navigate|verb|/ˈnævɪɡeɪt/|định hướng, tìm đường|to find the way to a place|We used a map to navigate.
+rhythm|noun|/ˈrɪðəm/|nhịp điệu|a regular pattern of sounds|I like the rhythm of this song.
+invoice|verb|/ˈɪnvɔɪs/|gửi hoá đơn|to send someone a paper that says how much to pay|We will invoice you next week.
+compass|noun|/ˈkʌmpəs/|la bàn|a tool that shows you where north is|Take a map and a compass.
+relationship|noun|/rɪˈleɪʃnʃɪp/|mối quan hệ|the way people or groups feel about each other|They have a good relationship.|relationships
+municipal|adjective|/mjuːˈnɪsɪpl/|thuộc thành phố|belonging to a town or city|We swim at the municipal pool.
+venue|noun|/ˈvenjuː/|địa điểm tổ chức|the place where an event happens|The venue for the concert is the park.|venues
+stroll|verb|/strəʊl/|đi dạo|to walk slowly for pleasure|We strolled along the beach.
+rectangular|adjective|/rekˈtæŋɡjələ(r)/|hình chữ nhật|with four sides and four right angles, like a door|The table is rectangular.
+temple|noun|/ˈtempl/|đền, miếu|a building where people pray to a god|The temple is 500 years old.
+vegan|adjective|/ˈviːɡən/|thuần chay|with no meat, eggs, milk or other animal products|This is a vegan restaurant.
+stale|adjective|/steɪl/|cũ, để lâu (bánh mì)|not fresh any more|The bread is stale.
+appetising|adjective|/ˈæpɪtaɪzɪŋ/|ngon mắt|looking or smelling good to eat|The cakes look very appetising.
+sample|noun|/ˈsɑːmpl/|mẫu thử|a small amount that shows what something is like|They gave us free samples of cheese.|samples
+sensor|noun|/ˈsensə(r)/|cảm biến|a small machine that notices heat, light or touch|The door has a sensor.|sensors
+label|noun|/ˈleɪbl/|nhãn|a piece of paper on something that gives information|Read the label before you buy it.|labels
+intolerance|noun|/ɪnˈtɒlərəns/|chứng không dung nạp (thức ăn)|being ill when you eat a certain food|She has a milk intolerance.|intolerances
+diagnose|verb|/ˈdaɪəɡnəʊz/|chẩn đoán|to find out what illness someone has|He was diagnosed with asthma.|diagnosed
+packaging|noun|/ˈpækɪdʒɪŋ/|bao bì|the paper, box or plastic around a product|There is too much plastic packaging.
+celebrity|noun|/səˈlebrəti/|người nổi tiếng|a famous person|The celebrity signed my book.|celebrities
+archaeologist|noun|/ˌɑːkiˈɒlədʒɪst/|nhà khảo cổ học|a person who studies old things found in the ground|The archaeologist found an old cup.|archaeologists
+formation|noun|/fɔːˈmeɪʃn/|sự hình thành, cấu tạo|the way something is made or arranged|The book explains the formation of clouds.
+settlement|noun|/ˈsetlmənt/|khu định cư|a place where people came to live|It was a small settlement by the river.|settlements
+decay|verb|/dɪˈkeɪ/|phân huỷ|to be slowly destroyed by nature|Wood decays in wet soil.
+stability|noun|/stəˈbɪləti/|sự ổn định|the state of not changing suddenly|The country needs peace and stability.
+pottery|noun|/ˈpɒtəri/|đồ gốm|pots and dishes made from clay|She sells pottery at the market.
+fragment|noun|/ˈfræɡmənt/|mảnh vỡ|a small piece of something bigger|We found fragments of glass.|fragments
+intensive|adjective|/ɪnˈtensɪv/|chuyên sâu, cường độ cao|with a lot of work in a short time|I took an intensive English course.
+abruptly|adverb|/əˈbrʌptli/|đột ngột|suddenly|The music stopped abruptly.
+roundabout|noun|/ˈraʊndəbaʊt/|vòng xuyến, bùng binh|a circle where several roads meet|Turn left at the roundabout.
+reassuring|adjective|/ˌriːəˈʃʊərɪŋ/|làm yên tâm|making you feel less worried|His smile was reassuring.
+second-hand|adjective|/ˌsekənd ˈhænd/|đã qua sử dụng|not new; owned by someone before|I bought a second-hand bike.
+chord|noun|/kɔːd/|hợp âm|several musical notes played together|He taught me three guitar chords.|chords
+typical|adjective|/ˈtɪpɪkl/|điển hình|usual for a person or thing|It was a typical summer day.
+generous|adjective|/ˈdʒenərəs/|hào phóng|happy to give money or help|My aunt is very generous.
+charity|noun|/ˈtʃærəti/|tổ chức từ thiện|an organisation that helps people in need|He gives money to charity.|charities
+short-sighted|adjective|/ˌʃɔːt ˈsaɪtɪd/|cận thị|not able to see things that are far away|I'm short-sighted, so I need glasses.
+surgery|noun|/ˈsɜːdʒəri/|phẫu thuật|when a doctor cuts and repairs part of the body|She had surgery on her knee.
+steer|verb|/stɪə(r)/|lái, điều khiển|to make a car or boat go where you want|He steered the boat into the harbour.|steering
+underestimate|verb|/ˌʌndərˈestɪmeɪt/|đánh giá thấp|to think something is smaller or easier than it is|Don't underestimate the danger.
+panic|verb|/ˈpænɪk/|hoảng loạn|to feel so afraid that you can't think|Don't panic, just stay calm.|panicking
+knot|noun|/nɒt/|nút thắt|a place where string or rope is tied|Can you tie a knot?|knots
+expertise|noun|/ˌekspɜːˈtiːz/|chuyên môn|special knowledge or skill|We need someone with computer expertise.
+incident|noun|/ˈɪnsɪdənt/|sự cố|something unusual or bad that happens|The police are looking into the incident.|incidents
+footwear|noun|/ˈfʊtweə(r)/|giày dép|things you wear on your feet|The shop sells sports footwear.
+hard-wearing|adjective|/ˌhɑːd ˈweərɪŋ/|bền|staying in good condition for a long time|These boots are hard-wearing.
+scruffy|adjective|/ˈskrʌfi/|nhếch nhác|not tidy or clean|He was wearing scruffy jeans.
+reject|verb|/rɪˈdʒekt/|từ chối, loại bỏ|to not accept something|They rejected my idea.|rejected
+landfill|noun|/ˈlændfɪl/|bãi chôn rác|a place where rubbish is put under the ground|Most of our rubbish goes to landfill.
+identical|adjective|/aɪˈdentɪkl/|giống hệt nhau|exactly the same|The two bags are identical.
+marathon|noun|/ˈmærəθən/|cuộc chạy ma-ra-tông|a race of about 42 kilometres|He ran his first marathon last year.
+germ|noun|/dʒɜːm/|vi trùng|a very small living thing that can make you ill|Wash your hands to kill germs.|germs
+microscopic|adjective|/ˌmaɪkrəˈskɒpɪk/|cực nhỏ|too small to see without a special tool|The water is full of microscopic animals.
+thrive|verb|/θraɪv/|phát triển mạnh|to grow well and be strong|These plants thrive in the sun.|thriving
+claw|noun|/klɔː/|móng vuốt|the sharp nail of an animal or bird|The cat has sharp claws.|claws
+prey|noun|/preɪ/|con mồi|an animal that is hunted by another animal|The lion ran after its prey.
+squash|verb|/skwɒʃ/|bóp bẹp|to press something flat|I sat on my hat and squashed it.|squashed
+pierce|verb|/pɪəs/|đâm thủng|to make a small hole in something|The nail pierced my shoe.
+withstand|verb|/wɪðˈstænd/|chịu được|to be strong enough not to be damaged|The house can withstand strong winds.
+revive|verb|/rɪˈvaɪv/|làm sống lại|to bring someone or something back to life|The rain revived the plants.|revived
+harbour|noun|/ˈhɑːbə(r)/|bến cảng|a place where ships can stay safely|The boats are in the harbour.
+organic|adjective|/ɔːˈɡænɪk/|hữu cơ|grown without chemicals|I buy organic vegetables.
+pavement|noun|/ˈpeɪvmənt/|vỉa hè|the path at the side of a road|Walk on the pavement.
+prawn|noun|/prɔːn/|tôm|a small sea animal that you can eat|I had rice with prawns.|prawns
+ripe|adjective|/raɪp/|chín|ready to eat (fruit)|These bananas aren't ripe yet.
+spice|noun|/spaɪs/|gia vị|a powder or seed that gives food a strong taste|Curry has many spices in it.|spices
+seaweed|noun|/ˈsiːwiːd/|rong biển|a plant that grows in the sea|I like seaweed soup.
+handful|noun|/ˈhændfʊl/|một nắm|the amount you can hold in your hand|Add a handful of nuts.
+deaf|adjective|/def/|điếc|not able to hear|He was born deaf.
+illustrator|noun|/ˈɪləstreɪtə(r)/|hoạ sĩ minh hoạ|a person who draws pictures for books|She is an illustrator of children's books.
+aspiring|adjective|/əˈspaɪərɪŋ/|đầy khát vọng|wanting to be successful in a job|He is an aspiring singer.
+loneliness|noun|/ˈləʊnlinəs/|sự cô đơn|the sad feeling of being alone|Loneliness is a problem for old people.
+immigration|noun|/ˌɪmɪˈɡreɪʃn/|sự nhập cư|coming to live in another country|The film is about immigration.
+hilarious|adjective|/hɪˈleəriəs/|cực kỳ hài hước|very funny|The show was hilarious.
+distraction|noun|/dɪˈstrækʃn/|sự xao nhãng|something that takes your attention away|My phone is a big distraction.|distractions
+genre|noun|/ˈʒɒnrə/|thể loại|a type of book, film or music|What genre of film do you like?|genres
+discipline|noun|/ˈdɪsəplɪn/|kỷ luật|making people follow rules|There is good discipline at our school.
+depressing|adjective|/dɪˈpresɪŋ/|gây chán nản|making you feel sad|The news is depressing.
+confidentiality|noun|/ˌkɒnfɪˌdenʃiˈæləti/|sự bảo mật|keeping information secret|Doctors must respect confidentiality.
+findings|noun|/ˈfaɪndɪŋz/|kết quả nghiên cứu|the things people learn from a study|The findings surprised everyone.
+procedure|noun|/prəˈsiːdʒə(r)/|quy trình|the correct way of doing something|What is the procedure for getting a visa?|procedures
+cage|noun|/keɪdʒ/|cái lồng|a box with bars for animals|The bird flew out of its cage.
+genetic|adjective|/dʒəˈnetɪk/|thuộc về gen|about what living things get from their parents|Eye colour is genetic.
+synthetic|adjective|/sɪnˈθetɪk/|tổng hợp, nhân tạo|made by people, not natural|This shirt is made of synthetic material.
+particle|noun|/ˈpɑːtɪkl/|hạt, phân tử nhỏ|a very small piece of something|Dust particles were in the air.|particles
+detect|verb|/dɪˈtekt/|phát hiện|to find something that is hard to see|The machine can detect metal.|detected
+fertile|adjective|/ˈfɜːtaɪl/|màu mỡ|good for growing plants|The land here is very fertile.
+inhibit|verb|/ɪnˈhɪbɪt/|kìm hãm|to slow something down|Cold weather inhibits plant growth.
+implication|noun|/ˌɪmplɪˈkeɪʃn/|hệ quả|a possible result of something|Think about the implications of your decision.|implications
+percentage|noun|/pəˈsentɪdʒ/|tỷ lệ phần trăm|an amount out of every hundred|A high percentage of students passed.
+badge|noun|/bædʒ/|phù hiệu, thẻ tên|a small sign with your name that you wear|Wear your badge at work.
+rucksack|noun|/ˈrʌksæk/|ba lô|a bag you carry on your back|My rucksack is very heavy.|rucksacks
+appointment|noun|/əˈpɔɪntmənt/|cuộc hẹn; sự bổ nhiệm|a time to meet someone; being given a job|I have an appointment at ten.
+wipe|verb|/waɪp/|lau|to clean something with a cloth|Please wipe the table.|wiping
+thermal|adjective|/ˈθɜːml/|giữ nhiệt|made to keep you warm|I wear thermal socks in winter.
+frostbite|noun|/ˈfrɒstbaɪt/|tê cóng|damage to fingers or toes from very cold weather|The climber got frostbite.
+asthma|noun|/ˈæsmə/|bệnh hen suyễn|an illness that makes breathing difficult|She has asthma, so she can't run fast.
+competitive|adjective|/kəmˈpetətɪv/|có tính cạnh tranh|wanting very much to win|My brother is very competitive.
+consistent|adjective|/kənˈsɪstənt/|đều đặn, nhất quán|always the same; doing something regularly|You need to be consistent with your practice.
+courage|noun|/ˈkʌrɪdʒ/|lòng can đảm|being able to do something difficult or frightening|It takes courage to speak in public.
+achievement|noun|/əˈtʃiːvmənt/|thành tựu|something good that you succeeded in doing|Winning was a great achievement.|achievements
+ruin|verb|/ˈruːɪn/|làm hỏng|to spoil or destroy something|The rain ruined our picnic.|ruins
+publisher|noun|/ˈpʌblɪʃə(r)/|nhà xuất bản|a company that makes and sells books|The publisher liked her story.|publishers
+deteriorate|verb|/dɪˈtɪəriəreɪt/|xuống cấp|to become worse|His health deteriorated quickly.
+treasure|verb|/ˈtreʒə(r)/|trân trọng|to think something is very special|I treasure my grandmother's letters.|treasures
+toddler|noun|/ˈtɒdlə(r)/|trẻ mới biết đi|a child who has just learned to walk|The toddler laughed at the dog.|toddlers
+pushchair|noun|/ˈpʊʃtʃeə(r)/|xe đẩy em bé|a chair on wheels for a small child|The baby is in the pushchair.|pushchairs
+cushion|noun|/ˈkʊʃn/|cái đệm, gối tựa|a soft bag that you sit on or lean on|She put a cushion on the chair.|cushions
+invasive|adjective|/ɪnˈveɪsɪv/|xâm lấn|spreading quickly and causing harm|This is an invasive plant.
+reforestation|noun|/ˌriːfɒrɪˈsteɪʃn/|tái trồng rừng|planting trees again where a forest was|Reforestation will take many years.
+diversity|noun|/daɪˈvɜːsəti/|sự đa dạng|having many different kinds|I love the diversity of food in this city.
+accelerate|verb|/əkˈseləreɪt/|đẩy nhanh|to make something happen faster|Sunlight accelerates growth.
+defence|noun|/dɪˈfens/|sự phòng vệ|something that protects|The wall is a defence against the sea.
+restoration|noun|/ˌrestəˈreɪʃn/|sự phục hồi|making something good again|The restoration of the church took a year.
+destruction|noun|/dɪˈstrʌkʃn/|sự tàn phá|damaging something so badly that it is gone|We must stop the destruction of forests.
+spectacular|adjective|/spekˈtækjələ(r)/|ngoạn mục|very beautiful and exciting to see|The view is spectacular.
+formal|adjective|/ˈfɔːml/|trang trọng|serious; right for official or special events|You should wear formal clothes.
+impressed|adjective|/ɪmˈprest/|ấn tượng|feeling that something is very good|I was impressed by her English.
+vegetarian|adjective|/ˌvedʒəˈteəriən/|ăn chay|without meat or fish|We cooked a vegetarian meal.
+craft|noun|/krɑːft/|nghề thủ công|a skill of making things with your hands|She learned the craft of basket making.
+ancestor|noun|/ˈænsestə(r)/|tổ tiên|a person in your family who lived long ago|My ancestors were farmers.|ancestors
+humanity|noun|/hjuːˈmænəti/|nhân loại|all the people in the world|Clean water is important for all humanity.
+messy|adjective|/ˈmesi/|bừa bộn, dễ bẩn|dirty or not tidy|Painting with children is messy.
+clay|noun|/kleɪ/|đất sét|soft earth used to make pots|He made a cup out of clay.
+technique|noun|/tekˈniːk/|kỹ thuật|a way of doing something with skill|I learned a new painting technique.|techniques
+scratch|noun|/skrætʃ/|vết xước|a thin mark made by something sharp|There is a scratch on the table.|scratches
+apron|noun|/ˈeɪprən/|tạp dề|something you wear to keep your clothes clean|Put on an apron before you cook.|aprons
+toxic|adjective|/ˈtɒksɪk/|độc hại|poisonous|The factory put toxic waste in the river.
+crack|verb|/kræk/|nứt|to break but not into separate pieces|The glass cracked in the hot water.
+downside|noun|/ˈdaʊnsaɪd/|mặt trái|the bad part of something|The downside of the job is the pay.
+lifespan|noun|/ˈlaɪfspæn/|tuổi thọ|how long a person or animal lives|A dog has a shorter lifespan than a person.|lifespans
+plausible|adjective|/ˈplɔːzəbl/|hợp lý, đáng tin|likely to be true|That is a plausible story.
+subjective|adjective|/səbˈdʒektɪv/|chủ quan|based on your own feelings, not facts|Opinions about art are subjective.
+solitude|noun|/ˈsɒlɪtjuːd/|sự ở một mình|being alone, often in a nice way|He enjoys the solitude of the mountains.
+convincing|adjective|/kənˈvɪnsɪŋ/|thuyết phục|making you believe something|She gave a convincing answer.
+interaction|noun|/ˌɪntərˈækʃn/|sự tương tác|talking or working with other people|Children need interaction with others.|interactions
+cooperation|noun|/kəʊˌɒpəˈreɪʃn/|sự hợp tác|working together to do something|Thank you for your cooperation.
+sewage|noun|/ˈsuːɪdʒ/|nước thải|dirty water from toilets and kitchens|Sewage must be cleaned before it goes into the river.
+filthy|adjective|/ˈfɪlθi/|rất bẩn|very dirty|Your shoes are filthy!
+industrial|adjective|/ɪnˈdʌstriəl/|thuộc công nghiệp|connected with factories|It is an industrial town.
+architect|noun|/ˈɑːkɪtekt/|kiến trúc sư|a person who designs buildings|The architect drew a plan of the house.
+passenger|noun|/ˈpæsɪndʒə(r)/|hành khách|a person who travels in a bus, train or plane|The bus has 40 passengers.|passengers
+cargo|noun|/ˈkɑːɡəʊ/|hàng hoá (vận chuyển)|goods carried by a ship or plane|The ship had a cargo of rice.
+parcel|noun|/ˈpɑːsl/|bưu kiện|something wrapped and sent by post|A parcel came for you today.|parcels
+carer|noun|/ˈkeərə(r)/|người chăm sóc|a person who looks after someone who is ill or old|She is her mother's carer.|carers
+assessment|noun|/əˈsesmənt/|sự đánh giá|deciding how good or how serious something is|The nurse did an assessment of his health.
+relieved|adjective|/rɪˈliːvd/|nhẹ nhõm|happy because something bad has ended or not happened|I was relieved to hear you are safe.
+cheerful|adjective|/ˈtʃɪəfl/|vui vẻ|happy|He is always cheerful in the morning.
+eligible|adjective|/ˈelɪdʒəbl/|đủ điều kiện|allowed to have or do something|Students are eligible for a discount.
+claim|verb|/kleɪm/|yêu cầu thanh toán; khẳng định|to ask for money you should get; to say something is true|You can claim your travel costs.
+insurance|noun|/ɪnˈʃʊərəns/|bảo hiểm|money you pay so that you get help if something goes wrong|You need travel insurance.
+historic|adjective|/hɪˈstɒrɪk/|có tính lịch sử|old and important|Hue is a historic city.
+grateful|adjective|/ˈɡreɪtfl/|biết ơn|wanting to thank someone|I'm grateful for your help.
+editor|noun|/ˈedɪtə(r)/|biên tập viên|a person who prepares a newspaper or book|She is the editor of the school magazine.|editors
+forthcoming|adjective|/ˌfɔːθˈkʌmɪŋ/|sắp tới|happening soon|Tell us about your forthcoming trip.
+recommendation|noun|/ˌrekəmenˈdeɪʃn/|lời giới thiệu, đề xuất|saying that something is good|We chose the hotel on his recommendation.|recommendations
+migration|noun|/maɪˈɡreɪʃn/|sự di cư|moving from one place to live in another|Migration from villages to cities is common.
+statistics|noun|/stəˈtɪstɪks/|số liệu thống kê|information shown in numbers|Statistics show that people live longer now.
+epidemic|noun|/ˌepɪˈdemɪk/|dịch bệnh|an illness that spreads quickly to many people|There was a flu epidemic last winter.
+syllabus|noun|/ˈsɪləbəs/|đề cương môn học|the list of things you study on a course|This book is on the syllabus.
+manipulate|verb|/məˈnɪpjuleɪt/|thao túng, bóp méo|to change or control something in a dishonest way|They manipulated the numbers.|manipulated
+urbanisation|noun|/ˌɜːbənaɪˈzeɪʃn/|đô thị hoá|the growth of cities|Urbanisation brings many problems.
+robbery|noun|/ˈrɒbəri/|vụ cướp|stealing from a person or bank|There was a robbery at the bank.
+homeless|adjective|/ˈhəʊmləs/|vô gia cư|without a home|The centre gives food to homeless people.
+renewable|adjective|/rɪˈnjuːəbl/|có thể tái tạo|that will not run out, like wind or sun|Wind is a renewable energy.
+sustainability|noun|/səˌsteɪnəˈbɪləti/|tính bền vững|using things without harming the future|Our school teaches sustainability.
+disused|adjective|/ˌdɪsˈjuːzd/|bỏ hoang|no longer used|They live in a disused railway station.
+obsessed|adjective|/əbˈsest/|ám ảnh, mê mẩn|thinking about something all the time|He is obsessed with football.
+influencer|noun|/ˈɪnfluənsə(r)/|người có ảnh hưởng trên mạng|a person online who makes others want to buy things|The influencer has a million followers.|influencers
+pioneer|noun|/ˌpaɪəˈnɪə(r)/|người tiên phong|one of the first people to do something|She was a pioneer in medicine.|pioneers
+journalist|noun|/ˈdʒɜːnəlɪst/|nhà báo|a person who writes news stories|The journalist asked many questions.|journalists
+delicacy|noun|/ˈdelɪkəsi/|món đặc sản ngon|a special and good kind of food|Snails are a delicacy in France.
+fertility|noun|/fəˈtɪləti/|độ màu mỡ|how good soil is for growing plants|Compost improves the fertility of the soil.
+popularity|noun|/ˌpɒpjuˈlærəti/|sự phổ biến|being liked by many people|The popularity of the game is growing.
+rental|noun|/ˈrentl/|sự cho thuê|paying to use something for a time|Car rental is cheap here.|rentals
+brochure|noun|/ˈbrəʊʃə(r)/|tờ giới thiệu|a small book with pictures and information|I got a brochure about holidays in Italy.|brochures
+furniture|noun|/ˈfɜːnɪtʃə(r)/|đồ nội thất|chairs, tables, beds and so on|We bought new furniture.
+deliver|verb|/dɪˈlɪvə(r)/|giao hàng|to take something to someone's house|They deliver pizza until midnight.|delivered
+interrupt|verb|/ˌɪntəˈrʌpt/|ngắt lời|to stop someone when they are talking|Please don't interrupt me.
+electronic|adjective|/ɪˌlekˈtrɒnɪk/|thuộc điện tử|using electricity and computer parts|The shop sells electronic goods.
+bury|verb|/ˈberi/|chôn|to put something under the ground|The dog buried the bone.|buried
+historian|noun|/hɪˈstɔːriən/|nhà sử học|a person who studies history|The historian wrote a book about kings.
+jewellery|noun|/ˈdʒuːəlri/|đồ trang sức|rings, necklaces and so on|She wears gold jewellery.
+tunnel|noun|/ˈtʌnl/|đường hầm|a long hole under the ground|The train went through a tunnel.|tunnels
+excavate|verb|/ˈekskəveɪt/|khai quật|to dig in the ground to find old things|They excavated an old village.|excavated
+documentary|noun|/ˌdɒkjuˈmentri/|phim tài liệu|a film about real people or facts|I watched a documentary about whales.
+diver|noun|/ˈdaɪvə(r)/|thợ lặn|a person who swims under water|The divers found an old ship.|divers
+illiterate|adjective|/ɪˈlɪtərət/|mù chữ|not able to read or write|Many poor people were illiterate.
+refund|noun|/ˈriːfʌnd/|tiền hoàn lại|money that is given back to you|I asked for a refund.|refunds
+riot|noun|/ˈraɪət/|cuộc bạo loạn|when a crowd of angry people fight in the street|There was a riot after the match.|riots
+outrageous|adjective|/aʊtˈreɪdʒəs/|quá đáng|very shocking and unfair|The price is outrageous!
+superior|adjective|/suːˈpɪəriə(r)/|tốt hơn, vượt trội|better than others|This camera is superior to the old one.
+shortage|noun|/ˈʃɔːtɪdʒ/|sự thiếu hụt|not having enough of something|There is a water shortage.|shortages
+parade|verb|/pəˈreɪd/|diễu hành|to walk together through the streets for people to see|The band paraded through the town.
+audience|noun|/ˈɔːdiəns/|khán giả|the people who watch a play or concert|The audience clapped loudly.|audiences
+inclusive|adjective|/ɪnˈkluːsɪv/|bao gồm mọi người|open to all kinds of people|We want our school to be inclusive.
+cognitive|adjective|/ˈkɒɡnətɪv/|thuộc nhận thức|connected with thinking|Reading improves cognitive skills.
+hygienic|adjective|/haɪˈdʒiːnɪk/|hợp vệ sinh|clean and not likely to cause illness|The kitchen is not hygienic.
+independence|noun|/ˌɪndɪˈpendəns/|sự độc lập|being able to live without help from others|Teenagers want more independence.
+pregnant|adjective|/ˈpreɡnənt/|mang thai|having a baby inside the body|My aunt is pregnant.
+protective|adjective|/prəˈtektɪv/|bảo hộ|keeping someone safe|Workers wear protective gloves.
+fort|noun|/fɔːt/|pháo đài|a strong building made to protect a place|Soldiers lived in the old fort.
+stall|noun|/stɔːl/|quầy hàng|a table or small shop in a market|She has a fruit stall.|stalls
+port|noun|/pɔːt/|cảng|a place where ships stop|The ship arrived at the port.
+penalty|noun|/ˈpenəlti/|quả phạt đền|a free shot at the goal in football|He scored from a penalty.
+stadium|noun|/ˈsteɪdiəm/|sân vận động|a big place where people watch sport|The stadium was full of fans.
+referee|noun|/ˌrefəˈriː/|trọng tài|the person who controls a sports match|The referee blew the whistle.|referees
+offence|noun|/əˈfens/|hành vi phạm lỗi|something that breaks a rule or law|It is an offence to drive too fast.|offences
+whistle|noun|/ˈwɪsl/|cái còi|a small thing you blow to make a loud sound|The teacher blew her whistle.|whistles
+admission|noun|/ədˈmɪʃn/|vé vào cửa, sự cho vào|the money you pay to enter a place|Admission is free for children.
+decade|noun|/ˈdekeɪd/|thập kỷ|ten years|She has lived here for a decade.
+handwriting|noun|/ˈhændraɪtɪŋ/|chữ viết tay|the way you write with a pen|Your handwriting is beautiful.
+spatial|adjective|/ˈspeɪʃl/|thuộc không gian|about where things are and how they fit together|Puzzles improve spatial skills.
+patience|noun|/ˈpeɪʃns/|sự kiên nhẫn|being able to wait or do something slowly without getting angry|Teaching needs a lot of patience.
+accuracy|noun|/ˈækjərəsi/|độ chính xác|being correct and exact|Check your work for accuracy.
+punctuation|noun|/ˌpʌŋktʃuˈeɪʃn/|dấu câu|marks like . , ? used in writing|Your punctuation needs practice.
+inconsistent|adjective|/ˌɪnkənˈsɪstənt/|không nhất quán|not always the same|His work is inconsistent.
+conflict|noun|/ˈkɒnflɪkt/|xung đột|a serious disagreement or fight|There was a conflict between the two groups.|conflicts
+sanctuary|noun|/ˈsæŋktʃuəri/|khu bảo tồn|a place where animals are safe|We visited a bird sanctuary.|sanctuaries
+rodent|noun|/ˈrəʊdnt/|loài gặm nhấm|a small animal with sharp teeth, like a rat|Mice and rats are rodents.|rodents
+fatal|adjective|/ˈfeɪtl/|gây chết người|causing death|He had a fatal accident.
+revenue|noun|/ˈrevənjuː/|nguồn thu|money that a business or government gets|Tourism brings a lot of revenue.
+counterproductive|adjective|/ˌkaʊntəprəˈdʌktɪv/|phản tác dụng|having the opposite effect to what you want|Shouting at children is counterproductive.
+seize|verb|/siːz/|chộp lấy|to take something quickly and strongly|The bird seized the fish.
+theory|noun|/ˈθɪəri/|lý thuyết|the ideas about a subject, not the practice|The course has theory and practice.|theories
+swimming trunks|noun|/ˈswɪmɪŋ trʌŋks/|quần bơi nam|shorts that men wear for swimming|Don't forget your swimming trunks.
+certificate|noun|/səˈtɪfɪkət/|chứng chỉ|an official paper that shows you finished a course|I got a certificate at the end.
+toiletries|noun|/ˈtɔɪlətriz/|đồ vệ sinh cá nhân|soap, shampoo, toothpaste and so on|Pack your toiletries in this bag.
+locker|noun|/ˈlɒkə(r)/|tủ có khoá|a small cupboard with a lock for your things|Put your bag in the locker.|lockers
+terminology|noun|/ˌtɜːmɪˈnɒlədʒi/|thuật ngữ|the special words used in a subject|I don't know much computer terminology.
+trainee|noun|/ˌtreɪˈniː/|người học việc, thực tập sinh|a person who is learning to do a job|She is a trainee nurse.|trainees
+ethnicity|noun|/eθˈnɪsəti/|dân tộc|the group of people you belong to by race or culture|People of every ethnicity live here.|ethnicities
+impatient|adjective|/ɪmˈpeɪʃnt/|thiếu kiên nhẫn|not wanting to wait|Don't be impatient, dinner is almost ready.
+overwhelming|adjective|/ˌəʊvəˈwelmɪŋ/|choáng ngợp|so strong or big that you don't know what to do|The noise of the city was overwhelming.
+preferable|adjective|/ˈprefrəbl/|tốt hơn, thích hơn|better or more suitable|A small class is preferable.
+portfolio|noun|/pɔːtˈfəʊliəʊ/|hồ sơ tác phẩm|a collection of your work to show people|The artist showed us her portfolio.
+approval|noun|/əˈpruːvl/|sự chấp thuận|permission or a positive answer|You need your parents' approval.
+swift|adjective|/swɪft/|nhanh|quick|Thank you for your swift reply.
+marine|adjective|/məˈriːn/|thuộc về biển|living in or connected with the sea|She studies marine animals.
+coastal|adjective|/ˈkəʊstl/|ven biển|near the sea|They live in a coastal town.
+remotely|adverb|/rɪˈməʊtli/|từ xa|working by computer from another place|I work remotely two days a week.
+pesticide|noun|/ˈpestɪsaɪd/|thuốc trừ sâu|a chemical that kills insects|Farmers use pesticides on their fields.|pesticides
+one-sided|adjective|/ˌwʌn ˈsaɪdɪd/|phiến diện, một chiều|showing only one part of a situation|The report was one-sided.
+diagram|noun|/ˈdaɪəɡræm/|sơ đồ|a simple drawing that explains something|Look at the diagram on page five.|diagrams
+civilisation|noun|/ˌsɪvəlaɪˈzeɪʃn/|nền văn minh|a society with its own culture and way of life|We learned about ancient civilisations.
+rubber|noun|/ˈrʌbə(r)/|cao su|a strong material that can stretch|The boots are made of rubber.
+waterproof|adjective|/ˈwɔːtəpruːf/|chống nước|not letting water in|You need a waterproof jacket.
+plantation|noun|/plɑːnˈteɪʃn/|đồn điền|a large farm where one crop is grown|He works on a coffee plantation.|plantations
+insufficient|adjective|/ˌɪnsəˈfɪʃnt/|không đủ|not enough|There is insufficient food for everyone.
+altitude|noun|/ˈæltɪtjuːd/|độ cao|the height above the sea|The plane flew at a high altitude.
+equator|noun|/ɪˈkweɪtə(r)/|đường xích đạo|the line round the middle of the Earth|It is hot near the equator.
+devastation|noun|/ˌdevəˈsteɪʃn/|sự tàn phá|very great damage|The storm brought devastation to the island.
+profitable|adjective|/ˈprɒfɪtəbl/|sinh lời|making money|The shop is very profitable.
+weed|noun|/wiːd/|cỏ dại|a wild plant you don't want in your garden|The garden is full of weeds.|weeds
+adaptable|adjective|/əˈdæptəbl/|dễ thích nghi|able to change in new situations|Children are very adaptable.
+leaflet|noun|/ˈliːflət/|tờ rơi|a piece of paper with information|They gave me a leaflet about the museum.
+wrinkle|noun|/ˈrɪŋkl/|nếp nhăn|a line on your face when you get older|My grandfather has many wrinkles.|wrinkles
+candle|noun|/ˈkændl/|nến|a stick of wax that burns and gives light|We lit a candle when the lights went out.|candles
+dye|noun|/daɪ/|thuốc nhuộm|something used to change the colour of cloth or hair|She used red dye on the shirt.|dyes
+stain|verb|/steɪn/|làm ố bẩn|to leave a mark that is hard to remove|Coffee stains your teeth.
+hammer|noun|/ˈhæmə(r)/|cái búa|a tool for hitting nails|Pass me the hammer, please.
+strenuous|adjective|/ˈstrenjuəs/|tốn sức|needing a lot of effort|The doctor said no strenuous exercise.
+signpost|noun|/ˈsaɪnpəʊst/|biển chỉ đường|a sign that shows you the way|Follow the signposts to the beach.|signposts
+footstep|noun|/ˈfʊtstep/|tiếng bước chân|the sound of someone walking|I heard footsteps behind me.|footsteps
+miner|noun|/ˈmaɪnə(r)/|thợ mỏ|a person who works under the ground|His father was a coal miner.|miners
+mechanisation|noun|/ˌmekənaɪˈzeɪʃn/|sự cơ giới hoá|using machines instead of people or animals|Mechanisation changed farming.
+via|preposition|/ˈvaɪə/|qua, thông qua|going through a place|We flew to London via Dubai.
+resistance|noun|/rɪˈzɪstəns/|sự kháng lại|not being harmed or changed by something|Sleep builds your resistance to colds.
+unnecessarily|adverb|/ʌnˈnesəsərəli/|một cách không cần thiết|when it is not needed|Don't worry unnecessarily.
+fraud|noun|/frɔːd/|sự gian lận|the crime of cheating people to get money|He went to prison for fraud.
+publicise|verb|/ˈpʌblɪsaɪz/|công bố, quảng bá|to tell many people about something|They publicised the event online.|publicising
+savoury|adjective|/ˈseɪvəri/|mặn (không ngọt)|salty, not sweet|I prefer savoury snacks to sweets.
+ingredient|noun|/ɪnˈɡriːdiənt/|nguyên liệu|one of the foods used to make a dish|Mix all the ingredients together.|ingredients
+excessive|adjective|/ɪkˈsesɪv/|quá mức|too much|Excessive noise is bad for you.
+desirable|adjective|/dɪˈzaɪərəbl/|đáng mong muốn|that many people want|It is a desirable place to live.
+campaigner|noun|/kæmˈpeɪnə(r)/|nhà vận động|a person who works to change something in society|She is a campaigner for animal rights.|campaigners
+deter|verb|/dɪˈtɜː(r)/|ngăn cản, làm nản lòng|to make someone not want to do something|High prices deter many tourists.
+souvenir|noun|/ˌsuːvəˈnɪə(r)/|quà lưu niệm|something you buy to remember a trip|I bought a souvenir for my mum.|souvenirs
+measure|noun|/ˈmeʒə(r)/|biện pháp|something you do to deal with a problem|The new measures will save water.|measures
+perceive|verb|/pəˈsiːv/|nhìn nhận|to think of something in a certain way|He is perceived as a strong leader.|perceived
+expedition|noun|/ˌekspəˈdɪʃn/|chuyến thám hiểm|a long journey for a special purpose|They went on an expedition to the Arctic.|expeditions
+radically|adverb|/ˈrædɪkli/|một cách triệt để|very much, completely|The town has radically changed.
+overnight|adjective|/ˌəʊvəˈnaɪt/|qua đêm|happening during the night|We took an overnight train.
+ferry|noun|/ˈferi/|phà|a boat that carries people and cars|The ferry leaves at noon.|ferries
+policy|noun|/ˈpɒləsi/|chính sách|a plan or rule of a company or government|The shop has a no-refund policy.
+cabin|noun|/ˈkæbɪn/|buồng ngủ trên tàu|a small room on a ship|Our cabin had two beds.|cabins
+blanket|noun|/ˈblæŋkɪt/|chăn|a thick cover that keeps you warm|She put a blanket on the bed.
+frequent|adjective|/ˈfriːkwənt/|thường xuyên|happening often|There are frequent buses to town.
+ancient|adjective|/ˈeɪnʃənt/|cổ xưa|very old|We visited an ancient temple.
+curry|noun|/ˈkʌri/|món cà ri|a spicy dish from Asia|I'd like a chicken curry.|curries
+freezer|noun|/ˈfriːzə(r)/|tủ đông|a machine that keeps food very cold|The ice cream is in the freezer.
+recyclable|adjective|/ˌriːˈsaɪkləbl/|có thể tái chế|that can be used again after a process|These bottles are recyclable.
+non-existent|adjective|/ˌnɒn ɪɡˈzɪstənt/|không tồn tại|not there at all|The buses here are almost non-existent.
+efficiently|adverb|/ɪˈfɪʃntli/|một cách hiệu quả|quickly and well, without waste|She works very efficiently.
+festival|noun|/ˈfestɪvl/|lễ hội|a big public event with music, food or shows|We went to a music festival.|festivals
+interchangeably|adverb|/ˌɪntəˈtʃeɪndʒəbli/|thay thế cho nhau|used as if they were the same|People use these two words interchangeably.
+distinct|adjective|/dɪˈstɪŋkt/|khác biệt rõ ràng|clearly different|There are two distinct groups.
+debate|noun|/dɪˈbeɪt/|cuộc tranh luận|a serious discussion with different opinions|There was a debate about school uniforms.|debates
+cruel|adjective|/ˈkruːəl/|tàn nhẫn|very unkind|It is cruel to hit a dog.
+insecticide|noun|/ɪnˈsektɪsaɪd/|thuốc diệt côn trùng|a chemical that kills insects|Wash the fruit to remove insecticides.|insecticides
+biodegradable|adjective|/ˌbaɪəʊdɪˈɡreɪdəbl/|có thể phân huỷ sinh học|able to break down in nature|These bags are biodegradable.
+proportion|noun|/prəˈpɔːʃn/|tỷ lệ|a part of a whole|A large proportion of students walk to school.
+intentional|adjective|/ɪnˈtenʃənl/|cố ý|done on purpose|I'm sorry, it wasn't intentional.
+accidental|adjective|/ˌæksɪˈdentl/|tình cờ, vô ý|happening by chance|The fire was accidental.
+crop|noun|/krɒp/|cây trồng, vụ mùa|a plant that farmers grow for food|Rice is an important crop here.|crops
+reproduce|verb|/ˌriːprəˈdjuːs/|sinh sản|to have babies or make new plants|Rabbits reproduce very fast.
+ornamental|adjective|/ˌɔːnəˈmentl/|dùng để trang trí|used to look nice, not to be useful|She grows ornamental plants.
+eradicate|verb|/ɪˈrædɪkeɪt/|xoá sổ, diệt trừ|to get rid of something completely|They want to eradicate the disease.
+virus|noun|/ˈvaɪrəs/|vi rút|a very small thing that makes you ill|The virus spread quickly.
+publish|verb|/ˈpʌblɪʃ/|công bố, xuất bản|to print something for people to read|They published her first book.
+motorbike|noun|/ˈməʊtəbaɪk/|xe máy|a bike with an engine|He goes to work by motorbike.
+spare part|noun|/ˌspeə ˈpɑːt/|phụ tùng thay thế|a new part for a machine|We are waiting for a spare part.
+occupy|verb|/ˈɒkjupaɪ/|chiếm, sử dụng (chỗ)|to use or fill a space|Offices occupy the top floor.|occupied
+entertainment|noun|/ˌentəˈteɪnmənt/|sự giải trí|films, music and shows that people enjoy|There is a lot of entertainment in the city.
+exhibition|noun|/ˌeksɪˈbɪʃn/|cuộc triển lãm|a show of pictures, products or other things|We went to an exhibition of photos.
+exhibit|verb|/ɪɡˈzɪbɪt/|trưng bày|to show something in public|She exhibited her paintings.|exhibited
+sponsor|verb|/ˈspɒnsə(r)/|tài trợ|to give money for an event|A bank sponsored the race.|sponsored
+corporate|adjective|/ˈkɔːpərət/|thuộc công ty|connected with a large company|He works in the corporate world.
+inspirational|adjective|/ˌɪnspəˈreɪʃənl/|truyền cảm hứng|making people want to do something good|The talk was inspirational.
+passionate|adjective|/ˈpæʃənət/|đam mê|having very strong feelings about something|He is passionate about football.
+donation|noun|/dəʊˈneɪʃn/|tiền hoặc đồ quyên góp|money or things given to help people|She made a donation to the school.|donations
+flexibility|noun|/ˌfleksəˈbɪləti/|sự linh hoạt|being able to change easily|I like the flexibility of my job.
+generation|noun|/ˌdʒenəˈreɪʃn/|thế hệ|all the people of about the same age|My generation grew up with phones.|generations
+high-rise|adjective|/ˈhaɪ raɪz/|cao tầng|very tall, with many floors|She lives in a high-rise building.
+urban|adjective|/ˈɜːbən/|thuộc đô thị|connected with a city|Urban areas are growing fast.
+suburb|noun|/ˈsʌbɜːb/|vùng ngoại ô|an area at the edge of a city where people live|They moved to a quiet suburb.|suburbs
+securely|adverb|/sɪˈkjʊəli/|một cách an toàn, chắc chắn|safely|Lock your bike securely.
+communal|adjective|/kəˈmjuːnl/|chung, công cộng|shared by a group of people|The flats have a communal garden.
+automatically|adverb|/ˌɔːtəˈmætɪkli/|một cách tự động|by itself, without a person doing it|The doors open automatically.
+semester|noun|/sɪˈmestə(r)/|học kỳ|one of the two parts of a university year|I have four classes this semester.
+therapy|noun|/ˈθerəpi/|liệu pháp, trị liệu|treatment for an illness or problem|Music therapy helps some patients.
+annually|adverb|/ˈænjuəli/|hằng năm|every year|The festival is held annually.
+recovery|noun|/rɪˈkʌvəri/|sự hồi phục|getting better after an illness|I wish you a quick recovery.
+administer|verb|/ədˈmɪnɪstə(r)/|cho dùng (thuốc)|to give medicine to someone|The nurse administered the medicine.|administered
+audible|adjective|/ˈɔːdəbl/|có thể nghe thấy|loud enough to hear|Her voice was hardly audible.
+sufficient|adjective|/səˈfɪʃnt/|đủ|enough|We have sufficient time.
+competition|noun|/ˌkɒmpəˈtɪʃn/|cuộc thi|an event where people try to win something|Our class won the singing competition.|competitions
+judge|noun|/dʒʌdʒ/|giám khảo|a person who decides who wins a competition|The judge gave her the highest score.|judges
+attractive|adjective|/əˈtræktɪv/|hấp dẫn, đẹp mắt|nice to look at|The food looked attractive on the plate.
+lost property|noun|/ˌlɒst ˈprɒpəti/|đồ thất lạc|things that people have lost in a public place|I found my umbrella in the lost property office.
+disappointment|noun|/ˌdɪsəˈpɔɪntmənt/|sự thất vọng|something that makes you sad because it is not as good as you hoped|Losing the match was a big disappointment.|disappointments
+influence|noun|/ˈɪnfluəns/|sự ảnh hưởng|the power to change how people think or act|Her teacher had a strong influence on her.|influences
+wildlife|noun|/ˈwaɪldlaɪf/|động vật hoang dã|animals and plants that live in nature|The forest is full of wildlife.
+material|noun|/məˈtɪəriəl/|vật liệu, chất liệu|what something is made of|This bag is made of strong material.|materials
+wood|noun|/wʊd/|gỗ; khu rừng nhỏ|what trees are made of; a small forest|The table is made of wood.|woods
+rough|adjective|/rʌf/|nháp, sơ bộ|not exact or not finished|Make a rough plan before you write.
+capital letter|noun|/ˌkæpɪtl ˈletə/|chữ in hoa|a big letter such as A, B or C|Start every sentence with a capital letter.|capital letters
+shower|noun|/ˈʃaʊə/|cơn mưa rào; vòi hoa sen|a short period of rain; a place where you wash|There may be a shower this afternoon.|showers;showery
+disappear|verb|/ˌdɪsəˈpɪə/|biến mất|to go away so that nobody can see it|The sun disappeared behind a cloud.|disappeared
+annoyed|adjective|/əˈnɔɪd/|bực mình|a little angry|Mum was annoyed because I was late.
+warn|verb|/wɔːn/|cảnh báo|to tell someone about a danger or problem|The police warned drivers about the ice.|warned;warning
+painful|adjective|/ˈpeɪnfl/|đau đớn|making you feel pain|My foot is still very painful.
+champion|noun|/ˈtʃæmpiən/|nhà vô địch|the person or animal that wins a competition|She is the world swimming champion.|champions
+international|adjective|/ˌɪntəˈnæʃnəl/|quốc tế|between or from different countries|He works for an international company.
+compete|verb|/kəmˈpiːt/|thi đấu|to take part in a competition|Ten schools will compete in the race.|competing
+argument|noun|/ˈɑːɡjumənt/|cuộc cãi vã|an angry talk between people who don't agree|They had an argument about money.|arguments
+sleeve|noun|/sliːv/|tay áo|the part of a shirt that covers your arm|This shirt has long sleeves.|sleeves;sleeved
+half-price|adjective|/ˌhɑːf ˈpraɪs/|nửa giá|costing half of the normal price|I bought a half-price dress in the sale.|half price
+seasick|adjective|/ˈsiːsɪk/|say sóng|feeling ill because you are on a boat|He felt seasick on the ferry.
+playground|noun|/ˈpleɪɡraʊnd/|sân chơi|an outdoor area where children play|The children are in the playground.
+surfer|noun|/ˈsɜːfə/|người lướt sóng|a person who rides on waves on a board|The surfer waited for a big wave.|surfers
+equipment|noun|/ɪˈkwɪpmənt/|trang thiết bị|the things you need for an activity|Our school bought new sports equipment.
+wave|noun|/weɪv/|con sóng|a line of water that moves in the sea|A big wave knocked him over.|waves
+injure|verb|/ˈɪndʒə/|làm bị thương|to hurt a part of the body|She injured her knee playing football.|injured
+ankle|noun|/ˈæŋkl/|mắt cá chân|the part of the body between the foot and the leg|I fell and hurt my ankle.
+opportunity|noun|/ˌɒpəˈtjuːnəti/|cơ hội|a chance to do something|This trip is a great opportunity to learn.|opportunities
+investigate|verb|/ɪnˈvestɪɡeɪt/|tìm hiểu, điều tra|to try to find out the facts|The police are investigating the accident.
+circus|noun|/ˈsɜːkəs/|rạp xiếc|a show with acrobats and clowns, often in a big tent|We laughed at the clowns at the circus.
+rope|noun|/rəʊp/|dây thừng|a strong, thick string|He tied the boat with a rope.
+performer|noun|/pəˈfɔːmə/|nghệ sĩ biểu diễn|a person who acts, sings or dances for people|The performer sang three songs.|performers
+balance|verb|/ˈbæləns/|giữ thăng bằng|to stay steady and not fall|Can you balance on one leg?
+plot|noun|/plɒt/|cốt truyện|the story of a book or film|The film has a very exciting plot.
+mystery|noun|/ˈmɪstri/|điều bí ẩn|something that is difficult to explain|It is a mystery where he went.
+jealous|adjective|/ˈdʒeləs/|ghen tị|unhappy because someone has what you want|He was jealous of his brother's new bike.
+fiction|noun|/ˈfɪkʃn/|truyện hư cấu|stories about people and events that are not real|I prefer fiction to history books.
+ladder|noun|/ˈlædə/|cái thang|you climb it to reach high places|He used a ladder to clean the windows.
+shark|noun|/ʃɑːk/|cá mập|a large fish with sharp teeth|We saw a shark at the aquarium.|sharks
+gymnast|noun|/ˈdʒɪmnæst/|vận động viên thể dục|a person who does gymnastics|The gymnast jumped very high.|gymnasts;gymnastics
+sensible|adjective|/ˈsensəbl/|hợp lý, biết điều|having or showing good judgement|Wear sensible shoes for the long walk.
+success|noun|/səkˈses/|thành công|getting the good result that you wanted|The school concert was a success.|successful
+hero|noun|/ˈhɪərəʊ/|người hùng, thần tượng|a person you admire very much|The footballer is my hero.
+announcement|noun|/əˈnaʊnsmənt/|thông báo|something that is told to many people|Listen to the announcement about the train.
+poetry|noun|/ˈpəʊətri/|thơ ca|poems|She enjoys reading poetry.
+theme|noun|/θiːm/|chủ đề|the main idea or subject|The theme of the party is the sea.
+software|noun|/ˈsɒftweə/|phần mềm|the programs that a computer uses|This software helps you edit photos.
+review|noun|/rɪˈvjuː/|bài đánh giá|a report that says if something is good or bad|I read a review before I bought the game.|reviews
+album|noun|/ˈælbəm/|album|a group of songs or a book of photos|The band's new album has ten songs.|albums
+flour|noun|/ˈflaʊə/|bột mì|white powder used to make bread and cakes|You need flour and eggs for this cake.
+listener|noun|/ˈlɪsənə/|người nghe, thính giả|a person who listens to the radio|A listener phoned the radio station.|listeners
+silence|noun|/ˈsaɪləns/|sự im lặng|when there is no sound|There was silence in the exam room.
+complain|verb|/kəmˈpleɪn/|phàn nàn|to say that you are not happy with something|She complained about the cold food.|complained
+product|noun|/ˈprɒdʌkt/|sản phẩm|something that is made to be sold|This is our best-selling product.|products
+series|noun|/ˈsɪəriːz/|loạt, bộ phim dài tập|a number of programmes or events, one after another|I watch this series every Friday.
+machinery|noun|/məˈʃiːnəri/|máy móc|large machines|The farmer bought new machinery.
+tractor|noun|/ˈtræktə/|máy kéo|a strong vehicle used on farms|The tractor is working in the field.
+agricultural|adjective|/ˌæɡrɪˈkʌltʃərəl/|thuộc nông nghiệp|connected with farming|He studies at an agricultural college.
+ordinary|adjective|/ˈɔːdnri/|bình thường|normal, not special|It was just an ordinary day.
+reasonable|adjective|/ˈriːznəbl/|hợp lý|fair; not too expensive|The prices here are reasonable.
+moustache|noun|/məˈstɑːʃ/|ria mép|hair above a man's mouth|My grandad has a grey moustache.
+bald|adjective|/bɔːld/|hói|with no hair on the head|He went bald when he was thirty.
+lawn|noun|/lɔːn/|bãi cỏ|an area of short grass in a garden|Dad cuts the lawn every Sunday.
+hire|verb|/ˈhaɪə/|thuê|to pay to use something for a short time|We hired bikes for the day.|hiring;hired
+adult|noun|/ˈædʌlt/|người lớn|a person who is fully grown|Children must come with an adult.|adults
+opera|noun|/ˈɒprə/|nhạc kịch opera|a play in which the words are sung|We heard a famous opera in Italy.
+cathedral|noun|/kəˈθiːdrəl/|nhà thờ lớn|a very large, important church|The cathedral is 800 years old.
+orchestra|noun|/ˈɔːkɪstrə/|dàn nhạc|a large group of musicians who play together|She plays the violin in an orchestra.
+various|adjective|/ˈveəriəs/|nhiều loại, khác nhau|many different|There are various ways to learn words.
+out of date|adjective|/ˌaʊt əv ˈdeɪt/|lỗi thời|old and not useful now|This map is out of date.|out-of-date
+attend|verb|/əˈtend/|tham dự|to go to an event or a class|Over 100 people attended the talk.|attended
+lecture|noun|/ˈlektʃə/|bài giảng|a talk to teach students about a subject|The lecture starts at nine.|lectures
+bandage|noun|/ˈbændɪdʒ/|băng gạc|a piece of cloth you put around an injury|The nurse put a bandage on my arm.
+illness|noun|/ˈɪlnəs/|bệnh tật|being ill|He missed school because of illness.|illnesses
+unfair|adjective|/ˌʌnˈfeə/|không công bằng|not right or not equal|It's unfair that he gets more money.
+blame|verb|/bleɪm/|đổ lỗi|to say that someone did something bad|Don't blame me for your mistake.
+calculator|noun|/ˈkælkjuleɪtə/|máy tính bỏ túi|a small machine for doing maths|You can use a calculator in the test.|calculators
+pile|noun|/paɪl/|chồng, đống|many things on top of each other|There is a pile of books on his desk.
+apartment|noun|/əˈpɑːtmənt/|căn hộ|a flat|They live in a small apartment.|apartments
+nationality|noun|/ˌnæʃəˈnæləti/|quốc tịch|the country that a person belongs to|Students of every nationality study here.|nationalities
+tradition|noun|/trəˈdɪʃn/|truyền thống|something people have done for a long time|It is a tradition to eat this cake at Tet.|traditions;traditional
+custom|noun|/ˈkʌstəm/|phong tục|something that people in a country usually do|Giving red envelopes is an old custom.|customs
+currency|noun|/ˈkʌrənsi/|tiền tệ|the money that a country uses|The currency of Japan is the yen.
+provide|verb|/prəˈvaɪd/|cung cấp|to give people what they need|The school provides free books.|provided;provides
+bakery|noun|/ˈbeɪkəri/|tiệm bánh mì|a place where bread and cakes are made or sold|The bakery opens at six.
+department|noun|/dɪˈpɑːtmənt/|phòng, khoa, gian hàng|one part of a company, school or shop|She works in the sales department.
+damage|verb|/ˈdæmɪdʒ/|làm hỏng|to break or hurt something|The storm damaged many houses.|damaged
+toothpaste|noun|/ˈtuːθpeɪst/|kem đánh răng|you use it to clean your teeth|We need a new tube of toothpaste.
+professional|adjective|/prəˈfeʃənl/|chuyên nghiệp|doing something as a paid job|He is a professional footballer.
+century|noun|/ˈsentʃəri/|thế kỷ|one hundred years|This house was built in the 18th century.|century's
+popular|adjective|/ˈpɒpjələ/|được ưa chuộng|liked by many people|Football is popular all over the world.
+waitress|noun|/ˈweɪtrəs/|nữ bồi bàn|a woman who brings food in a restaurant|The waitress brought our drinks.
+translation|noun|/trænsˈleɪʃn/|bản dịch|words changed into another language|I read a translation of the book.|translate
+suggest|verb|/səˈdʒest/|gợi ý|to tell someone your idea|I suggest going by train.|suggested;suggesting
+guilty|adjective|/ˈɡɪlti/|có lỗi, áy náy|feeling bad because you did something wrong|I felt guilty because I forgot her birthday.
+valuable|adjective|/ˈvæljuəbl/|quý giá|worth a lot of money|This ring is very valuable.
+sunset|noun|/ˈsʌnset/|hoàng hôn|when the sun goes down|We watched the sunset on the beach.
+silk|noun|/sɪlk/|lụa|soft, thin cloth|She wore a silk dress.
+clinic|noun|/ˈklɪnɪk/|phòng khám|a place where you go to see a doctor|The clinic is closed on Sundays.
+quiz|noun|/kwɪz/|cuộc thi đố vui|a game in which you answer questions|Our team won the quiz.
+recover|verb|/rɪˈkʌvə/|hồi phục|to get well again|It took him a month to recover.|recovered
+recognise|verb|/ˈrekəɡnaɪz/|nhận ra|to know someone because you have seen them before|I didn't recognise you with short hair.|recognised
+tournament|noun|/ˈtʊənəmənt/|giải đấu|a competition with many games|Sixteen players entered the tournament.
+creature|noun|/ˈkriːtʃə/|sinh vật|a living animal|Strange creatures live in the deep sea.|creatures
+enormous|adjective|/ɪˈnɔːməs/|khổng lồ|very, very big|They live in an enormous house.
+attraction|noun|/əˈtrækʃn/|điểm thu hút|something interesting to see or do|The castle is a popular tourist attraction.|attractions
+suggestion|noun|/səˈdʒestʃən/|lời gợi ý|an idea that you give someone|Do you have any suggestions for dinner?|suggestions
+rob|verb|/rɒb/|cướp|to steal from a person or place|Two men tried to rob the bank.
+rubbish|noun|/ˈrʌbɪʃ/|rác|things that you throw away|Put your rubbish in the bin.
+mushroom|noun|/ˈmʌʃrʊm/|nấm|a small plant with a round top that you can eat|I'd like a mushroom pizza.|mushrooms
+facilities|noun|/fəˈsɪlətiz/|cơ sở vật chất, tiện nghi|rooms and things that people can use|The school has good sports facilities.
+fishing|noun|/ˈfɪʃɪŋ/|câu cá|the sport of catching fish|He goes fishing with his dad.
+exhausted|adjective|/ɪɡˈzɔːstɪd/|kiệt sức|very tired|I was exhausted after the race.
+query|noun|/ˈkwɪəri/|câu hỏi, thắc mắc|a question|Call us if you have a query.|queries
+urgently|adverb|/ˈɜːdʒəntli/|khẩn cấp|very soon because it is important|I need to speak to you urgently.
+convenient|adjective|/kənˈviːniənt/|thuận tiện|easy and useful for you|Is Monday convenient for you?
+promise|verb|/ˈprɒmɪs/|hứa|to say that you will certainly do something|I promise I'll call you tonight.|promised;promises
+stream|noun|/striːm/|con suối|a small river|We crossed a stream in the forest.
+valley|noun|/ˈvæli/|thung lũng|low land between hills|The village is in a green valley.
+slip|verb|/slɪp/|trượt|to move or fall when you don't want to|The plate slipped out of my hand.|slipped
+distance|noun|/ˈdɪstəns/|khoảng cách|how far it is between two places|The distance to the beach is five miles.|distances
+request|verb|/rɪˈkwest/|yêu cầu|to ask for something politely|You can request a room with a view.|requests
+suitable|adjective|/ˈsuːtəbl/|phù hợp|right for a person or a situation|This film is suitable for children.
+secret|noun|/ˈsiːkrət/|bí mật|something that you don't tell other people|Can you keep a secret?
+delighted|adjective|/dɪˈlaɪtɪd/|rất vui mừng|very pleased|She was delighted with her present.
+clap|verb|/klæp/|vỗ tay|to hit your hands together to show you like something|Everybody clapped at the end of the show.
+announce|verb|/əˈnaʊns/|thông báo|to tell many people something|They announced the winner on Friday.|announcement
+departure|noun|/dɪˈpɑːtʃə/|sự khởi hành|when a plane, train or person leaves|Our departure was delayed by an hour.
+delay|noun|/dɪˈleɪ/|sự chậm trễ|when something is later than planned|There is a long delay on the motorway.|delays
+gold|noun|/ɡəʊld/|vàng|an expensive yellow metal|She has a gold ring.
+attitude|noun|/ˈætɪtjuːd/|thái độ|the way you think and feel about something|He has a positive attitude to work.
+effort|noun|/ˈefət/|nỗ lực|the work that you do to try something|She put a lot of effort into her project.
+strength|noun|/streŋθ/|sức mạnh|how strong you are|Swimming builds your strength.
+canteen|noun|/kænˈtiːn/|căng tin|a place to eat in a school or office|We have lunch in the canteen.
+amusing|adjective|/əˈmjuːzɪŋ/|vui, hài hước|making you smile or laugh|He told us an amusing story.
+fog|noun|/fɒɡ/|sương mù|thick cloud near the ground|We couldn't see the road in the fog.
+improve|verb|/ɪmˈpruːv/|cải thiện|to get better or make something better|I want to improve my English.|improved
+helicopter|noun|/ˈhelɪkɒptə/|trực thăng|an aircraft that can go straight up|The helicopter landed on the roof.
+desert|noun|/ˈdezət/|sa mạc|a hot, dry place with a lot of sand|It almost never rains in the desert.|deserts
+frightening|adjective|/ˈfraɪtnɪŋ/|đáng sợ|making you afraid|The film was too frightening for me.
+unfit|adjective|/ʌnˈfɪt/|không khỏe, thiếu vận động|not healthy or strong|I feel unfit because I don't do sport.
+development|noun|/dɪˈveləpmənt/|sự phát triển, điều mới|something new that changes a situation|He reads about new developments in medicine.|developments
+workshop|noun|/ˈwɜːkʃɒp/|buổi thực hành|a class where people learn by doing|I went to a photography workshop.
+electricity|noun|/ɪˌlekˈtrɪsəti/|điện|the power that makes lights and machines work|The storm cut off the electricity.
+reduction|noun|/rɪˈdʌkʃn/|sự giảm giá|when a price becomes lower|There is a reduction for students.|reductions
+strike|noun|/straɪk/|cuộc đình công|when people stop working because they want more pay|There are no trains because of the strike.
+perfume|noun|/ˈpɜːfjuːm/|nước hoa|a liquid with a nice smell that you put on your skin|She bought a bottle of perfume.
+chalk|noun|/tʃɔːk/|phấn|a soft white stick for writing or drawing|The teacher wrote with yellow chalk.
+sunrise|noun|/ˈsʌnraɪz/|bình minh|when the sun comes up|We got up early to see the sunrise.|sunrises
+transport|noun|/ˈtrænspɔːt/|phương tiện đi lại|buses, trains, cars and so on|Public transport is cheap here.
+bargain|noun|/ˈbɑːɡən/|món hời|something you buy for a good low price|These boots were a real bargain.|bargains
+quality|noun|/ˈkwɒləti/|chất lượng|how good something is|The sound quality is excellent.
+collar|noun|/ˈkɒlə/|cổ áo|the part of a shirt around your neck|His shirt collar was dirty.
+button|noun|/ˈbʌtn/|cúc áo; nút bấm|a small round thing that closes a shirt|A button fell off my coat.|buttons
+spill|verb|/spɪl/|làm đổ|to drop liquid by accident|Don't spill your drink on the carpet.|spilt;spilled
+intermediate|adjective|/ˌɪntəˈmiːdiət/|trình độ trung cấp|between beginner and advanced|She is in the intermediate class.
+mild|adjective|/maɪld/|ôn hòa|not very hot or cold|We had a mild winter this year.
+advanced|adjective|/ədˈvɑːnst/|nâng cao, tiên tiến|at a high level; very modern|This book is for advanced students.
+imagination|noun|/ɪˌmædʒɪˈneɪʃn/|trí tưởng tượng|the power to make pictures in your mind|Children have a wonderful imagination.
+enjoyable|adjective|/ɪnˈdʒɔɪəbl/|thú vị|giving you a nice feeling|We had an enjoyable evening.
+camping|noun|/ˈkæmpɪŋ/|cắm trại|living in a tent on holiday|We went camping by the lake.
+pocket money|noun|/ˈpɒkɪt mʌni/|tiền tiêu vặt|money that parents give to their children|I save my pocket money every week.
+arrangement|noun|/əˈreɪndʒmənt/|sự sắp xếp|a plan for something|The travel arrangements are ready.|arrangements
+diet|noun|/ˈdaɪət/|chế độ ăn|the food that you usually eat|A healthy diet includes vegetables.
+ocean|noun|/ˈəʊʃn/|đại dương|a very large sea|Whales live in the ocean.|oceans
+operation|noun|/ˌɒpəˈreɪʃn/|ca phẫu thuật|when doctors cut your body to make you well|He had an operation on his knee.
+emergency|noun|/ɪˈmɜːdʒənsi/|trường hợp khẩn cấp|a dangerous situation that needs help at once|Call this number in an emergency.
+encourage|verb|/ɪnˈkʌrɪdʒ/|khuyến khích|to give someone hope to do something|My parents encourage me to read.
+celebration|noun|/ˌselɪˈbreɪʃn/|lễ kỷ niệm, tiệc mừng|a party for a special day|We had a big celebration at New Year.|celebrations
+decision|noun|/dɪˈsɪʒn/|quyết định|what you choose after thinking|It was a difficult decision.|decisions
+branch|noun|/brɑːntʃ/|cành cây; chi nhánh|a part of a tree; one shop of a company|A branch fell on the car.|branches
+sculpture|noun|/ˈskʌlptʃə/|tác phẩm điêu khắc|art made from stone, wood or metal|There is a sculpture in the park.|sculptures
+nephew|noun|/ˈnefjuː/|cháu trai|the son of your brother or sister|My nephew is three years old.
+atmosphere|noun|/ˈætməsfɪə/|bầu không khí|the feeling of a place|The café has a friendly atmosphere.
+expert|noun|/ˈekspɜːt/|chuyên gia|a person who knows a lot about a subject|She is an expert on birds.|experts
+jungle|noun|/ˈdʒʌŋɡl/|rừng rậm|a thick forest in a hot country|Tigers live in the jungle.
+progress|noun|/ˈprəʊɡres/|sự tiến bộ|when you get better at something|He is making good progress in maths.
+security|noun|/sɪˈkjʊərəti/|an ninh, sự an toàn|the things people do to keep a place safe|The airport has very good security.
+stress|noun|/stres/|sự căng thẳng|the feeling when you have too many problems|Exams cause a lot of stress.|stressful
+uncertain|adjective|/ʌnˈsɜːtn/|không chắc chắn|not sure|His future is uncertain.
+diving|noun|/ˈdaɪvɪŋ/|lặn; nhảy cầu|swimming under water, or jumping into water|We went diving in the sea.|dive
+antique|noun|/ænˈtiːk/|đồ cổ|an old and valuable thing|This chair is an antique.|antiques
+coin|noun|/kɔɪn/|đồng xu|a piece of metal money|He found an old coin on the beach.|coins
+wedding ring|noun|/ˈwedɪŋ rɪŋ/|nhẫn cưới|a ring that shows you are married|She never takes off her wedding ring.
+willing|adjective|/ˈwɪlɪŋ/|sẵn lòng|happy to do something if you are asked|He is willing to help us.
+huge|adjective|/hjuːdʒ/|to lớn|very big|They have a huge garden.
+knee|noun|/niː/|đầu gối|the middle part of your leg that bends|I fell and cut my knee.|knees
+twin|noun|/twɪn/|trẻ sinh đôi|one of two children born at the same time|My twin and I look the same.|twins
+entertain|verb|/ˌentəˈteɪn/|giải trí, làm vui|to make people enjoy themselves|The clown entertained the children.
+enquiry|noun|/ɪnˈkwaɪəri/|sự hỏi thông tin|a question to get information|Thank you for your enquiry.
+disturb|verb|/dɪˈstɜːb/|làm phiền|to stop someone from working or sleeping|Please don't disturb me now.
+campsite|noun|/ˈkæmpsaɪt/|khu cắm trại|a place where you can put your tent|The campsite is near the river.
+scissors|noun|/ˈsɪzəz/|cái kéo|a tool for cutting paper or cloth|Cut the paper with these scissors.
+sour|adjective|/ˈsaʊə/|chua|with a taste like lemon|This orange is too sour.
+biologist|noun|/baɪˈɒlədʒɪst/|nhà sinh vật học|a scientist who studies living things|The biologist studies sea animals.
+anxious|adjective|/ˈæŋkʃəs/|lo lắng|worried|She felt anxious before the interview.
+guide|noun|/ɡaɪd/|người hướng dẫn|a person or book that shows you a place|Our guide told us about the temple.|guides;guided
+basket|noun|/ˈbɑːskɪt/|cái giỏ|you carry things in it|She put the apples in a basket.
+essential|adjective|/ɪˈsenʃl/|thiết yếu|very important and necessary|Water is essential for life.
+similar|adjective|/ˈsɪmələ/|tương tự|almost the same|Our bags are very similar.
+direction|noun|/dəˈrekʃn/|phương hướng|the way that someone goes|You are going in the wrong direction.|directions
+cosy|adjective|/ˈkəʊzi/|ấm cúng|warm and comfortable|It is a small, cosy café.
+gale|noun|/ɡeɪl/|gió mạnh|a very strong wind|The gale blew down two trees.
+flood|verb|/flʌd/|làm ngập|to cover a place with water|The river flooded the streets.|flooded
+gardener|noun|/ˈɡɑːdnə/|người làm vườn|a person who works in a garden|The gardener is planting roses.
+skill|noun|/skɪl/|kỹ năng|the ability to do something well|Cooking is a useful skill.|skills
+balcony|noun|/ˈbælkəni/|ban công|an open area outside an upstairs window|We had breakfast on the balcony.|balconies
+reporter|noun|/rɪˈpɔːtə/|phóng viên|a person who tells the news|The reporter spoke to the police.
+disadvantage|noun|/ˌdɪsədˈvɑːntɪdʒ/|bất lợi|something that is not good about a situation|One disadvantage of the flat is the noise.|disadvantages
+carpet|noun|/ˈkɑːpɪt/|tấm thảm|a thick, soft cover for the floor|The carpet in the living room is red.|carpets
+lawyer|noun|/ˈlɔːjə/|luật sư|a person whose job is about the law|He asked a lawyer for advice.
+peaceful|adjective|/ˈpiːsfl/|yên bình|quiet and calm|It is very peaceful by the lake.
+cave|noun|/keɪv/|hang động|a big hole in a hill or rock|The cave was dark and cold.|caves
+explore|verb|/ɪkˈsplɔː/|khám phá|to go around a new place to learn about it|We explored the old city.|exploring
+imagine|verb|/ɪˈmædʒɪn/|tưởng tượng|to make a picture in your mind|Imagine you are on a beach.|imagined
+armchair|noun|/ˈɑːmtʃeə/|ghế bành|a comfortable chair with arms|Grandpa is asleep in the armchair.|armchairs
+degree|noun|/dɪˈɡriː/|bằng đại học; độ|what you get when you finish university; a unit of temperature|She has a degree in history.|degrees
+calendar|noun|/ˈkælɪndə/|lịch|a list of the days and months of a year|Write the date on the calendar.
+queue|noun|/kjuː/|hàng người xếp hàng|a line of people who are waiting|There was a long queue at the bank.|queues;queuing
+environment|noun|/ɪnˈvaɪrənmənt/|môi trường|the air, water and land around us|We must protect the environment.
+reduce|verb|/rɪˈdjuːs/|giảm|to make something smaller or less|We must reduce our costs.|reduced
+insects|noun|/ˈɪnsekts/|côn trùng|very small animals with six legs|Many birds eat insects.
+confident|adjective|/ˈkɒnfɪdənt/|tự tin|sure that you can do something|She is confident about the exam.
+occasionally|adverb|/əˈkeɪʒnəli/|thỉnh thoảng|sometimes, but not often|I occasionally eat fast food.
+surround|verb|/səˈraʊnd/|bao quanh|to be all around something|Trees surround the lake.|surrounded
+stiff|adjective|/stɪf/|cứng, đau cơ|difficult to move|My neck is stiff today.
+concentrate|verb|/ˈkɒnsntreɪt/|tập trung|to think only about one thing|I can't concentrate with the TV on.|concentrating
+entertaining|adjective|/ˌentəˈteɪnɪŋ/|thú vị, giải trí|fun to watch or read|It was a very entertaining show.
+bat|noun|/bæt/|con dơi|an animal like a mouse with wings|A bat flew over our heads.|bats
+client|noun|/ˈklaɪənt/|khách hàng|a person who pays for a service|He is having lunch with a client.
+printed|adjective|/ˈprɪntɪd/|được in|put on paper or cloth by a machine|She wore a printed T-shirt.
+ballet|noun|/ˈbæleɪ/|múa ba lê|a kind of dance that tells a story|My sister has ballet lessons.
+lively|adjective|/ˈlaɪvli/|hoạt bát, sôi động|full of energy|He is a very lively child.
+handsome|adjective|/ˈhænsəm/|đẹp trai|good-looking (for a man)|The prince was tall and handsome.
+satisfying|adjective|/ˈsætɪsfaɪɪŋ/|thỏa mãn|making you feel pleased|Helping people is very satisfying.
+forbidden|adjective|/fəˈbɪdn/|bị cấm|not allowed|Smoking is forbidden here.
+championship|noun|/ˈtʃæmpiənʃɪp/|giải vô địch|a competition to find the best player or team|Our school won the championship.|championships
+identity card|noun|/aɪˈdentəti kɑːd/|thẻ căn cước|a card that shows who you are|You must show your identity card.
+airline|noun|/ˈeəlaɪn/|hãng hàng không|a company that flies planes|This airline flies to Japan.
+thief|noun|/θiːf/|kẻ trộm|a person who steals things|The thief took my phone.|thieves
+description|noun|/dɪˈskrɪpʃn/|sự mô tả|words that say what something is like|He gave a description of the man.
+jug|noun|/dʒʌɡ/|bình đựng nước|you pour water or juice from it|There is a jug of water on the table.
+fare|noun|/feə/|tiền vé (xe, tàu)|the money you pay for a journey|The bus fare is one pound.
+loose|adjective|/luːs/|lỏng, rộng|not fixed well; not tight|One of the screws is loose.
+sweep|verb|/swiːp/|quét|to clean the floor with a brush|I sweep the kitchen every day.
+sew|verb|/səʊ/|may, khâu|to join cloth with a needle|Can you sew this button on?
+forecast|noun|/ˈfɔːkɑːst/|dự báo|what people think will happen, for example the weather|The forecast says it will rain.|forecasts;forecasting;forecaster
+manage|verb|/ˈmænɪdʒ/|quản lý; xoay xở được|to control a business; to be able to do something difficult|She manages a small hotel.|managing;managed
+data|noun|/ˈdeɪtə/|dữ liệu|facts and numbers|The computer stores a lot of data.
+deposit|noun|/dɪˈpɒzɪt/|tiền đặt cọc|money you pay first and may get back later|You pay a deposit for the bike.
+cottage|noun|/ˈkɒtɪdʒ/|nhà nhỏ ở quê|a small house in the country|They rented a cottage by the sea.|cottages
+economics|noun|/ˌiːkəˈnɒmɪks/|kinh tế học|the study of money and business|He is studying economics at university.
+industry|noun|/ˈɪndəstri/|ngành công nghiệp|all the companies that make or sell one kind of thing|Tourism is an important industry.
+employ|verb|/ɪmˈplɔɪ/|thuê, tuyển dụng|to give someone a job|The hotel employs 50 people.|employed
+elegant|adjective|/ˈelɪɡənt/|thanh lịch|beautiful in a simple way|She looked elegant in black.
+shampoo|noun|/ʃæmˈpuː/|dầu gội|you use it to wash your hair|I forgot my shampoo.
+opinion|noun|/əˈpɪnjən/|ý kiến|what you think about something|What's your opinion of this film?
+tyre|noun|/ˈtaɪə/|lốp xe|the rubber part around a wheel|The front tyre is flat.
+misty|adjective|/ˈmɪsti/|có sương mù nhẹ|with thin cloud near the ground|It was a cold, misty morning.
+basement|noun|/ˈbeɪsmənt/|tầng hầm|the floor of a building that is under the ground|The kitchen is in the basement.
+steam|noun|/stiːm/|hơi nước|the hot gas from boiling water|Old trains used steam.
+tracksuit|noun|/ˈtræksuːt/|bộ đồ thể thao|loose clothes for sport|He wore a blue tracksuit.|track suit
+freedom|noun|/ˈfriːdəm/|sự tự do|when you can do what you want|I love the freedom of the holidays.
+trumpet|noun|/ˈtrʌmpɪt/|kèn trumpet|a metal instrument that you blow|He plays the trumpet in a band.
+sore|adjective|/sɔː/|đau nhức|painful|I have a sore throat.
+shoulder|noun|/ˈʃəʊldə/|vai|the part of the body between the neck and the arm|He carried the bag on his shoulder.|shoulders
+practical|adjective|/ˈpræktɪkl/|thực tế, hữu dụng|useful for real life|She gave me some practical advice.
+spoil|verb|/spɔɪl/|làm hỏng|to make something less good|The rain spoiled our picnic.
+unspoilt|adjective|/ˌʌnˈspɔɪlt/|còn hoang sơ|beautiful because people haven't changed it|It is a quiet, unspoilt beach.
+magical|adjective|/ˈmædʒɪkl/|huyền diệu|very special and wonderful|It was a magical evening.
+literature|noun|/ˈlɪtrətʃə/|văn học|books, plays and poems|She teaches English literature.
+architecture|noun|/ˈɑːkɪtektʃə/|kiến trúc|the design of buildings|I love the architecture of this city.
+fee|noun|/fiː/|lệ phí|money you pay for a service|There is a small entrance fee.
+knowledge|noun|/ˈnɒlɪdʒ/|kiến thức|what you know about something|His knowledge of plants is amazing.
+senior|adjective|/ˈsiːniə/|cấp cao, đàn anh|older or more important|Ask one of the senior students.
+weigh|verb|/weɪ/|cân, nặng|to find out how heavy something is|They weighed our bags at the airport.
+leather|noun|/ˈleðə/|da thuộc|animal skin used for shoes and bags|He has a brown leather belt.
+interval|noun|/ˈɪntəvl/|giờ giải lao, khoảng cách|a short break in a play or concert|We bought ice cream in the interval.|intervals
+presenter|noun|/prɪˈzentə/|người dẫn chương trình|a person who introduces a TV or radio show|The presenter is very funny.
+specialist|noun|/ˈspeʃəlɪst/|chuyên gia|a person who knows a lot about one subject|You should see a heart specialist.|specialists
+filling|noun|/ˈfɪlɪŋ/|nhân bánh|the food inside a sandwich or pie|This pie has an apple filling.|fillings
+select|verb|/sɪˈlekt/|chọn lựa|to choose|Select the best answer.|selection
+trainer|noun|/ˈtreɪnə/|huấn luyện viên|a person who teaches people or animals a skill|My trainer helps me at the gym.
+dusty|adjective|/ˈdʌsti/|đầy bụi|covered with dust|The books were old and dusty.
+hedge|noun|/hedʒ/|hàng rào cây|a line of bushes around a garden|There is a hedge between the two gardens.
+remove|verb|/rɪˈmuːv/|gỡ bỏ, dời đi|to take something away|Remove your shoes, please.|removed
+advertising|noun|/ˈædvətaɪzɪŋ/|quảng cáo|telling people about products to sell them|She works in advertising.
+graphics|noun|/ˈɡræfɪks/|đồ họa|pictures made on a computer|The game has great graphics.
+air conditioning|noun|/ˈeə kəndɪʃənɪŋ/|điều hòa không khí|a system that keeps a room cool|Our classroom has air conditioning.
+anniversary|noun|/ˌænɪˈvɜːsəri/|ngày kỷ niệm|a day when you remember a special event|It's my parents' wedding anniversary.
+pond|noun|/pɒnd/|cái ao|a small area of water|There are ducks on the pond.
+dustbin|noun|/ˈdʌstbɪn/|thùng rác|a large container for rubbish|Put the empty box in the dustbin.|dustbins
+dull|adjective|/dʌl/|u ám; tẻ nhạt|not bright; not interesting|It was a dull, grey day.
+replace|verb|/rɪˈpleɪs/|thay thế|to put a new thing in the place of an old one|We need to replace the old fridge.
+salary|noun|/ˈsæləri/|tiền lương|the money you get for your job each month|He gets a good salary.
+profit|noun|/ˈprɒfɪt/|lợi nhuận|the money a business makes|The shop made a profit this year.
+wooden|adjective|/ˈwʊdn/|bằng gỗ|made of wood|They sat on a wooden bench.
+rock|noun|/rɒk/|đá|very hard stone|The boat hit a rock.|rocks
+tropical|adjective|/ˈtrɒpɪkl/|nhiệt đới|from the hottest parts of the world|Mango is a tropical fruit.
+frog|noun|/frɒɡ/|con ếch|a small green animal that jumps|A frog jumped into the pond.|frogs
+exchange|verb|/ɪksˈtʃeɪndʒ/|đổi|to give something and get another thing|I exchanged the shirt for a bigger one.
+bank account|noun|/ˈbæŋk əkaʊnt/|tài khoản ngân hàng|you keep your money at a bank in it|She opened a bank account.|account
+insist|verb|/ɪnˈsɪst/|khăng khăng, nhất định|to say strongly that something must happen|He insisted on paying for dinner.|insisted
+chef|noun|/ʃef/|đầu bếp|a person who cooks in a restaurant|The chef makes great soup.|chefs
+health inspector|noun|/ˈhelθ ɪnspektə/|thanh tra vệ sinh|a person who checks that places are clean|The health inspector visited the kitchen.|health inspectors
+risk|noun|/rɪsk/|rủi ro|the chance that something bad will happen|There is a risk of rain today.
+qualification|noun|/ˌkwɒlɪfɪˈkeɪʃn/|bằng cấp|an exam or course you have passed|You need a qualification to teach.|qualifications
+graduation|noun|/ˌɡrædʒuˈeɪʃn/|lễ tốt nghiệp|when you finish university|My parents came to my graduation.
+curious|adjective|/ˈkjʊəriəs/|tò mò|wanting to know about something|Children are curious about everything.
+essay|noun|/ˈeseɪ/|bài luận|a piece of writing about a subject|I have to write an essay tonight.
+mouse|noun|/maʊs/|chuột máy tính|you move it to control a computer|Click with the left button of the mouse.
+method|noun|/ˈmeθəd/|phương pháp|a way of doing something|This is a new method of teaching.
+vacation|noun|/vəˈkeɪʃn/|kỳ nghỉ|a holiday (American English)|What did you do on vacation?
+buffet|noun|/ˈbʊfeɪ/|tiệc tự chọn|a meal where people take their own food|There was a buffet at the party.
+permission|noun|/pəˈmɪʃn/|sự cho phép|when someone says you can do something|You need permission to leave early.
+improvement|noun|/ɪmˈpruːvmənt/|sự cải thiện|when something gets better|There is an improvement in your work.
+designer|noun|/dɪˈzaɪnə/|nhà thiết kế|a person who draws plans for clothes or things|The designer showed us her new dresses.|designers
+ambition|noun|/æmˈbɪʃn/|tham vọng, hoài bão|something you want very much to do|His ambition is to be a pilot.
+cotton|noun|/ˈkɒtn/|vải bông|cloth made from a plant|I like cotton shirts in summer.
+hut|noun|/hʌt/|túp lều|a small, simple building|They slept in a wooden hut.
+access|noun|/ˈækses/|lối vào, quyền truy cập|a way to enter a place or use something|There is no access to the beach from here.
+responsible|adjective|/rɪˈspɒnsəbl/|có trách nhiệm|able to be trusted to do the right thing|She is a very responsible girl.
+detective|noun|/dɪˈtektɪv/|thám tử|a person who tries to find who did a crime|The detective found the thief.
+fascinating|adjective|/ˈfæsɪneɪtɪŋ/|hấp dẫn, lôi cuốn|very interesting|It was a fascinating talk.
+personality|noun|/ˌpɜːsəˈnæləti/|tính cách|what kind of person you are|He has a friendly personality.
+poster|noun|/ˈpəʊstə/|áp phích|a large picture or notice on a wall|There is a poster for the concert.|posters
+photocopy|noun|/ˈfəʊtəʊkɒpi/|bản phô tô|a copy of a paper made by a machine|I need a photocopy of your passport.|photocopies
+gradually|adverb|/ˈɡrædʒuəli/|dần dần|slowly, a little at a time|The weather is gradually getting warmer.
+doll|noun|/dɒl/|búp bê|a toy that looks like a person|She has a doll with long hair.|dolls
+reader|noun|/ˈriːdə/|độc giả|a person who reads|The writer thanked her readers.|readers
+unbreakable|adjective|/ʌnˈbreɪkəbl/|không thể vỡ|impossible to break|These plastic cups are unbreakable.
+postpone|verb|/pəˈspəʊn/|hoãn lại|to change to a later time|They postponed the match.
+mate|noun|/meɪt/|bạn bè (thân mật)|a friend|I'm meeting my mates tonight.|mates
+packet|noun|/ˈpækɪt/|gói|a small box or bag that food is sold in|I bought a packet of biscuits.
+silver|adjective|/ˈsɪlvə/|bạc, màu bạc|with the colour of the metal silver|She wore silver shoes.
+singer|noun|/ˈsɪŋə/|ca sĩ|a person who sings|The singer has a lovely voice.|singers
+kiosk|noun|/ˈkiːɒsk/|quầy bán hàng nhỏ|a very small shop with an open window|We bought water at the kiosk.
+lemon|noun|/ˈlemən/|quả chanh vàng|a yellow fruit with a sour taste|Put some lemon in your tea.
+repair|verb|/rɪˈpeə/|sửa chữa|to fix something that is broken|He repaired my bicycle.|repaired;repairs
+describe|verb|/dɪˈskraɪb/|miêu tả|to say what someone or something is like|Can you describe your bag?|describes
+grape|noun|/ɡreɪp/|quả nho|a small green or purple fruit|I bought some grapes for the picnic.|grapes
+skirt|noun|/skɜːt/|chân váy|a piece of clothing for a woman that hangs from the waist|She wore a black skirt.|skirts
+hit|verb|/hɪt/|đập trúng, va vào|to touch something hard and fast|The ball hit the window.
+seashore|noun|/ˈsiːʃɔː/|bờ biển|the land next to the sea|We found shells on the seashore.
+language|noun|/ˈlæŋɡwɪdʒ/|ngôn ngữ|the words that people in a country speak|She speaks three languages.|languages
+lounge|noun|/laʊndʒ/|phòng khách, phòng chờ|a room for sitting and relaxing|Dad is reading in the lounge.
+nervous|adjective|/ˈnɜːvəs/|hồi hộp, lo lắng|a little afraid|I feel nervous before exams.
+colleague|noun|/ˈkɒliːɡ/|đồng nghiệp|a person you work with|My colleagues are very friendly.|colleagues
+poet|noun|/ˈpəʊɪt/|nhà thơ|a person who writes poems|He is a famous poet.
+writer|noun|/ˈraɪtə/|nhà văn|a person who writes books|She is my favourite writer.
+bank|noun|/bæŋk/|ngân hàng|a place that keeps people's money|The bank is closed today.|banks
+kid|noun|/kɪd/|trẻ con (thân mật)|a child|The kids are playing outside.|kids
+weekday|noun|/ˈwiːkdeɪ/|ngày trong tuần|any day from Monday to Friday|The shop opens at nine on weekdays.
+borrow|verb|/ˈbɒrəʊ/|mượn|to use something and give it back later|Can I borrow your pen?|borrowing
+scarf|noun|/skɑːf/|khăn quàng|you wear it around your neck|She put on a warm scarf.
+nearby|adjective|/ˌnɪəˈbaɪ/|gần đó|not far away|We ate at a nearby café.
+singing|noun|/ˈsɪŋɪŋ/|ca hát|making music with your voice|She has singing lessons on Mondays.
+properly|adverb|/ˈprɒpəli/|đúng cách, tử tế|in the right way|I can't see properly without glasses.
+guest|noun|/ɡest/|khách mời, khách trọ|a person who visits or stays in a hotel|We have guests for dinner.|guests
+unfriendly|adjective|/ʌnˈfrendli/|không thân thiện|not kind or nice to people|The waiter was very unfriendly.
+brain|noun|/breɪn/|bộ não, trí óc|the part of your body that thinks|You've got a good brain.
+accept|verb|/əkˈsept/|chấp nhận|to say yes to something|He accepted the job.|accepted
+motorway|noun|/ˈməʊtəweɪ/|đường cao tốc|a wide road for fast traffic|There was an accident on the motorway.
+sunshine|noun|/ˈsʌnʃaɪn/|ánh nắng|light and warmth from the sun|We sat in the sunshine.
+disco|noun|/ˈdɪskəʊ/|sàn nhảy|a place or party where people dance|We danced all night at the disco.|discos
+midnight|noun|/ˈmɪdnaɪt/|nửa đêm|twelve o'clock at night|The party ended at midnight.
+fridge|noun|/frɪdʒ/|tủ lạnh|a machine that keeps food cold|Put the milk in the fridge.
+hill walking|noun|/ˈhɪl wɔːkɪŋ/|đi bộ trên đồi|walking in the hills for fun|Hill walking is popular in Scotland.
+pop star|noun|/ˈpɒp stɑː/|ngôi sao nhạc pop|a famous singer of pop music|My sister wants to be a pop star.|pop stars;pop-stars
+ski jumping|noun|/ˈskiː dʒʌmpɪŋ/|nhảy xa trượt tuyết|a winter sport where people jump on skis|Ski jumping is very popular in Norway.
+midday|noun|/ˌmɪdˈdeɪ/|giữa trưa|twelve o'clock in the day|We stopped for lunch at midday.
+boss|noun|/bɒs/|sếp|the person who tells workers what to do|My boss is very kind.
+photographer|noun|/fəˈtɒɡrəfə/|nhiếp ảnh gia|a person who takes photos as a job|The photographer asked us to smile.|photographers;photography
+hunt|verb|/hʌnt/|tìm kiếm, săn|to look for something for a long time|I hunted for my keys all morning.|hunting
+butterfly|noun|/ˈbʌtəflaɪ/|con bướm|an insect with colourful wings|A butterfly landed on the flower.|butterflies
+narrow|adjective|/ˈnærəʊ/|hẹp|not wide|We walked along a narrow path.
+runner|noun|/ˈrʌnə/|người chạy|a person who runs|The first runner finished in ten minutes.|runners
+payment|noun|/ˈpeɪmənt/|khoản thanh toán|money that you pay|You can make a payment online.
+rabbit|noun|/ˈræbɪt/|con thỏ|a small animal with long ears|The rabbit ran into the grass.|rabbits
+apply|verb|/əˈplaɪ/|nộp đơn|to ask for a job or place in writing|She applied to three colleges.|applied;applying
+amazing|adjective|/əˈmeɪzɪŋ/|tuyệt vời, kinh ngạc|very surprising and good|The view was amazing.
+waiter|noun|/ˈweɪtə/|bồi bàn nam|a man who brings food in a restaurant|The waiter gave us the menu.|waiters
+healthy|adjective|/ˈhelθi/|lành mạnh|good for your body|Fruit is a healthy snack.
+sightseeing|noun|/ˈsaɪtsiːɪŋ/|tham quan|visiting famous places as a tourist|We went sightseeing in Rome.
+proper|adjective|/ˈprɒpə/|đúng nghĩa, đàng hoàng|real or right|You need a proper meal, not just a snack.
+intend|verb|/ɪnˈtend/|dự định|to plan to do something|I intend to study abroad next year.|intended;intending
+fault|noun|/fɔːlt/|lỗi|when a bad thing happens because of someone|It's not your fault.
+several|determiner|/ˈsevrəl/|một vài, nhiều|some, more than two|I've seen that film several times.
+clifftop|noun|/ˈklɪftɒp/|đỉnh vách đá|the top of a cliff by the sea|We walked along the clifftop.
+butter|noun|/ˈbʌtə/|bơ|soft yellow food made from milk|Put some butter on the bread.
+continue|verb|/kənˈtɪnjuː/|tiếp tục|to not stop doing something|We continued our walk after lunch.|continues;continued
+enjoy|verb|/ɪnˈdʒɔɪ/|thích thú, tận hưởng|to like doing something|I enjoy playing chess.|enjoys;enjoyed
+middle|noun|/ˈmɪdl/|phần giữa|the centre part of something|He sat in the middle of the room.
+lucky|adjective|/ˈlʌki/|may mắn|having good things happen by chance|You're lucky to live near the sea.|luckily
+# basic (used only when a part has too few other words)
+wild|adjective|/waɪld/|hoang dã|living in nature, not with people|You can see wild elephants in some parks.
+feed|verb|/fiːd/|cho ăn|to give food to an animal or a person|I feed my cat twice a day.|fed
+tail|noun|/teɪl/|cái đuôi|the long part at the back of an animal's body|My dog moves its tail when it is happy.
+wing|noun|/wɪŋ/|cánh|the part of a bird or insect that it uses to fly|The bird has a broken wing.
+insect|noun|/ˈɪnsekt/|côn trùng|a very small animal with six legs|A bee is an insect that makes honey.
+dolphin|noun|/ˈdɒlfɪn/|cá heo|a clever sea animal that jumps out of the water|We saw a dolphin near our boat.
+penguin|noun|/ˈpeŋɡwɪn/|chim cánh cụt|a black and white sea bird that can't fly|A penguin swims very well but it can't fly.
+spider|noun|/ˈspaɪdə/|con nhện|a small animal with eight legs|There is a big spider on the wall.
+bee|noun|/biː/|con ong|a flying insect that makes honey|A bee flies from flower to flower.
+snake|noun|/sneɪk/|con rắn|a long, thin animal with no legs|The snake moved quietly through the grass.
+camel|noun|/ˈkæml/|lạc đà|a large animal that lives in hot, dry places|We rode a camel in the desert.
+safari|noun|/səˈfɑːri/|chuyến đi xem thú hoang dã|a trip to see wild animals, often in Africa|They saw lions on a safari in Kenya.
+farm|noun|/fɑːm/|nông trại|land where people keep animals or grow food|My uncle has a hundred cows on his farm.
+drawing|noun|/ˈdrɔːɪŋ/|bức vẽ|a picture made with a pencil or pen|She did a drawing of her cat.|drawings
+gallery|noun|/ˈɡæləri/|phòng tranh|a building where people look at art|We looked at modern art in the gallery.
+artist|noun|/ˈɑːtɪst/|họa sĩ, nghệ sĩ|a person who paints, draws or makes art|The artist sold ten pictures last month.
+pattern|noun|/ˈpætn/|hoa văn, họa tiết|lines, shapes and colours that are repeated|Her dress has a flower pattern.
+colourful|adjective|/ˈkʌləfl/|nhiều màu sắc|with a lot of bright colours|The market is full of colourful fruit.
+postcard|noun|/ˈpəʊstkɑːd/|bưu thiếp|a card with a picture that you send when you travel|I sent my grandma a postcard from Paris.
+museum|noun|/mjuˈziːəm/|bảo tàng|a building with old or interesting things to look at|The museum has clothes from 200 years ago.
+hurt|verb|/hɜːt/|làm đau, bị đau|to feel pain, or to cause pain|My feet hurt after the long walk.|hurts;hurting
+pain|noun|/peɪn/|cơn đau|the bad feeling when part of your body hurts|I have a pain in my back.
+broken|adjective|/ˈbrəʊkən/|bị gãy, bị hỏng|in pieces, or not working|He can't write because he has a broken arm.
+toothache|noun|/ˈtuːθeɪk/|đau răng|a pain in your tooth|I had toothache, so I went to the dentist.
+stomach ache|noun|/ˈstʌmək eɪk/|đau bụng|a pain in your stomach|He ate too much and got a stomach ache.|stomach-ache
+headache|noun|/ˈhedeɪk/|đau đầu|a pain in your head|The loud music gave me a headache.
+temperature|noun|/ˈtemprətʃə/|nhiệt độ; sốt|how hot or cold something is|The nurse took my temperature.
+medicine|noun|/ˈmedsn/|thuốc|something you take when you are ill to get better|Take this medicine three times a day.
+dentist|noun|/ˈdentɪst/|nha sĩ|a person who looks after your teeth|The dentist looked at my teeth.
+accident|noun|/ˈæksɪdənt/|tai nạn|something bad that happens and hurts someone or breaks something|He broke his leg in a car accident.
+ambulance|noun|/ˈæmbjələns/|xe cứu thương|a car that takes ill people to hospital|Call an ambulance! She can't move.
+cough|noun|/kɒf/|ho|when air comes out of your mouth with a loud sound because you are ill|I have a bad cough and a cold.
+nurse|noun|/nɜːs/|y tá|a person who looks after ill people in a hospital|The nurse gave me some water.
+get better|phrase|/ɡet ˈbetə/|khỏe hơn, tiến bộ hơn|to become well again, or to improve|I hope you get better soon.|getting better;got better;gets better
+fever|noun|/ˈfiːvə/|cơn sốt|a high body temperature because you are ill|She stayed in bed because she had a fever.
+tent|noun|/tent/|cái lều|a small house made of cloth that you sleep in outdoors|We slept in a tent for two nights.
+sleeping bag|noun|/ˈsliːpɪŋ bæɡ/|túi ngủ|a warm bag that you sleep in when you camp|Bring a sleeping bag because it gets cold at night.
+barbecue|noun|/ˈbɑːbɪkjuː/|tiệc nướng ngoài trời|a meal cooked on a fire outdoors|We had a barbecue on the beach.
+countryside|noun|/ˈkʌntrisaɪd/|vùng nông thôn|land with fields and trees, outside towns|They live in the countryside, far from the city.
+forest|noun|/ˈfɒrɪst/|khu rừng|a large area with many trees|It is easy to get lost in the forest.
+lake|noun|/leɪk/|hồ|a large area of water with land all around it|We went fishing on the lake.
+hill|noun|/hɪl/|ngọn đồi|a high piece of land, smaller than a mountain|We walked up the hill to see the view.
+torch|noun|/tɔːtʃ/|đèn pin|a small light that you carry in your hand|It was dark, so I used my torch.
+map|noun|/mæp/|bản đồ|a picture that shows where places are|Look at the map to find the station.
+picnic|noun|/ˈpɪknɪk/|buổi dã ngoại|a meal that you eat outside, often on the grass|Let's have a picnic in the park.
+outdoors|adverb|/ˌaʊtˈdɔːz/|ngoài trời|not inside a building|In summer we eat outdoors.
+path|noun|/pɑːθ/|lối đi, đường mòn|a small way for people to walk on|Follow this path to the lake.
+nature|noun|/ˈneɪtʃə/|thiên nhiên|all the plants, animals and places not made by people|I love being in nature, away from the city.
+jacket|noun|/ˈdʒækɪt/|áo khoác|a short coat|Take your jacket. It's cold outside.
+gloves|noun|/ɡlʌvz/|găng tay|things you wear on your hands when it is cold|My hands are cold. Where are my gloves?|glove
+jumper|noun|/ˈdʒʌmpə/|áo len chui đầu|a warm piece of clothing for the top of your body|My aunt made me a warm jumper.
+trainers|noun|/ˈtreɪnəz/|giày thể thao|shoes for sport|You need trainers for the PE lesson.
+boots|noun|/buːts/|đôi ủng, bốt|strong shoes that cover your foot and part of your leg|Wear boots when you walk in the snow.
+uniform|noun|/ˈjuːnɪfɔːm/|đồng phục|the special clothes that you wear at school or work|Our school uniform is blue and white.|uniforms
+pocket|noun|/ˈpɒkɪt/|túi (quần, áo)|the part of your clothes where you can put small things|My keys are in my coat pocket.
+striped|adjective|/straɪpt/|có sọc|with lines of different colours|He is wearing a striped shirt.|stripes
+size|noun|/saɪz/|kích cỡ|how big or small something is|What size shoes do you take?
+fashion|noun|/ˈfæʃn/|thời trang|the style of clothes that is popular now|She loves fashion and buys new clothes every month.
+fashionable|adjective|/ˈfæʃnəbl/|hợp thời trang|popular at this time|Short jackets are fashionable this year.
+casual|adjective|/ˈkæʒuəl/|(quần áo) thường ngày, thoải mái|(of clothes) comfortable, not for special days|I wear casual clothes at the weekend.
+comfortable|adjective|/ˈkʌmftəbl/|thoải mái, dễ chịu|nice to wear, sit on or sleep in|These old shoes are really comfortable.
+uncomfortable|adjective|/ʌnˈkʌmftəbl/|không thoải mái|not nice to wear, sit on or sleep in|This hard chair is very uncomfortable.
+belt|noun|/belt/|thắt lưng|a long thin thing you wear around the middle of your body|These trousers are too big. I need a belt.
+raincoat|noun|/ˈreɪnkəʊt/|áo mưa|a coat that keeps you dry in the rain|Put on your raincoat. It's raining.
+necklace|noun|/ˈnekləs/|dây chuyền, vòng cổ|jewellery that you wear around your neck|She wears a gold necklace.
+earrings|noun|/ˈɪərɪŋz/|bông tai|jewellery that you wear on your ears|Her silver earrings are beautiful.
+umbrella|noun|/ʌmˈbrelə/|cái ô, cái dù|a thing you hold over your head in the rain|Take an umbrella. It might rain.
+sunglasses|noun|/ˈsʌnɡlɑːsɪz/|kính râm|dark glasses that you wear in the sun|The sun is strong. Put on your sunglasses.
+wallet|noun|/ˈwɒlɪt/|ví (nam)|a small thing for money and cards that goes in a pocket|He took some money out of his wallet.
+purse|noun|/pɜːs/|ví (nữ)|a small bag for money, often used by women|She left her purse on the bus.
+backpack|noun|/ˈbækpæk/|ba lô|a bag that you carry on your back|I carry my books in a backpack.|rucksack
+online|adverb|/ˌɒnˈlaɪn/|trực tuyến, trên mạng|on the internet|I bought these tickets online.
+website|noun|/ˈwebsaɪt/|trang web|pages about something on the internet|You can find the times on the school website.
+download|verb|/ˌdaʊnˈləʊd/|tải xuống|to copy something from the internet to your computer or phone|You can download the app for free.
+upload|verb|/ˌʌpˈləʊd/|tải lên|to put something from your computer or phone on the internet|I will upload our photos tonight.
+screen|noun|/skriːn/|màn hình|the flat part of a phone, TV or computer where you see pictures|The screen on my phone is broken.
+keyboard|noun|/ˈkiːbɔːd/|bàn phím|the part of a computer with letters that you press|I dropped coffee on my keyboard.
+printer|noun|/ˈprɪntə/|máy in|a machine that puts words and pictures on paper|The printer has no more paper.
+laptop|noun|/ˈlæptɒp/|máy tính xách tay|a small computer that you can carry|She takes her laptop to work.
+battery|noun|/ˈbætri/|pin|the thing that gives power to a phone or a toy|My phone battery is nearly dead.
+password|noun|/ˈpɑːswɜːd/|mật khẩu|a secret word that you need to open something online|Don't tell anyone your password.
+click|verb|/klɪk/|nhấp chuột|to press a button on a computer mouse|To open the picture, click here.
+text message|noun|/ˈtekst ˌmesɪdʒ/|tin nhắn|written words that you send from a phone|I got a text message from my mum.|text messages;send you a text;texts
+technology|noun|/tekˈnɒlədʒi/|công nghệ|new machines and ideas made with science|Phone technology changes every year.
+invention|noun|/ɪnˈvenʃn/|phát minh|a new thing that someone makes for the first time|The telephone was a very important invention.|inventions
+invent|verb|/ɪnˈvent/|phát minh ra|to make something completely new|Who was the first person to invent the light bulb?|invented
+engineer|noun|/ˌendʒɪˈnɪə/|kỹ sư|a person who plans and makes machines, roads or bridges|The engineer is planning a new bridge.
+machine|noun|/məˈʃiːn/|máy móc|a thing with moving parts that does a job|The coffee machine isn't working.
+meal|noun|/miːl/|bữa ăn|the food you eat at one time, like lunch or dinner|We had a big meal at the restaurant.
+snack|noun|/snæk/|đồ ăn nhẹ|a small amount of food that you eat between meals|I had a banana as a snack.
+dessert|noun|/dɪˈzɜːt/|món tráng miệng|sweet food that you eat at the end of dinner|We had ice cream for dessert.|desserts
+delicious|adjective|/dɪˈlɪʃəs/|rất ngon|very good to eat|This soup is delicious!
+vegetables|noun|/ˈvedʒtəblz/|rau củ|plants that you eat, like carrots and potatoes|Eat more fruit and vegetables.|vegetable
+menu|noun|/ˈmenjuː/|thực đơn|the list of food you can order in a restaurant|Can we see the menu, please?
+recipe|noun|/ˈresəpi/|công thức nấu ăn|a list of what you need and how to cook something|This cake recipe is easy to follow.
+bake|verb|/beɪk/|nướng (bánh)|to cook bread or cakes in an oven|My mum is going to bake a cake for me.|baked;baking
+fry|verb|/fraɪ/|chiên, rán|to cook something in hot oil|Please fry the eggs in a little oil.|fried
+boil|verb|/bɔɪl/|luộc, đun sôi|to cook something in very hot water|You need to boil the potatoes for 15 minutes.|boiled
+grill|verb|/ɡrɪl/|nướng (vỉ)|to cook food over or under a strong heat|Dad likes to grill fish in the garden.|grilled;grilling
+spicy|adjective|/ˈspaɪsi/|cay|with a strong, hot taste|This curry is too spicy for me.
+fresh|adjective|/freʃ/|tươi|just made or picked, not old|I buy fresh bread every morning.
+sauce|noun|/sɔːs/|nước xốt, nước chấm|something wet that you put on food to give it more taste|I'd like some tomato sauce with my chips.
+bowl|noun|/bəʊl/|cái bát, tô|a deep round dish for soup or rice|I ate a big bowl of noodles.
+slice|noun|/slaɪs/|lát, miếng|a thin piece of bread, cake or meat|Would you like a slice of cake?
+book a table|phrase|/bʊk ə ˈteɪbl/|đặt bàn|to ask a restaurant to keep a table for you|I'd like to book a table for four people.|booked a table
+hungry|adjective|/ˈhʌŋɡri/|đói|wanting to eat|I'm hungry. Is lunch ready?
+thirsty|adjective|/ˈθɜːsti/|khát|wanting to drink|I was thirsty after the race, so I drank some water.
+cafeteria|noun|/ˌkæfəˈtɪəriə/|căng tin|a place in a school or office where you buy and eat food|Students have lunch in the cafeteria.|canteen
+steak|noun|/steɪk/|bít tết|a thick piece of meat|Dad ordered steak and chips.
+omelette|noun|/ˈɒmlət/|trứng tráng, ốp lết|a dish made from eggs|He made an omelette with three eggs.
+relative|noun|/ˈrelətɪv/|họ hàng|a person in your family|I stayed with a relative in London.
+cousin|noun|/ˈkʌzn/|anh chị em họ|the child of your aunt or uncle|My cousin and I are the same age.
+neighbour|noun|/ˈneɪbə/|hàng xóm|a person who lives near you|Our neighbour has a very noisy dog.|neighbours
+classmate|noun|/ˈklɑːsmeɪt/|bạn cùng lớp|a person in your class at school|My classmate helped me with my maths.|classmates
+friendly|adjective|/ˈfrendli/|thân thiện|kind and nice to other people|The people in this town are very friendly.
+polite|adjective|/pəˈlaɪt/|lịch sự|speaking and acting in a nice way to others|A polite child always says "please".
+clever|adjective|/ˈklevə/|thông minh|quick to learn and understand things|She is very clever and gets top marks.
+shy|adjective|/ʃaɪ/|nhút nhát|afraid to talk to people you don't know|He is shy and doesn't talk much in class.
+quiet|adjective|/ˈkwaɪət/|yên tĩnh, ít nói|with little noise, or not talking much|The library is a quiet place.|quieter
+naughty|adjective|/ˈnɔːti/|nghịch ngợm, hư|(of a child) behaving badly|The naughty boy threw his food on the floor.
+beard|noun|/bɪəd/|râu|the hair on a man's face|My grandfather has a long white beard.
+curly|adjective|/ˈkɜːli/|(tóc) xoăn|(of hair) with round shapes, not straight|My sister has curly hair.
+blonde|adjective|/blɒnd/|(tóc) vàng|(of hair) light yellow|The girl with blonde hair is my cousin.|blond
+tall|adjective|/tɔːl/|cao|high from the feet to the head|He is tall, so he is good at basketball.|taller
+look like|phrasal verb|/lʊk laɪk/|trông giống|to have the same face or shape as someone|You look like your mother.|looks like;looked like
+get on well with|phrase|/ɡet ɒn wel wɪð/|hòa hợp với|to be good friends with someone|I get on well with my brother.|get on well;got on well
+married|adjective|/ˈmærid/|đã kết hôn|having a husband or wife|My aunt is married to a doctor.
+grandparents|noun|/ˈɡrænpeərənts/|ông bà|the parents of your mother or father|My grandparents live in a small village.|grandparent
+worried|adjective|/ˈwʌrid/|lo lắng|not happy because you think something bad may happen|I'm worried about my exam tomorrow.
+excited|adjective|/ɪkˈsaɪtɪd/|hào hứng, phấn khích|very happy about something that is going to happen|The children are excited about the holiday.
+exciting|adjective|/ɪkˈsaɪtɪŋ/|thú vị, hấp dẫn|making you feel very happy and interested|It was an exciting game and we won!
+bored|adjective|/bɔːd/|cảm thấy chán|not interested and with nothing to do|I'm bored. Let's go out.
+boring|adjective|/ˈbɔːrɪŋ/|nhàm chán|not interesting|The lesson was boring and I nearly fell asleep.
+surprised|adjective|/səˈpraɪzd/|ngạc nhiên|feeling that you didn't know something would happen|I was surprised to see him at the party.
+disappointed|adjective|/ˌdɪsəˈpɔɪntɪd/|thất vọng|sad because something was not as good as you wanted|She was disappointed when her team lost.
+upset|adjective|/ʌpˈset/|buồn, khó chịu|sad or angry about something|He was upset because he broke his phone.
+angry|adjective|/ˈæŋɡri/|tức giận|feeling that you want to shout because something is wrong|Mum was angry when I came home late.
+afraid|adjective|/əˈfreɪd/|sợ|feeling that something can hurt you|I'm afraid of snakes.
+scared|adjective|/skeəd/|sợ hãi|afraid|The little girl was scared of the dark.
+scary|adjective|/ˈskeəri/|đáng sợ|making you feel afraid|I couldn't sleep after that scary film.|frightening
+tired|adjective|/ˈtaɪəd/|mệt mỏi|needing to rest or sleep|I'm tired because I went to bed late.
+lonely|adjective|/ˈləʊnli/|cô đơn|sad because you are not with other people|She felt lonely in the new city.
+proud|adjective|/praʊd/|tự hào|happy about something good that you or your family did|My parents were proud of my good marks.
+pleased|adjective|/pliːzd/|hài lòng|happy about something|I'm pleased with my new room.
+glad|adjective|/ɡlæd/|vui mừng|happy|I'm glad you can come to my party.
+unhappy|adjective|/ʌnˈhæpi/|không vui|sad|He was unhappy at his old school.
+comedy|noun|/ˈkɒmədi/|phim hài, hài kịch|a funny film or play|We laughed a lot at the comedy.|comedies
+horror film|noun|/ˈhɒrə fɪlm/|phim kinh dị|a film that makes you very afraid|I closed my eyes during the horror film.|horror;horror films
+cartoon|noun|/kɑːˈtuːn/|phim hoạt hình|a film made with drawings|My little brother loves this cartoon.|cartoons
+science fiction|noun|/ˌsaɪəns ˈfɪkʃn/|khoa học viễn tưởng|stories about the future, space or new technology|I like science fiction stories about life on Mars.|sci-fi
+actress|noun|/ˈæktrəs/|nữ diễn viên|a woman who plays a part in a film or play|The actress won a prize for her last film.
+ending|noun|/ˈendɪŋ/|kết thúc (phim, truyện)|the last part of a story or film|The film has a very sad ending.
+character|noun|/ˈkærəktə/|nhân vật|a person in a story or film|My favourite character in the book is Hermione.
+director|noun|/dəˈrektə/|đạo diễn|the person who tells the actors what to do|The director made three films last year.|directors
+programme|noun|/ˈprəʊɡræm/|chương trình (TV)|something you watch on TV or listen to on the radio|There's a good programme on TV tonight.|programmes
+latest|adjective|/ˈleɪtɪst/|mới nhất|the newest|Have you seen her latest film?
+seat|noun|/siːt/|chỗ ngồi|a place where you can sit|Is this seat free?|seats
+romantic|adjective|/rəʊˈmæntɪk/|lãng mạn|about love|They watched a romantic film together.
+shelf|noun|/ʃelf/|kệ, giá|a flat piece of wood on a wall for books or other things|Put the book back on the shelf.|shelves;bookshelf;bookcase;bookshelves
+cupboard|noun|/ˈkʌbəd/|tủ (đựng đồ)|a piece of furniture with doors where you keep things|The cups are in the kitchen cupboard.
+drawer|noun|/drɔː/|ngăn kéo|the part of a desk that you pull out to put things in|My passport is in the top drawer.|drawers
+cooker|noun|/ˈkʊkə/|bếp nấu|a machine in the kitchen for making hot food|Don't touch the cooker. It's hot.
+lamp|noun|/læmp/|đèn bàn|a small light that you put on a table|I read in bed with a small lamp.
+curtain|noun|/ˈkɜːtn/|rèm cửa|a long piece of cloth that covers a window|Close the curtain. The sun is too bright.
+pillow|noun|/ˈpɪləʊ/|cái gối|a soft thing for your head in bed|I can't sleep without a soft pillow.
+mirror|noun|/ˈmɪrə/|cái gương|a piece of glass where you can see your face|She looked in the mirror and brushed her hair.
+upstairs|adverb|/ˌʌpˈsteəz/|ở tầng trên|on a higher floor of a building|My bedroom is upstairs.
+downstairs|adverb|/ˌdaʊnˈsteəz/|ở tầng dưới|on a lower floor of a building|The kitchen is downstairs.
+garage|noun|/ˈɡærɑːʒ/|nhà để xe, ga ra|a building where you keep a car|Dad's car is in the garage.
+move house|phrase|/muːv haʊs/|chuyển nhà|to go and live in a different home|We are going to move house next month.|moving house;moved house
+housework|noun|/ˈhaʊswɜːk/|việc nhà|jobs like cleaning and washing at home|I help my mum with the housework.
+tidy|adjective|/ˈtaɪdi/|gọn gàng|with everything in the right place|Your room is very tidy today!
+neighbourhood|noun|/ˈneɪbəhʊd/|khu phố, khu dân cư|the area where you live|There are two parks in my neighbourhood.
+trip|noun|/trɪp/|chuyến đi|when you go to a place and come back|We went on a school trip to the zoo.|trips
+journey|noun|/ˈdʒɜːni/|hành trình|when you travel from one place to another|The journey by train takes three hours.|journeys
+tour guide|noun|/ˈtʊə ɡaɪd/|hướng dẫn viên du lịch|a person who shows tourists interesting places|The tour guide told us about the old castle.
+tourist|noun|/ˈtʊərɪst/|khách du lịch|a person who visits a place on holiday|The city is full of tourists in summer.|tourists
+guidebook|noun|/ˈɡaɪdbʊk/|sách hướng dẫn du lịch|a book with information for tourists|The guidebook says this café is good.|guidebooks
+suitcase|noun|/ˈsuːtkeɪs/|va li|a big bag with a handle for your clothes when you travel|My suitcase is too heavy to carry.|suitcases
+luggage|noun|/ˈlʌɡɪdʒ/|hành lý|all the bags that you take when you travel|You can leave your luggage at the hotel.
+passport|noun|/ˈpɑːspɔːt/|hộ chiếu|a small book you need to go to another country|You must show your passport at the airport.
+flight|noun|/flaɪt/|chuyến bay|a journey by plane|Our flight leaves at 7 a.m.|flights
+airport|noun|/ˈeəpɔːt/|sân bay|a place where planes come and go|We arrived at the airport two hours early.
+delayed|adjective|/dɪˈleɪd/|bị trễ, hoãn|later than it should be|The plane was delayed because of the snow.
+abroad|adverb|/əˈbrɔːd/|ở nước ngoài|in or to another country|My sister wants to study abroad.
+foreign|adjective|/ˈfɒrən/|thuộc nước ngoài|from another country|Can you speak a foreign language?
+receptionist|noun|/rɪˈsepʃənɪst/|nhân viên lễ tân|a person who says hello and helps you at a hotel or office|The receptionist gave us the key to our room.
+reception|noun|/rɪˈsepʃn/|quầy lễ tân|the place where you go first in a hotel or office|Please leave your key at reception.
+check in|phrasal verb|/tʃek ɪn/|làm thủ tục nhận phòng / lên máy bay|to say you have arrived at a hotel or airport|You can check in at the hotel after 2 p.m.|check-in
+island|noun|/ˈaɪlənd/|hòn đảo|land with water all around it|You can only get to the island by boat.|islands
+coast|noun|/kəʊst/|bờ biển, vùng ven biển|the land next to the sea|They have a house on the coast.|seaside
+beach|noun|/biːtʃ/|bãi biển|the sand next to the sea|The children are playing on the beach.
+sunbathe|verb|/ˈsʌnbeɪð/|tắm nắng|to lie in the sun|I like to sunbathe and read a book.
+suncream|noun|/ˈsʌnkriːm/|kem chống nắng|something you put on your skin to protect it from the sun|Put on some suncream before you go to the beach.
+relax|verb|/rɪˈlæks/|thư giãn|to rest and feel calm|I like to relax with a good book.|relaxing;relaxed
+pilot|noun|/ˈpaɪlət/|phi công|a person who flies a plane|The pilot said the weather was good for flying.
+mechanic|noun|/məˈkænɪk/|thợ máy, thợ sửa xe|a person who repairs cars and machines|The mechanic says my car will be ready tomorrow.
+cleaner|noun|/ˈkliːnə/|nhân viên vệ sinh|a person whose job is to wash floors and tidy rooms|The cleaner washes the office floor every night.
+factory|noun|/ˈfæktri/|nhà máy|a building where people make things with machines|My uncle works in a car factory.|factories
+manager|noun|/ˈmænɪdʒə/|quản lý|a person who controls a shop, team or company|I want to speak to the manager of this shop.
+interview|noun|/ˈɪntəvjuː/|cuộc phỏng vấn|a meeting where someone asks you questions, often for a job|She wore a suit to her job interview.|interviews
+experience|noun|/ɪkˈspɪəriəns/|kinh nghiệm; trải nghiệm|what you know because you did it before|You need some experience for this job.
+career|noun|/kəˈrɪə/|sự nghiệp|the job or jobs that you do for a long time|She wants a career in medicine.|careers
+part-time|adjective|/ˌpɑːt ˈtaɪm/|bán thời gian|for only some hours of the day or week|He has a part-time job on Saturdays.
+earn|verb|/ɜːn/|kiếm (tiền)|to get money for the work you do|Doctors earn more than waiters.|earning;earned
+apply for|phrasal verb|/əˈplaɪ fɔː/|nộp đơn xin|to ask for a job or a place at a school|I want to apply for a job at the library.|applied for
+company|noun|/ˈkʌmpəni/|công ty|a business that makes or sells things|He works for a big computer company.
+meeting|noun|/ˈmiːtɪŋ/|cuộc họp|when people come together to talk about something|We have a meeting at ten o'clock.|meetings
+builder|noun|/ˈbɪldə/|thợ xây|a person who makes houses|The builder finished our new wall today.
+secretary|noun|/ˈsekrətri/|thư ký|a person who writes letters and answers the phone in an office|Ask the secretary for the form.
+customer|noun|/ˈkʌstəmə/|khách hàng|a person who buys something in a shop|The customer wanted to change the shirt.|customers
+shop assistant|noun|/ˈʃɒp əˌsɪstənt/|nhân viên bán hàng|a person who helps you in a shop|The shop assistant found my size.
+price|noun|/praɪs/|giá tiền|how much money something costs|What is the price of this bag?|prices
+cost|verb|/kɒst/|có giá là|to have a price|How much does this phone cost?|costs
+expensive|adjective|/ɪkˈspensɪv/|đắt|costing a lot of money|This watch is too expensive for me.
+cheap|adjective|/tʃiːp/|rẻ|not costing much money|The food here is good and cheap.|cheaper;cheapest
+on sale|phrase|/ɒn seɪl/|đang bán / đang giảm giá|you can buy it now, sometimes for less money|These boots are on sale for half price.|in the sale;for sale;sales
+receipt|noun|/rɪˈsiːt/|biên lai|the paper you get in a shop after you pay|Keep the receipt if you want to change the shoes.
+cash|noun|/kæʃ/|tiền mặt|coins and paper money|Can I pay by card? I don't have any cash.
+pay by card|phrase|/peɪ baɪ kɑːd/|trả bằng thẻ|to use a plastic card from a bank to buy something|You can pay by card in this shop.
+lend|verb|/lend/|cho mượn|to give something to someone for a short time|Can you lend me ten dollars until Friday?|lent
+pound|noun|/paʊnd/|đồng bảng Anh|the money used in the UK|This pen costs one pound.|pounds
+half price|noun|/ˌhɑːf ˈpraɪs/|nửa giá|50% of the usual cost|Tickets are half price for children.
+market|noun|/ˈmɑːkɪt/|chợ|a place, often outside, where people sell things|We buy fruit at the market.|markets
+sell|verb|/sel/|bán|to give something to someone for money|They sell nice cakes in that shop.|selling;sold;sells
+supermarket|noun|/ˈsuːpəmɑːkɪt/|siêu thị|a big shop that sells food and other things|I get my milk at the supermarket.
+concert|noun|/ˈkɒnsət/|buổi hòa nhạc|when people play music for others to listen to|The concert starts at eight o'clock.|concerts
+band|noun|/bænd/|ban nhạc|a group of people who play music together|He plays the drums in a band.|bands
+instrument|noun|/ˈɪnstrəmənt/|nhạc cụ|a thing you play to make music|The piano is a difficult instrument to learn.|instruments
+drums|noun|/drʌmz/|trống|round things that you hit to make music|He plays the drums very loudly.|drum
+violin|noun|/ˌvaɪəˈlɪn/|đàn vi-ô-lông|a wooden thing with four strings that you put under your chin and play|She practises the violin every evening.
+guitar|noun|/ɡɪˈtɑː/|đàn ghi-ta|a thing with six strings that you play with your fingers|He sang and played the guitar.
+musician|noun|/mjuˈzɪʃn/|nhạc sĩ, nhạc công|a person who plays music, often as a job|My uncle is a musician in an orchestra.|musicians
+classical|adjective|/ˈklæsɪkl/|(nhạc) cổ điển|(of music) serious and written a long time ago|She likes classical music by Mozart.
+lyrics|noun|/ˈlɪrɪks/|lời bài hát|the words of a song|I love this song, but I don't know the lyrics.
+voice|noun|/vɔɪs/|giọng nói, giọng hát|the sound you make when you speak or sing|She has a beautiful voice.
+loud|adjective|/laʊd/|to, ồn|making a lot of noise|The music is too loud. I can't hear you.|louder
+weather forecast|noun|/ˈweðə ˌfɔːkɑːst/|dự báo thời tiết|news about if it will be sunny, rainy, etc.|The weather forecast says it will rain tomorrow.|forecast
+cloudy|adjective|/ˈklaʊdi/|nhiều mây|with no sun because the sky is grey|It's cloudy today, but it isn't raining.|clouds;cloud
+foggy|adjective|/ˈfɒɡi/|có sương mù|when it is hard to see because the air is thick and grey|Drive slowly because it's foggy.|fog
+windy|adjective|/ˈwɪndi/|có gió|with a lot of moving air|It's windy, so hold your hat!|wind
+storm|noun|/stɔːm/|cơn bão, giông|very bad weather with rain and strong wind|The storm broke three trees in our street.|storms;thunderstorms
+thunder|noun|/ˈθʌndə/|sấm|the loud noise in the sky during very bad weather|The dog is afraid of thunder.
+lightning|noun|/ˈlaɪtnɪŋ/|tia chớp, sét|a bright light in the sky during very bad weather|We saw lightning over the sea.
+heavy rain|noun|/ˌhevi ˈreɪn/|mưa to|when a lot of water falls from the sky|The game stopped because of heavy rain.
+wet|adjective|/wet/|ướt|with water on it, not dry|My shoes are wet from the rain.
+snow|noun|/snəʊ/|tuyết|soft, white, frozen water that falls from the sky|The children are playing in the snow.|snowing;snowed
+warm|adjective|/wɔːm/|ấm áp|a little hot, in a nice way|It's warm today, so you don't need a coat.|warmer
+freezing|adjective|/ˈfriːzɪŋ/|lạnh cóng|very, very cold|It's freezing in here. Close the window!
+invitation|noun|/ˌɪnvɪˈteɪʃn/|lời mời, thiệp mời|a card or message that asks you to come to a party|I got an invitation to Tom's wedding.|invitations
+invite|verb|/ɪnˈvaɪt/|mời|to ask someone to come to a party or a meal|I'm going to invite all my friends.|invited;inviting
+celebrate|verb|/ˈselɪbreɪt/|ăn mừng|to do something fun on a special day|We always celebrate New Year with our family.
+balloon|noun|/bəˈluːn/|bóng bay|a thin, colourful thing that you fill with air|The little boy cried when his balloon flew away.|balloons
+prepare|verb|/prɪˈpeə/|chuẩn bị|to make something ready|Let's prepare some food for the party.|preparing;prepared
+wedding|noun|/ˈwedɪŋ/|đám cưới|the day when two people become husband and wife|My cousin's wedding is in June.
+fireworks|noun|/ˈfaɪəwɜːks/|pháo hoa|things that make colourful lights in the sky|We watched the fireworks at midnight.
+wrap|verb|/ræp/|gói (quà)|to put paper around something|Can you help me wrap this present?
+bring|verb|/brɪŋ/|mang theo|to take something with you to a place|Please bring some drinks to the party.|bringing;brought;brings
+subject|noun|/ˈsʌbdʒɪkt/|môn học|something you study at school, like maths|History is my favourite subject.|subjects
+timetable|noun|/ˈtaɪmteɪbl/|thời khóa biểu, lịch trình|a list of times for lessons, buses or trains|Look at the timetable to see when the next lesson is.
+homework|noun|/ˈhəʊmwɜːk/|bài tập về nhà|work that your teacher gives you to do at home|I do my homework before dinner.
+project|noun|/ˈprɒdʒekt/|dự án|school work about one subject that takes a long time|We are doing a project about the sea.|projects
+exam|noun|/ɪɡˈzæm/|kỳ thi|an important test|She studied hard for her English exam.|exams;examinations
+fail|verb|/feɪl/|thi trượt|to not do well enough in a test or exam|If you don't study, you will fail the exam.|failed
+mistake|noun|/mɪˈsteɪk/|lỗi sai|something that is wrong|There is a spelling mistake in this word.|mistakes
+university|noun|/ˌjuːnɪˈvɜːsəti/|trường đại học|a place where you study after you finish school|He is studying law at university.
+textbook|noun|/ˈtekstbʊk/|sách giáo khoa|a book you use to study a subject|Open your textbook at page 20.|textbooks
+dictionary|noun|/ˈdɪkʃənri/|từ điển|a book that tells you what words mean|I looked up the new word in my dictionary.
+notebook|noun|/ˈnəʊtbʊk/|quyển vở|a small book that you write in|Write the new words in your notebook.|notebooks
+difficult|adjective|/ˈdɪfɪkəlt/|khó|not easy|This question is too difficult for me.
+geography|noun|/dʒiˈɒɡrəfi/|môn Địa lý|the study of countries, rivers, mountains, etc.|We learned about rivers in geography today.
+biology|noun|/baɪˈɒlədʒi/|môn Sinh học|the study of plants and animals|We looked at plants in our biology lesson.
+chemistry|noun|/ˈkemɪstri/|môn Hóa học|the science of what things are made of and how they change|We mixed two liquids in the chemistry lesson.
+history|noun|/ˈhɪstri/|môn Lịch sử|the study of things that happened in the past|In history we learned about old kings.
+headteacher|noun|/ˌhedˈtiːtʃə/|hiệu trưởng|the most important teacher in a school|The headteacher spoke to the whole school.
+strict|adjective|/strɪkt/|nghiêm khắc|making people follow all the rules|Our teacher is strict but very kind.
+rule|noun|/ruːl/|quy định, luật lệ|something that tells you what you can or can't do|The first rule is: no phones in class.
+join|verb|/dʒɔɪn/|tham gia|to become a member of a group|I want to join the school music club.|joined
+member|noun|/ˈmembə/|thành viên|a person in a group or club|She is a member of the chess club.|members
+advice|noun|/ədˈvaɪs/|lời khuyên|words that tell someone what is best to do|My teacher gave me some good advice.
+explain|verb|/ɪkˈspleɪn/|giải thích|to help someone understand something|Can you explain this question to me?|explained;explains;explaining
+learn|verb|/lɜːn/|học|to get new information or a new skill|I want to learn how to swim.|learned;learnt;learning
+prize|noun|/praɪz/|giải thưởng|something you get when you win|First prize is a new bike.|prizes
+winner|noun|/ˈwɪnə/|người chiến thắng|the person who comes first|The winner gets a gold cup.|winners
+racket|noun|/ˈrækɪt/|vợt|the thing you hit the ball with in tennis or badminton|I need a new tennis racket.
+sailing|noun|/ˈseɪlɪŋ/|môn chèo thuyền buồm|the sport of using a boat that moves with the wind|We go sailing when it's windy.|sail;sailed
+skiing|noun|/ˈskiːɪŋ/|môn trượt tuyết|the sport of moving fast down a mountain on snow|They go skiing in the mountains every winter.|ski
+skateboarding|noun|/ˈskeɪtbɔːdɪŋ/|môn trượt ván|the sport of standing on a board with small wheels|My brother goes skateboarding in the park.|skateboard
+windsurfing|noun|/ˈwɪndsɜːfɪŋ/|môn lướt ván buồm|the sport of standing on a board with a sail on water|You need strong arms for windsurfing.
+horse riding|noun|/ˈhɔːs ˌraɪdɪŋ/|môn cưỡi ngựa|the sport of sitting on a horse and travelling on it|She loves animals, so she does horse riding.|horse-riding
+cycling|noun|/ˈsaɪklɪŋ/|đi xe đạp|the sport of riding a bike|I go cycling with my dad on Sundays.|cycle
+gym|noun|/dʒɪm/|phòng tập thể dục|a room where people do exercise|I lift weights at the gym.
+indoor|adjective|/ˈɪndɔː/|trong nhà|inside a building|The hotel has an indoor pool.|indoors
+kit|noun|/kɪt/|bộ đồ, bộ dụng cụ thể thao|the clothes or things you need for a sport|Don't forget your football kit on Friday.
+fast|adjective|/fɑːst/|nhanh|moving very quickly|She is a fast runner.|faster;fastest
+strong|adjective|/strɒŋ/|khỏe, mạnh|with a lot of power in your body|You must be strong to move this table.|stronger
+beginner|noun|/bɪˈɡɪnə/|người mới bắt đầu|a person who has just started to learn something|This class is for a beginner like me.|beginners
+costume|noun|/ˈkɒstjuːm/|trang phục (biểu diễn)|the clothes an actor wears in a play|She wore a queen's costume in the play.|costumes
+theatre|noun|/ˈθɪətə/|nhà hát|a building where you watch a play|We saw a musical at the theatre.|theatres
+make-up|noun|/ˈmeɪk ʌp/|đồ trang điểm|colours that people put on their face|The clown has white make-up on his face.|do make-up
+dancer|noun|/ˈdɑːnsə/|vũ công|a person who moves to music, often as a job|She is a dancer with a famous group.|dancers
+rehearsal|noun|/rɪˈhɜːsl/|buổi tổng duyệt, diễn tập|a time when people practise a play or concert|We have one more rehearsal before the show.
+event|noun|/ɪˈvent/|sự kiện|something important or fun that is planned|The biggest event of the year is the summer fair.|events
+traffic|noun|/ˈtræfɪk/|giao thông, xe cộ|all the cars and buses on the road|We were late because of the traffic.
+traffic jam|noun|/ˈtræfɪk dʒæm/|tắc đường|a long line of cars that can't move|We sat in a traffic jam for an hour.
+platform|noun|/ˈplætfɔːm/|sân ga|the place in a station where you get on a train|The train to Hue leaves from platform 2.
+railway station|noun|/ˈreɪlweɪ ˌsteɪʃn/|nhà ga xe lửa|a place where trains stop for people|He met me at the railway station.|train station;railway;station
+bus stop|noun|/ˈbʌs stɒp/|trạm xe buýt|a place on the road where you wait for a bus|I waited at the bus stop for ten minutes.
+driving licence|noun|/ˈdraɪvɪŋ ˌlaɪsns/|bằng lái xe|a card that says you can drive a car|You can't rent a car without a driving licence.|licence
+petrol|noun|/ˈpetrəl/|xăng|what you put in a car to make it go|We need to stop for petrol.
+wheel|noun|/wiːl/|bánh xe|the round thing that turns under a car or bike|The back wheel of my bike is broken.|wheels
+bicycle|noun|/ˈbaɪsɪkl/|xe đạp|a thing with two wheels that you ride with your feet|He goes to work on his bicycle.|bike;bikes
+castle|noun|/ˈkɑːsl/|lâu đài|a big, strong, old building where a king lived|The old castle is on top of the hill.|castles
+palace|noun|/ˈpæləs/|cung điện|a very large, beautiful house for a king or queen|The queen lives in a palace.|palaces
+bridge|noun|/brɪdʒ/|cây cầu|a road that goes over a river|We walked across the bridge to the other side.|bridges
+crowded|adjective|/ˈkraʊdɪd/|đông đúc|full of people|The bus was so crowded that I couldn't sit down.|crowds
+noisy|adjective|/ˈnɔɪzi/|ồn ào|with a lot of loud sounds|I can't study here. It's too noisy.|noise;noises
+dirty|adjective|/ˈdɜːti/|bẩn|not clean|Wash your hands. They're dirty.
+modern|adjective|/ˈmɒdn/|hiện đại|new, not old|They live in a modern house with big windows.
+village|noun|/ˈvɪlɪdʒ/|ngôi làng|a very small town in the countryside|There is only one shop in our village.|villages
+opposite|preposition|/ˈɒpəzɪt/|đối diện|on the other side of the street or room|The bank is opposite the post office.
+entrance|noun|/ˈentrəns/|lối vào|the door or gate you go in through|Let's meet at the entrance to the park.|gates;gate
+exit|noun|/ˈeksɪt/|lối ra|the door you go out through|In a fire, leave by the nearest exit.
+fountain|noun|/ˈfaʊntən/|đài phun nước|a thing that sends water up into the air, often in a park|Children love playing near the fountain.
+straight on|phrase|/streɪt ɒn/|đi thẳng|without turning left or right|Go straight on and you will see the bank.|go straight
+factory worker|noun|/ˈfæktri ˌwɜːkə/|công nhân nhà máy|a person who makes things in a big building with machines|A factory worker often starts very early.
+magazine|noun|/ˌmæɡəˈziːn/|tạp chí|a thin book with pictures and stories that comes out every week or month|I read about it in a sports magazine.|magazines
+newspaper|noun|/ˈnjuːzpeɪpə/|báo|large sheets of paper with news that you can buy every day|My grandfather reads the newspaper at breakfast.
+article|noun|/ˈɑːtɪkl/|bài báo|a piece of writing in a newspaper or magazine|I read an interesting article about space.|articles
+advertisement|noun|/ədˈvɜːtɪsmənt/|quảng cáo|something that tells people to buy a thing|I saw an advertisement for a new phone.|advertisements;advert
+diary|noun|/ˈdaɪəri/|nhật ký; sổ lịch|a book where you write what you do each day|She writes in her diary every night.
+library|noun|/ˈlaɪbrəri/|thư viện|a place where you can read and borrow books|I borrowed two books from the library.
+author|noun|/ˈɔːθə/|tác giả|a person who writes books|The author signed my book.|writer
+chapter|noun|/ˈtʃæptə/|chương (sách)|one part of a book|I only have one chapter left to read.
+poem|noun|/ˈpəʊɪm/|bài thơ|a short piece of writing, often with words that sound the same|We learned a poem by heart in class.
+title|noun|/ˈtaɪtl/|tựa đề|the name of a book or film|What is the title of the book you're reading?
+comic|noun|/ˈkɒmɪk/|truyện tranh|a book that tells a story with pictures|He is reading a comic about a superhero.|comic book
+adventure|noun|/ədˈventʃə/|cuộc phiêu lưu|an exciting, sometimes dangerous trip or story|The book is about an adventure in the jungle.
+experiment|noun|/ɪkˈsperɪmənt/|thí nghiệm|a test that you do in science to learn something|We did an experiment with hot and cold water.
+scientist|noun|/ˈsaɪəntɪst/|nhà khoa học|a person whose job is to study things like stars, plants or medicine|The scientist is studying life in the sea.
+dinosaur|noun|/ˈdaɪnəsɔː/|khủng long|a very big animal that lived millions of years ago|A dinosaur could be as long as three buses.|dinosaurs
+planet|noun|/ˈplænɪt/|hành tinh|a very large, round thing in space, like the Earth|Mars is a red planet.
+discover|verb|/dɪˈskʌvə/|khám phá|to find something for the first time|Scientists hope to discover a new medicine.|discovered
+famous|adjective|/ˈfeɪməs/|nổi tiếng|known by many people|Paris is famous for the Eiffel Tower.
+information|noun|/ˌɪnfəˈmeɪʃn/|thông tin|facts about something|You can find more information on our website.
+message|noun|/ˈmesɪdʒ/|lời nhắn, tin nhắn|words you leave or send for someone|He isn't here. Can I take a message?|messages
+cancel|verb|/ˈkænsl/|hủy bỏ|to say that something planned will not happen|We had to cancel the picnic because of the rain.|cancelled
+arrange|verb|/əˈreɪndʒ/|sắp xếp|to make a plan for something|Let's arrange a time to meet.|arranged
+arrive|verb|/əˈraɪv/|đến nơi|to get to a place|What time does your train arrive?|arrived;arrives;arriving
+early|adverb|/ˈɜːli/|sớm|before the usual time|I get up early to go running.|earlier;earliest
+finally|adverb|/ˈfaɪnəli/|cuối cùng|after a long time, or as the last thing|We waited for an hour and the bus finally came.
+instead|adverb|/ɪnˈsted/|thay vào đó|in the place of something else|There's no tea, so I'll have coffee instead.
+actually|adverb|/ˈæktʃuəli/|thật ra|really; used to give new or different information|I thought it was easy, but actually it was hard.
+anyway|adverb|/ˈeniweɪ/|dù sao thì|used to say that something doesn't matter or change|It was raining, but we went out anyway.
+unfortunately|adverb|/ʌnˈfɔːtʃənətli/|thật không may|used to say that something is sad or bad|I'd love to come, but unfortunately I have to work.
+especially|adverb|/ɪˈspeʃəli/|đặc biệt là|more than others|I love fruit, especially mangoes.
+probably|adverb|/ˈprɒbəbli/|có lẽ, có thể|I think it will happen, but I'm not sure|He's not at home. He's probably at work.
+definitely|adverb|/ˈdefɪnətli/|chắc chắn|for sure, with no question|I will definitely come to your party!
+almost|adverb|/ˈɔːlməʊst/|gần như, hầu như|nearly|Dinner is almost ready.|nearly
+decide|verb|/dɪˈsaɪd/|quyết định|to choose what to do|I can't decide what to wear.|decided;deciding
+prefer|verb|/prɪˈfɜː/|thích hơn|to like one thing more than another|I prefer tea to coffee.|prefers;preferred
+agree|verb|/əˈɡriː/|đồng ý|to think the same as another person|I agree with you. It's a great film.|agreed;agrees
+forget|verb|/fəˈɡet/|quên|to not remember|Don't forget to close the door.|forgot;forgotten
+remember|verb|/rɪˈmembə/|nhớ|to keep something in your mind|I can't remember his name.|remembered
+remind|verb|/rɪˈmaɪnd/|nhắc nhở|to help someone not to forget|Please remind me to call my mum.
+hurry|verb|/ˈhʌri/|vội, nhanh lên|to move or do something fast|We must hurry or we'll be late.|hurry up
+collect|verb|/kəˈlekt/|đi lấy; sưu tầm|to go and get something, or to keep things as a hobby|I have to collect a parcel from the post office.|collected;collecting
+it's a pity|phrase|/ɪts ə ˈpɪti/|thật đáng tiếc|used to say that something is a little sad|I think it's a pity that you can't come.|pity;what a pity;what a shame;it's a shame
+have a good time|phrase|/hæv ə ɡʊd taɪm/|vui vẻ, có khoảng thời gian vui|to enjoy yourself|I hope you have a good time at the beach.|had a good time;had a great time;have a great time;have fun
+available|adjective|/əˈveɪləbl/|có sẵn, còn chỗ|that you can get, use or buy|Are there any rooms available tonight?
+useful|adjective|/ˈjuːsfl/|hữu ích|helping you to do something|This app is useful for learning new words.
+careful|adjective|/ˈkeəfl/|cẩn thận|thinking about what you are doing so nothing bad happens|Be careful! The floor is wet.|carefully
+dangerous|adjective|/ˈdeɪndʒərəs/|nguy hiểm|that can hurt you|It's dangerous to swim here.
+awful|adjective|/ˈɔːfl/|tồi tệ|very bad|The food was awful, so we didn't finish it.|terrible;horrible
+strange|adjective|/streɪndʒ/|lạ|not usual, and a little surprising|I heard a strange noise in the garden.
+unusual|adjective|/ʌnˈjuːʒuəl/|khác thường, độc đáo|different and not often seen|She has an unusual name.
+heavy|adjective|/ˈhevi/|nặng|difficult to carry|This box is too heavy for me.
+favourite|adjective|/ˈfeɪvərɪt/|yêu thích nhất|that you like the most|Blue is my favourite colour.
+hobby|noun|/ˈhɒbi/|sở thích|something you like doing in your free time|Her hobby is making her own clothes.|hobbies
+activity|noun|/ækˈtɪvəti/|hoạt động|something that you do for fun or to learn|Painting is a fun activity for a rainy day.|activities
