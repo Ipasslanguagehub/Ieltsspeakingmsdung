@@ -250,7 +250,7 @@ mark{background:light-dark(#fff1a8,#5a4d10);color:inherit;border-radius:3px}
   </div>
   <div id="tabReports" role="tabpanel" aria-labelledby="tR" hidden>
    <h2 style="margin:0 0 6px">📊 Homework reports</h2>
-   <p class="note" style="margin:0 0 12px">Click <b>Who has done it?</b> on a homework, then click a student's name to check their work. From 12 hours before the deadline, every task a student has not done yet shows a yellow <span class="tag-now">Do it now</span> in its own cell. Scroll inside the list to see all students; the top bar stays in place.</p>
+   <p class="note" style="margin:0 0 12px">Click <b>Who has done it?</b> on a homework, then click a student's name to check their work. From 12 hours before the deadline, every task a student has not done yet shows a yellow <span class="tag-now">Do it now</span> in its own cell. The number beside a name counts every task, for example ✅ 3/3 done. Scroll inside the list to see all students; the top bar stays in place.</p>
    <p class="msg" id="hwListMsg" role="status" hidden></p>
    <div id="hwList"></div>
   </div>
@@ -559,7 +559,7 @@ async function swShow(){
 async function swMark(k){
   const {a, names, i, box} = sw, n = names[i], c = (box.repInfo[n] || {}).cells[k]; if(!c) return;
   const {ids, t} = c.head;
-  if(!confirm(`Mark "${t.kind === 'test' ? 'Speaking practice test ' + t.topic : itemLabel(ids[0])}" as done for ${n}?` + (a.due && Date.parse(a.due) < Date.now() ? '\n\nThe deadline has passed, so it will show as "Done (late)".' : ''))) return;
+  if(!confirm(`Mark "${t.kind === 'test' ? 'Speaking practice test ' + t.topic : itemLabel(ids[0])}" as done for ${n}?` + (a.due && Date.parse(a.due) < Date.now() ? '\n\nThe deadline has passed, so it will show as "done (late)".' : ''))) return;
   const add = t.kind === 'card' ? [1, 2, 3].filter(p => !c.parts.includes(p)) : t.kind === 'vocab' ? ids.filter((id, j) => !c.have[j]) : Array(Math.max(1, t.need - (c.have[0] || 0))).fill(ids[0]);
   $('swBody').insertAdjacentHTML('afterbegin', '<p class="note" id="swMarking">Saving…</p>');
   for(const x of add){
@@ -878,7 +878,7 @@ $('hwList').addEventListener('click', async e => {
     const any = tasks.some(({ids}) => ids.some(id => count(n, id)));
     const doneN = tasks.filter(x => taskDone(n, x)).length, st = all ? 'ok' : any ? 'part' : 'no';
     if(st === 'part') started++; else if(st === 'no') notStarted++;
-    const badge = all ? (late ? '✅ Done (late)' : '✅ Done') : any ? '⏳ ' + doneN + '/' + tasks.length + ' done' : '⭕ Not started';
+    const badge = all ? '✅ ' + doneN + '/' + tasks.length + ' done' + (late ? ' (late)' : '') : any ? '⏳ ' + doneN + '/' + tasks.length + ' done' : '⭕ Not started';
     repInfo[n] = {st, badge, cells: cells.map((c, i) => ({head: tasks[i], cell: c, done: taskDone(n, tasks[i]), parts: tasks[i].t.kind === 'card' ? partsOf(n, tasks[i].ids[0]) : [], have: tasks[i].ids.map(id => count(n, id))}))};
     return `<tr data-st="${st}" data-late="${late ? 1 : 0}"><td class="stu"><button class="linkbtn" type="button" data-name="${esc(n)}">${esc(n)}</button><span class="spill ${st}">${badge}</span></td>${cells.join('')}</tr>`;
   }).join('');
