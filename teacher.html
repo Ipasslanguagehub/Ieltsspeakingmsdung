@@ -691,7 +691,7 @@ function taskRow(t){
     <div class="qpick" hidden></div>`;
   const p = div.querySelector('.p'), tt = div.querySelector('.t'), qp = div.querySelector('.qpick');
   const fill = () => { const v = tt.value; tt.innerHTML = (TOPICS[p.value] || []).map(x => { const g = givenOf(p.value, x.id);
-    return `<option value="${esc(x.id)}">${g.length ? '✓ ' : ''}${esc(x.name)}${g.length ? ' (given ' + gDay(g[0].a) + ')' : ''}</option>`; }).join(''); if(v) tt.value = v; };
+    return `<option value="${esc(x.id)}">${g.length ? '✓ ' : ''}${esc(x.name)}${g.length ? ' (given ' + gDay(g[0].a) + ')' : ''}</option>`; }).join(''); if(v) tt.value = v; if(tt.selectedIndex < 0) tt.selectedIndex = 0; };
   const gnote = div.querySelector('.gnote');
   const showGiven = () => { const g = givenOf(p.value, tt.value); gnote.hidden = !g.length;
     gnote.innerHTML = g.length ? '✓ Already given: ' + g.map(x => `<b>${esc(x.a.title)}</b> (${esc(x.a.cls)}${x.a.only ? ', only ' + esc(whoNames(x.a).join(', ')) : ''}, ${esc(gDay(x.a))}) – ${esc([...x.kinds].map(k => SHORT[k] || KINDS[k] || k).join(', '))}`).join(' · ') + '. You can still give it again.' : ''; };
@@ -699,7 +699,7 @@ function taskRow(t){
   p.value = t.part; fill(); if(t.topic) tt.value = t.topic;
   const k = div.querySelector('.k'), nBox = div.querySelector('.n').parentElement;
   let chosen = new Set(t.qks || []);
-  const kinds = keep => { const K = p.value === '2' ? {...KINDS2, ...(t.part === 2 && KINDS[t.kind] && !KINDS2[t.kind] ? {[t.kind]: KINDS[t.kind] + ' (older homework)'} : {})} : Object.fromEntries(Object.entries(KINDS).filter(([x]) => x !== 'card'));
+  const kinds = keep => { const K = p.value === '2' ? {...KINDS2, ...(t.part === 2 && KINDS[t.kind] && !KINDS2[t.kind] ? {[t.kind]: KINDS[t.kind] + ' (older homework)'} : {})} : Object.fromEntries(Object.entries(KINDS).filter(([x]) => x !== 'card' && (x === keep && t.topic === tt.value || !/^(vocab|ideas)$/.test(x) || (window.REVIEWS || {})[p.value + ':' + tt.value])));   // a listening topic has no word list or ideas
     k.innerHTML = Object.entries(K).map(([x, v]) => `<option value="${x}">${v}</option>`).join(''); k.value = K[keep] ? keep : Object.keys(K)[0]; };
   const pick = () => {   // the list of questions to tick (only for "questions I choose" and cue-card lessons)
     qp.hidden = k.value !== 'q' && k.value !== 'card'; if(qp.hidden) return;
@@ -718,7 +718,7 @@ function taskRow(t){
   const lab = () => { div.querySelector('.nl').textContent = p.value === '2' ? 'Cue cards to answer' : 'Questions to answer';
     nBox.style.visibility = k.value === 'speak' ? 'visible' : 'hidden'; pick(); };
   kinds(t.kind || 'speak');
-  lab(); showGiven(); p.onchange = () => { fill(); kinds(k.value === 'speak' && p.value === '2' ? 'card' : k.value); chosen = new Set(); lab(); showGiven(); }; k.onchange = lab; tt.onchange = () => { chosen = new Set(); pick(); showGiven(); };
+  lab(); showGiven(); p.onchange = () => { fill(); kinds(k.value === 'speak' && p.value === '2' ? 'card' : k.value); chosen = new Set(); lab(); showGiven(); }; k.onchange = lab; tt.onchange = () => { chosen = new Set(); kinds(k.value); lab(); showGiven(); };
   div.querySelector('.x').onclick = () => { div.remove(); if(!document.querySelector('.task')) $('hTasks').appendChild(taskRow()); };
   return div;
 }

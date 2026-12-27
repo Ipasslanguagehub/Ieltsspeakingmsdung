@@ -383,6 +383,22 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .dgap.ok input{border-color:#2f9e5b;background:light-dark(#dff3e6,#1e3b2a)}.dgap.no input{border-color:var(--coral)}.dgap.shown input{border-style:dashed}
 .dictrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.dictrow select{width:auto;min-height:44px}
 .dkeep{list-style:none;padding:0;margin:0;display:grid;gap:8px}.dkeep li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+/* listening topics: question · recording · notes with gaps, over the full width, and the dice under it */
+.lnhead,.lnrow{display:grid;gap:10px 28px}.lnhead{display:none}
+.lnpart{font:600 20px/1.3 Fredoka,sans-serif;margin:26px 0 4px}.lnpart:first-of-type{margin-top:14px}
+.lnrow{padding:18px 0;border-top:2px solid var(--line)}.lnrow .dq{margin:0;font-size:19px}
+.lnrec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;align-content:start}
+.lnotes{margin:0;padding-left:20px;font-size:17px;line-height:1.5;display:grid;gap:8px}.lnotes .dgap input{width:190px}
+.lnfull{margin:12px 0 0;border-top:1px dashed var(--line);padding-top:10px}.lnfull summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.lnfull p{margin:4px 0 12px;font-size:17px;line-height:1.6}
+@media (min-width:900px){
+ .lnhead,.lnrow{grid-template-columns:minmax(0,3fr) 170px minmax(0,6fr)}
+ .lnhead{display:grid;font-weight:700;color:var(--soft);font-size:15px;padding:0 0 8px}
+}
+@media (min-width:1100px){
+ .cols3.has-notes{grid-template-columns:minmax(0,1fr)}.has-notes #colNotes{position:static;max-height:none;overflow:visible;padding:24px 30px 28px}
+ .has-notes .col-dice .stage{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+}
 /* activity pieces */
 .act-intro{margin:0;font-size:15px;color:var(--soft)}
 .act-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;color:var(--soft)}
@@ -505,6 +521,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
   <button type="button" role="tab" data-col="vocab" aria-controls="colVocab">📚 Learn the words</button>
   <button type="button" role="tab" data-col="ideas" aria-controls="colIdeas">💡 Explore the ideas</button>
   <button type="button" role="tab" data-col="dice" aria-controls="colDice">🎲 Roll the dice</button>
+  <button type="button" role="tab" data-col="notes" aria-controls="colNotes" hidden>🎧 Listen and write the key words</button>
   <button type="button" role="tab" data-col="dict" aria-controls="colDict" hidden>✍️ Do the gap-filling dictation</button>
  </div>
  <div class="cols3" id="cols3">
@@ -590,6 +607,10 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
     <div class="result" id="result"></div>
    </section>
   </section>
+  <section class="col col-card" id="colNotes" data-col="notes" role="tabpanel" aria-labelledby="colNotesH" hidden>
+   <h2 class="colh" id="colNotesH"><span class="colnum">1</span>Listen and write the key words</h2>
+   <div id="notesBody"></div>
+  </section>
   <section class="col col-card" id="colDict" data-col="dict" role="tabpanel" aria-labelledby="colDictH" hidden>
    <h2 class="colh" id="colDictH"><span class="colnum">3</span>Do the gap-filling dictation</h2>
    <div id="dictBody"></div>
@@ -636,6 +657,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 <script src="reviews.js"></script>
 <script src="speaking-cards.js"></script>
 <script src="dictations.js"></script>
+<script src="listen-notes.js"></script>
 <script src="say-list.js"></script>
 <script src="say.js"></script>
 <script src="upload-answer.js"></script>
@@ -833,6 +855,16 @@ const P1_TOPICS = [
 2. Have you ever supported a sports team? (Why/Why not?)
 3. Do you enjoy watching sports? (Why/Why not?)
 4. Do you think there is too much sport on television in your country? (Why/Why not?)`},
+{id:'fashion', name:'Fashion', long:'Environmental protection and ethical fashion', text:`A. Clothes
+1. What's your favorite color of clothes?
+2. What kind of clothes do you never wear?
+3. What kind of clothes do you usually wear?
+4. Do you wear the same style of clothes on weekdays and weekends?
+B. Environmental protection and ethical fashion
+5. How can companies help protect the environment?
+6. Which is more important, protecting the environment or developing the economy?
+7. Should governments give up economic development to protect the environment?
+8. Do people care more about animal welfare nowadays?`},
 ];
 
 const P2_TOPICS = [
@@ -1181,7 +1213,7 @@ function showQuestion(keepQ){
   $('count').textContent = PARTS[part].name + ' · ' + topic.name + (current.topic ? ' · ' + current.topic : '');
   $('left').textContent = part===2 ? '' : pool.length ? pool.length + ' left in the bag' : 'Last one! The bag refills next roll.';
   $('hint').textContent = 'Roll again for a new question';
-  secs = +$('secs').value || 60; left = secs; setRing();
+  secs = topic.long && topic.long === current.topic ? 60 : +$('secs').value || 60; left = secs; setRing();   // topic.long = a group of Part 3 questions in a Part 1 topic
   UploadAnswer.close($('upPane')); $('upBtn').hidden = !AI_URL;
   $('timerRow').hidden = false; $('qTools').hidden = !canSpeak(qSay(current)); $('start').hidden = false; $('start').disabled = false; $('stop').hidden = true;
   phase = 'ready';
@@ -1678,7 +1710,7 @@ $('signinForm').onsubmit = async e => {
   if(r && r.acc && (r.ok || r.error === 'wrong password')){ ok = r.ok; isDefault = !!r.isDefault; }
   else { ok = h === acc.hash; isDefault = false; }   // password service not reachable: only the class password works (no prompt to change it)
   if(!ok) return bad('Wrong password. Please try again.');
-  student = {user: acc.user, name: acc.name, cls: acc.cls}; store.set('rs_student', JSON.stringify(student)); showWho(); renderDict(); aiUsage = null; if($('aiLeft')) $('aiLeft').hidden = true; loadAiLeft(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow(); hwLoad();
+  student = {user: acc.user, name: acc.name, cls: acc.cls}; store.set('rs_student', JSON.stringify(student)); showWho(); renderDict(); renderNotes(); aiUsage = null; if($('aiLeft')) $('aiLeft').hidden = true; loadAiLeft(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow(); hwLoad();
   if(isDefault && !store.get('rs_pwskip_'+acc.user)){ openPw(true); return; }   // first log-in: suggest choosing their own password
   $('signin').close();
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
@@ -1730,7 +1762,7 @@ $('pwForm').onsubmit = async e => {
   setTimeout(() => { closePw(); $('signin').close(); if(rollAfterSignin){ rollAfterSignin = false; roll(); } }, 1400);
 };
 $('stOut').onclick = () => {
-  student = null; store.set('rs_student', ''); showWho(); aiUsage = null; if($('aiLeft')) $('aiLeft').hidden = true; loadBank(); renderScoreBar(); journalCountShow(); hwRender(); renderDict(); if(part===2) goP2List();
+  student = null; store.set('rs_student', ''); showWho(); aiUsage = null; if($('aiLeft')) $('aiLeft').hidden = true; loadBank(); renderScoreBar(); journalCountShow(); hwRender(); renderDict(); renderNotes(); if(part===2) goP2List();
   rollAfterSignin = false; openSignin(false);
 };
 $('stCancel').onclick = () => { rollAfterSignin = false; closePw(); $('signin').close(); };
@@ -2480,13 +2512,13 @@ function setP2Mode(){
   $('p2list').hidden = !p2 || open; $('p2head').hidden = !open; $('topics').hidden = open; cols.hidden = tabs.hidden = p2 && !open;
   if(!p2){ $('studyBox').hidden = true; $('studyBox').innerHTML = ''; }
   // Parts 1 and 3: words, ideas, dice · Part 2: ideas, words, test
-  const dict = !!dictFor(), order = p2 ? ['ideas', 'vocab', 'dice'] : dict ? ['vocab', 'ideas', 'dict', 'dice'] : ['vocab', 'ideas', 'dice'];
-  $('colDict').hidden = tabs.querySelector('[data-col=dict]').hidden = !dict; cols.classList.toggle('has-dict', dict); tabs.classList.toggle('has-dict', dict);
+  const dict = !!dictFor(), notes = !!notesFor(), order = p2 ? ['ideas', 'vocab', 'dice'] : notes ? ['notes', 'dice'] : dict ? ['vocab', 'ideas', 'dict', 'dice'] : ['vocab', 'ideas', 'dice'];
+  [...cols.children, ...tabs.children].forEach(x => { x.hidden = !order.includes(x.dataset.col); }); cols.classList.toggle('has-notes', notes); cols.classList.toggle('has-dict', dict); tabs.classList.toggle('has-dict', dict);
   order.forEach((c, k) => {
     const sec = cols.querySelector('.col[data-col="' + c + '"]'), tab = tabs.querySelector('[data-col="' + c + '"]');
     if(cols.children[k] !== sec) cols.insertBefore(sec, cols.children[k] || null);
     if(tabs.children[k] !== tab) tabs.insertBefore(tab, tabs.children[k] || null);
-    const x = c === 'dict' ? ['', '', '✍️', 'Do the gap-filling dictation'] : STEPS.find(z => z[0] === c), name = !p2 && c==='dice' ? 'Roll the dice' : x[3];
+    const x = c === 'notes' ? ['', '', '🎧', 'Listen and write the key words'] : c === 'dict' ? ['', '', '✍️', 'Do the gap-filling dictation'] : STEPS.find(z => z[0] === c), name = !p2 && c==='dice' ? 'Roll the dice' : x[3];
     sec.querySelector('.colh').innerHTML = '<span class="colnum">' + (k+1) + '</span>' + name;
     tab.textContent = (!p2 && c==='dice' ? '🎲' : x[2]) + ' ' + name;
   });
@@ -2614,12 +2646,12 @@ const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matche
 const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const topicLabel = () => PARTS[part].name + ' · ' + topic.name + (part===2 && openNo ? ' · Cue card ' + openNo : '');
 function showCol(c, scroll){
-  if(c === 'dict' && !dictFor()) c = 'dice';
+  if(notesFor()){ if(c !== 'dice') c = 'notes'; } else if(c === 'notes') c = 'vocab'; else if(c === 'dict' && !dictFor()) c = 'dice';
   colNow = c; store.set('rs_col', c);
   document.querySelectorAll('#colTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.col === c));
   document.querySelectorAll('#cols3 .col').forEach(x => x.classList.toggle('on', x.dataset.col === c));
   if(scroll){
-    const el = matchMedia('(max-width:1099px)').matches ? $('colTabs') : $({vocab:'colVocab', ideas:'colIdeas', dict:'colDict', dice:'colDice'}[c]);
+    const el = matchMedia('(max-width:1099px)').matches ? $('colTabs') : $({vocab:'colVocab', ideas:'colIdeas', dict:'colDict', notes:'colNotes', dice:'colDice'}[c]);
     el.scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block:'start'});
   }
 }
@@ -2634,7 +2666,50 @@ function renderTopicCols(){
   stopRush(); setP2Mode(); if(part===2 && !openNo) return;   // Part 2: the list of cue cards first
   showCol(colNow);
   setAct(actNow);
-  renderIdeas(); renderDict();
+  renderIdeas(); renderDict(); renderNotes();
+}
+
+// ---- 🎧 Listen and write the key words (listen-notes.js): every question with its recording and notes with numbered gaps ----
+function notesFor(){ return part !== 2 && window.LISTEN_NOTES && topic ? window.LISTEN_NOTES[part + ':' + topic.id] : null; }
+function renderNotes(){
+  const N = notesFor(), box = $('notesBody'); if(!N){ box.innerHTML = ''; return; }
+  const key = dictKey().replace('rs_dict_', 'rs_notes_'), rows = []; let S = {}, rate = 1, n = 0;
+  try{ S = JSON.parse(store.get(key) || '{}') || {}; }catch(e){}
+  N.forEach((g, gi) => g.items.forEach(([q, lines]) => { const r = {gi, q, gaps:[], sm:sampleFor({q})};
+    r.lines = lines.map(t => t.split(/\{([^}]+)\}/).map((x, i) => i % 2 ? (r.gaps.push({n, ok:x.split('/')}), n++) : x)); rows.push(r); }));
+  const G = k => S[k] || {a:'', r:''}, over = k => G(k).r === 'ok' || G(k).r === 'shown', done = r => r.gaps.every(g => over(g.n)), save = () => store.set(key, JSON.stringify(S));
+  const quiet = () => { SAY.stop(); if(window.speechSynthesis) speechSynthesis.cancel(); };
+  box.innerHTML = `<p class="act-intro" style="margin:0 0 12px">Listen to each recording and complete the notes. Write <b>no more than two words</b> for each answer.</p>
+    <div class="dictrow" style="margin-bottom:12px"><label class="note">Speed <select id="nRate"><option value="0.8">Slower</option><option value="1" selected>Normal</option></select></label></div>
+    <div class="lnhead" aria-hidden="true"><span>Questions</span><span>Recordings</span><span>Key words</span></div>
+    ${rows.map((r, i) => (i && rows[i-1].gi === r.gi ? '' : `<h3 class="lnpart">${esc(N[r.gi].part)}</h3>`) + `<div class="lnrow" data-i="${i}"><p class="dq">${i+1}. ${esc(r.q)}</p>
+      <div class="lnrec"><button class="btn" type="button" data-play>▶ Listen</button></div><div class="lnbody"></div></div>`).join('')}
+    <div id="nEnd"></div>`;
+  $('nRate').onchange = e => { rate = +e.target.value; quiet(); };
+  const end = () => { const all = rows.every(done), right = Object.values(S).filter(x => x.r === 'ok').length;
+    $('nEnd').innerHTML = all ? `<p style="font-weight:700;font-size:18px;border-top:2px solid var(--line);padding-top:16px;margin:0 0 12px">🎉 Finished! You wrote ${right} of ${n} correctly.</p><div class="dictrow"><button class="btn coral" type="button" id="nGo">🎲 I'm ready – roll the dice</button><button class="btn ghost" type="button" id="nAgain">Do it again</button></div>` : '';
+    if(all){ $('nGo').onclick = () => { quiet(); showCol('dice', true); if(!tick && !rolling) roll(); }; $('nAgain').onclick = () => { S = {}; save(); quiet(); renderNotes(); $('colNotes').scrollIntoView({behavior:calm(), block:'start'}); }; } };
+  const draw = (r, el, msg) => {
+    const ok = done(r), body = el.querySelector('.lnbody');
+    body.innerHTML = `<ul class="lnotes">${r.lines.map(l => '<li>' + l.map(b => typeof b === 'string' ? esc(b) : `<span class="dgap ${G(b).r}"><b>(${b+1})</b><input type="text" data-n="${b}" value="${esc(G(b).a)}" aria-label="Gap ${b+1}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"${over(b) ? ' readonly' : ''}></span>`).join('') + '</li>').join('')}</ul>
+      ${ok ? '' : '<div class="dictrow" style="margin-top:14px"><button class="btn sm" type="button" data-check>Check</button><button class="btn ghost sm" type="button" data-show>Show the answers</button></div>'}
+      <p class="status" role="status" style="margin-top:8px">${esc(msg || '')}</p>
+      ${ok && r.sm ? `<details class="lnfull"><summary>Read the full answer and save useful phrases</summary><p>${esc(r.sm.a)}</p><ul class="dkeep">${r.sm.v.map(([w, vi]) => `<li><span><b>${pw(w)}</b><br><span class="note">${esc(vi)}</span></span><button class="save" type="button" data-w="${esc(w)}" aria-pressed="${!!findWord(w)}">${findWord(w) ? '★ Saved' : '+ Save'}</button></li>`).join('')}</ul></details>` : ''}`;
+    const ins = [...body.querySelectorAll('.dgap input')];
+    ins.forEach((x, k) => { x.oninput = () => { S[x.dataset.n] = {a:x.value, r:''}; save(); x.parentElement.className = 'dgap'; };
+      x.onkeydown = e => { if(e.key !== 'Enter') return; e.preventDefault(); const c = body.querySelector('[data-check]'); ins[k+1] ? ins[k+1].focus() : c && c.click(); }; });
+    const c = body.querySelector('[data-check]'), s = body.querySelector('[data-show]');
+    if(c) c.onclick = () => { let wrong = 0, empty = 0;
+      r.gaps.forEach(g => { if(over(g.n)) return; const a = dictNorm(G(g.n).a); if(!a){ empty++; return; } const good = g.ok.some(w => dictNorm(w) === a); if(!good) wrong++; S[g.n] = {a: G(g.n).a, r: good ? 'ok' : 'no'}; });
+      save(); draw(r, el, wrong ? 'Not quite. Listen again and check the spelling of the red gaps.' : empty ? 'Write an answer in every gap.' : '✅ All correct!'); end();
+      const bad = body.querySelector('.dgap:not(.ok):not(.shown) input'); if(bad) bad.focus(); };
+    if(s) s.onclick = () => { r.gaps.forEach(g => { if(!over(g.n)) S[g.n] = {a:g.ok[0], r:'shown'}; }); save(); draw(r, el, 'Listen again and read the notes.'); end(); };
+    body.querySelectorAll('.save').forEach(b => b.onclick = () => { const w = b.dataset.w, it = r.sm.v.find(x => x[0] === w);
+      if(findWord(w)) removeWord(findWord(w).id); else addWord({word:w, vi:it[1], example:findExample(r.sm.a, w), topic:topicLabel()+' (listening)'});
+      const on = !!findWord(w); b.setAttribute('aria-pressed', on); b.textContent = on ? '★ Saved' : '+ Save'; });
+  };
+  box.querySelectorAll('.lnrow').forEach(el => { const r = rows[+el.dataset.i], b = el.querySelector('[data-play]'); b.onclick = () => speak(r.sm.a, b, rate); draw(r, el); });
+  end();
 }
 
 // ---- ✍️ Gap-filling dictation (dictations.js): listen to a sample answer and write the missing words, one question at a time ----

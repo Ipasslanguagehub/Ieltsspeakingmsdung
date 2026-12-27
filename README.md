@@ -251,6 +251,8 @@ Homework is kept in the sheet tabs **Assignments** and **Results** (sheet script
 
 When a student chooses a topic they see **1 · Learn the words**, **2 · Explore the ideas** and **3 · Roll the dice** side by side on a computer (screens 1100 px wide or more). On phones and iPads the three are tabs at the top.
 
+**🎧 Listen and write the key words:** a topic listed in `listen-notes.js` (now Part 1 Fashion) has 2 steps: a listening activity like IELTS Listening Part 4 (question, recording, notes with numbered gaps), then Roll the dice. The recording is the question's sample answer from `samples/`. A Part 1 topic can hold a group of Part 3 questions: name the group in `long:` and those questions get 60 seconds.
+
 **✍️ Gap-filling dictation:** a topic listed in `dictations.js` (now Part 1 Hometown) has 4 steps: **3 · Do the gap-filling dictation** comes before **4 · Roll the dice**. Students listen to each sample answer (normal or slower), write the missing words, check, and can save the phrases to My words. The work is kept on the student's device only. To add one, copy the Hometown block in `dictations.js`; GitHub records the answers by itself.
 
 Learn the words (all from the topic's word list in `reviews.js` and the sample answers in `samples.js`, so they work for every topic with no AI):
