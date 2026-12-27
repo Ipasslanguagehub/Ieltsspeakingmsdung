@@ -365,6 +365,24 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
  .col-dice .table{min-height:340px}
 }
 @media (max-width:760px){.col-dice .stage{grid-template-columns:minmax(0,1fr)}.col-dice .table{min-height:280px}}
+/* topics with a gap-filling dictation have 4 steps: side by side on very wide screens, otherwise the dice goes under the dictation */
+.col[hidden]{display:none!important}
+@media (min-width:1100px){
+ .cols3.has-dict{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"v i d" "v i r";grid-template-rows:auto 1fr}
+ .has-dict #colVocab{grid-area:v}.has-dict #colIdeas{grid-area:i}.has-dict #colDict{grid-area:d;position:static;max-height:none;overflow:visible}.has-dict #colDice{grid-area:r}
+}
+@media (min-width:1500px){.cols3.has-dict{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"v i d r";grid-template-rows:auto}}
+@media (max-width:699px){.coltabs.has-dict{flex-wrap:wrap}.coltabs.has-dict button{flex:1 1 40%;min-height:44px}}
+.dnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.dnav button{appearance:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;color:var(--ink);font:600 17px Fredoka,sans-serif;cursor:pointer}
+.dnav button.ok{background:light-dark(#dff3e6,#1e3b2a);border-color:#2f9e5b}.dnav button[aria-current=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.dnav button:focus-visible,.dgap input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dq{font:600 20px/1.3 Fredoka,sans-serif;margin:0 0 10px}.dtext{font-size:17px;line-height:2.5;margin:12px 0}
+.dgap{display:inline-flex;align-items:center;gap:5px;max-width:100%;vertical-align:middle;line-height:1.3}.dgap b{color:var(--coral);font-size:15px}
+.dgap input{width:210px;max-width:100%;min-width:0;min-height:40px;font:600 16px Nunito,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:10px;padding:4px 10px}
+.dgap.ok input{border-color:#2f9e5b;background:light-dark(#dff3e6,#1e3b2a)}.dgap.no input{border-color:var(--coral)}.dgap.shown input{border-style:dashed}
+.dictrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.dictrow select{width:auto;min-height:44px}
+.dkeep{list-style:none;padding:0;margin:0;display:grid;gap:8px}.dkeep li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
 /* activity pieces */
 .act-intro{margin:0;font-size:15px;color:var(--soft)}
 .act-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;color:var(--soft)}
@@ -487,6 +505,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
   <button type="button" role="tab" data-col="vocab" aria-controls="colVocab">📚 Learn the words</button>
   <button type="button" role="tab" data-col="ideas" aria-controls="colIdeas">💡 Explore the ideas</button>
   <button type="button" role="tab" data-col="dice" aria-controls="colDice">🎲 Roll the dice</button>
+  <button type="button" role="tab" data-col="dict" aria-controls="colDict" hidden>✍️ Do the gap-filling dictation</button>
  </div>
  <div class="cols3" id="cols3">
   <section class="col col-card" id="colVocab" data-col="vocab" role="tabpanel" aria-labelledby="colVocabH">
@@ -571,6 +590,10 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
     <div class="result" id="result"></div>
    </section>
   </section>
+  <section class="col col-card" id="colDict" data-col="dict" role="tabpanel" aria-labelledby="colDictH" hidden>
+   <h2 class="colh" id="colDictH"><span class="colnum">3</span>Do the gap-filling dictation</h2>
+   <div id="dictBody"></div>
+  </section>
  </div>
 
  <section style="margin-top:clamp(24px,4vw,44px)">
@@ -612,6 +635,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 <script src="samples.js"></script>
 <script src="reviews.js"></script>
 <script src="speaking-cards.js"></script>
+<script src="dictations.js"></script>
 <script src="say-list.js"></script>
 <script src="say.js"></script>
 <script src="upload-answer.js"></script>
@@ -1532,7 +1556,7 @@ function speechChunks(t, max){
   return out;
 }
 let speakingBtn = null;
-function speak(text, btn){
+function speak(text, btn, rate = 1){
   if(!text) return;
   // Pressing the same button again stops the reading.
   if(btn && speakingBtn === btn && SAY.playing()){ SAY.stop(); return; }
@@ -1542,13 +1566,13 @@ function speak(text, btn){
   if(SAY.has(text)){
     const label = btn && btn.textContent;
     if(btn){ btn.dataset.label = label; btn.textContent = '⏹ Stop'; speakingBtn = btn; }
-    SAY.play(text, {fail: () => deviceSpeak(text, btn), end: () => { if(btn && btn.dataset.label){ btn.textContent = btn.dataset.label; delete btn.dataset.label; } if(speakingBtn === btn) speakingBtn = null; }});
+    SAY.play(text, {rate, fail: () => deviceSpeak(text, btn, rate), end: () => { if(btn && btn.dataset.label){ btn.textContent = btn.dataset.label; delete btn.dataset.label; } if(speakingBtn === btn) speakingBtn = null; }});
     return;
   }
-  deviceSpeak(text, btn);
+  deviceSpeak(text, btn, rate);
 }
 // The device's own computer voice: only for texts without a recording (own questions, AI answers, own words).
-function deviceSpeak(text, btn){
+function deviceSpeak(text, btn, rate = 1){
   if(!window.speechSynthesis) return;
   const v = bestVoice();
   const max = v && v.localService ? 1200 : 220;
@@ -1558,7 +1582,7 @@ function deviceSpeak(text, btn){
   parts.forEach((s,i)=>{
     const u = new SpeechSynthesisUtterance(s);
     if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
-    u.rate = .9;
+    u.rate = .9 * rate;
     if(i===parts.length-1) u.onend = done;
     u.onerror = e => { if(e.error!=='interrupted' && e.error!=='canceled') done(); else if(i===parts.length-1) done(); };
     speechSynthesis.speak(u);
@@ -1654,7 +1678,7 @@ $('signinForm').onsubmit = async e => {
   if(r && r.acc && (r.ok || r.error === 'wrong password')){ ok = r.ok; isDefault = !!r.isDefault; }
   else { ok = h === acc.hash; isDefault = false; }   // password service not reachable: only the class password works (no prompt to change it)
   if(!ok) return bad('Wrong password. Please try again.');
-  student = {user: acc.user, name: acc.name, cls: acc.cls}; store.set('rs_student', JSON.stringify(student)); showWho(); aiUsage = null; if($('aiLeft')) $('aiLeft').hidden = true; loadAiLeft(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow(); hwLoad();
+  student = {user: acc.user, name: acc.name, cls: acc.cls}; store.set('rs_student', JSON.stringify(student)); showWho(); renderDict(); aiUsage = null; if($('aiLeft')) $('aiLeft').hidden = true; loadAiLeft(); loadBank(); if(window.WordSync) WordSync.schedule(100); renderScoreBar(); journalCountShow(); hwLoad();
   if(isDefault && !store.get('rs_pwskip_'+acc.user)){ openPw(true); return; }   // first log-in: suggest choosing their own password
   $('signin').close();
   if(rollAfterSignin){ rollAfterSignin = false; roll(); }
@@ -1706,7 +1730,7 @@ $('pwForm').onsubmit = async e => {
   setTimeout(() => { closePw(); $('signin').close(); if(rollAfterSignin){ rollAfterSignin = false; roll(); } }, 1400);
 };
 $('stOut').onclick = () => {
-  student = null; store.set('rs_student', ''); showWho(); aiUsage = null; if($('aiLeft')) $('aiLeft').hidden = true; loadBank(); renderScoreBar(); journalCountShow(); hwRender(); if(part===2) goP2List();
+  student = null; store.set('rs_student', ''); showWho(); aiUsage = null; if($('aiLeft')) $('aiLeft').hidden = true; loadBank(); renderScoreBar(); journalCountShow(); hwRender(); renderDict(); if(part===2) goP2List();
   rollAfterSignin = false; openSignin(false);
 };
 $('stCancel').onclick = () => { rollAfterSignin = false; closePw(); $('signin').close(); };
@@ -2456,12 +2480,13 @@ function setP2Mode(){
   $('p2list').hidden = !p2 || open; $('p2head').hidden = !open; $('topics').hidden = open; cols.hidden = tabs.hidden = p2 && !open;
   if(!p2){ $('studyBox').hidden = true; $('studyBox').innerHTML = ''; }
   // Parts 1 and 3: words, ideas, dice · Part 2: ideas, words, test
-  const order = p2 ? ['ideas', 'vocab', 'dice'] : ['vocab', 'ideas', 'dice'];
+  const dict = !!dictFor(), order = p2 ? ['ideas', 'vocab', 'dice'] : dict ? ['vocab', 'ideas', 'dict', 'dice'] : ['vocab', 'ideas', 'dice'];
+  $('colDict').hidden = tabs.querySelector('[data-col=dict]').hidden = !dict; cols.classList.toggle('has-dict', dict); tabs.classList.toggle('has-dict', dict);
   order.forEach((c, k) => {
     const sec = cols.querySelector('.col[data-col="' + c + '"]'), tab = tabs.querySelector('[data-col="' + c + '"]');
     if(cols.children[k] !== sec) cols.insertBefore(sec, cols.children[k] || null);
     if(tabs.children[k] !== tab) tabs.insertBefore(tab, tabs.children[k] || null);
-    const x = STEPS.find(z => z[0] === c), name = !p2 && c==='dice' ? 'Roll the dice' : x[3];
+    const x = c === 'dict' ? ['', '', '✍️', 'Do the gap-filling dictation'] : STEPS.find(z => z[0] === c), name = !p2 && c==='dice' ? 'Roll the dice' : x[3];
     sec.querySelector('.colh').innerHTML = '<span class="colnum">' + (k+1) + '</span>' + name;
     tab.textContent = (!p2 && c==='dice' ? '🎲' : x[2]) + ' ' + name;
   });
@@ -2589,11 +2614,12 @@ const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matche
 const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const topicLabel = () => PARTS[part].name + ' · ' + topic.name + (part===2 && openNo ? ' · Cue card ' + openNo : '');
 function showCol(c, scroll){
+  if(c === 'dict' && !dictFor()) c = 'dice';
   colNow = c; store.set('rs_col', c);
   document.querySelectorAll('#colTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.col === c));
   document.querySelectorAll('#cols3 .col').forEach(x => x.classList.toggle('on', x.dataset.col === c));
   if(scroll){
-    const el = matchMedia('(max-width:1099px)').matches ? $('colTabs') : $({vocab:'colVocab', ideas:'colIdeas', dice:'colDice'}[c]);
+    const el = matchMedia('(max-width:1099px)').matches ? $('colTabs') : $({vocab:'colVocab', ideas:'colIdeas', dict:'colDict', dice:'colDice'}[c]);
     el.scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block:'start'});
   }
 }
@@ -2608,7 +2634,61 @@ function renderTopicCols(){
   stopRush(); setP2Mode(); if(part===2 && !openNo) return;   // Part 2: the list of cue cards first
   showCol(colNow);
   setAct(actNow);
-  renderIdeas();
+  renderIdeas(); renderDict();
+}
+
+// ---- ✍️ Gap-filling dictation (dictations.js): listen to a sample answer and write the missing words, one question at a time ----
+function dictFor(){ return part !== 2 && window.DICTATIONS && topic ? window.DICTATIONS[part + ':' + topic.id] : null; }
+const dictKey = () => 'rs_dict_' + part + ':' + topic.id + '_' + (student ? (student.name+'|'+student.cls).toLowerCase() : 'guest');
+const dictParse = t => { const gaps = []; const bits = t.split(/\{([^}]+)\}/).map((x, i) => { if(i % 2 === 0) return x; const [w, vi] = x.split('|'); gaps.push({w, vi}); return gaps.length - 1; });
+  return {gaps, bits, full: t.replace(/\{([^}|]+)\|[^}]*\}/g, '$1')}; };
+const dictNorm = t => String(t).toLowerCase().replace(/[‘’]/g, "'").replace(/&/g, ' and ').replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+let dictI = 0, dictOn = '';
+function renderDict(){
+  const D = dictFor(), box = $('dictBody'); if(!D){ box.innerHTML = ''; dictOn = ''; return; }
+  const key = dictKey(); if(dictOn !== key){ dictOn = key; dictI = 0; }
+  const Q = D.map(([q, t]) => ({q, ...dictParse(t)})), total = Q.reduce((n, x) => n + x.gaps.length, 0), first = i => Q.slice(0, i).reduce((n, x) => n + x.gaps.length, 0);
+  // per gap: a = what the student wrote, r = '' | 'ok' (right) | 'no' (wrong) | 'shown' (they asked for the answer)
+  let S = {}; try{ S = JSON.parse(store.get(key) || '{}') || {}; }catch(e){}
+  const G = n => S[n] || (S[n] = {a:'', r:''}), save = () => store.set(key, JSON.stringify(S));
+  const over = r => r === 'ok' || r === 'shown', doneQ = i => Q[i].gaps.every((g, k) => over(G(first(i) + k).r));
+  const quiet = () => { SAY.stop(); if(window.speechSynthesis) speechSynthesis.cancel(); };
+  let rate = '1';
+  const draw = msg => {
+    const x = Q[dictI], f = first(dictI), last = dictI === Q.length - 1, all = Q.every((_, i) => doneQ(i)), right = Object.values(S).filter(g => g.r === 'ok').length;
+    box.innerHTML = `<p class="act-intro" style="margin:0 0 12px">Listen to the sample answers and complete each gap with the missing words or phrases.</p>
+      <div class="dnav" role="group" aria-label="Questions">${Q.map((_, i) => `<button type="button" data-i="${i}" class="${doneQ(i) ? 'ok' : ''}" aria-current="${i === dictI}" aria-label="Question ${i+1}${doneQ(i) ? ', done' : ''}">${doneQ(i) && i !== dictI ? '✓' : i + 1}</button>`).join('')}</div>
+      <p class="dq">${dictI + 1}. ${esc(x.q)}</p>
+      <div class="dictrow"><button class="btn" type="button" id="dPlay">▶ Listen</button><label class="note">Speed <select id="dRate"><option value="0.8">Slower</option><option value="1">Normal</option></select></label></div>
+      <p class="dtext">${x.bits.map(b => typeof b === 'string' ? esc(b) : `<span class="dgap ${G(f + b).r}"><b>(${f + b + 1})</b><input type="text" data-n="${f + b}" value="${esc(G(f + b).a)}" aria-label="Gap ${f + b + 1}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"${over(G(f + b).r) ? ' readonly' : ''}></span>`).join('')}</p>
+      <div class="dictrow">${doneQ(dictI) ? (last ? '' : '<button class="btn" type="button" id="dNext">Next question</button>') : '<button class="btn" type="button" id="dCheck">Check</button><button class="btn ghost" type="button" id="dShow">Show the answers</button>'}</div>
+      <p class="status" id="dMsg" role="status" style="margin-top:10px">${esc(msg || '')}</p>
+      ${all ? `<p style="font-weight:700">🎉 Finished! You wrote ${right} of ${total} correctly.</p><h3 style="margin:14px 0 8px">⭐ Phrases to keep</h3><ul class="dkeep">${Q.flatMap(y => y.gaps.map(g => ({...g, full:y.full}))).map(g => `<li><span><b>${pw(g.w)}</b><br><span class="note">${esc(g.vi)}</span></span><button class="save" type="button" data-w="${esc(g.w)}" aria-pressed="${!!findWord(g.w)}">${findWord(g.w) ? '★ Saved' : '+ Save'}</button></li>`).join('')}</ul>
+        <div class="dictrow" style="margin-top:14px"><button class="btn coral" type="button" id="dGo">🎲 I'm ready – roll the dice</button><button class="btn ghost" type="button" id="dAgain">Do it again</button></div>` : ''}`;
+    $('dRate').value = rate; $('dRate').onchange = e => { rate = e.target.value; quiet(); };
+    $('dPlay').onclick = () => speak(x.full, $('dPlay'), +rate);
+    box.querySelectorAll('.dnav button').forEach(b => b.onclick = () => { quiet(); dictI = +b.dataset.i; draw(); box.querySelector('.dnav [aria-current=true]').focus(); });
+    const ins = [...box.querySelectorAll('.dgap input')];
+    ins.forEach((el, k) => { const n = +el.dataset.n;
+      el.oninput = () => { S[n] = {a:el.value, r:''}; save(); el.parentElement.className = 'dgap'; };
+      el.onkeydown = e => { if(e.key !== 'Enter') return; e.preventDefault(); ins[k + 1] ? ins[k + 1].focus() : $('dCheck') && $('dCheck').click(); }; });
+    if($('dNext')) $('dNext').onclick = () => { quiet(); dictI++; draw(); $('dPlay').focus(); };
+    if($('dCheck')) $('dCheck').onclick = () => {
+      let wrong = 0, empty = 0;
+      x.gaps.forEach((g, k) => { const c = G(f + k); if(over(c.r)) return; if(!dictNorm(c.a)){ empty++; return; }
+        c.r = dictNorm(c.a) === dictNorm(g.w) ? 'ok' : 'no'; if(c.r === 'no') wrong++; });
+      save(); draw(wrong ? 'Not quite. Listen again and check the spelling of the red gaps.' : empty ? 'Write the missing words in every gap.' : '✅ All correct!');
+      const bad = box.querySelector('.dgap:not(.ok):not(.shown) input'); if(bad) bad.focus(); };
+    if($('dShow')) $('dShow').onclick = () => { x.gaps.forEach((g, k) => { const c = G(f + k); if(!over(c.r)) S[f + k] = {a:g.w, r:'shown'}; }); save(); draw('Listen again and read the full answer.'); };
+    if(all){
+      box.querySelectorAll('.save').forEach(b => b.onclick = () => { const w = b.dataset.w, y = Q.find(z => z.gaps.some(g => g.w === w));
+        if(findWord(w)) removeWord(findWord(w).id); else addWord({word:w, vi:y.gaps.find(g => g.w === w).vi, example:findExample(y.full, w), topic:topicLabel()+' (dictation)'});
+        const on = !!findWord(w); b.setAttribute('aria-pressed', on); b.textContent = on ? '★ Saved' : '+ Save'; });
+      $('dGo').onclick = () => { quiet(); showCol('dice', true); if(!tick && !rolling) roll(); };
+      $('dAgain').onclick = () => { quiet(); S = {}; save(); dictI = 0; draw(); };
+    }
+  };
+  draw();
 }
 
 // ---- 📖 Words ----
@@ -2875,11 +2955,11 @@ function renderIdeas(){
     ${(r.facts||[]).length ? `<section><h3>📊 Up-to-date facts you can use</h3>${r.facts.map(([t,src,url]) => `<p class="fact">${esc(t)}<br><small>Source: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(src)}</a></small></p>`).join('')}</section>` : ''}
     <section><h3>🧱 Sentence structures</h3><div class="two">${structs(r.s6||[],'b6')}${structs(r.s7||[],'b7')}</div></section>
     <section><h3>🔗 Read, watch or listen to learn more</h3><ul class="links">${(r.links||[]).map(([t,u,k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> <span class="note">· ${esc(k)}</span></li>`).join('')}</ul></section>
-    <div class="row read-done"><button class="btn ghost" type="button" id="ideasRead">✅ I've read these ideas</button><button class="btn coral" type="button" id="ideasGo">🎲 I'm ready – roll the dice</button></div>
+    <div class="row read-done"><button class="btn ghost" type="button" id="ideasRead">✅ I've read these ideas</button><button class="btn coral" type="button" id="ideasGo">${dictFor() ? '✍️ Next: do the dictation' : "🎲 I'm ready – roll the dice"}</button></div>
     <p class="status" id="ideasMsg" role="status"></p>`;
   box.querySelectorAll('.sayit').forEach(b => b.onclick = () => speak(b.dataset.say, b));
   $('ideasRead').onclick = () => { const n = hwActivityDone('ideas', 1, 1); $('ideasMsg').textContent = n ? '✅ Homework task done!' : '✅ Great! Now practise speaking with these ideas.'; };
-  $('ideasGo').onclick = () => { showCol('dice', true); if(!tick && !rolling) roll(); };
+  $('ideasGo').onclick = () => { if(dictFor()){ showCol('dict', true); return; } showCol('dice', true); if(!tick && !rolling) roll(); };
 }
 
 // ---- Estimated band score (after 5 questions in a topic) ----

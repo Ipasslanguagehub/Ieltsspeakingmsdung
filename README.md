@@ -251,6 +251,8 @@ Homework is kept in the sheet tabs **Assignments** and **Results** (sheet script
 
 When a student chooses a topic they see **1 · Learn the words**, **2 · Explore the ideas** and **3 · Roll the dice** side by side on a computer (screens 1100 px wide or more). On phones and iPads the three are tabs at the top.
 
+**✍️ Gap-filling dictation:** a topic listed in `dictations.js` (now Part 1 Hometown) has 4 steps: **3 · Do the gap-filling dictation** comes before **4 · Roll the dice**. Students listen to each sample answer (normal or slower), write the missing words, check, and can save the phrases to My words. The work is kept on the student's device only. To add one, copy the Hometown block in `dictations.js`; GitHub records the answers by itself.
+
 Learn the words (all from the topic's word list in `reviews.js` and the sample answers in `samples.js`, so they work for every topic with no AI):
 - **📖 Words** – the topic words with meaning, synonyms, example, pronunciation and + Save.
 - **🧩 Match** – drag each Vietnamese meaning to its word (or tap the meaning, then the word). 12-word topics are played in two rounds.

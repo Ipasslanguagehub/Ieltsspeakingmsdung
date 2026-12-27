@@ -4,7 +4,7 @@ name: Speaking audio
 on:
   push:
     branches: [main, 'claude/**']
-    paths: ['index.html', 'practice-test-*.html', 'samples.js', 'reviews.js', 'speaking-cards.js', 'say.js', 'tools/say-texts.mjs', 'tools/make-say-audio.py', '.github/workflows/say-audio.yml']
+    paths: ['index.html', 'practice-test-*.html', 'samples.js', 'reviews.js', 'speaking-cards.js', 'dictations.js', 'say.js', 'tools/say-texts.mjs', 'tools/make-say-audio.py', '.github/workflows/say-audio.yml']
   workflow_dispatch:
 permissions:
   contents: write
