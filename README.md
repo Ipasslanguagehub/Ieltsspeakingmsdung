@@ -124,7 +124,10 @@ On the teacher page, the **📖 Topic overview** tab lists, for every topic in P
 While thinking and speaking, students can press **📝 Outline** next to Start. It shows the key points of a Band 7 answer as short key words (for Part 2, one step for each point on the cue card, then "Why"), so students build their own sentences instead of reading a model. The outline is the 4th part of each `S(...)` line in `samples/`. Teacher-made questions get a general plan for the part (Part 1: answer → reason → detail → extra; Part 3: opinion → reason → example → other side → conclusion). Pressing it is saved in the sheet: the **Used hint** column says `Outline` or `Yes + outline`, and the teacher page shows "used outline" (needs the latest `worker.js` in Cloudflare).
 
 ## My answers
-The **My answers** button (top right) shows every answer the student has given: the question, what they said and the upgraded answer side by side, with date, part, topic and speaking time. Students can filter by Part, search, listen to the upgraded answer, and delete entries. Students don't have to upgrade straight away: after answering they can press **Next question (upgrade later)**, then upgrade answers one by one or press **✨ Upgrade all waiting answers** in My answers (upgrades also go to the Google Sheet). Saved on the student's device (the last 300 answers).
+The **My answers** button (top right) shows every answer the student has given: the question, what they said and the upgraded answer side by side, with date, part, topic and speaking time. Students can filter by Part, search, listen to the upgraded answer, and delete entries. Students don't have to upgrade straight away: after answering they can press **Next question (upgrade later)**, then upgrade answers one by one or press **✨ Upgrade all waiting answers** in My answers (upgrades also go to the Google Sheet). Saved on the student's device (the last 300 answers). The newest day is at the top; inside a day the answers go from the first question to the last.
+
+## 📎 Upload your answer
+Next to Start speaking (and on every question of the practice tests) students can press **📎 Upload your answer** to send a recording made on their own phone or computer: M4A, MP3, WAV, OGG or the sound of a video, up to 5 minutes. The app (`upload-answer.js`) makes a small MP3 of it (about 0.24 MB per minute) and sends it to the same Drive folder as other recordings; the Worker writes down the words, so the upgrade, homework and band score work as usual. The row in the sheet and on the teacher page says `📎 uploaded`. In a practice test the 15-minute clock keeps running. No change is needed in Cloudflare or Apps Script.
 
 ## Estimated band score
 After a student answers 5 different questions in one topic (Part 1, 2 or 3), the **📊 See my band score** button unlocks above the dice. The AI acts as an IELTS examiner and uses the IELTS Speaking band descriptors to estimate Fluency and Coherence, Lexical Resource and Grammatical Range and Accuracy (whole bands), plus an overall band, with reasons, strengths and next steps. Pronunciation is not scored because the AI only sees the text. The estimate is also saved in the topic's tab in Google Sheets (Question group: BAND SCORE ESTIMATE). Needs the latest `worker.js` in Cloudflare.
@@ -218,6 +221,7 @@ Setup (once): paste the new `worker.js` into Cloudflare → **Deploy**; paste th
 Open **https://ipasslanguagehub.github.io/Ieltsspeakingmsdung/teacher.html** (also linked in "Teacher settings" at the bottom of the app) and type your teacher password (TEACHER_PASSWORD in Apps Script).
 
 - Choose a class and how many days back, type a student's name, or tick "Only with recordings".
+- Answers go from the first question to the last: inside each homework, and inside each day for other practice (newest day first).
 - Click a student to see each question, how long they spoke, their words (speech-to-text) and the upgraded answer, then press **▶ Play recording**.
 - Recordings are saved in your Google Drive, folder **Roll & Speak recordings** (about 0.12 MB per minute). Only you can open them. Each recording is also listed in the sheet tab **Recordings**, and linked in the answer's row (column **Recording**).
 - Recording works on computers (Chrome or Edge). On phones and tablets the app only does speech-to-text, because recording and speech-to-text at the same time can break the microphone there; you still see their words.
@@ -246,6 +250,8 @@ Homework is kept in the sheet tabs **Assignments** and **Results** (sheet script
 ## Topic page: 3 columns
 
 When a student chooses a topic they see **1 · Learn the words**, **2 · Explore the ideas** and **3 · Roll the dice** side by side on a computer (screens 1100 px wide or more). On phones and iPads the three are tabs at the top.
+
+**✍️ Gap-filling dictation:** a topic listed in `dictations.js` (now Part 1 Hometown) has 4 steps: **3 · Do the gap-filling dictation** comes before **4 · Roll the dice**. Students listen to each sample answer (normal or slower), write the missing words, check, and can save the phrases to My words. The work is kept on the student's device only. To add one, copy the Hometown block in `dictations.js`; GitHub records the answers by itself.
 
 Learn the words (all from the topic's word list in `reviews.js` and the sample answers in `samples.js`, so they work for every topic with no AI):
 - **📖 Words** – the topic words with meaning, synonyms, example, pronunciation and + Save.

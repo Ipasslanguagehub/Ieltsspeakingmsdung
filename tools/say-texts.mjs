@@ -4,7 +4,7 @@ import fs from 'fs';
 import vm from 'vm';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const w = {}; w.window = w; vm.createContext(w);
-for(const f of ['samples.js', 'reviews.js', 'speaking-cards.js', 'say.js']) vm.runInContext(read(f), w, {filename: f});
+for(const f of ['samples.js', 'reviews.js', 'speaking-cards.js', 'dictations.js', 'say.js']) vm.runInContext(read(f), w, {filename: f});
 // The questions are written inside the pages: "const NAME = [ … ];" is taken out and run on its own.
 const list = (html, name) => { const i = html.indexOf('\nconst ' + name + ' = ['); if(i < 0) throw new Error(name + ' not found');
   const from = html.indexOf('[', i), ends = [html.indexOf('];\n', i), html.indexOf('].map(', i)].filter(x => x > 0); return vm.runInNewContext(html.slice(from, Math.min(...ends) + 1)); };
@@ -28,6 +28,7 @@ const word = x => add(w.SAY.word(x[0]));
 for(const r of Object.values(w.REVIEWS)){ (r.ideas || []).forEach(i => i.say && add(i.say)); (r.vocab || []).forEach(word); }
 for(const c of Object.values(w.CARD_LESSONS)){ c.points.forEach(p => add(p.say)); c.words.forEach(word);
   if(c.gaps) add(c.gaps.map((g, i) => (i+1) + '. ' + g.replace(/\{([^}]+)\}/, '$1')).join('\n')); }   // "Complete the sentences": the full answer
+for(const d of Object.values(w.DICTATIONS)) d.forEach(([, t]) => add(t.replace(/\{([^}|]+)\|[^}]*\}/g, '$1')));   // gap-filling dictations
 // Practice tests: the questions and the model answer of "Listen and fill"
 for(const f of fs.readdirSync(new URL('../', import.meta.url)).filter(f => /^practice-test-\d+\.html$/.test(f))){
   const html = read(f), blank = list(html, 'BLANK');

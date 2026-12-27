@@ -101,6 +101,7 @@ textarea{font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark
 .whoR{display:flex;flex-wrap:wrap;gap:8px 22px}
 .whoL{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 14px;max-height:300px;overflow:auto;margin-top:8px}
 .miss{margin:0;padding:8px 12px;border-left:4px solid #e0a100;font-size:15px}.miss ul{margin:4px 0;padding-left:20px}
+.dayh{margin:0;padding:12px 18px 4px;border-top:2px solid var(--line);font:600 16px Fredoka,sans-serif;color:var(--soft)}
 .hwsec{border-top:2px solid var(--line);padding:12px 18px 4px}.hwsec h4{margin:0;font:600 18px Fredoka,sans-serif}
 details.fold{margin:8px 18px 14px;background:light-dark(#fff8e6,#2a2418);border:2px dashed light-dark(#e0b84a,#7a6630);border-radius:16px}
 details.fold>summary{cursor:pointer;padding:10px 14px;font:600 17px Fredoka,sans-serif}
@@ -396,17 +397,25 @@ function answerFits(x, a){
     return tab === swNorm(('P' + t.part + ' ' + topicName(t.part, t.topic)).replace(/[\[\]*?/\\:]/g, ' ')) && (t.kind === 'speak' || t.qk === code); });
 }
 const isSpeaking = a => a.items.map(parseItem).some(t => t && ['speak', 'q', 'card', 'test'].includes(t.kind));
+// Answers go from the first question the student answered to the last one.
+const byTime = (x, y) => (Date.parse(x.t) || 0) - (Date.parse(y.t) || 0);
+// Free practice (not homework): the newest day first, and inside each day from the first question to the last one.
+function byDay(list){
+  const days = new Map(); list.slice().sort(byTime).forEach(x => { const k = new Date(x.t).toDateString(); if(!days.has(k)) days.set(k, []); days.get(k).push(x); });
+  return [...days.values()].reverse().map(d => `<h4 class="dayh">${esc(new Date(d[0].t).toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}))}</h4>${d.map(answerHTML).join('')}`).join('');
+}
 // one student's answers: 🎤 the newest speaking homework first, older homework and other practice in a 📁 folder
 function studentAnswers(g){
+  g = g.slice().sort(byTime);
   const s = g[0], c = swNorm(s.cls), user = (ACC.find(x => swNorm(x.name) === swNorm(s.name) && swNorm(x.cls) === c) || {}).user;
   const start = a => Date.parse(a.start || a.created) || 0;
   const L = hwAll.filter(a => swNorm(a.cls) === c && start(a) <= Date.now() && isSpeaking(a) && (!a.only || a.only.includes(user))).sort((x, y) => start(y) - start(x));
-  if(!L.length) return missHTML(g) + g.map(answerHTML).join('');
+  if(!L.length) return missHTML(g) + byDay(g);
   const used = new Set(), S = L.map(a => { const own = g.filter(x => !used.has(x) && answerFits(x, a)); own.forEach(x => used.add(x)); return {a, own}; });
   const k = S.findIndex(x => !x.a.only) + 1 || S.length, rest = g.filter(x => !used.has(x)), old = S.slice(k).filter(x => x.own.length);
   const sec = ({a, own}) => `<div class="hwsec"><h4>🎤 ${esc(a.title)}${whoTag(a)} <span class="note">· ${a.due ? 'due ' + esc(fmtDate(a.due)) + ' · ' : ''}${own.length} answer${own.length === 1 ? '' : 's'}</span></h4>${own.length ? missHTML(own) : '<p class="note" style="margin:4px 0 8px">No answers for this homework in the days shown above.</p>'}</div>${own.map(answerHTML).join('')}`;
   const n = old.reduce((t, x) => t + x.own.length, 0) + rest.length;
-  return S.slice(0, k).map(sec).join('') + (n ? `<details class="fold"><summary>📁 ${old.length ? 'Older homework' + (rest.length ? ' and other answers' : '') : 'Other answers (not homework)'} (${n})</summary>${old.map(sec).join('')}${rest.length ? (old.length ? '<div class="hwsec"><h4>Other answers (not homework)</h4></div>' : '') + rest.map(answerHTML).join('') : ''}</details>` : '');
+  return S.slice(0, k).map(sec).join('') + (n ? `<details class="fold"><summary>📁 ${old.length ? 'Older homework' + (rest.length ? ' and other answers' : '') : 'Other answers (not homework)'} (${n})</summary>${old.map(sec).join('')}${rest.length ? (old.length ? '<div class="hwsec"><h4>Other answers (not homework)</h4></div>' : '') + byDay(rest) : ''}</details>` : '');
 }
 function render(){
   const q = $('fName').value.trim().toLowerCase(), onlyRec = $('fRec').checked;
@@ -541,7 +550,7 @@ async function swShow(){
   const tops = new Set(groupItems(a.items).map(({t}) => t.kind === 'test' ? 'practice test' : swNorm(topicName(t.part, t.topic))));
   const mine = list.filter(x => swNorm(x.name) === swNorm(n));
   const fits = x => [...tops].some(tp => tp && (swNorm(x.topic) === tp || swNorm(x.topic).includes(tp)));
-  const hw = mine.filter(fits), showAll = $('swAll').checked || !hw.length, shown = showAll ? mine : hw;
+  const hw = mine.filter(fits), showAll = $('swAll').checked || !hw.length, shown = (showAll ? mine : hw).slice().sort(byTime);   // first question first
   $('swAllWrap').hidden = !mine.length || hw.length === mine.length;
   $('swAllNote').textContent = ` (${mine.length - hw.length} more)`;
   if(!shown.length){ $('swBody').innerHTML = `<p class="note">No spoken answers from ${esc(n)} since this homework started (${esc(fmtDate(a.start))}).</p>`; return; }
