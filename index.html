@@ -2673,7 +2673,7 @@ function renderTopicCols(){
 function notesFor(){ return part !== 2 && window.LISTEN_NOTES && topic ? window.LISTEN_NOTES[part + ':' + topic.id] : null; }
 function renderNotes(){
   const N = notesFor(), box = $('notesBody'); if(!N){ box.innerHTML = ''; return; }
-  const key = dictKey().replace('rs_dict_', 'rs_notes_'), rows = []; let S = {}, rate = 1, n = 0;
+  const key = dictKey().replace('rs_dict_', 'rs_notes2_'), rows = []; let S = {}, rate = 1, n = 0;
   try{ S = JSON.parse(store.get(key) || '{}') || {}; }catch(e){}
   N.forEach((g, gi) => g.items.forEach(([q, lines]) => { const r = {gi, q, gaps:[], sm:sampleFor({q})};
     r.lines = lines.map(t => t.split(/\{([^}]+)\}/).map((x, i) => i % 2 ? (r.gaps.push({n, ok:x.split('/')}), n++) : x)); rows.push(r); }));
