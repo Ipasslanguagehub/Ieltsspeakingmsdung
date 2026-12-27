@@ -230,7 +230,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
       <div id="lFullBox" hidden><h3>📄 Model answer (complete)</h3><p class="note">👆 Tap any word (or two words for a phrase) to save it to My words.</p><div class="sel" id="lFull"></div><h3>⭐ Useful words and phrases</h3><ul class="words" id="lWords"></ul></div>
     </div>
     <div id="pt-test" hidden>
-    <p class="how"><b>Part 1:</b> 6 questions from 3 topics – roll the dice, listen, then answer (30 seconds each). The 2 questions of the same topic come one after another. <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 5 times – 60 seconds to answer each question.</p>
+    <p class="how"><b>Part 1:</b> 6 questions from 3 topics – roll the dice, listen, then answer (30 seconds each). The 2 questions of the same topic come one after another. <b>Part 2:</b> a cue card – 1 minute to prepare, then speak for up to 2 minutes. <b>Part 3:</b> roll the dice 5 times – 60 seconds to answer each question. If you prefer, record an answer on your own phone or computer and press <b>📎 Upload your answer</b>. The test clock keeps running.</p>
     <div class="stagebar">
       <span class="clock" id="gClock">15:00</span>
       <span class="note" id="gStage">Not started</span>
@@ -262,6 +262,7 @@ dialog input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border
 <script src="wordpick.js"></script>
 <script src="say-list.js"></script>
 <script src="say.js"></script>
+<script src="upload-answer.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -339,7 +340,7 @@ function clearAll(){ runId++; clearInterval(ansTimer); ansTimer = null; clearInt
 function startTest(){
   clearAll();
   T = {stages: buildStages(), i: 0, answers: [], t0: Date.now(), running: true, id: 'run-' + Date.now().toString(36)};
-  pendingTx = [];
+  pendingTx = []; document.querySelectorAll('.upwarn').forEach(p => p.remove());
   clearInterval(gTimer); gTimer = setInterval(renderClock, 1000); renderClock();
   $('testEnd').hidden = true;
   stage();
@@ -372,8 +373,9 @@ function stageRoll(st){
         <button class="btn ghost" id="showQ" type="button" disabled title="Listen two times first">💡 Show the question</button>
         <span class="note" id="listenCount"></span></div>
       <p class="qtext" id="qText" hidden></p>
-      <div class="row"><button class="btn coral bigbtn" id="startAns" type="button">🎤 Start answering</button></div>
+      <div class="row"><button class="btn coral bigbtn" id="startAns" type="button">🎤 Start answering</button><button class="btn ghost" id="upBtn" type="button">📎 Upload your answer</button></div>
     </div>
+    <div id="upPane" hidden></div>
     ${recUI}
   </div>`;
   drawDie(5);
@@ -390,6 +392,7 @@ function stageRoll(st){
   $('again').onclick = say;
   $('showQ').onclick = () => { $('qText').hidden = false; };
   $('startAns').onclick = () => { $('rsQ').hidden = true; $('rsRec').hidden = false; $('qText').hidden = true; startRecording(secs, st); };
+  $('upBtn').onclick = () => { const row = $('startAns').parentElement; row.hidden = true; openUpload(st, secs, () => { row.hidden = false; }); };
 }
 function stageP2(st){
   $('testStage').innerHTML = `<div class="rs-card">
@@ -398,14 +401,38 @@ function stageP2(st){
     <div id="prepBox">
       <p class="note">You have 1 minute to prepare. You can make notes on paper.</p>
       <div class="prep" id="prepLeft">1:00</div>
-      <div class="row"><button class="btn" id="skipPrep" type="button">Skip preparation → speak now</button></div>
+      <div class="row"><button class="btn" id="skipPrep" type="button">Skip preparation → speak now</button><button class="btn ghost" id="upBtn" type="button">📎 Upload your answer</button></div>
     </div>
+    <div id="upPane" hidden></div>
     ${recUI}
   </div>`;
   const my = runId; let left = PREP_SECS; $('prepLeft').textContent = fmt(left);
   const goSpeak = () => { clearInterval(prepTimer); prepTimer = null; if(my !== runId) return; $('prepBox').hidden = true; $('rsStatus').textContent = '🎤 Speak now for up to 2 minutes.'; $('rsRec').hidden = false; startRecording(P2_SECS, st); };
-  prepTimer = setInterval(() => { left--; $('prepLeft').textContent = fmt(Math.max(0,left)); if(left <= 0) goSpeak(); }, 1000);
+  const tickPrep = () => { prepTimer = setInterval(() => { left--; $('prepLeft').textContent = fmt(Math.max(0,left)); if(left <= 0) goSpeak(); }, 1000); };
+  tickPrep();
   $('skipPrep').onclick = goSpeak;
+  $('upBtn').onclick = () => { clearInterval(prepTimer); prepTimer = null; $('prepBox').hidden = true; openUpload(st, P2_SECS, () => { $('prepBox').hidden = false; tickPrep(); }); };
+}
+// ----- 📎 Upload your answer: a recording made on the student's own device (upload-answer.js) -----
+function openUpload(st, secs, onCancel){
+  const my = runId, run = T; releaseMic();   // another recording app may need the microphone
+  UploadAnswer.open($('upPane'), {limit: secs, onCancel, onSend: clip => {
+    if(my !== runId || !run.running) return '';
+    const q = st.q || st.cue.title, id = 'pt-' + Date.now().toString(36), who = {name:student.name, cls:student.cls || ''};
+    const entry = {q, a: '', secs: clip.secs, part: st.kind, id, limit: secs};
+    run.answers.push(entry); saveRun(run);
+    // sent while the student goes on with the test; the band score waits for the words
+    pendingTx.push(sendLog({type:'attempt', id, ...who, topic:'Practice test', group:'Practice test · 📎 uploaded', question:q, listens:0, hint:false,
+        thinkSecs:0, speakSecs:clip.secs, limitSecs:secs, words:0, answer:''})
+      .then(() => UploadAnswer.send(AI_URL, {id, ...who, topic:'Practice test', question:q}, clip.blob))
+      .then(r => { if(r.text){ entry.a = r.text; saveRun(run); } else if(run === T) uploadProblem(q, r.sent); }));
+    lastUnheard = false; run.i++; stage(); return '';
+  }});
+}
+function uploadProblem(q, sent){
+  const p = document.createElement('p'); p.className = 'note upwarn'; p.setAttribute('role', 'status');
+  p.textContent = '⚠️ ' + (sent ? 'Your teacher has your recording, but its words could not be written down, so it does not count for the band score: ' : 'Your uploaded answer could not be sent: ') + q;
+  $('testStage').after(p);
 }
 // ----- speech to text -----
 function micMsg(t){ const m = $('micStatus'); if(m) m.textContent = t; }
@@ -545,8 +572,8 @@ async function autoBand(){
   const run = T;
   $('bandBtn').disabled = true; $('bandBtn').textContent = '📊 See my band score';
   $('bandNote').textContent = '⏳ Getting your band score… please wait.';
-  // wait (up to 30 s) for recordings that are still being written down
-  await Promise.race([Promise.all(pendingTx), new Promise(r => setTimeout(r, 30000))]);
+  // wait (up to 60 s) for recordings that are still being written down
+  await Promise.race([Promise.all(pendingTx), new Promise(r => setTimeout(r, 60000))]);
   if(run !== T) return;
   $('bandBtn').disabled = false; $('bandNote').textContent = '';
   await getBand();

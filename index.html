@@ -171,7 +171,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 .crit h4{margin:0;font-size:17px}.crit p{margin:0;font-size:15px}
 .jfilters{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
 .jfilters select,.jfilters input{font:16px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#1f1d38);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
-.jlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.jlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}.jday{font:600 18px Fredoka,sans-serif;margin-top:6px}
 .jitem{border:2px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:10px}
 .jitem .jq{font:600 19px/1.3 Fredoka,sans-serif;margin:0;white-space:pre-line}
 .jitem .jmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:600 13px Nunito,sans-serif;color:var(--soft)}
@@ -537,11 +537,13 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
        <div class="row">
         <button class="btn coral" id="start">Start speaking</button>
         <button class="btn ghost" id="stop" hidden>I'm finished</button>
+        <button class="btn ghost" id="upBtn" type="button">📎 Upload your answer</button>
         <button class="btn ghost" id="outlineBtn" type="button" aria-pressed="false" aria-controls="outlineBox" hidden>📝 Outline</button>
        </div>
        <p class="status" id="status">Think for a moment, then press Start.</p>
       </div>
      </div>
+     <div id="upPane" hidden></div>
      <div id="outlineBox" class="outline" hidden></div>
      <div id="notesBox" hidden>
       <label class="lbl" for="notes">Your notes <span style="font-weight:400">(key words only)</span></label>
@@ -612,6 +614,7 @@ dialog.bank::backdrop{background:rgba(29,27,46,.55)}
 <script src="speaking-cards.js"></script>
 <script src="say-list.js"></script>
 <script src="say.js"></script>
+<script src="upload-answer.js"></script>
 <script>
 {
 const TOPICS = [
@@ -1155,6 +1158,7 @@ function showQuestion(keepQ){
   $('left').textContent = part===2 ? '' : pool.length ? pool.length + ' left in the bag' : 'Last one! The bag refills next roll.';
   $('hint').textContent = 'Roll again for a new question';
   secs = +$('secs').value || 60; left = secs; setRing();
+  UploadAnswer.close($('upPane')); $('upBtn').hidden = !AI_URL;
   $('timerRow').hidden = false; $('qTools').hidden = !canSpeak(qSay(current)); $('start').hidden = false; $('start').disabled = false; $('stop').hidden = true;
   phase = 'ready';
   if(!keepQ){ listens = 0; revealed = part===2 || !canSpeak(qSay(current)); hintUsed = false; outlineUsed = false; $('notes').value = part===2 ? planNotes() : ''; }
@@ -1172,7 +1176,7 @@ function showQuestion(keepQ){
 
 function startSpeaking(){
   if(phase==='prep'){ stopTimer(); }
-  phase = 'speak';
+  phase = 'speak'; $('upBtn').hidden = true; UploadAnswer.close($('upPane'));
   // dictation must start directly in the click
   $('ans').value = ''; $('ans').dataset.base = '';
   startListening();
@@ -1281,6 +1285,50 @@ function finish(){
   if(attempt && attempt.logged) attempt.logged.then(showPending);
   if(!AI_URL) $('status').textContent += ' (Teacher: the AI upgrade is not connected yet. See README.)';
 }
+// ---- 📎 Upload your answer: a recording made on the student's own device (upload-answer.js) ----
+function openUpload(){
+  if(!student){ openSignin(false); return; }
+  if(!current || phase === 'speak') return;
+  if(phase === 'prep') stopTimer();   // no countdown while they record somewhere else
+  releaseRecMic(); $('start').hidden = true; $('upBtn').hidden = true;
+  $('status').textContent = 'Upload a recording of your answer.';
+  UploadAnswer.open($('upPane'), {limit: secs, onSend: sendUpload, onCancel: () => {
+    phase = 'ready'; left = secs; setRing(); $('start').hidden = false; $('upBtn').hidden = false;
+    $('start').textContent = part===2 ? 'Start preparing (1 min)' : 'Start speaking';
+    $('status').textContent = part===2 ? 'Read the card. Press Start preparing, then make notes for 1 minute.' : 'Think for a moment, then press Start.';
+  }});
+}
+async function sendUpload(clip){
+  // keep everything about this question: the student may roll again while the words are being written down
+  const a = attempt, c = current, p = part, t = topic, limit = secs, cardIt = p===2 ? cardItem(c) : '', hk = topicHistKey();
+  const q = c.q || c.title || '', tab = 'P'+p+' '+t.name, who = {name:student.name, cls:student.cls};
+  if(!a.row){   // one row in the sheet, also when the student presses Send again after a problem
+    a.speakSecs = clip.secs; a.thinkSecs = Math.round((Date.now() - a.tShown)/1000);
+    a.row = sendLog({type:'attempt', id:a.id, ...who, topic:tab, group:(c.topic ? c.topic+' · ' : '')+'📎 uploaded', question:q, listens, hint:hintUsed, outline:outlineUsed,
+      thinkSecs:a.thinkSecs, speakSecs:clip.secs, limitSecs:limit, words:0, answer:''});
+  }
+  await a.row;
+  const r = await UploadAnswer.send(AI_URL, {id:a.id, ...who, topic:tab, question:q}, clip.blob);
+  if(!r.sent && !r.text) return 'Your recording could not be sent. Check your internet, then press Send again.';
+  const said = r.text.trim();
+  a.logged = Promise.resolve();
+  if(said) recordAnswer(q, said, clip.secs, limit, hk);
+  hwCount({part:p, topic:t.id, question:q, answer:said || '(uploaded recording)'});
+  if(cardIt) cardSave(cardIt, {x: Date.now()});
+  journalAdd({id:a.id, part:p, topic:t.name, group:c.topic||'', q, a:said, secs:clip.secs, limit, t:Date.now()});
+  if(attempt !== a) return '';   // already on another question
+  phase = 'done'; UploadAnswer.close($('upPane')); $('upBtn').hidden = true;
+  $('answerBox').hidden = false; $('ans').value = said;
+  $('status').textContent = said ? (r.sent ? '✅ Your recording was sent to your teacher. Now upgrade your answer or look at the sample answer.' : 'Your words are here, but the recording did not reach your teacher. You can still upgrade your answer.')
+    : '✅ Your recording was sent to your teacher, but the words could not be written down, so it cannot be upgraded this time.';
+  $('afterRow').hidden = false;
+  $('upgrade').disabled = !said || !AI_URL || !!(aiUsage && aiUsage.left <= 0);
+  if(!aiUsage) loadAiLeft();
+  $('sampleBtn').hidden = !sampleFor(c);
+  showPending();
+  return '';
+}
+$('upBtn').onclick = openUpload;
 function tryAgain(){ $('resultWrap').hidden=true; showQuestion(true); }
 function showQText(){
   const q=$('q');
@@ -2192,13 +2240,17 @@ async function upgradeEntry(id, onWait){
 function renderJournal(){
   const J = loadJournal(), pf = $('jPart').value, s = $('jSearch').value.trim().toLowerCase();
   const list = J.filter(x => (!pf || String(x.part)===pf) && (!s || [x.topic,x.group,x.q,x.a,x.up].join(' ').toLowerCase().includes(s)));
+  // The newest day is at the top; inside a day the answers go from the first question to the last one.
+  const dayOf = t => new Date(t).toDateString(), days = [...new Set(list.map(x => dayOf(x.t)))].sort((a,b) => new Date(b) - new Date(a));
+  const ordered = days.flatMap(d => list.filter(x => dayOf(x.t) === d).sort((a,b) => a.t - b.t));
+  const dayHead = (x, i) => i && dayOf(ordered[i-1].t) === dayOf(x.t) ? '' : '<li class="jday">'+new Date(x.t).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</li>';
   const pend = list.filter(x=>!x.up && x.a);
   const fmt = t => new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   $('journalBody').innerHTML = !J.length
     ? '<p>No answers yet. Roll the dice, answer a question, and it will appear here with your upgraded answer.</p>'
     : '<p class="note" style="margin:0 0 10px">'+list.length+' of '+J.length+' answers · saved on this device for <b>'+esc(student?student.name:'Guest')+'</b>.</p>'
       + (pend.length ? '<div class="row" style="margin:0 0 12px"><button class="btn coral" type="button" id="upAll">✨ Upgrade all waiting answers ('+pend.length+')</button><span class="status" id="upAllMsg" role="status"></span></div>' : '')
-      + (list.length ? '<ul class="jlist">'+list.map(x=>`
+      + (list.length ? '<ul class="jlist">'+ordered.map((x,i)=>dayHead(x,i)+`
       <li class="jitem" data-id="${esc(x.id)}">
        <div class="jmeta"><span>Part ${x.part} · ${esc(x.topic)}${x.group?' · '+esc(x.group):''}</span><span>${fmt(x.t)} · ${x.secs||0}s</span></div>
        <p class="jq">${esc(x.q)}</p>
@@ -2835,10 +2887,10 @@ const needFor = () => Math.min(5, Math.max(3, questions.length));
 const histKey = () => 'rs_hist_' + (student ? (student.name+'|'+student.cls).toLowerCase() : 'guest');
 const topicHistKey = () => 'p'+part+':'+topic.id;
 function loadHist(){ try{ return JSON.parse(store.get(histKey())||'{}'); }catch(e){ return {}; } }
-function recordAnswer(q, said, speakSecs, limit){
+function recordAnswer(q, said, speakSecs, limit, key){
   const words = said ? said.split(/\s+/).length : 0;
   if(words < 5) return;   // too short to count
-  const H = loadHist(), k = topicHistKey();
+  const H = loadHist(), k = key || topicHistKey();
   const list = (H[k] || []).filter(x => x.q !== q);
   list.push({q, a:said, secs:speakSecs, limit, t:Date.now()});
   H[k] = list.slice(-12); store.set(histKey(), JSON.stringify(H));
